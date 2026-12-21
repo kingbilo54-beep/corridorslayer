@@ -1,0 +1,68 @@
+{
+  "source": "sources/A08.png",
+  "canvas_px": [
+    928,
+    672
+  ],
+  "source_scale": 0.5,
+  "source_offset_px": [
+    80,
+    80
+  ],
+  "front_px": [
+    795.0,
+    440.0
+  ],
+  "aft_px": [
+    330.0528143197878,
+    277.34886979260716
+  ],
+  "forward_unit": [
+    0.9439092292736958,
+    0.3302050376537847
+  ],
+  "fx_box_px": [
+    15,
+    12,
+    394,
+    375
+  ],
+  "frames": 8,
+  "columns": 4,
+  "rows": 2,
+  "fps": 12,
+  "profiles": {
+    "normal": {
+      "sheet": "normal.png",
+      "cell_px": [
+        379,
+        363
+      ]
+    },
+    "movement": {
+      "sheet": "movement.png",
+      "cell_px": [
+        379,
+        363
+      ]
+    },
+    "dodge": {
+      "sheet": "dodge.png",
+      "cell_px": [
+        379,
+        363
+      ]
+    }
+  },
+  "plume_alignment": {
+    "source_slope": -0.11542005425716043,
+    "source_offset_px": -0.16009276048979898,
+    "rotation_degrees": -6.565326697520974
+  },
+  "nozzles_px": [
+    [
+      330.0528143197878,
+      277.34886979260716
+    ]
+  ]
+}
