@@ -1,0 +1,319 @@
+# CORRIDOR SLAYER – Master-Roadmap V1.0
+
+Diese Datei ist die zentrale, verbindliche Entwicklungsroadmap. Die bisherige [Roadmap](ROADMAP.md) bleibt als historisches Dokument erhalten.
+
+## Aktueller und nächster Entwicklungsschritt
+
+**SHP-01** ist abgeschlossen. Der [Konstruktionsstandard](reports/SHP_01_SCHIFFSKONSTRUKTION.md) und das [Ebenenschema](reports/SHP_01_EBENEN.svg) liegen vor.
+
+**SHP-02 bis SHP-04** sind für die getrennte Grafikproduktion abgeschlossen. Die [Rumpfproduktion](reports/SHP_02_MODULARE_RUMPFGRAFIKEN.md), [Kanonenproduktion](reports/SHP_03_MODULARE_KANONEN.md) und [Antriebsproduktion](reports/SHP_04_MODULARE_ANTRIEBE.md) dokumentieren Ebenen und Prüfungen. Die produktive Renderer-Umstellung folgt in SHP-05/06.
+
+## Status und Zählung
+
+Die Liste enthält 120 Aufgaben. Status und Kennungen werden aus den folgenden Einträgen gezählt. Der Abgleich stützt sich auf die verlinkten Berichte, Implementierungen und Tests. Ein verlinkter Codepfad bei einer offenen Aufgabe zeigt den verwandten Bestand. Er belegt die geplante Funktion noch nicht.
+
+| Status | Anzahl |
+| --- | ---: |
+| Offen | 41 |
+| In Bearbeitung | 0 |
+| Analysiert | 5 |
+| Teilweise umgesetzt | 49 |
+| Prüfung ausstehend | 5 |
+| Abgeschlossen | 11 |
+| Zurückgestellt | 9 |
+| **Gesamt** | **120** |
+
+**Bewertung** Abgeschlossen setzt einen konkreten Nachweis für den genannten Umfang voraus. Teilweise umgesetzt kennzeichnet vorhandene Teile mit offenen Anforderungen. Prüfung ausstehend kennzeichnet vorhandene Ansätze ohne ausreichende Abnahme. Analysiert bezeichnet eine vorliegende Untersuchung mit offenen Entscheidungen. Offen kennzeichnet fehlende Umsetzung oder fehlenden Nachweis. In Bearbeitung und Zurückgestellt werden bei ausdrücklich festgehaltenem Bearbeitungs- beziehungsweise Zurückstellungsentscheid verwendet.
+
+Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_tests.log) dokumentieren 674 bestandene Tests in vier Gruppen. Diese Ergebnisse gelten für den damaligen Stand. Für die Erstellung dieser Dokumentation wurde die Testsuite nicht erneut ausgeführt.
+
+## Bereits erreichte Meilensteine
+
+| System | Vorhandene Grundfunktion und verbleibende Grenze |
+| --- | --- |
+| Kampagne | 15 Sektoren mit 225 Missionen und chronologischer Bosseinführung in [Kampagnenkatalog](campaign_system.py) und [BAL-03-Bericht](artifacts/BAL03_BOSSCHRONOLOGIE.md). Weitere Spielmodi bleiben offen. |
+| Bossphasen | Getrennte Lebenspools, Transformation und Tod in [boss_phases.py](boss_phases.py). [Animationstests](tests/test_boss_v3_art.py) prüfen die Formauswahl. Die manuelle Sichtprüfung bleibt gesondert. |
+| Nexus v2 | [Katalog und Stat-System](skilltree_v2/catalog.json) mit sechs Bäumen, Profilverwaltung und Editor. [Profilverwaltung](skilltree_v2/live_profile.py) schützt Migrationen. Die Synergiebalance bleibt offen. |
+| Spielstände | Drei unabhängige Slots in [save_slots.py](save_slots.py), geprüft durch [Slot-Tests](tests/test_save_slots.py). |
+| Upgrade-Freischaltungen | [Zentrale Voraussetzungen](upgrade_unlocks.py) und [Tests](tests/test_upgrade_unlocks.py) für Werftkäufe. |
+| Idle-System | [Gemeinsames Zeitbudget](idle_economy.py) und [Tests](tests/test_idle_economy.py) für Live- und Offline-Vergütung. |
+| Werft | [Modulverwaltung](module_system.py), [Hardpoints](ship_hardpoints.py) und [Werfttests](tests/test_shipyard_comparison.py) sind vorhanden. Modulare Rumpfgrafiken stehen aus. |
+| Testarena | [Isolierte PvE-Testarena](combat_test_arena.py) mit [Tests](tests/test_combat_test_arena.py). Sie ist kein veröffentlichter Spielmodus. |
+| Animierte Hintergründe | [Renderer](campaign_backgrounds.py) mit begrenztem Cache und [Kampagnentests](tests/test_campaign_backgrounds.py). |
+| Normale Gegner | [Asset-Anbindung](normal_enemy_assets.py) und [Kampflogik](normal_enemy_combat.py) mit [Integrationstests](tests/test_normal_enemy_integration.py). Historische Assets bleiben erhalten. |
+| Interior | [Raumansichten](fortress_interior.py) und drei [funktionale Raumreihen](fortress_room_system.py). Die meisten Räume bieten derzeit Navigation. |
+| Champions | [Registry](champions/registry.json) und [Beschwörung](summon_system.py) mit aktiven Fähigkeiten und Sammlungsboni. Ausbau und Gesamtbalance bleiben offen. |
+| Quests | [Tages- und Wochenaufgaben](quest_system.py) sowie [Meilensteine](milestone_system.py). Weitere Aufgabenarten und Belohnungsabnahme bleiben offen. |
+
+## Verbindliche Aufgaben
+
+### BOS – Bosse und Animationen
+
+- **BOS-01: Neue Boss-Sprites vollständig bereitstellen.** — Zurückgestellt · [Nachweis oder Bezug](boss_v3_art.py). Zwölf V3-Manifeste mit Körperclips vorhanden. Kurze Angriffs- und Trefferfolgen bleiben laut Sichtbericht teilweise knapp. Weitere Bossgrafik-Arbeit ist vorläufig zurückgestellt.
+
+- **BOS-02: Beide Bossformen vollständig ausarbeiten.** — Zurückgestellt · [Nachweis oder Bezug](tests/test_boss_v3_transform_poses.py). Beide Formen und Transformation sind registriert und getestet. Weitere Zwischenposen und manuelle Sichtprüfung bleiben offen. Weitere Ausarbeitung ist vorläufig zurückgestellt.
+
+- **BOS-03: Ausrichtung und Anatomie vereinheitlichen.** — Zurückgestellt · [Nachweis oder Bezug](tests/test_boss_animation_priorities.py). Formgerechte Auswahl und Fallbacks sind getestet. Anatomische Qualität bleibt eine Sichtprüfung. Weitere anatomische Überarbeitung ist vorläufig zurückgestellt.
+
+- **BOS-04: Konstante Sprite-Größe über alle Animationszustände.** — Prüfung ausstehend · [Nachweis oder Bezug](tests/test_boss_v3_art.py). Gemeinsame Zeichenfläche und Formauswahl sind für alle registrierten Bosse geprüft. Der Spieler meldet sichtbare Größenänderungen bei Angriffen. Der Mangel muss im Kampf reproduziert und vermessen werden. Die Korrektur bleibt vorläufig zurückgestellt.
+
+- **BOS-05: Ankerpunkte und Frame-Abmessungen korrigieren.** — Abgeschlossen · [Nachweis oder Bezug](artifacts/boss_v3_quality/BOSS_ANIMATIONS_BOS04_BOS10.md). Gemeinsame Körperanker und Frame-Abmessungen wurden im Renderer geprüft.
+
+- **BOS-06: Flüssige Animationswiedergabe.** — Abgeschlossen · [Nachweis oder Bezug](tests/test_boss_v3_motion.py). Vorwärts laufende Zyklen und unabhängige Animationsuhren sind durch Regressionstests und Vorschauen belegt.
+
+- **BOS-07: Bewegung und Laufanimationen synchronisieren.** — Abgeschlossen · [Nachweis oder Bezug](tests/test_boss_v3_motion.py). Wegabhängige Bodenzyklen und Stillstand sind für beide Formen getestet.
+
+- **BOS-08: Flug- und Schwebeanimationen verbessern.** — Abgeschlossen · [Nachweis oder Bezug](boss_v3_motion.py). Flügel- und Schwebeprofile mit eigenem Zeitverlauf sind implementiert und getestet.
+
+- **BOS-09: Angriffsanimationen visuell korrekt darstellen.** — Zurückgestellt · [Nachweis oder Bezug](artifacts/boss_v3_quality/BOSS_ANIMATIONS_BOS04_BOS10.md). Angriffsauswahl und Kontaktfenster sind geprüft. Einige Angriffsfolgen besitzen weiterhin wenige Posen. Weitere Angriffsposen und visuelle Korrekturen bleiben vorläufig zurückgestellt.
+
+- **BOS-10: Alle Bosse im tatsächlichen Spiel validieren.** — Zurückgestellt · [Nachweis oder Bezug](artifacts/boss_v3_quality/BOSS_ANIMATIONS_BOS04_BOS10.md). Pygame-Vorschauen liegen vor. Der Bericht hält die manuelle Kampfprüfung offen. Die weitere visuelle Kampfprüfung bleibt vorläufig zurückgestellt.
+
+- **BOS-11: Spire Walker G1/G2 überprüfen und korrigieren.** — Zurückgestellt · [Nachweis oder Bezug](tests/test_spire_walker_boss.py). Generatoren und Spire-Kampfzustände sind getestet. Eine gesonderte G1/G2-Abnahme ist nicht dokumentiert. Die gesonderte G1/G2-Prüfung bleibt vorläufig zurückgestellt.
+
+### BAL – Balancing und Wirtschaft
+
+- **BAL-01: Ursachen der One-Shot-Bosskämpfe untersuchen.** — Analysiert · [Nachweis oder Bezug](artifacts/BAL_02_04_05.md). Rückkehr mit R12 besiegt frühe Bosse schnell. Der Bericht belegt die Rolle der Ausrüstung.
+
+- **BAL-02: Zu geringen Gegnerschaden untersuchen.** — Zurückgestellt · [Nachweis oder Bezug](artifacts/BAL_02_04_05.md). Schadenspakete und Hüllenverlust wurden für repräsentative Bosse mit und ohne Schild verglichen. Weitere Balanceentscheidungen bleiben offen. Endgültige Balanceentscheidungen und die vorgesehene spätere Verstärkung folgen nach Champions, Interior, Forschung und Fertigung.
+
+- **BAL-03: Chronologische Bossfreischaltung.** — Abgeschlossen · [Nachweis oder Bezug](artifacts/BAL03_BOSSCHRONOLOGIE.md). Einführungen, 45 Plätze, NG+ und Elitepfade wurden mit Regressionen geprüft.
+
+- **BAL-04: Schadenszahlen und numerische Progression.** — Zurückgestellt · [Nachweis oder Bezug](artifacts/BAL_02_04_05.md). Rohschaden, Panzerung, DPS und reale Schadenspakete sind verglichen. Der Bericht trennt Zahlen und Spielstärke. Die bisherigen Messungen bleiben erhalten. Die endgültige numerische Abstimmung folgt nach den weiteren Systemen.
+
+- **BAL-05: HP-Entwicklung aller zwölf Rumpfstufen.** — Analysiert · [Nachweis oder Bezug](hull_progression.py). Zwölf Rümpfe und Grenznutzen sind berechnet. Einzelne Bonusvorschläge des älteren Berichts sind keine Freigabe.
+
+- **BAL-06: Upgrade-Kosten und Einnahmen abstimmen.** — Abgeschlossen · [Nachweis oder Bezug](reports/BAL_06_08_UMSETZUNG.md). Rumpf- und Modulpreise wurden gezielt angepasst und mit Kaufprüfungen validiert.
+
+- **BAL-07: Aktives und passives Einkommen abstimmen.** — Analysiert · [Nachweis oder Bezug](reports/BAL_06_08_UMSETZUNG.md). Einnahmen einschließlich Offline-Anteil wurden in fünf Strategien verglichen. Idle und Belohnungen blieben unverändert.
+
+- **BAL-08: Fortschrittsdauer und frühe Rumpfprogression.** — Teilweise umgesetzt · [Nachweis oder Bezug](reports/BAL_06_08_UMSETZUNG.md). Preise und Dauer wurden verglichen. Rumpf 3 erreicht die Orientierung von drei bis vier Tagen weiterhin nicht.
+
+- **BAL-09: Kampagnenabschluss mit Rumpfstufe 8–10.** — Teilweise umgesetzt · [Nachweis oder Bezug](reports/BAL_06_08_UMSETZUNG.md). R8 wurde bei 30 Hz einmal und bei 10 Hz mit drei Seeds erreicht. Die Modellgrenzen und Wiederholungen bleiben relevant.
+
+- **BAL-10: NG+-Finale-Skalierung korrigieren.** — Prüfung ausstehend · [Nachweis oder Bezug](boss_progression.py). Feste NG+-Kurven und Referenzen sind vorhanden. Eine eigene Abnahme der Finalskalierung über mehrere NG+-Grade fehlt im vorliegenden Bericht.
+
+- **BAL-11: Vollständige Zweiphasensimulation.** — Teilweise umgesetzt · [Nachweis oder Bezug](artifacts/BAL_02_04_05.md). Die dokumentierten PvE-Läufe erfassen beide Formen, Transformation und Niederlagen. Eine vollständige Abnahme aller Begegnungen und Phasen steht aus.
+
+- **BAL-12: Aktive Kampfmechaniken erweitern.** — Teilweise umgesetzt · [Nachweis oder Bezug](tests/test_tactical_combat.py). Individuelle Angriffe, EMP und Bosszustände bestehen. Umfang und Ziel der zusätzlichen aktiven Mechaniken sind nicht abschließend belegt.
+
+- **BAL-13: Balancing anhand regulärer Spielstände.** — Teilweise umgesetzt · [Nachweis oder Bezug](tools/audit_saved_campaign_progression.py). Ein Werkzeug prüft isolierte Slot-Kopien. Eine vollständige Auswertung realer Builds ist nicht für alle Begegnungen belegt.
+
+- **BAL-14: Nexus-Synergien unter Erhalt des bestehenden Konzepts.** — Prüfung ausstehend · [Nachweis oder Bezug](tests/test_stage10_comparison.py). Nexus-Synergien sind im Spiel vorhanden. Vergleichswerkzeuge decken frühe Builds ab. Eine vollständige Balanceabnahme fehlt.
+
+### SHP – Modulare Schiffskonstruktion
+
+- **SHP-01: Einheitlichen Konstruktionsstandard definieren.** — Abgeschlossen · [Nachweis oder Bezug](reports/SHP_01_SCHIFFSKONSTRUKTION.md). Standard, Ebenenschema und geprüfter Assetbestand sind dokumentiert. Die verbindliche Ergänzung enthält Rumpfgrenzen, Wahlvoraussetzungen, Grafikbudget und Bestandskompatibilität. [Kompatibilitätskonzept](reports/SHP_01_RUMPF_MODUL_KOMPATIBILITAET.md)
+
+- **SHP-02: Zwölf modulare Grundrümpfe mit integrierten Modulaufnahmen produzieren.** — Abgeschlossen · [Produktionsbericht](reports/SHP_02_MODULARE_RUMPFGRAFIKEN.md). Zwölf Rümpfe mit 36 getrennten RGBA-Ebenen, Metadaten und Montagevorschauen liegen vor. Die Geometrieprüfung umfasst 973 zulässige Paare und 2.700 Paare einschließlich Altprofilen. Der produktive Renderer bleibt unverändert.
+
+- **SHP-03: Kanonen konstruktiv integrieren.** — Abgeschlossen · [Produktionsbericht](reports/SHP_03_MODULARE_KANONEN.md). Fünf Motive in zwei Ansichten, Feuer- und Effektdateien sowie zwölf Vorderkanten liegen separat vor. 92 zulässige und 88 Altprofil-Platzierungen wurden geprüft. Die produktive Umstellung bleibt SHP-05/06 vorbehalten.
+
+- **SHP-04: Antriebe konstruktiv integrieren.** — Abgeschlossen · [Produktionsbericht](reports/SHP_04_MODULARE_ANTRIEBE.md). Fünf Motive mit Flammen und Glow, zwölf Aufnahmekanten sowie mobile Varianten liegen vor. Alle 103 zulässigen und 77 Altprofil-Paare wurden zusammengesetzt und geprüft. Die produktive Umstellung bleibt SHP-05 vorbehalten.
+
+- **SHP-05: Mehrschichtigen Schiffsrenderer implementieren.** — Teilweise umgesetzt · [Nachweis oder Bezug](reports/SHP_01_SCHIFFSKONSTRUKTION.md). Werft und Kampf kombinieren Rumpf, Antrieb und Kanone. Eine gemeinsame vollständige Ebenenbeschreibung mit Masken fehlt. Die Rumpfgrenzen und vorhandene Ausrüstung sollen die Auswahl modularer Ebenen bestimmen. Alte Profile behalten bereits erworbene Stufen. [Kompatibilitätskonzept](reports/SHP_01_RUMPF_MODUL_KOMPATIBILITAET.md)
+
+- **SHP-06: Rückstoß, Mündungsfeuer und Waffeneffekte.** — Teilweise umgesetzt · [Nachweis oder Bezug](tests/test_ship_hardpoints.py). Rückstoß, Mündung und Projektile sind am gemeinsamen Anker getestet. Abnahme mit neuer Vordergrundpanzerung steht aus.
+
+- **SHP-07: Werftdarstellung überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](tests/test_shipyard_comparison.py). Werftvorschau und Vergleich sind vorhanden. Die Überarbeitung mit modularen Aufnahmen steht noch aus.
+
+### INT – Interior V2
+
+- **INT-01: Interaktive Schnittansicht des Schiffes.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_interior.py). Raumbilder und Navigation sind vorhanden. Eine vollständige interaktive Schnittansicht ist nicht belegt.
+
+- **INT-02: Rumpfabhängige Raumfreischaltungen.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_room_system.py). Raumkäufe prüfen Rumpfanforderungen. Eine vollständige rumpfabhängige Freischaltung aller Räume fehlt. Geplante Zugänge beginnen bei R8 und staffeln sich bis R12. Bestandsräume bleiben erhalten. [Kompatibilitätskonzept](reports/SHP_01_RUMPF_MODUL_KOMPATIBILITAET.md)
+
+- **INT-03: Funktionale Verbindung zwischen Außen- und Innenausbau.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_room_system.py). Drei Raumfunktionen wirken über bestehende Systeme. Die vollständige Verbindung zum Außenaufbau fehlt.
+
+- **INT-04: Doppelte Upgrade-Systeme vermeiden.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_room_system.py). Raumfunktionen und Werftmodule sind getrennt definiert. Ein vollständiger Abgleich auf doppelte Wirkungen fehlt.
+
+- **INT-05: Individuelle Raumfunktionen ausarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_room_system.py). Kommando, Labor und Fertigung besitzen funktionale Ränge. Weitere Räume sind überwiegend Navigation.
+
+- **INT-06: Interior-Kosten und langfristige Progression.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_room_system.py). Kosten und Voraussetzungen der drei aktiven Räume sind definiert. Ein vollständiges Langzeitmodell aller Räume fehlt. Raumzugang und Raumränge getrennt halten. Die bestehende Kostenbasis bleibt unverändert. [Kompatibilitätskonzept](reports/SHP_01_RUMPF_MODUL_KOMPATIBILITAET.md)
+
+- **INT-07: Innenausbau äußerlich sichtbar machen.** — Offen · [Nachweis oder Bezug](reports/SHP_01_SCHIFFSKONSTRUKTION.md). Äußere Ausbauzustände sind im Standard geplant. Die sichtbare Verknüpfung mit Innenräumen fehlt. Sechs mögliche Außenüberlagerungen und gemeinsame Aufnahmen sind als spätere Produktion geplant. [Kompatibilitätskonzept](reports/SHP_01_RUMPF_MODUL_KOMPATIBILITAET.md)
+
+- **INT-08: Eigenständige technologische Forschung.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_room_system.py). Das Labor bietet Scan-Impulse. Ein eigenständiges Forschungssystem ist nicht belegt.
+
+- **INT-09: Fertigungssystem und herstellbare Technologien.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_room_system.py). Fertigungsbucht produziert Reparaturzellen. Herstellbare Technologien fehlen.
+
+- **INT-10: Hangar und individuelle Drohnenkonfiguration.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_interior.py). Hangardeck und Drohnensystem sind vorhanden. Individuelle Konfiguration im Innenraum fehlt.
+
+- **INT-11: Kommandozentrale und aktive taktische Fähigkeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_room_system.py). Kommando liefert Intel. Eine eigenständige aktive Kommandofähigkeit ist nicht belegt.
+
+- **INT-12: Reaktor- und Energiesystem.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_interior.py). Reaktorkammer und Reaktormodul existieren. Ein eigenes funktionales Raum-Energiesystem fehlt.
+
+- **INT-13: Funktionale Verteidigungssysteme.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_interior.py). Verteidigungsleitstand ist als Raum sichtbar. Eine eigene Raum-Verteidigungsmechanik fehlt.
+
+- **INT-14: Navigation und Expeditionen.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_interior.py). Navigationsraum ist vorhanden. Expeditionen aus diesem Raum sind nicht implementiert.
+
+- **INT-15: Crew- und Championverwaltung.** — Teilweise umgesetzt · [Nachweis oder Bezug](champions/registry.json). Champions werden separat verwaltet. Eine vollständige Crew-Verwaltung im Interior ist nicht belegt.
+
+- **INT-16: Sichtbare und messbare Auswirkungen des Innenausbaus im Kampf.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_room_system.py). Scan und Reparaturzellen wirken im Spiel. Sichtbare Außenänderungen durch den Innenausbau fehlen.
+
+### MOD – Neue Spielmodi
+
+- **MOD-01: Endless-Modus.** — Offen · [Nachweis oder Bezug](combat_test_arena.py). Kein spielbarer Endless-Modus mit eigener Progression nachgewiesen. Die Testarena dient der Entwicklung.
+
+- **MOD-02: Boss Rush.** — Offen · [Nachweis oder Bezug](combat_test_arena.py). Die Testarena bietet Bossprüfungen. Ein regulärer Boss-Rush-Modus ist nicht nachgewiesen.
+
+- **MOD-03: Expeditionen.** — Offen · [Nachweis oder Bezug](campaign_system.py). Kein spielbarer Expeditionsmodus nachgewiesen.
+
+- **MOD-04: Fortress Defense.** — Offen · [Nachweis oder Bezug](fortress_interior.py). Verteidigungsraum ist vorhanden. Ein eigener Fortress-Defense-Modus fehlt.
+
+- **MOD-05: Anomalien mit wechselnden Kampfregeln.** — Offen · [Nachweis oder Bezug](combat_test_arena.py). Kein Anomaliemodus mit wechselnden Regeln nachgewiesen.
+
+- **MOD-06: Individuelle Belohnungen je Spielmodus.** — Offen · [Nachweis oder Bezug](campaign_system.py). Keine modusspezifische Belohnungsverwaltung für die geplanten Modi nachgewiesen.
+
+- **MOD-07: Fortschrittsabhängige Freischaltung der Spielmodi.** — Offen · [Nachweis oder Bezug](upgrade_unlocks.py). Kampagnen- und Werftfreischaltungen bestehen. Die geplanten Spielmodi haben keine eigenen Freischaltungen.
+
+- **MOD-08: Unterschiedliche Nexus-Builds in den Spielmodi sinnvoll einsetzen.** — Offen · [Nachweis oder Bezug](tests/test_nexus_fullscreen.py). Nexus-Builds existieren. Ein Vergleich in den geplanten neuen Modi fehlt.
+
+### CHM – Champions und Summons
+
+- **CHM-01: Gesamtkonzept für Champions und Summons.** — Teilweise umgesetzt · [Nachweis oder Bezug](champions/README.md). Registry und Beschwörung sind dokumentiert. Ein vollständiges Gesamtkonzept für alle Klassen fehlt. Die spätere Rolle der Champions in Kampagne, Statuswerten und weiteren Systemen bleibt eine offene Konzeptentscheidung.
+
+- **CHM-02: Individuelle Klassen und Fähigkeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](champions/registry.json). Drei Champions besitzen unterschiedliche Werte und Fähigkeiten. Ein vollständiger Klassenkatalog ist nicht belegt.
+
+- **CHM-03: Erste vollständige Champion-Auswahl.** — Teilweise umgesetzt · [Nachweis oder Bezug](champions/registry.json). Ingenieur, Lyra und Nova sind registriert. Die Zielgröße einer vollständigen Auswahl ist nicht dokumentiert.
+
+- **CHM-04: Champion-Sprites und Animationen.** — Teilweise umgesetzt · [Nachweis oder Bezug](champions/README.md). Alle drei registrierten Figuren haben Bilddateien. Ein vollständiger Satz individueller Animationen ist nicht belegt.
+
+- **CHM-05: Aktive und passive Fähigkeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](summon_system.py). Aktive Fähigkeiten und passive Sammlungsboni bestehen. Die Abdeckung aller geplanten Champion-Rollen fehlt. Die künftige Rolle aktiver und passiver Champion-Fähigkeiten wird gesondert entschieden.
+
+- **CHM-06: Nexus-Synergien.** — Teilweise umgesetzt · [Nachweis oder Bezug](tests/test_commander_v2.py). Nexus und Champion-Boni werden berücksichtigt. Eine vollständige Synergieabnahme fehlt. Die spätere Verbindung von Champions mit Nexus und weiteren Systemen bleibt konzeptionell offen.
+
+- **CHM-07: Summon- und Championprogression ausbalancieren.** — Analysiert · [Nachweis oder Bezug](tests/test_stage10_comparison.py). Vergleichswerkzeuge decken Skillbäume ab. Eine eigenständige vollständige Summon-Balance ist nicht dokumentiert.
+
+- **CHM-08: Champion- und Summon-Oberfläche überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](champions/registry.json). Champion-Verwaltung ist vorhanden. Eine abschließende Oberflächenabnahme ist nicht belegt.
+
+### QST – Quests und Langzeitmotivation
+
+- **QST-01: Daily Quests überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](quest_system.py). Tagesrotation und Fortschritt sind implementiert. Die geforderte Überarbeitung ist nicht separat abgenommen.
+
+- **QST-02: Weekly Quests überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](quest_system.py). Wochenrotation und Fortschritt sind implementiert. Die geforderte Überarbeitung ist nicht separat abgenommen.
+
+- **QST-03: Meilensteine ausbauen.** — Teilweise umgesetzt · [Nachweis oder Bezug](milestone_system.py). Meilensteine mit einmaligen Belohnungen sind vorhanden. Der weitere Ausbau ist offen.
+
+- **QST-04: Masteries und Herausforderungen.** — Offen · [Nachweis oder Bezug](milestone_system.py). Meilensteine sind vorhanden. Ein separates Mastery- und Herausforderungssystem ist nicht nachgewiesen.
+
+- **QST-05: Individuelle Sektorziele.** — Offen · [Nachweis oder Bezug](quest_system.py). Allgemeine Aufgabenmetriken existieren. Eigene Sektorziele sind nicht nachgewiesen.
+
+- **QST-06: Visuelle Fortschrittsdarstellung.** — Teilweise umgesetzt · [Nachweis oder Bezug](quest_system.py). Fortschritt und Abholzustände werden geführt. Eine vollständige visuelle Abnahme fehlt.
+
+- **QST-07: Belohnungen und Ressourcenwirtschaft abstimmen.** — Analysiert · [Nachweis oder Bezug](reports/BAL_06_08_UMSETZUNG.md). Quests und Meilensteine wurden in der Wirtschaftssimulation berücksichtigt. Weitere Belohnungsabstimmung bleibt offen.
+
+### END – Endgame
+
+- **END-01: Mittleren Schwierigkeitsgrad entwickeln.** — Offen · [Nachweis oder Bezug](campaign_system.py). Keine separate mittlere Schwierigkeitsstufe nachgewiesen.
+
+- **END-02: Hohen Schwierigkeitsgrad entwickeln.** — Offen · [Nachweis oder Bezug](campaign_system.py). Keine separate hohe Schwierigkeitsstufe nachgewiesen.
+
+- **END-03: Schwierigkeitsgrade mit NG+ abstimmen.** — Teilweise umgesetzt · [Nachweis oder Bezug](boss_progression.py). NG+ besitzt feste Skalierungsregeln. Die Verbindung zu zusätzlichen Schwierigkeitsgraden fehlt.
+
+- **END-04: Zweite Galaxiekarte entwickeln.** — Offen · [Nachweis oder Bezug](campaign_system.py). Die vorhandene Karte enthält die erste Kampagne. Eine zweite Galaxiekarte ist nicht belegt.
+
+- **END-05: Neue Gebiete und Gegner.** — Offen · [Nachweis oder Bezug](campaign_system.py). 15 vorhandene Sektoren sind belegt. Neue Endgame-Gebiete und deren Gegner fehlen.
+
+- **END-06: Endgame-Technologien und Ausrüstung.** — Offen · [Nachweis oder Bezug](upgrade_unlocks.py). Werftmodule sind vorhanden. Separate Endgame-Technologien sind nicht nachgewiesen.
+
+- **END-07: Loot-System und Seltenheitsstufen.** — Offen · [Nachweis oder Bezug](summon_system.py). Seltenheiten existieren bei Beschwörungen. Ein eigenständiges Loot-System ist nicht belegt.
+
+- **END-08: Langfristige Schiffsspezialisierung.** — Teilweise umgesetzt · [Nachweis oder Bezug](upgrade_unlocks.py). Rumpf- und Modulentscheidungen sowie Nexus-Builds bestehen. Zusätzliche langfristige Spezialisierung bleibt offen.
+
+### VIS – Optik, Audio und Präsentation
+
+- **VIS-01: Hauptmenü überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](ui_kit.py). Hauptmenü und gemeinsame Neon-Komponenten sind vorhanden. Eine abschließende Abnahme dieses Auftrags ist nicht belegt.
+
+- **VIS-02: Galaxiekarte überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](world_map.py). Die Galaxiekarte besitzt interaktive Ziele. Eine vollständige Überarbeitung ist nicht separat nachgewiesen.
+
+- **VIS-03: Sektor- und Missionsauswahl überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](campaign_system.py). Sektor- und Missionsdaten sowie Auswahl sind integriert. Eine vollständige visuelle Abnahme fehlt.
+
+- **VIS-04: Kampf-HUD verbessern.** — Teilweise umgesetzt · [Nachweis oder Bezug](main.py). Boss-HUD und Kampfhinweise sind vorhanden. Ein vollständiger Abnahmestand ist nicht dokumentiert.
+
+- **VIS-05: Typografie vereinheitlichen.** — Abgeschlossen · [Nachweis oder Bezug](tests/test_synthwave_ui.py). Schriftarten und Lizenzen liegen lokal vor. Tests prüfen die eingebundenen Dateien und Rollen.
+
+- **VIS-06: Soundeffekte und Musik.** — Teilweise umgesetzt · [Nachweis oder Bezug](sound_system.py). Prozedurale Soundeffekte und ein Sieg-Audio sind vorhanden. Durchgängige Musik fehlt.
+
+- **VIS-07: Animationen und Menüübergänge.** — Teilweise umgesetzt · [Nachweis oder Bezug](ui_kit.py). Gemeinsame UI-Effekte und Animationen bestehen. Durchgängige Menüübergänge sind nicht vollständig belegt.
+
+- **VIS-08: Tutorial und Spielereinführung.** — Teilweise umgesetzt · [Nachweis oder Bezug](main.py). Einleitung und UI-Hinweise bestehen. Ein vollständiges Tutorial ist nicht nachgewiesen.
+
+- **VIS-09: Story und Lore.** — Teilweise umgesetzt · [Nachweis oder Bezug](campaign_system.py). Sektor-Geschichten sind im Katalog enthalten. Eine vollständige Story- und Lore-Abnahme fehlt.
+
+- **VIS-10: Musiklizenzen klären.** — Offen · [Nachweis oder Bezug](sound_system.py). Ein Sieg-Audio liegt vor. Ein Lizenznachweis für eine Musikbibliothek fehlt.
+
+- **VIS-11: Cyberpunk-Soundtrack.** — Offen · [Nachweis oder Bezug](sound_system.py). Ein zusammenhängender Cyberpunk-Soundtrack ist nicht nachgewiesen.
+
+- **VIS-12: CORRIDOR FM implementieren.** — Offen · [Nachweis oder Bezug](sound_system.py). CORRIDOR FM ist nicht implementiert.
+
+- **VIS-13: Radiosender und Playlists.** — Offen · [Nachweis oder Bezug](sound_system.py). Radiosender und Playlists sind nicht nachgewiesen.
+
+- **VIS-14: Freischaltbare Songs und Cover.** — Offen · [Nachweis oder Bezug](sound_system.py). Keine Freischaltung von Songs und Covern nachgewiesen.
+
+- **VIS-15: Durchgängige Musikwiedergabe zwischen Menüs und Kämpfen.** — Offen · [Nachweis oder Bezug](sound_system.py). Sieg-Audio und SFX bestehen. Durchgängige Musik zwischen Menüs und Kämpfen fehlt.
+
+- **VIS-16: Radio-Oberfläche und Musikvisualisierung.** — Offen · [Nachweis oder Bezug](ui_kit.py). Keine Radio-Oberfläche mit Musikvisualisierung nachgewiesen.
+
+- **VIS-17: Dynamische Kampf- und Bossmusik.** — Offen · [Nachweis oder Bezug](sound_system.py). Dynamische Kampf- und Bossmusik ist nicht belegt.
+
+- **VIS-18: Optionale Radiomoderation und Lore-Beiträge.** — Offen · [Nachweis oder Bezug](sound_system.py). Radiomoderation und Lore-Beiträge sind nicht implementiert.
+
+### TEC – Technik und Optimierung
+
+- **TEC-01: Historische Asset-Referenzen bereinigen.** — Teilweise umgesetzt · [Archivregel](reports/SHP_01_SCHIFFSKONSTRUKTION.md#10-archivierung-ersetzter-schiffsgrafiken). [Schiffsinventar](asset_archive/legacy_ship_assets/manifest.json) und [Ausschlussvorgabe](asset_archive/legacy_ship_assets/android_release_excludes.txt) liegen vor. Aktive Originale bleiben bis zur Renderer-Abnahme SHP-05/06 erhalten. Laufzeit und Android-Pakete müssen das Archiv ausschließen. Die Bereinigung älterer Gegnerpfade bleibt offen.
+
+- **TEC-02: Boss-HUD-Namen korrigieren.** — Prüfung ausstehend · [Nachweis oder Bezug](main.py). Boss-HUD ist im Renderer vorhanden. Eine gezielte vollständige Namensabnahme aller Begegnungen fehlt.
+
+- **TEC-03: Vollständige Versionierung relevanter Laufzeitdateien und Assets.** — Prüfung ausstehend · [Nachweis oder Bezug](README.md). Dateien und Assets liegen lokal vor. Vollständige Versionierung aller Laufzeitdateien ist nicht nachgewiesen.
+
+- **TEC-04: Roadmap- und Dokumentationsverweise pflegen.** — Teilweise umgesetzt · [Nachweis oder Bezug](MASTER_ROADMAP.md). Zentrale Roadmap und Verweise sind angelegt. Laufende Pflege weiterer historischer Verweise bleibt erforderlich.
+
+- **TEC-05: RAM-Verbrauch optimieren.** — Teilweise umgesetzt · [Nachweis oder Bezug](campaign_backgrounds.py). Begrenzte Hintergrund-Caches sind implementiert. Eine vollständige RAM-Abnahme über alle Systeme fehlt.
+
+- **TEC-06: Startzeit optimieren.** — Offen · [Nachweis oder Bezug](README.md). Startanleitung vorhanden. Eine belegte Optimierung der Startzeit fehlt.
+
+- **TEC-07: Android-Kompatibilität.** — Teilweise umgesetzt · [Nachweis oder Bezug](ui_kit.py). Landscape- und Skalierungslogik sind vorhanden. Eine Android-Abnahme ist nicht dokumentiert.
+
+- **TEC-08: Touch-Steuerung.** — Teilweise umgesetzt · [Nachweis oder Bezug](tests/test_synthwave_ui.py). Touch- und Layoutpfade sind vorhanden. Prüfung auf echten Geräten fehlt.
+
+- **TEC-09: Performance auf realen Mobilgeräten.** — Offen · [Nachweis oder Bezug](README.md). Keine Messung auf realen Mobilgeräten im geprüften Bestand gefunden.
+
+- **TEC-10: Manuelle Langzeittests.** — Offen · [Nachweis oder Bezug](artifacts/boss_v3_quality/BOSS_ANIMATIONS_BOS04_BOS10.md). Headless- und Simulationsläufe liegen vor. Ein manueller Langzeitnachweis fehlt.
+
+- **TEC-11: Abschließendes Gesamtbalancing.** — Zurückgestellt · [Nachweis oder Bezug](artifacts/BAL_02_04_05.md). Mehrere Teilanalysen liegen vor. Offene Balanceentscheidungen und Gesamtprüfung bleiben bestehen. Die endgültige Gesamtbalance folgt nach Champions, Interior, Forschung und Fertigung. Eine spätere Bossverstärkung ist vorgesehen.
+
+- **TEC-12: Beta-Vorbereitung.** — Offen · [Nachweis oder Bezug](README.md). Keine vollständige Beta-Freigabe oder Checkliste im geprüften Bestand gefunden.
+
+### ONL – Online-Systeme und Veröffentlichung
+
+- **ONL-01: Accounts und Gastprofile.** — Offen · [Nachweis oder Bezug](README.md). Lokale Profile sind vorhanden. Online-Konten und Gastprofile sind nicht implementiert.
+
+- **ONL-02: Cloud-Spielstände.** — Offen · [Nachweis oder Bezug](save_slots.py). Lokale Slots sind implementiert. Cloud-Spielstände sind nicht nachgewiesen.
+
+- **ONL-03: Server- und Datenbankarchitektur.** — Offen · [Nachweis oder Bezug](save_slots.py). Lokale Speicherung besteht. Server- und Datenbankarchitektur fehlen.
+
+- **ONL-04: Serverseitige Ressourcenverwaltung.** — Offen · [Nachweis oder Bezug](save_slots.py). Ressourcen werden lokal verwaltet. Serverseitige Verwaltung fehlt.
+
+- **ONL-05: Synchronisation und Wiederherstellung.** — Offen · [Nachweis oder Bezug](save_slots.py). Lokales Laden und Slotverwaltung bestehen. Online-Synchronisation fehlt.
+
+- **ONL-06: PvP.** — Offen · [Nachweis oder Bezug](combat_test_arena.py). Die Testarena ist lokal. PvP ist nicht implementiert.
+
+- **ONL-07: Gilden und gemeinsame Herausforderungen.** — Offen · [Nachweis oder Bezug](README.md). Keine Gilden oder gemeinsamen Online-Herausforderungen nachgewiesen.
+
+- **ONL-08: Monetarisierung ohne Pay-to-Win.** — Offen · [Nachweis oder Bezug](README.md). Kein Monetarisierungssystem belegt.
+
+- **ONL-09: Datenschutz und rechtliche Anforderungen.** — Offen · [Nachweis oder Bezug](README.md). Kein Datenschutz- und Rechtsnachweis für einen Onlinedienst vorhanden.
+
+- **ONL-10: Geschlossene Beta.** — Offen · [Nachweis oder Bezug](README.md). Keine geschlossene Online-Beta belegt.
+
+- **ONL-11: Veröffentlichung im Play Store.** — Offen · [Nachweis oder Bezug](README.md). Keine Play-Store-Veröffentlichung belegt.
+
+## Entwicklungsregeln
+
+- Bestehende Aufgabenkennungen niemals löschen, umnummerieren oder inhaltlich umdeuten.
+- Neue Aufgaben ausschließlich mit neuen Kennungen ergänzen.
+- Nach jedem Entwicklungsauftrag den tatsächlichen Status der betroffenen Aufgaben aktualisieren.
+- Abgeschlossene Aufgaben mit konkreten Nachweisen verknüpfen.
+- Zurückgestellte Aufgaben einschließlich ihrer Restprobleme erhalten.
+- Aktuellen und nächsten Entwicklungsschritt eindeutig benennen.
