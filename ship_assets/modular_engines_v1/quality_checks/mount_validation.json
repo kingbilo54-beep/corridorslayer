@@ -1,0 +1,427 @@
+{
+  "passed": true,
+  "checks": 60,
+  "errors": [],
+  "placements": [
+    {
+      "hull": 1,
+      "motif": 1,
+      "body_on_hull_fraction": 0.8482,
+      "body_covered_by_front_fraction": 0.1012,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 1,
+      "motif": 2,
+      "body_on_hull_fraction": 0.7875,
+      "body_covered_by_front_fraction": 0.0861,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 1,
+      "motif": 3,
+      "body_on_hull_fraction": 0.7533,
+      "body_covered_by_front_fraction": 0.0727,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 1,
+      "motif": 4,
+      "body_on_hull_fraction": 0.7138,
+      "body_covered_by_front_fraction": 0.0714,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 1,
+      "motif": 5,
+      "body_on_hull_fraction": 0.6675,
+      "body_covered_by_front_fraction": 0.0709,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 2,
+      "motif": 1,
+      "body_on_hull_fraction": 0.7874,
+      "body_covered_by_front_fraction": 0.098,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 2,
+      "motif": 2,
+      "body_on_hull_fraction": 0.7242,
+      "body_covered_by_front_fraction": 0.1008,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 2,
+      "motif": 3,
+      "body_on_hull_fraction": 0.6653,
+      "body_covered_by_front_fraction": 0.1185,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 2,
+      "motif": 4,
+      "body_on_hull_fraction": 0.582,
+      "body_covered_by_front_fraction": 0.1559,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 2,
+      "motif": 5,
+      "body_on_hull_fraction": 0.5347,
+      "body_covered_by_front_fraction": 0.1396,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 3,
+      "motif": 1,
+      "body_on_hull_fraction": 0.8453,
+      "body_covered_by_front_fraction": 0.0987,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 3,
+      "motif": 2,
+      "body_on_hull_fraction": 0.7855,
+      "body_covered_by_front_fraction": 0.0876,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 3,
+      "motif": 3,
+      "body_on_hull_fraction": 0.727,
+      "body_covered_by_front_fraction": 0.093,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 3,
+      "motif": 4,
+      "body_on_hull_fraction": 0.6362,
+      "body_covered_by_front_fraction": 0.1103,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 3,
+      "motif": 5,
+      "body_on_hull_fraction": 0.5845,
+      "body_covered_by_front_fraction": 0.097,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 4,
+      "motif": 1,
+      "body_on_hull_fraction": 0.8685,
+      "body_covered_by_front_fraction": 0.1167,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 4,
+      "motif": 2,
+      "body_on_hull_fraction": 0.7961,
+      "body_covered_by_front_fraction": 0.1207,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 4,
+      "motif": 3,
+      "body_on_hull_fraction": 0.7167,
+      "body_covered_by_front_fraction": 0.1309,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 4,
+      "motif": 4,
+      "body_on_hull_fraction": 0.6193,
+      "body_covered_by_front_fraction": 0.1536,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 4,
+      "motif": 5,
+      "body_on_hull_fraction": 0.5815,
+      "body_covered_by_front_fraction": 0.1379,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 5,
+      "motif": 1,
+      "body_on_hull_fraction": 0.9386,
+      "body_covered_by_front_fraction": 0.1159,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 5,
+      "motif": 2,
+      "body_on_hull_fraction": 0.8501,
+      "body_covered_by_front_fraction": 0.1368,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 5,
+      "motif": 3,
+      "body_on_hull_fraction": 0.7816,
+      "body_covered_by_front_fraction": 0.1532,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 5,
+      "motif": 4,
+      "body_on_hull_fraction": 0.6778,
+      "body_covered_by_front_fraction": 0.1859,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 5,
+      "motif": 5,
+      "body_on_hull_fraction": 0.6263,
+      "body_covered_by_front_fraction": 0.1687,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 6,
+      "motif": 1,
+      "body_on_hull_fraction": 0.7726,
+      "body_covered_by_front_fraction": 0.1258,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 6,
+      "motif": 2,
+      "body_on_hull_fraction": 0.6996,
+      "body_covered_by_front_fraction": 0.1217,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 6,
+      "motif": 3,
+      "body_on_hull_fraction": 0.6295,
+      "body_covered_by_front_fraction": 0.1359,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 6,
+      "motif": 4,
+      "body_on_hull_fraction": 0.5495,
+      "body_covered_by_front_fraction": 0.1612,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 6,
+      "motif": 5,
+      "body_on_hull_fraction": 0.5133,
+      "body_covered_by_front_fraction": 0.1451,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 7,
+      "motif": 1,
+      "body_on_hull_fraction": 0.7082,
+      "body_covered_by_front_fraction": 0.1564,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 7,
+      "motif": 2,
+      "body_on_hull_fraction": 0.6355,
+      "body_covered_by_front_fraction": 0.1567,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 7,
+      "motif": 3,
+      "body_on_hull_fraction": 0.5673,
+      "body_covered_by_front_fraction": 0.1694,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 7,
+      "motif": 4,
+      "body_on_hull_fraction": 0.4945,
+      "body_covered_by_front_fraction": 0.1934,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 7,
+      "motif": 5,
+      "body_on_hull_fraction": 0.4593,
+      "body_covered_by_front_fraction": 0.1767,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 8,
+      "motif": 1,
+      "body_on_hull_fraction": 0.9012,
+      "body_covered_by_front_fraction": 0.0966,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 8,
+      "motif": 2,
+      "body_on_hull_fraction": 0.8458,
+      "body_covered_by_front_fraction": 0.0837,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 8,
+      "motif": 3,
+      "body_on_hull_fraction": 0.8032,
+      "body_covered_by_front_fraction": 0.0751,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 8,
+      "motif": 4,
+      "body_on_hull_fraction": 0.735,
+      "body_covered_by_front_fraction": 0.0734,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 8,
+      "motif": 5,
+      "body_on_hull_fraction": 0.6703,
+      "body_covered_by_front_fraction": 0.0693,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 9,
+      "motif": 1,
+      "body_on_hull_fraction": 0.8741,
+      "body_covered_by_front_fraction": 0.1228,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 9,
+      "motif": 2,
+      "body_on_hull_fraction": 0.7966,
+      "body_covered_by_front_fraction": 0.1352,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 9,
+      "motif": 3,
+      "body_on_hull_fraction": 0.7238,
+      "body_covered_by_front_fraction": 0.1505,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 9,
+      "motif": 4,
+      "body_on_hull_fraction": 0.6369,
+      "body_covered_by_front_fraction": 0.1792,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 9,
+      "motif": 5,
+      "body_on_hull_fraction": 0.5991,
+      "body_covered_by_front_fraction": 0.1619,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 10,
+      "motif": 1,
+      "body_on_hull_fraction": 0.6751,
+      "body_covered_by_front_fraction": 0.098,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 10,
+      "motif": 2,
+      "body_on_hull_fraction": 0.62,
+      "body_covered_by_front_fraction": 0.0964,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 10,
+      "motif": 3,
+      "body_on_hull_fraction": 0.5651,
+      "body_covered_by_front_fraction": 0.1074,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 10,
+      "motif": 4,
+      "body_on_hull_fraction": 0.4979,
+      "body_covered_by_front_fraction": 0.1378,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 10,
+      "motif": 5,
+      "body_on_hull_fraction": 0.4707,
+      "body_covered_by_front_fraction": 0.1212,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 11,
+      "motif": 1,
+      "body_on_hull_fraction": 0.9334,
+      "body_covered_by_front_fraction": 0.0968,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 11,
+      "motif": 2,
+      "body_on_hull_fraction": 0.8728,
+      "body_covered_by_front_fraction": 0.0839,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 11,
+      "motif": 3,
+      "body_on_hull_fraction": 0.8311,
+      "body_covered_by_front_fraction": 0.0712,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 11,
+      "motif": 4,
+      "body_on_hull_fraction": 0.7756,
+      "body_covered_by_front_fraction": 0.0699,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 11,
+      "motif": 5,
+      "body_on_hull_fraction": 0.7231,
+      "body_covered_by_front_fraction": 0.0695,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 12,
+      "motif": 1,
+      "body_on_hull_fraction": 0.9882,
+      "body_covered_by_front_fraction": 0.0964,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 12,
+      "motif": 2,
+      "body_on_hull_fraction": 0.9857,
+      "body_covered_by_front_fraction": 0.0861,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 12,
+      "motif": 3,
+      "body_on_hull_fraction": 0.949,
+      "body_covered_by_front_fraction": 0.0931,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 12,
+      "motif": 4,
+      "body_on_hull_fraction": 0.8836,
+      "body_covered_by_front_fraction": 0.1243,
+      "nozzle_front_alpha": 0
+    },
+    {
+      "hull": 12,
+      "motif": 5,
+      "body_on_hull_fraction": 0.8795,
+      "body_covered_by_front_fraction": 0.1081,
+      "nozzle_front_alpha": 0
+    }
+  ]
+}

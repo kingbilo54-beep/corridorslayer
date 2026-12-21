@@ -1,0 +1,1676 @@
+{
+  "passed": true,
+  "errors": [],
+  "visual_review_notes": [],
+  "pairs": 180,
+  "legal": 103,
+  "legacy": 77,
+  "sheets": [
+    {
+      "motif": 1,
+      "variant": "production",
+      "kind": "flame",
+      "unique_frames": 8,
+      "frame_bbox": [
+        [
+          142,
+          113,
+          490,
+          256
+        ],
+        [
+          131,
+          108,
+          490,
+          256
+        ],
+        [
+          124,
+          105,
+          490,
+          263
+        ],
+        [
+          114,
+          104,
+          490,
+          269
+        ],
+        [
+          118,
+          100,
+          489,
+          268
+        ],
+        [
+          125,
+          99,
+          489,
+          262
+        ],
+        [
+          132,
+          105,
+          490,
+          257
+        ],
+        [
+          138,
+          113,
+          490,
+          257
+        ]
+      ],
+      "adjacent_mean_pixel_change": [
+        2.716,
+        3.72,
+        4.367,
+        4.259,
+        4.914,
+        3.636,
+        2.043,
+        1.141
+      ],
+      "wrap_to_median": 0.31
+    },
+    {
+      "motif": 1,
+      "variant": "production",
+      "kind": "glow",
+      "unique_frames": 8,
+      "frame_bbox": [
+        [
+          207,
+          124,
+          499,
+          294
+        ],
+        [
+          191,
+          118,
+          502,
+          297
+        ],
+        [
+          185,
+          109,
+          499,
+          291
+        ],
+        [
+          181,
+          98,
+          504,
+          297
+        ],
+        [
+          184,
+          99,
+          503,
+          294
+        ],
+        [
+          195,
+          121,
+          503,
+          294
+        ],
+        [
+          207,
+          127,
+          500,
+          292
+        ],
+        [
+          211,
+          134,
+          502,
+          288
+        ]
+      ],
+      "adjacent_mean_pixel_change": [
+        2.997,
+        2.464,
+        3.533,
+        1.575,
+        6.516,
+        1.302,
+        1.38,
+        2.27
+      ],
+      "wrap_to_median": 0.92
+    },
+    {
+      "motif": 1,
+      "variant": "mobile",
+      "kind": "flame",
+      "unique_frames": 8,
+      "frame_bbox": [
+        [
+          71,
+          56,
+          245,
+          128
+        ],
+        [
+          66,
+          54,
+          245,
+          128
+        ],
+        [
+          62,
+          53,
+          245,
+          132
+        ],
+        [
+          57,
+          52,
+          245,
+          134
+        ],
+        [
+          59,
+          50,
+          245,
+          134
+        ],
+        [
+          62,
+          50,
+          245,
+          131
+        ],
+        [
+          66,
+          53,
+          245,
+          128
+        ],
+        [
+          69,
+          57,
+          245,
+          128
+        ]
+      ],
+      "adjacent_mean_pixel_change": [
+        2.711,
+        3.713,
+        4.36,
+        4.25,
+        4.901,
+        3.626,
+        2.039,
+        1.143
+      ],
+      "wrap_to_median": 0.31
+    },
+    {
+      "motif": 1,
+      "variant": "mobile",
+      "kind": "glow",
+      "unique_frames": 8,
+      "frame_bbox": [
+        [
+          104,
+          63,
+          249,
+          147
+        ],
+        [
+          96,
+          59,
+          251,
+          149
+        ],
+        [
+          93,
+          55,
+          249,
+          146
+        ],
+        [
+          91,
+          49,
+          252,
+          148
+        ],
+        [
+          92,
+          50,
+          252,
+          147
+        ],
+        [
+          98,
+          61,
+          251,
+          147
+        ],
+        [
+          104,
+          63,
+          250,
+          146
+        ],
+        [
+          106,
+          67,
+          251,
+          144
+        ]
+      ],
+      "adjacent_mean_pixel_change": [
+        2.988,
+        2.457,
+        3.528,
+        1.573,
+        6.491,
+        1.306,
+        1.377,
+        2.267
+      ],
+      "wrap_to_median": 0.92
+    },
+    {
+      "motif": 2,
+      "variant": "production",
+      "kind": "flame",
+      "unique_frames": 8,
+      "frame_bbox": [
+        [
+          125,
+          106,
+          490,
+          260
+        ],
+        [
+          105,
+          102,
+          494,
+          272
+        ],
+        [
+          106,
+          90,
+          495,
+          277
+        ],
+        [
+          102,
+          75,
+          495,
+          279
+        ],
+        [
+          95,
+          73,
+          495,
+          284
+        ],
+        [
+          102,
+          94,
+          491,
+          267
+        ],
+        [
+          116,
+          108,
+          491,
+          267
+        ],
+        [
+          117,
+          109,
+          490,
+          261
+        ]
+      ],
+      "adjacent_mean_pixel_change": [
+        4.501,
+        5.369,
+        5.135,
+        5.322,
+        6.373,
+        4.037,
+        2.763,
+        1.112
+      ],
+      "wrap_to_median": 0.22
+    },
+    {
+      "motif": 2,
+      "variant": "production",
+      "kind": "glow",
+      "unique_frames": 8,
+      "frame_bbox": [
+        [
+          121,
+          79,
+          501,
+          288
+        ],
+        [
+          120,
+          78,
+          501,
+          291
+        ],
+        [
+          115,
+          79,
+          502,
+          293
+        ],
+        [
+          106,
+          76,
+          501,
+          298
+        ],
+        [
+          107,
+          76,
+          501,
+          293
+        ],
+        [
+          122,
+          88,
+          501,
+          287
+        ],
+        [
+          131,
+          92,
+          501,
+          288
+        ],
+        [
+          137,
+          92,
+          501,
+          287
+        ]
+      ],
+      "adjacent_mean_pixel_change": [
+        2.433,
+        3.715,
+        3.358,
+        3.086,
+        7.149,
+        2.018,
+        0.831,
+        2.975
+      ],
+      "wrap_to_median": 0.96
+    },
+    {
+      "motif": 2,
+      "variant": "mobile",
+      "kind": "flame",
+      "unique_frames": 8,
+      "frame_bbox": [
+        [
+          62,
+          53,
+          245,
+          130
+        ],
+        [
+          52,
+          51,
+          247,
+          136
+        ],
+        [
+          53,
+          45,
+          248,
+          138
+        ],
+        [
+          51,
+          38,
+          248,
+          140
+        ],
+        [
+          48,
+          37,
+          248,
+          142
+        ],
+        [
+          51,
+          47,
+          246,
+          133
+        ],
+        [
+          58,
+          54,
+          245,
+          134
+        ],
+        [
+          58,
+          55,
+          245,
+          130
+        ]
+      ],
+      "adjacent_mean_pixel_change": [
+        4.489,
+        5.353,
+        5.125,
+        5.313,
+        6.358,
+        4.028,
+        2.755,
+        1.113
+      ],
+      "wrap_to_median": 0.22
+    },
+    {
+      "motif": 2,
+      "variant": "mobile",
+      "kind": "glow",
+      "unique_frames": 8,
+      "frame_bbox": [
+        [
+          60,
+          40,
+          250,
+          144
+        ],
+        [
+          60,
+          39,
+          250,
+          145
+        ],
+        [
+          58,
+          40,
+          251,
+          146
+        ],
+        [
+          53,
+          38,
+          251,
+          149
+        ],
+        [
+          54,
+          38,
+          251,
+          146
+        ],
+        [
+          61,
+          44,
+          250,
+          143
+        ],
+        [
+          66,
+          46,
+          251,
+          144
+        ],
+        [
+          69,
+          46,
+          250,
+          144
+        ]
+      ],
+      "adjacent_mean_pixel_change": [
+        2.427,
+        3.698,
+        3.354,
+        3.081,
+        7.118,
+        2.015,
+        0.837,
+        2.971
+      ],
+      "wrap_to_median": 0.96
+    },
+    {
+      "motif": 3,
+      "variant": "production",
+      "kind": "flame",
+      "unique_frames": 8,
+      "frame_bbox": [
+        [
+          105,
+          95,
+          495,
+          268
+        ],
+        [
+          99,
+          79,
+          497,
+          271
+        ],
+        [
+          96,
+          61,
+          496,
+          276
+        ],
+        [
+          93,
+          53,
+          500,
+          284
+        ],
+        [
+          92,
+          57,
+          498,
+          282
+        ],
+        [
+          100,
+          72,
+          498,
+          273
+        ],
+        [
+          106,
+          92,
+          495,
+          269
+        ],
+        [
+          103,
+          94,
+          497,
+          268
+        ]
+      ],
+      "adjacent_mean_pixel_change": [
+        6.587,
+        8.499,
+        9.616,
+        7.952,
+        10.72,
+        7.065,
+        3.79,
+        2.327
+      ],
+      "wrap_to_median": 0.29
+    },
+    {
+      "motif": 3,
+      "variant": "production",
+      "kind": "glow",
+      "unique_frames": 8,
+      "frame_bbox": [
+        [
+          267,
+          156,
+          498,
+          274
+        ],
+        [
+          256,
+          151,
+          499,
+          278
+        ],
+        [
+          238,
+          151,
+          500,
+          282
+        ],
+        [
+          232,
+          148,
+          504,
+          287
+        ],
+        [
+          239,
+          148,
+          502,
+          289
+        ],
+        [
+          247,
+          153,
+          500,
+          283
+        ],
+        [
+          253,
+          156,
+          499,
+          277
+        ],
+        [
+          263,
+          159,
+          499,
+          276
+        ]
+      ],
+      "adjacent_mean_pixel_change": [
+        1.558,
+        1.992,
+        2.293,
+        0.983,
+        2.685,
+        1.678,
+        0.838,
+        0.928
+      ],
+      "wrap_to_median": 0.55
+    },
+    {
+      "motif": 3,
+      "variant": "mobile",
+      "kind": "flame",
+      "unique_frames": 8,
+      "frame_bbox": [
+        [
+          52,
+          47,
+          247,
+          134
+        ],
+        [
+          49,
+          39,
+          248,
+          135
+        ],
+        [
+          48,
+          30,
+          248,
+          138
+        ],
+        [
+          46,
+          26,
+          250,
+          142
+        ],
+        [
+          46,
+          28,
+          249,
+          141
+        ],
+        [
+          50,
+          36,
+          249,
+          137
+        ],
+        [
+          53,
+          46,
+          247,
+          134
+        ],
+        [
+          52,
+          47,
+          248,
+          134
+        ]
+      ],
+      "adjacent_mean_pixel_change": [
+        6.573,
+        8.48,
+        9.595,
+        7.94,
+        10.686,
+        7.047,
+        3.786,
+        2.326
+      ],
+      "wrap_to_median": 0.29
+    },
+    {
+      "motif": 3,
+      "variant": "mobile",
+      "kind": "glow",
+      "unique_frames": 8,
+      "frame_bbox": [
+        [
+          134,
+          78,
+          249,
+          137
+        ],
+        [
+          128,
+          75,
+          249,
+          139
+        ],
+        [
+          119,
+          75,
+          250,
+          141
+        ],
+        [
+          116,
+          74,
+          252,
+          144
+        ],
+        [
+          120,
+          74,
+          251,
+          145
+        ],
+        [
+          123,
+          76,
+          250,
+          141
+        ],
+        [
+          127,
+          78,
+          249,
+          139
+        ],
+        [
+          132,
+          80,
+          249,
+          138
+        ]
+      ],
+      "adjacent_mean_pixel_change": [
+        1.552,
+        1.99,
+        2.285,
+        0.979,
+        2.678,
+        1.67,
+        0.84,
+        0.926
+      ],
+      "wrap_to_median": 0.55
+    },
+    {
+      "motif": 4,
+      "variant": "production",
+      "kind": "flame",
+      "unique_frames": 8,
+      "frame_bbox": [
+        [
+          106,
+          92,
+          497,
+          263
+        ],
+        [
+          103,
+          83,
+          497,
+          265
+        ],
+        [
+          90,
+          74,
+          498,
+          273
+        ],
+        [
+          90,
+          77,
+          499,
+          272
+        ],
+        [
+          91,
+          76,
+          498,
+          268
+        ],
+        [
+          111,
+          92,
+          497,
+          261
+        ],
+        [
+          121,
+          100,
+          497,
+          260
+        ],
+        [
+          104,
+          99,
+          496,
+          260
+        ]
+      ],
+      "adjacent_mean_pixel_change": [
+        7.072,
+        10.214,
+        7.931,
+        9.168,
+        10.624,
+        5.3,
+        3.502,
+        3.099
+      ],
+      "wrap_to_median": 0.39
+    },
+    {
+      "motif": 4,
+      "variant": "production",
+      "kind": "glow",
+      "unique_frames": 8,
+      "frame_bbox": [
+        [
+          191,
+          112,
+          504,
+          286
+        ],
+        [
+          185,
+          108,
+          501,
+          286
+        ],
+        [
+          187,
+          106,
+          502,
+          288
+        ],
+        [
+          177,
+          103,
+          499,
+          291
+        ],
+        [
+          184,
+          105,
+          503,
+          288
+        ],
+        [
+          191,
+          112,
+          502,
+          287
+        ],
+        [
+          193,
+          112,
+          504,
+          287
+        ],
+        [
+          191,
+          111,
+          502,
+          287
+        ]
+      ],
+      "adjacent_mean_pixel_change": [
+        1.777,
+        2.76,
+        4.005,
+        3.486,
+        3.93,
+        0.688,
+        0.694,
+        0.755
+      ],
+      "wrap_to_median": 0.27
+    },
+    {
+      "motif": 4,
+      "variant": "mobile",
+      "kind": "flame",
+      "unique_frames": 8,
+      "frame_bbox": [
+        [
+          53,
+          46,
+          249,
+          131
+        ],
+        [
+          52,
+          41,
+          249,
+          132
+        ],
+        [
+          45,
+          37,
+          249,
+          136
+        ],
+        [
+          45,
+          38,
+          249,
+          136
+        ],
+        [
+          45,
+          38,
+          249,
+          134
+        ],
+        [
+          56,
+          46,
+          248,
+          130
+        ],
+        [
+          60,
+          50,
+          248,
+          130
+        ],
+        [
+          52,
+          50,
+          248,
+          130
+        ]
+      ],
+      "adjacent_mean_pixel_change": [
+        7.055,
+        10.187,
+        7.923,
+        9.146,
+        10.593,
+        5.292,
+        3.499,
+        3.098
+      ],
+      "wrap_to_median": 0.39
+    },
+    {
+      "motif": 4,
+      "variant": "mobile",
+      "kind": "glow",
+      "unique_frames": 8,
+      "frame_bbox": [
+        [
+          96,
+          56,
+          252,
+          143
+        ],
+        [
+          92,
+          54,
+          250,
+          143
+        ],
+        [
+          93,
+          53,
+          251,
+          144
+        ],
+        [
+          89,
+          52,
+          250,
+          145
+        ],
+        [
+          92,
+          53,
+          251,
+          144
+        ],
+        [
+          95,
+          56,
+          251,
+          143
+        ],
+        [
+          97,
+          56,
+          252,
+          143
+        ],
+        [
+          95,
+          55,
+          251,
+          144
+        ]
+      ],
+      "adjacent_mean_pixel_change": [
+        1.777,
+        2.748,
+        3.994,
+        3.477,
+        3.912,
+        0.693,
+        0.699,
+        0.763
+      ],
+      "wrap_to_median": 0.28
+    },
+    {
+      "motif": 5,
+      "variant": "production",
+      "kind": "flame",
+      "unique_frames": 8,
+      "frame_bbox": [
+        [
+          190,
+          125,
+          498,
+          275
+        ],
+        [
+          175,
+          116,
+          498,
+          278
+        ],
+        [
+          166,
+          101,
+          503,
+          284
+        ],
+        [
+          155,
+          86,
+          504,
+          286
+        ],
+        [
+          156,
+          87,
+          502,
+          294
+        ],
+        [
+          167,
+          109,
+          496,
+          280
+        ],
+        [
+          183,
+          120,
+          499,
+          276
+        ],
+        [
+          191,
+          126,
+          504,
+          275
+        ]
+      ],
+      "adjacent_mean_pixel_change": [
+        5.169,
+        6.08,
+        7.367,
+        5.282,
+        9.795,
+        4.904,
+        2.451,
+        1.306
+      ],
+      "wrap_to_median": 0.25
+    },
+    {
+      "motif": 5,
+      "variant": "production",
+      "kind": "glow",
+      "unique_frames": 8,
+      "frame_bbox": [
+        [
+          169,
+          97,
+          500,
+          286
+        ],
+        [
+          162,
+          88,
+          501,
+          287
+        ],
+        [
+          160,
+          86,
+          503,
+          291
+        ],
+        [
+          150,
+          81,
+          502,
+          292
+        ],
+        [
+          155,
+          83,
+          504,
+          292
+        ],
+        [
+          156,
+          91,
+          501,
+          289
+        ],
+        [
+          169,
+          101,
+          499,
+          285
+        ],
+        [
+          159,
+          100,
+          497,
+          286
+        ]
+      ],
+      "adjacent_mean_pixel_change": [
+        3.667,
+        3.107,
+        3.479,
+        2.028,
+        4.529,
+        4.531,
+        1.095,
+        1.53
+      ],
+      "wrap_to_median": 0.44
+    },
+    {
+      "motif": 5,
+      "variant": "mobile",
+      "kind": "flame",
+      "unique_frames": 8,
+      "frame_bbox": [
+        [
+          95,
+          62,
+          249,
+          137
+        ],
+        [
+          88,
+          58,
+          249,
+          139
+        ],
+        [
+          83,
+          51,
+          252,
+          142
+        ],
+        [
+          78,
+          43,
+          252,
+          143
+        ],
+        [
+          78,
+          43,
+          251,
+          147
+        ],
+        [
+          84,
+          55,
+          248,
+          140
+        ],
+        [
+          92,
+          60,
+          249,
+          138
+        ],
+        [
+          96,
+          63,
+          252,
+          137
+        ]
+      ],
+      "adjacent_mean_pixel_change": [
+        5.159,
+        6.075,
+        7.36,
+        5.282,
+        9.779,
+        4.896,
+        2.451,
+        1.311
+      ],
+      "wrap_to_median": 0.25
+    },
+    {
+      "motif": 5,
+      "variant": "mobile",
+      "kind": "glow",
+      "unique_frames": 8,
+      "frame_bbox": [
+        [
+          85,
+          48,
+          250,
+          143
+        ],
+        [
+          81,
+          44,
+          250,
+          144
+        ],
+        [
+          80,
+          43,
+          251,
+          145
+        ],
+        [
+          75,
+          41,
+          251,
+          146
+        ],
+        [
+          78,
+          42,
+          252,
+          146
+        ],
+        [
+          78,
+          45,
+          250,
+          144
+        ],
+        [
+          84,
+          51,
+          249,
+          143
+        ],
+        [
+          80,
+          50,
+          249,
+          143
+        ]
+      ],
+      "adjacent_mean_pixel_change": [
+        3.658,
+        3.099,
+        3.474,
+        2.033,
+        4.509,
+        4.52,
+        1.104,
+        1.532
+      ],
+      "wrap_to_median": 0.44
+    }
+  ],
+  "files": [
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_01/body.png",
+      "bytes": 1390848,
+      "rgba8_bytes": 7077888,
+      "variant": "production"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_01/flame_sheet.png",
+      "bytes": 603352,
+      "rgba8_bytes": 6291456,
+      "variant": "production"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_01/glow_sheet.png",
+      "bytes": 1009600,
+      "rgba8_bytes": 6291456,
+      "variant": "production"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_01/mobile/body.png",
+      "bytes": 204423,
+      "rgba8_bytes": 786432,
+      "variant": "mobile"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_01/mobile/flame_sheet.png",
+      "bytes": 175294,
+      "rgba8_bytes": 1572864,
+      "variant": "mobile"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_01/mobile/glow_sheet.png",
+      "bytes": 269238,
+      "rgba8_bytes": 1572864,
+      "variant": "mobile"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_02/body.png",
+      "bytes": 1649691,
+      "rgba8_bytes": 7077888,
+      "variant": "production"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_02/flame_sheet.png",
+      "bytes": 678997,
+      "rgba8_bytes": 6291456,
+      "variant": "production"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_02/glow_sheet.png",
+      "bytes": 1102518,
+      "rgba8_bytes": 6291456,
+      "variant": "production"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_02/mobile/body.png",
+      "bytes": 239893,
+      "rgba8_bytes": 786432,
+      "variant": "mobile"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_02/mobile/flame_sheet.png",
+      "bytes": 197831,
+      "rgba8_bytes": 1572864,
+      "variant": "mobile"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_02/mobile/glow_sheet.png",
+      "bytes": 309954,
+      "rgba8_bytes": 1572864,
+      "variant": "mobile"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_03/body.png",
+      "bytes": 1677159,
+      "rgba8_bytes": 7077888,
+      "variant": "production"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_03/flame_sheet.png",
+      "bytes": 947574,
+      "rgba8_bytes": 6291456,
+      "variant": "production"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_03/glow_sheet.png",
+      "bytes": 569146,
+      "rgba8_bytes": 6291456,
+      "variant": "production"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_03/mobile/body.png",
+      "bytes": 242255,
+      "rgba8_bytes": 786432,
+      "variant": "mobile"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_03/mobile/flame_sheet.png",
+      "bytes": 272374,
+      "rgba8_bytes": 1572864,
+      "variant": "mobile"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_03/mobile/glow_sheet.png",
+      "bytes": 155442,
+      "rgba8_bytes": 1572864,
+      "variant": "mobile"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_04/body.png",
+      "bytes": 1755056,
+      "rgba8_bytes": 7077888,
+      "variant": "production"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_04/flame_sheet.png",
+      "bytes": 773823,
+      "rgba8_bytes": 6291456,
+      "variant": "production"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_04/glow_sheet.png",
+      "bytes": 859221,
+      "rgba8_bytes": 6291456,
+      "variant": "production"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_04/mobile/body.png",
+      "bytes": 248189,
+      "rgba8_bytes": 786432,
+      "variant": "mobile"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_04/mobile/flame_sheet.png",
+      "bytes": 222771,
+      "rgba8_bytes": 1572864,
+      "variant": "mobile"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_04/mobile/glow_sheet.png",
+      "bytes": 237362,
+      "rgba8_bytes": 1572864,
+      "variant": "mobile"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_05/body.png",
+      "bytes": 1783888,
+      "rgba8_bytes": 7077888,
+      "variant": "production"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_05/flame_sheet.png",
+      "bytes": 851942,
+      "rgba8_bytes": 6291456,
+      "variant": "production"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_05/glow_sheet.png",
+      "bytes": 1055779,
+      "rgba8_bytes": 6291456,
+      "variant": "production"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_05/mobile/body.png",
+      "bytes": 247078,
+      "rgba8_bytes": 786432,
+      "variant": "mobile"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_05/mobile/flame_sheet.png",
+      "bytes": 236616,
+      "rgba8_bytes": 1572864,
+      "variant": "mobile"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/engines/motif_05/mobile/glow_sheet.png",
+      "bytes": 289186,
+      "rgba8_bytes": 1572864,
+      "variant": "mobile"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/mounts/hull_01/engine_front_lip.png",
+      "bytes": 6629,
+      "rgba8_bytes": 25296,
+      "variant": "mount_overlay"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/mounts/hull_01/mobile/engine_front_lip.png",
+      "bytes": 2996,
+      "rgba8_bytes": 6256,
+      "variant": "mount_overlay_mobile"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/mounts/hull_02/engine_front_lip.png",
+      "bytes": 5268,
+      "rgba8_bytes": 25296,
+      "variant": "mount_overlay"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/mounts/hull_02/mobile/engine_front_lip.png",
+      "bytes": 2590,
+      "rgba8_bytes": 6256,
+      "variant": "mount_overlay_mobile"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/mounts/hull_03/engine_front_lip.png",
+      "bytes": 4154,
+      "rgba8_bytes": 25296,
+      "variant": "mount_overlay"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/mounts/hull_03/mobile/engine_front_lip.png",
+      "bytes": 2324,
+      "rgba8_bytes": 6256,
+      "variant": "mount_overlay_mobile"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/mounts/hull_04/engine_front_lip.png",
+      "bytes": 5761,
+      "rgba8_bytes": 25296,
+      "variant": "mount_overlay"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/mounts/hull_04/mobile/engine_front_lip.png",
+      "bytes": 2828,
+      "rgba8_bytes": 6256,
+      "variant": "mount_overlay_mobile"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/mounts/hull_05/engine_front_lip.png",
+      "bytes": 5605,
+      "rgba8_bytes": 25296,
+      "variant": "mount_overlay"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/mounts/hull_05/mobile/engine_front_lip.png",
+      "bytes": 2714,
+      "rgba8_bytes": 6256,
+      "variant": "mount_overlay_mobile"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/mounts/hull_06/engine_front_lip.png",
+      "bytes": 3895,
+      "rgba8_bytes": 25296,
+      "variant": "mount_overlay"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/mounts/hull_06/mobile/engine_front_lip.png",
+      "bytes": 2200,
+      "rgba8_bytes": 6256,
+      "variant": "mount_overlay_mobile"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/mounts/hull_07/engine_front_lip.png",
+      "bytes": 7571,
+      "rgba8_bytes": 25296,
+      "variant": "mount_overlay"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/mounts/hull_07/mobile/engine_front_lip.png",
+      "bytes": 3244,
+      "rgba8_bytes": 6256,
+      "variant": "mount_overlay_mobile"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/mounts/hull_08/engine_front_lip.png",
+      "bytes": 4957,
+      "rgba8_bytes": 25296,
+      "variant": "mount_overlay"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/mounts/hull_08/mobile/engine_front_lip.png",
+      "bytes": 2511,
+      "rgba8_bytes": 6256,
+      "variant": "mount_overlay_mobile"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/mounts/hull_09/engine_front_lip.png",
+      "bytes": 3569,
+      "rgba8_bytes": 25296,
+      "variant": "mount_overlay"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/mounts/hull_09/mobile/engine_front_lip.png",
+      "bytes": 2176,
+      "rgba8_bytes": 6256,
+      "variant": "mount_overlay_mobile"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/mounts/hull_10/engine_front_lip.png",
+      "bytes": 4339,
+      "rgba8_bytes": 25296,
+      "variant": "mount_overlay"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/mounts/hull_10/mobile/engine_front_lip.png",
+      "bytes": 2370,
+      "rgba8_bytes": 6256,
+      "variant": "mount_overlay_mobile"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/mounts/hull_11/engine_front_lip.png",
+      "bytes": 5896,
+      "rgba8_bytes": 25296,
+      "variant": "mount_overlay"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/mounts/hull_11/mobile/engine_front_lip.png",
+      "bytes": 2735,
+      "rgba8_bytes": 6256,
+      "variant": "mount_overlay_mobile"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/mounts/hull_12/engine_front_lip.png",
+      "bytes": 5860,
+      "rgba8_bytes": 25296,
+      "variant": "mount_overlay"
+    },
+    {
+      "path": "ship_assets/modular_engines_v1/mounts/hull_12/mobile/engine_front_lip.png",
+      "bytes": 2696,
+      "rgba8_bytes": 6256,
+      "variant": "mount_overlay_mobile"
+    }
+  ]
+}

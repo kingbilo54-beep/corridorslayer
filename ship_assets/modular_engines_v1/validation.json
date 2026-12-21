@@ -1,0 +1,11 @@
+{
+  "housing_png": 5,
+  "flame_sheets": 5,
+  "glow_sheets": 5,
+  "mobile_png": 15,
+  "additional_lip_png": 12,
+  "legal_pairs": 103,
+  "legacy_pairs": 77,
+  "animated_previews": 5,
+  "hulls": 12
+}

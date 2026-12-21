@@ -1,0 +1,12 @@
+{
+  "origin_px": [
+    112,
+    222
+  ],
+  "canvas_px": [
+    1024,
+    768
+  ],
+  "layer": "after foreground_armor",
+  "source": "../engine_front_lip.png"
+}

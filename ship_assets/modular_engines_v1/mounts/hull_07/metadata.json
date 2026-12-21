@@ -1,0 +1,38 @@
+{
+  "origin_px": [
+    199,
+    457
+  ],
+  "canvas_px": [
+    2048,
+    1536
+  ],
+  "anchor_px": [
+    225,
+    493
+  ],
+  "polygon_px": [
+    [
+      199,
+      457
+    ],
+    [
+      243,
+      480
+    ],
+    [
+      266,
+      516
+    ],
+    [
+      261,
+      549
+    ],
+    [
+      215,
+      526
+    ]
+  ],
+  "source": "ship_assets/modular_v1/hull_07/layers",
+  "layer": "after foreground_armor"
+}

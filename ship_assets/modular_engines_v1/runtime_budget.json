@@ -1,0 +1,412 @@
+{
+  "scope": "Engine PNGs and mount overlays only; decoded RGBA8 without GPU copies, mipmaps, temporary surfaces or other ship assets.",
+  "groups": {
+    "production": {
+      "png_count": 15,
+      "png_bytes": 16708594,
+      "rgba8_bytes": 98304000
+    },
+    "mobile": {
+      "png_count": 15,
+      "png_bytes": 3547906,
+      "rgba8_bytes": 19660800
+    },
+    "mount_overlay": {
+      "png_count": 12,
+      "png_bytes": 63504,
+      "rgba8_bytes": 303552
+    },
+    "mount_overlay_mobile": {
+      "png_count": 12,
+      "png_bytes": 31384,
+      "rgba8_bytes": 75072
+    }
+  },
+  "per_motif": {
+    "1": {
+      "production": {
+        "png_bytes": 3003800,
+        "rgba8_bytes": 19660800
+      },
+      "mobile": {
+        "png_bytes": 648955,
+        "rgba8_bytes": 3932160
+      }
+    },
+    "2": {
+      "production": {
+        "png_bytes": 3431206,
+        "rgba8_bytes": 19660800
+      },
+      "mobile": {
+        "png_bytes": 747678,
+        "rgba8_bytes": 3932160
+      }
+    },
+    "3": {
+      "production": {
+        "png_bytes": 3193879,
+        "rgba8_bytes": 19660800
+      },
+      "mobile": {
+        "png_bytes": 670071,
+        "rgba8_bytes": 3932160
+      }
+    },
+    "4": {
+      "production": {
+        "png_bytes": 3388100,
+        "rgba8_bytes": 19660800
+      },
+      "mobile": {
+        "png_bytes": 708322,
+        "rgba8_bytes": 3932160
+      }
+    },
+    "5": {
+      "production": {
+        "png_bytes": 3691609,
+        "rgba8_bytes": 19660800
+      },
+      "mobile": {
+        "png_bytes": 772880,
+        "rgba8_bytes": 3932160
+      }
+    }
+  },
+  "max_one_motif_plus_one_overlay_rgba8_bytes": {
+    "production": 19686096,
+    "mobile": 3938416
+  },
+  "engine_runtime_png_per_variant": 27,
+  "engine_runtime_png_both_variants": 54,
+  "ship_candidate_png_production": {
+    "hull_layers": 36,
+    "weapon_and_fx": 35,
+    "weapon_lips": 12,
+    "engine_and_fx": 15,
+    "engine_lips": 12,
+    "total": 110
+  },
+  "ship_budget": {
+    "candidate_production_library": {
+      "png_count": 110,
+      "png_bytes": 84324103,
+      "rgba8_bytes": 791879744
+    },
+    "shp05_static_library": {
+      "png_count": 85,
+      "png_bytes": 54251730,
+      "rgba8_bytes": 584622144
+    },
+    "shp06_weapon_fire_and_fx_library": {
+      "png_count": 25,
+      "png_bytes": 30072373,
+      "rgba8_bytes": 207257600
+    },
+    "active_max_load_by_hull": [
+      {
+        "hull": 1,
+        "cannon_level": 1,
+        "engine_level": 2,
+        "production": {
+          "png_count": 13,
+          "png_bytes": 7993030,
+          "rgba8_bytes": 83288752
+        },
+        "mobile_engine_only": {
+          "png_count": 13,
+          "png_bytes": 5634552,
+          "rgba8_bytes": 67541072
+        },
+        "static_production": {
+          "png_count": 9,
+          "png_bytes": 5365242,
+          "rgba8_bytes": 60711600
+        },
+        "static_mobile_engine_only": {
+          "png_count": 9,
+          "png_bytes": 3006764,
+          "rgba8_bytes": 44963920
+        }
+      },
+      {
+        "hull": 2,
+        "cannon_level": 3,
+        "engine_level": 4,
+        "production": {
+          "png_count": 13,
+          "png_bytes": 8447934,
+          "rgba8_bytes": 83288752
+        },
+        "mobile_engine_only": {
+          "png_count": 13,
+          "png_bytes": 5761728,
+          "rgba8_bytes": 67541072
+        },
+        "static_production": {
+          "png_count": 9,
+          "png_bytes": 5820146,
+          "rgba8_bytes": 60711600
+        },
+        "static_mobile_engine_only": {
+          "png_count": 9,
+          "png_bytes": 3133940,
+          "rgba8_bytes": 44963920
+        }
+      },
+      {
+        "hull": 3,
+        "cannon_level": 4,
+        "engine_level": 5,
+        "production": {
+          "png_count": 13,
+          "png_bytes": 10045461,
+          "rgba8_bytes": 83288752
+        },
+        "mobile_engine_only": {
+          "png_count": 13,
+          "png_bytes": 7360103,
+          "rgba8_bytes": 67541072
+        },
+        "static_production": {
+          "png_count": 9,
+          "png_bytes": 6930903,
+          "rgba8_bytes": 60711600
+        },
+        "static_mobile_engine_only": {
+          "png_count": 9,
+          "png_bytes": 4245545,
+          "rgba8_bytes": 44963920
+        }
+      },
+      {
+        "hull": 4,
+        "cannon_level": 5,
+        "engine_level": 6,
+        "production": {
+          "png_count": 13,
+          "png_bytes": 9681800,
+          "rgba8_bytes": 83288752
+        },
+        "mobile_engine_only": {
+          "png_count": 13,
+          "png_bytes": 6995339,
+          "rgba8_bytes": 67541072
+        },
+        "static_production": {
+          "png_count": 9,
+          "png_bytes": 6567242,
+          "rgba8_bytes": 60711600
+        },
+        "static_mobile_engine_only": {
+          "png_count": 9,
+          "png_bytes": 3880781,
+          "rgba8_bytes": 44963920
+        }
+      },
+      {
+        "hull": 5,
+        "cannon_level": 6,
+        "engine_level": 7,
+        "production": {
+          "png_count": 13,
+          "png_bytes": 9093600,
+          "rgba8_bytes": 83288752
+        },
+        "mobile_engine_only": {
+          "png_count": 13,
+          "png_bytes": 6566901,
+          "rgba8_bytes": 67541072
+        },
+        "static_production": {
+          "png_count": 9,
+          "png_bytes": 5979042,
+          "rgba8_bytes": 60711600
+        },
+        "static_mobile_engine_only": {
+          "png_count": 9,
+          "png_bytes": 3452343,
+          "rgba8_bytes": 44963920
+        }
+      },
+      {
+        "hull": 6,
+        "cannon_level": 7,
+        "engine_level": 8,
+        "production": {
+          "png_count": 13,
+          "png_bytes": 10276878,
+          "rgba8_bytes": 83288752
+        },
+        "mobile_engine_only": {
+          "png_count": 13,
+          "png_bytes": 7751375,
+          "rgba8_bytes": 67541072
+        },
+        "static_production": {
+          "png_count": 9,
+          "png_bytes": 6888512,
+          "rgba8_bytes": 60711600
+        },
+        "static_mobile_engine_only": {
+          "png_count": 9,
+          "png_bytes": 4363009,
+          "rgba8_bytes": 44963920
+        }
+      },
+      {
+        "hull": 7,
+        "cannon_level": 8,
+        "engine_level": 9,
+        "production": {
+          "png_count": 13,
+          "png_bytes": 10299125,
+          "rgba8_bytes": 83288752
+        },
+        "mobile_engine_only": {
+          "png_count": 13,
+          "png_bytes": 7770990,
+          "rgba8_bytes": 67541072
+        },
+        "static_production": {
+          "png_count": 9,
+          "png_bytes": 6910759,
+          "rgba8_bytes": 60711600
+        },
+        "static_mobile_engine_only": {
+          "png_count": 9,
+          "png_bytes": 4382624,
+          "rgba8_bytes": 44963920
+        }
+      },
+      {
+        "hull": 8,
+        "cannon_level": 9,
+        "engine_level": 10,
+        "production": {
+          "png_count": 13,
+          "png_bytes": 10369101,
+          "rgba8_bytes": 83288752
+        },
+        "mobile_engine_only": {
+          "png_count": 13,
+          "png_bytes": 7686877,
+          "rgba8_bytes": 67541072
+        },
+        "static_production": {
+          "png_count": 9,
+          "png_bytes": 6980735,
+          "rgba8_bytes": 60711600
+        },
+        "static_mobile_engine_only": {
+          "png_count": 9,
+          "png_bytes": 4298511,
+          "rgba8_bytes": 44963920
+        }
+      },
+      {
+        "hull": 9,
+        "cannon_level": 10,
+        "engine_level": 11,
+        "production": {
+          "png_count": 13,
+          "png_bytes": 10911935,
+          "rgba8_bytes": 83288752
+        },
+        "mobile_engine_only": {
+          "png_count": 13,
+          "png_bytes": 8230764,
+          "rgba8_bytes": 67541072
+        },
+        "static_production": {
+          "png_count": 9,
+          "png_bytes": 7058312,
+          "rgba8_bytes": 60711600
+        },
+        "static_mobile_engine_only": {
+          "png_count": 9,
+          "png_bytes": 4377141,
+          "rgba8_bytes": 44963920
+        }
+      },
+      {
+        "hull": 10,
+        "cannon_level": 11,
+        "engine_level": 12,
+        "production": {
+          "png_count": 13,
+          "png_bytes": 10738842,
+          "rgba8_bytes": 83288752
+        },
+        "mobile_engine_only": {
+          "png_count": 13,
+          "png_bytes": 8057095,
+          "rgba8_bytes": 67541072
+        },
+        "static_production": {
+          "png_count": 9,
+          "png_bytes": 6885219,
+          "rgba8_bytes": 60711600
+        },
+        "static_mobile_engine_only": {
+          "png_count": 9,
+          "png_bytes": 4203472,
+          "rgba8_bytes": 44963920
+        }
+      },
+      {
+        "hull": 11,
+        "cannon_level": 13,
+        "engine_level": 14,
+        "production": {
+          "png_count": 13,
+          "png_bytes": 10700117,
+          "rgba8_bytes": 83288752
+        },
+        "mobile_engine_only": {
+          "png_count": 13,
+          "png_bytes": 7778227,
+          "rgba8_bytes": 67541072
+        },
+        "static_production": {
+          "png_count": 9,
+          "png_bytes": 7102262,
+          "rgba8_bytes": 60711600
+        },
+        "static_mobile_engine_only": {
+          "png_count": 9,
+          "png_bytes": 4180372,
+          "rgba8_bytes": 44963920
+        }
+      },
+      {
+        "hull": 12,
+        "cannon_level": 15,
+        "engine_level": 15,
+        "production": {
+          "png_count": 13,
+          "png_bytes": 10524303,
+          "rgba8_bytes": 83288752
+        },
+        "mobile_engine_only": {
+          "png_count": 13,
+          "png_bytes": 7602410,
+          "rgba8_bytes": 67541072
+        },
+        "static_production": {
+          "png_count": 9,
+          "png_bytes": 6926448,
+          "rgba8_bytes": 60711600
+        },
+        "static_mobile_engine_only": {
+          "png_count": 9,
+          "png_bytes": 4004555,
+          "rgba8_bytes": 44963920
+        }
+      }
+    ],
+    "note": "RGBA8 upper estimate if complete selected sheets are decoded; includes all effects for one ship. Mobile column changes engine assets only. GPU copies, scaled surfaces and gameplay assets excluded."
+  },
+  "note": "SHP-05 should load only the active motif, hull and overlays; choose one resolution per device. Source images, GIFs and previews are excluded."
+}

@@ -1,0 +1,56 @@
+{
+  "frame_px": [
+    1536,
+    1152
+  ],
+  "mount_anchor_px": [
+    1366,
+    813
+  ],
+  "nozzle_anchor_px": [
+    300,
+    426
+  ],
+  "exhaust_direction_unit": [
+    -0.939974,
+    -0.341247
+  ],
+  "source": "sources/housing3.png",
+  "visible_bbox_px": [
+    32,
+    83,
+    1503,
+    1069
+  ],
+  "effect_frame_px": [
+    512,
+    384
+  ],
+  "effect_anchor_px": [
+    464,
+    230
+  ],
+  "frames": 8,
+  "columns": 4,
+  "rows": 2,
+  "fps": 12,
+  "loop": true,
+  "mobile": {
+    "body_px": [
+      512,
+      384
+    ],
+    "effect_frame_px": [
+      256,
+      192
+    ],
+    "effect_anchor_px": [
+      232,
+      115
+    ]
+  },
+  "effect_sources": [
+    "sources/flame3.png",
+    "sources/glow3.png"
+  ]
+}
