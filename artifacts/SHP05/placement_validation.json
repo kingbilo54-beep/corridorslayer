@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "legal": 973,
+    "legacy": 1727,
+    "gun_pairs": 180,
+    "engine_pairs": 180,
+    "mobile_engine_pairs": 180,
+    "rendered_combinations": 2700
+  },
+  "max_error": {
+    "gun_preview_px": 1.038,
+    "engine_hull_px": 1.259,
+    "mobile_engine_hull_px": 1.289
+  },
+  "tolerance_px": 2,
+  "errors": []
+}

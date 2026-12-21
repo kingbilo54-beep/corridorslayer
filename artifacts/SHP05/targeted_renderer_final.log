@@ -1,0 +1,8 @@
+........Invalid modular ship metadata, using legacy fallback: C:\Users\bsahi\AppData\Local\Temp\tmpd7hs6fgu\ship_assets\modular_v1\hull_01\metadata.json: [Errno 2] No such file or directory: 'C:\\Users\\bsahi\\AppData\\Local\\Temp\\tmpd7hs6fgu\\ship_assets\\modular_v1\\hull_01\\metadata.json'
+Modular ship asset unavailable: C:\Users\bsahi\AppData\Local\Temp\tmpd7hs6fgu\bad.png (Unsupported image format)
+..
+----------------------------------------------------------------------
+Ran 10 tests in 6.145s
+
+OK
+pygame-ce 2.5.8 (SDL 2.32.10, Python 3.14.6)

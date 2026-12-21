@@ -1,0 +1,7 @@
+pygame-ce 2.5.8 (SDL 2.32.10, Python 3.14.6)
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+Sound-System bereit (Sound-Toggle in den Einstellungen).

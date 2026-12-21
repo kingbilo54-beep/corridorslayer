@@ -1,0 +1,54 @@
+{
+  "label": "after",
+  "pygame": "2.5.8",
+  "python": "3.14.6",
+  "resolution": [
+    960,
+    540
+  ],
+  "frames_per_hull_per_mode": 12,
+  "cycles": 3,
+  "initial_memory": {
+    "working_set": 742608896,
+    "private_bytes": 1118367744,
+    "peak_working_set": 748707840
+  },
+  "cycle_memory": [
+    {
+      "working_set": 845291520,
+      "private_bytes": 1220911104,
+      "peak_working_set": 848412672
+    },
+    {
+      "working_set": 845516800,
+      "private_bytes": 1221173248,
+      "peak_working_set": 848412672
+    },
+    {
+      "working_set": 845529088,
+      "private_bytes": 1221173248,
+      "peak_working_set": 848412672
+    }
+  ],
+  "hull_switch": {
+    "samples": 36,
+    "median_ms": 0.666,
+    "p95_ms": 71.169,
+    "max_ms": 78.653
+  },
+  "draw": {
+    "yard": {
+      "samples": 432,
+      "median_ms": 1.104,
+      "p95_ms": 2.384,
+      "max_ms": 73.652
+    },
+    "combat": {
+      "samples": 432,
+      "median_ms": 0.702,
+      "p95_ms": 1.927,
+      "max_ms": 10.883
+    }
+  },
+  "scope": "Actual Pygame draw methods, isolated data, empty combat; includes first-use cache misses."
+}

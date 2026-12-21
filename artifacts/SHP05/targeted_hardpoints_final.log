@@ -1,0 +1,44 @@
+C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\animated_gif.py:40: DeprecationWarning: pygame.image.fromstring deprecated since 2.3.0
+  frames.append(pygame.image.fromstring(
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 13.083s
+
+OK
+Traceback (most recent call last):
+  File "C:\Users\bsahi\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py", line 701, in _rmtree_unsafe
+    os.unlink(fullname)
+    ~~~~~~~~~^^^^^^^^^^
+pygame-ce 2.5.8 (SDL 2.32.10, Python 3.14.6)
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+PermissionError: [WinError 32] Der Prozess kann nicht auf die Datei zugreifen, da sie von einem anderen Prozess verwendet wird: 'C:\\Users\\bsahi\\AppData\\Local\\Temp\\cs_ship_hardpoints_nkr_3_l9\\corridor_slayer.log'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\bsahi\AppData\Local\Python\pythoncore-3.14-64\Lib\weakref.py", line 566, in _exitfunc
+    f()
+    ~^^
+  File "C:\Users\bsahi\AppData\Local\Python\pythoncore-3.14-64\Lib\weakref.py", line 490, in __call__
+    return info.func(*info.args, **(info.kwargs or {}))
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bsahi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py", line 960, in _cleanup
+    cls._rmtree(name, ignore_errors=ignore_errors)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bsahi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py", line 955, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bsahi\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py", line 852, in rmtree
+    _rmtree_impl(path, dir_fd, onexc)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bsahi\AppData\Local\Python\pythoncore-3.14-64\Lib\shutil.py", line 705, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bsahi\AppData\Local\Python\pythoncore-3.14-64\Lib\tempfile.py", line 930, in onexc
+    _os.unlink(path)
+    ~~~~~~~~~~^^^^^^
+PermissionError: [WinError 32] Der Prozess kann nicht auf die Datei zugreifen, da sie von einem anderen Prozess verwendet wird: 'C:\\Users\\bsahi\\AppData\\Local\\Temp\\cs_ship_hardpoints_nkr_3_l9\\corridor_slayer.log'
