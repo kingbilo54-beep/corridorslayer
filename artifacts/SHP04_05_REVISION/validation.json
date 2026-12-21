@@ -1,0 +1,53 @@
+{
+  "sample_renders": 144,
+  "source_levels": 15,
+  "gif_checks": [
+    {
+      "file": "familie_01.gif",
+      "frames": 8,
+      "unique": 8,
+      "size": [
+        1320,
+        310
+      ]
+    },
+    {
+      "file": "familie_02.gif",
+      "frames": 8,
+      "unique": 8,
+      "size": [
+        1320,
+        310
+      ]
+    },
+    {
+      "file": "familie_03.gif",
+      "frames": 8,
+      "unique": 8,
+      "size": [
+        1320,
+        310
+      ]
+    },
+    {
+      "file": "familie_04.gif",
+      "frames": 8,
+      "unique": 8,
+      "size": [
+        1320,
+        310
+      ]
+    },
+    {
+      "file": "familie_05.gif",
+      "frames": 8,
+      "unique": 8,
+      "size": [
+        1320,
+        310
+      ]
+    }
+  ],
+  "max_muzzle_distance_px_at_420": 0.63,
+  "errors": []
+}

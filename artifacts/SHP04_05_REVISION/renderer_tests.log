@@ -1,0 +1,20 @@
+test_actual_draw_every_hull_and_both_views (test_modular_ship_renderer.ModularShipTests.test_actual_draw_every_hull_and_both_views) ... ok
+test_all_hulls_and_all_equipment_levels_have_assets (test_modular_ship_renderer.ModularShipTests.test_all_hulls_and_all_equipment_levels_have_assets) ... ok
+test_anchor_rotation_and_scaling (test_modular_ship_renderer.ModularShipTests.test_anchor_rotation_and_scaling) ... ok
+test_animation_uses_simulation_time_at_all_frame_rates (test_modular_ship_renderer.ModularShipTests.test_animation_uses_simulation_time_at_all_frame_rates) ... ok
+test_cache_is_bounded_after_hull_and_motif_switches (test_modular_ship_renderer.ModularShipTests.test_cache_is_bounded_after_hull_and_motif_switches) ... ok
+test_layer_order_and_no_rescaling_on_repeated_frame (test_modular_ship_renderer.ModularShipTests.test_layer_order_and_no_rescaling_on_repeated_frame) ... ok
+test_legacy_over_cap_uses_owned_level_without_mutating_it (test_modular_ship_renderer.ModularShipTests.test_legacy_over_cap_uses_owned_level_without_mutating_it) ... ok
+test_lru_respects_byte_budget_and_releases (test_modular_ship_renderer.ModularShipTests.test_lru_respects_byte_budget_and_releases) ... ok
+test_missing_and_corrupt_assets_fall_back (test_modular_ship_renderer.ModularShipTests.test_missing_and_corrupt_assets_fall_back) ... Invalid modular ship metadata, using legacy fallback: C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\artifacts\SHP04_05_REVISION\drafts\test_tmp_767200e1874f45d6be05bbff9d8d0c3f\tmpzl5kjhvi\ship_assets\modular_v1\hull_01\metadata.json: [Errno 2] No such file or directory: 'C:\\Users\\bsahi\\Desktop\\corridorSlayers\\corridorslayer-github\\artifacts\\SHP04_05_REVISION\\drafts\\test_tmp_767200e1874f45d6be05bbff9d8d0c3f\\tmpzl5kjhvi\\ship_assets\\modular_v1\\hull_01\\metadata.json'
+Modular ship asset unavailable: C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\artifacts\SHP04_05_REVISION\drafts\test_tmp_767200e1874f45d6be05bbff9d8d0c3f\tmpzl5kjhvi\bad.png (Unsupported image format)
+ok
+test_mobile_effects_and_profiles_render (test_modular_ship_renderer.ModularShipTests.test_mobile_effects_and_profiles_render) ... ok
+test_prepare_warms_all_animation_frames_without_rescaling (test_modular_ship_renderer.ModularShipTests.test_prepare_warms_all_animation_frames_without_rescaling) ... ok
+test_runtime_exports_match_sources_and_bad_gun_uses_original (test_modular_ship_renderer.ModularShipTests.test_runtime_exports_match_sources_and_bad_gun_uses_original) ... Modular ship asset unavailable: C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\artifacts\SHP04_05_REVISION\drafts\test_tmp_767200e1874f45d6be05bbff9d8d0c3f\tmphk4xwn14\weapons\motif_01\standard\cannon_idle.png (Unsupported image format)
+ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 7.559s
+
+OK
