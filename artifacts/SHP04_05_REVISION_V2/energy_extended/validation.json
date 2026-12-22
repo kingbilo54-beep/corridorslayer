@@ -1,0 +1,235 @@
+{
+  "stages": 15,
+  "desktop_sheets": 45,
+  "mobile_sheets": 45,
+  "frames_per_sequence": 16,
+  "fps": 24,
+  "desktop_frames": 720,
+  "sheet_file_bytes": 21904419,
+  "maximum_edge_alpha": 0,
+  "unique_frames": {
+    "A01/normal.png": 16,
+    "A01/normal_mobile.png": 16,
+    "A01/movement.png": 16,
+    "A01/movement_mobile.png": 16,
+    "A01/dodge.png": 16,
+    "A01/dodge_mobile.png": 16,
+    "A02/normal.png": 16,
+    "A02/normal_mobile.png": 16,
+    "A02/movement.png": 16,
+    "A02/movement_mobile.png": 16,
+    "A02/dodge.png": 16,
+    "A02/dodge_mobile.png": 16,
+    "A03/normal.png": 16,
+    "A03/normal_mobile.png": 16,
+    "A03/movement.png": 16,
+    "A03/movement_mobile.png": 16,
+    "A03/dodge.png": 16,
+    "A03/dodge_mobile.png": 16,
+    "A04/normal.png": 16,
+    "A04/normal_mobile.png": 16,
+    "A04/movement.png": 16,
+    "A04/movement_mobile.png": 16,
+    "A04/dodge.png": 16,
+    "A04/dodge_mobile.png": 16,
+    "A05/normal.png": 16,
+    "A05/normal_mobile.png": 16,
+    "A05/movement.png": 16,
+    "A05/movement_mobile.png": 16,
+    "A05/dodge.png": 16,
+    "A05/dodge_mobile.png": 16,
+    "A06/normal.png": 16,
+    "A06/normal_mobile.png": 16,
+    "A06/movement.png": 16,
+    "A06/movement_mobile.png": 16,
+    "A06/dodge.png": 16,
+    "A06/dodge_mobile.png": 16,
+    "A07/normal.png": 16,
+    "A07/normal_mobile.png": 16,
+    "A07/movement.png": 16,
+    "A07/movement_mobile.png": 16,
+    "A07/dodge.png": 16,
+    "A07/dodge_mobile.png": 16,
+    "A08/normal.png": 16,
+    "A08/normal_mobile.png": 16,
+    "A08/movement.png": 16,
+    "A08/movement_mobile.png": 16,
+    "A08/dodge.png": 16,
+    "A08/dodge_mobile.png": 16,
+    "A09/normal.png": 16,
+    "A09/normal_mobile.png": 16,
+    "A09/movement.png": 16,
+    "A09/movement_mobile.png": 16,
+    "A09/dodge.png": 16,
+    "A09/dodge_mobile.png": 16,
+    "A10/normal.png": 16,
+    "A10/normal_mobile.png": 16,
+    "A10/movement.png": 16,
+    "A10/movement_mobile.png": 16,
+    "A10/dodge.png": 16,
+    "A10/dodge_mobile.png": 16,
+    "A11/normal.png": 16,
+    "A11/normal_mobile.png": 16,
+    "A11/movement.png": 16,
+    "A11/movement_mobile.png": 16,
+    "A11/dodge.png": 16,
+    "A11/dodge_mobile.png": 16,
+    "A12/normal.png": 16,
+    "A12/normal_mobile.png": 16,
+    "A12/movement.png": 16,
+    "A12/movement_mobile.png": 16,
+    "A12/dodge.png": 16,
+    "A12/dodge_mobile.png": 16,
+    "A13/normal.png": 16,
+    "A13/normal_mobile.png": 16,
+    "A13/movement.png": 16,
+    "A13/movement_mobile.png": 16,
+    "A13/dodge.png": 16,
+    "A13/dodge_mobile.png": 16,
+    "A14/normal.png": 16,
+    "A14/normal_mobile.png": 16,
+    "A14/movement.png": 16,
+    "A14/movement_mobile.png": 16,
+    "A14/dodge.png": 16,
+    "A14/dodge_mobile.png": 16,
+    "A15/normal.png": 16,
+    "A15/normal_mobile.png": 16,
+    "A15/movement.png": 16,
+    "A15/movement_mobile.png": 16,
+    "A15/dodge.png": 16,
+    "A15/dodge_mobile.png": 16
+  },
+  "loop_max_channel_differences": {
+    "A01/normal": 0,
+    "A01/movement": 0,
+    "A05/normal": 0,
+    "A05/movement": 0,
+    "A08/normal": 0,
+    "A08/movement": 0,
+    "A11/normal": 0,
+    "A11/movement": 0,
+    "A15/normal": 0,
+    "A15/movement": 0
+  },
+  "cache_test": {
+    "raw": {
+      "bytes": 8650752,
+      "budget": 9437184,
+      "entries": 1,
+      "hits": 0,
+      "misses": 3,
+      "evictions": 2
+    },
+    "frames": {
+      "bytes": 540672,
+      "budget": 1048576,
+      "entries": 1,
+      "hits": 1,
+      "misses": 3,
+      "evictions": 2
+    }
+  },
+  "gifs": [
+    {
+      "name": "A01_betriebsarten.gif",
+      "frames": 48,
+      "duration_ms": 2000
+    },
+    {
+      "name": "A02_betriebsarten.gif",
+      "frames": 48,
+      "duration_ms": 2000
+    },
+    {
+      "name": "A03_betriebsarten.gif",
+      "frames": 48,
+      "duration_ms": 2000
+    },
+    {
+      "name": "A04_betriebsarten.gif",
+      "frames": 48,
+      "duration_ms": 2000
+    },
+    {
+      "name": "A05_betriebsarten.gif",
+      "frames": 48,
+      "duration_ms": 2000
+    },
+    {
+      "name": "A06_betriebsarten.gif",
+      "frames": 48,
+      "duration_ms": 2000
+    },
+    {
+      "name": "A07_betriebsarten.gif",
+      "frames": 48,
+      "duration_ms": 2000
+    },
+    {
+      "name": "A08_betriebsarten.gif",
+      "frames": 48,
+      "duration_ms": 2000
+    },
+    {
+      "name": "A09_betriebsarten.gif",
+      "frames": 48,
+      "duration_ms": 2000
+    },
+    {
+      "name": "A10_betriebsarten.gif",
+      "frames": 48,
+      "duration_ms": 2000
+    },
+    {
+      "name": "A11_betriebsarten.gif",
+      "frames": 48,
+      "duration_ms": 2000
+    },
+    {
+      "name": "A12_betriebsarten.gif",
+      "frames": 48,
+      "duration_ms": 2000
+    },
+    {
+      "name": "A13_betriebsarten.gif",
+      "frames": 48,
+      "duration_ms": 2000
+    },
+    {
+      "name": "A14_betriebsarten.gif",
+      "frames": 48,
+      "duration_ms": 2000
+    },
+    {
+      "name": "A15_betriebsarten.gif",
+      "frames": 48,
+      "duration_ms": 2000
+    },
+    {
+      "name": "kampf_R01_A02.gif",
+      "frames": 48,
+      "duration_ms": 2000
+    },
+    {
+      "name": "kampf_R04_A05.gif",
+      "frames": 48,
+      "duration_ms": 2000
+    },
+    {
+      "name": "kampf_R08_A08.gif",
+      "frames": 48,
+      "duration_ms": 2000
+    },
+    {
+      "name": "kampf_R10_A11.gif",
+      "frames": 48,
+      "duration_ms": 2000
+    },
+    {
+      "name": "kampf_R12_A15.gif",
+      "frames": 48,
+      "duration_ms": 2000
+    }
+  ],
+  "errors": []
+}

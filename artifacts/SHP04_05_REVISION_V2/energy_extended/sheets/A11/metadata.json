@@ -1,0 +1,68 @@
+{
+  "stage": 11,
+  "frame_px": [
+    384,
+    352
+  ],
+  "frames": 16,
+  "columns": 4,
+  "rows": 4,
+  "fps": 24,
+  "origin_in_v2_px": [
+    22,
+    54
+  ],
+  "nozzles_in_frame_px": [
+    [
+      318.7534484863281,
+      128.26222229003906
+    ],
+    [
+      299.3360900878906,
+      183.65879821777344
+    ],
+    [
+      280.0925598144531,
+      238.55941772460938
+    ],
+    [
+      259.9427490234375,
+      296.045654296875
+    ]
+  ],
+  "exhaust_unit": [
+    -0.9403230547904968,
+    -0.340283066034317
+  ],
+  "body": "../../../layers/A11/body.png",
+  "profiles": {
+    "normal": {
+      "sheet": "normal.png",
+      "mobile_sheet": "normal_mobile.png",
+      "playback": "loop"
+    },
+    "movement": {
+      "sheet": "movement.png",
+      "mobile_sheet": "movement_mobile.png",
+      "playback": "loop"
+    },
+    "dodge": {
+      "sheet": "dodge.png",
+      "mobile_sheet": "dodge_mobile.png",
+      "playback": "once"
+    }
+  },
+  "mobile": {
+    "frame_px": [
+      192,
+      176
+    ],
+    "scale": 0.5
+  },
+  "dodge_has_normal_baseline": true,
+  "canvas_px": [
+    928,
+    672
+  ],
+  "preview_housing": "../../housing/A11.png"
+}

@@ -54,3 +54,6 @@ python -B artifacts/SHP04_05_REVISION_V2/validate.py
 ~~~
 
 Die Skripte benötigen Pillow, Pygame, NumPy und SciPy. Die Vorschau verwendet lokal verfügbare Arial-Schriften für Beschriftungen.
+## Erweiterte Energieanimationen
+
+Die 16-Frame-Sequenzen und Kampfgrößen-Vorschauen stehen im [Energiebericht](energy_extended/README.md).
