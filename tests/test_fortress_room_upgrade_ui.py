@@ -40,7 +40,7 @@ class FortressRoomUpgradeUITests(unittest.TestCase):
         self.game._fire("slot_choose_1")
         self.assertEqual(self.game.active_slot, 1)
         self.game.state = self.game.RESEARCH
-        self.game.rpg.level = 15
+        self.game.modules.cosmetic_hull = 12
         self.game._fire("res_rooms")
         self.modules = self.game.modules
         self.modules.fortress_rooms = {key: 0
@@ -70,7 +70,7 @@ class FortressRoomUpgradeUITests(unittest.TestCase):
                 self.modules.fortress_rooms[room_id] = 0
                 self._enter(room_id)
                 state = self.game._room_upgrade_display_state(room_id)
-                quote = fortress_room_system.next_rank(room_id, 0)
+                quote = self.modules.room_upgrade_quote(room_id)
                 self.assertEqual(state["current"], "Nicht gebaut")
                 self.assertEqual(state["next"], quote["effect"])
                 self.assertIn(f"{quote['credits']:,}", state["resource_line"])
@@ -91,7 +91,8 @@ class FortressRoomUpgradeUITests(unittest.TestCase):
                 button = self.game._ui[f"room_upgrade_{room_id}"]
                 self.assertTrue(button.enabled)
                 self._click(button)
-                self.assertEqual(self.modules.fortress_rooms[room_id], 1)
+                expected_rank = quote["rank"] if room_id == "command" else 1
+                self.assertEqual(self.modules.fortress_rooms[room_id], expected_rank)
                 self.assertEqual(self.modules.credits,
                                  before_credits - quote["credits"])
                 self.assertEqual(self.modules.data_cores,
@@ -102,7 +103,7 @@ class FortressRoomUpgradeUITests(unittest.TestCase):
                 self.assertNotEqual(art_before, art_after)
                 # The pre-redraw button object cannot process a second release.
                 self._click(button)
-                self.assertEqual(self.modules.fortress_rooms[room_id], 1)
+                self.assertEqual(self.modules.fortress_rooms[room_id], expected_rank)
                 self.assertEqual(self.modules.credits,
                                  before_credits - quote["credits"])
                 self.assertEqual(self.game.selected_deck_id, ROOM_LOCATION[room_id])
@@ -110,10 +111,10 @@ class FortressRoomUpgradeUITests(unittest.TestCase):
                 display = self.game._room_upgrade_display_state(room_id)
                 self.assertEqual(display["current"], quote["effect"])
                 self.assertEqual(display["next"],
-                                 fortress_room_system.next_rank(room_id, 1)["effect"])
+                                 self.modules.room_upgrade_quote(room_id)["effect"])
                 self.game._fortress_navigate("back")
                 self.game._fire(f"room_select_{room_id}")
-                self.assertEqual(self.modules.fortress_rooms[room_id], 1)
+                self.assertEqual(self.modules.fortress_rooms[room_id], expected_rank)
                 self.assertEqual(self.game.selected_deck_id, ROOM_LOCATION[room_id])
 
     def test_insufficient_resources_and_unlock_gates_explain_disabled_upgrade(self):

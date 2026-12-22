@@ -1,0 +1,157 @@
+scenario,variant,seed,result,seconds,hull_pct,phase2,damage,sources,commands,debt,points,modules
+group,none,1729,win,16.167,100.0,0,3874.3,"{""cannon"": 3102.73, ""drone"": 702.58, ""drone_splash"": 69}",{},0.0,74.2,0
+group,decoy,1729,win,16.167,100.0,0,3874.3,"{""cannon"": 3102.73, ""drone"": 702.58, ""drone_splash"": 69}",{},0.0,74.2,0
+group,focus,1729,win,15.367,100.0,0,3874.3,"{""cannon"": 2963.3, ""drone"": 842, ""drone_splash"": 69}","{""casts_focus"": 1}",0.0,31.8,0
+group,analysis,1729,win,16.167,100.0,0,3874.3,"{""cannon"": 3102.73, ""drone"": 702.58, ""drone_splash"": 69}","{""casts_analysis"": 1}",0.0,44.2,0
+group,barrage,1729,win,16.167,100.0,0,3874.3,"{""cannon"": 3102.73, ""drone"": 702.58, ""drone_splash"": 69}","{""casts_barrage"": 1}",0.0,39.2,0
+group,breach,1729,win,16.167,100.0,0,3874.3,"{""cannon"": 3102.73, ""drone"": 702.58, ""drone_splash"": 69}",{},0.0,74.2,0
+group,emergency,1729,win,15.367,100.0,0,3874.3,"{""cannon"": 2963.3, ""drone"": 842, ""drone_splash"": 69}","{""casts_emergency"": 1, ""casts_focus"": 1}",0.0,11.8,0
+group,counter,1729,win,16.167,100.0,0,3874.3,"{""cannon"": 3102.73, ""drone"": 702.58, ""drone_splash"": 69}","{""casts_counter"": 1}",0.0,34.2,0
+group,fleet,1729,win,15.033,100.0,0,3874.3,"{""cannon"": 2524.15, ""drone"": 1281.15, ""drone_splash"": 69}","{""casts_fleet"": 1}",0.0,30.8,0
+group,total,1729,win,14.467,100.0,0,3874.3,"{""cannon"": 3052.3, ""drone"": 753, ""drone_splash"": 69}","{""casts_total"": 1}",0.0,4.1,0
+group,bastion,1729,win,16.167,100.0,0,3874.3,"{""cannon"": 3102.73, ""drone"": 702.58, ""drone_splash"": 69}",{},0.0,74.2,0
+group,fleet_protect,1729,win,16.167,100.0,0,3874.3,"{""cannon"": 3102.73, ""drone"": 702.58, ""drone_splash"": 69}","{""casts_fleet"": 1}",0.0,34.2,0
+group,fleet_jam,1729,win,16.167,100.0,0,3874.3,"{""cannon"": 3102.73, ""drone"": 702.58, ""drone_splash"": 69}","{""casts_fleet"": 1}",0.0,34.2,0
+group,none,1901,win,16.733,100.0,0,3874.3,"{""cannon"": 2962.3, ""drone"": 820, ""drone_splash"": 92}",{},0.0,75.9,0
+group,decoy,1901,win,16.733,100.0,0,3874.3,"{""cannon"": 2962.3, ""drone"": 820, ""drone_splash"": 92}",{},0.0,75.9,0
+group,focus,1901,win,16.033,100.0,0,3874.3,"{""cannon"": 2916.73, ""drone"": 888.58, ""drone_splash"": 69}","{""casts_focus"": 1}",0.0,33.8,0
+group,analysis,1901,win,16.733,100.0,0,3874.3,"{""cannon"": 2962.3, ""drone"": 820, ""drone_splash"": 92}","{""casts_analysis"": 1}",0.0,45.9,0
+group,barrage,1901,win,16.033,100.0,0,3874.3,"{""cannon"": 3052.15, ""drone"": 753.15, ""drone_splash"": 69}","{""casts_barrage"": 1}",0.0,38.8,0
+group,breach,1901,win,16.733,100.0,0,3874.3,"{""cannon"": 2962.3, ""drone"": 820, ""drone_splash"": 92}",{},0.0,75.9,0
+group,emergency,1901,win,16.033,100.0,0,3874.3,"{""cannon"": 2916.73, ""drone"": 888.58, ""drone_splash"": 69}","{""casts_emergency"": 1, ""casts_focus"": 1}",0.0,13.8,0
+group,counter,1901,win,16.733,100.0,0,3874.3,"{""cannon"": 2962.3, ""drone"": 820, ""drone_splash"": 92}","{""casts_counter"": 1}",0.0,35.9,0
+group,fleet,1901,win,15.033,100.0,0,3874.3,"{""cannon"": 2583.15, ""drone"": 1222.15, ""drone_splash"": 69}","{""casts_fleet"": 1}",0.0,30.8,0
+group,total,1901,win,15.033,100.0,0,3874.3,"{""cannon"": 3009.73, ""drone"": 795.58, ""drone_splash"": 69}","{""casts_total"": 1}",0.0,5.8,0
+group,bastion,1901,win,16.733,100.0,0,3874.3,"{""cannon"": 2962.3, ""drone"": 820, ""drone_splash"": 92}",{},0.0,75.9,0
+group,fleet_protect,1901,win,16.733,100.0,0,3874.3,"{""cannon"": 2962.3, ""drone"": 820, ""drone_splash"": 92}","{""casts_fleet"": 1}",0.0,35.9,0
+group,fleet_jam,1901,win,16.733,100.0,0,3874.3,"{""cannon"": 2962.3, ""drone"": 820, ""drone_splash"": 92}","{""casts_fleet"": 1}",0.0,35.9,0
+ranged,none,1729,win,24.733,99.99,0,4820.35,"{""cannon"": 3926.35, ""drone"": 871, ""drone_splash"": 23}",{},0.0,81.0,0
+ranged,decoy,1729,win,24.733,99.99,0,4820.35,"{""cannon"": 3926.35, ""drone"": 871, ""drone_splash"": 23}","{""casts_decoy"": 1}",0.0,51.0,0
+ranged,focus,1729,win,24.733,99.99,0,4820.35,"{""cannon"": 3939.17, ""drone"": 881.17}","{""casts_focus"": 1}",0.0,39.7,0
+ranged,analysis,1729,win,24.733,99.99,0,4820.35,"{""cannon"": 3926.35, ""drone"": 871, ""drone_splash"": 23}","{""casts_analysis"": 1}",0.0,51.0,0
+ranged,barrage,1729,win,24.733,99.99,0,4820.35,"{""cannon"": 3929.26, ""drone"": 868.09, ""drone_splash"": 23}","{""casts_barrage"": 1}",0.0,46.0,0
+ranged,breach,1729,win,24.733,99.99,0,4820.35,"{""cannon"": 3926.35, ""drone"": 871, ""drone_splash"": 23}",{},0.0,81.0,0
+ranged,emergency,1729,win,24.733,99.99,0,4820.35,"{""cannon"": 3939.17, ""drone"": 881.17}","{""casts_emergency"": 1, ""casts_focus"": 1}",0.0,19.7,0
+ranged,counter,1729,win,24.733,99.99,0,4820.35,"{""cannon"": 3926.35, ""drone"": 871, ""drone_splash"": 23}","{""casts_counter"": 1}",0.0,41.0,0
+ranged,fleet,1729,win,24.733,99.99,0,4820.35,"{""cannon"": 3482.26, ""drone"": 1338.09}","{""casts_fleet"": 1}",0.0,41.0,0
+ranged,total,1729,win,23.3,100.0,0,4820.35,"{""cannon"": 3973.35, ""drone"": 847}","{""casts_total"": 1}",0.0,11.7,0
+ranged,bastion,1729,win,24.733,99.99,0,4820.35,"{""cannon"": 3926.35, ""drone"": 871, ""drone_splash"": 23}",{},0.0,81.0,0
+ranged,fleet_protect,1729,win,24.733,100.0,0,4820.35,"{""cannon"": 3926.35, ""drone"": 871, ""drone_splash"": 23}","{""casts_fleet"": 1}",0.0,41.0,0
+ranged,fleet_jam,1729,win,24.733,99.99,0,4820.35,"{""cannon"": 3926.35, ""drone"": 871, ""drone_splash"": 23}","{""casts_fleet"": 1}",0.0,41.0,0
+ranged,none,1901,win,25.2,100.0,0,4820.35,"{""cannon"": 3625.35, ""drone"": 1172, ""drone_splash"": 23}",{},0.0,82.4,0
+ranged,decoy,1901,win,25.2,100.0,0,4820.35,"{""cannon"": 3625.35, ""drone"": 1172, ""drone_splash"": 23}","{""casts_decoy"": 1}",0.0,52.4,0
+ranged,focus,1901,win,24.667,99.98,0,4820.35,"{""cannon"": 3794.35, ""drone"": 1026}","{""casts_focus"": 1}",0.0,39.5,0
+ranged,analysis,1901,win,25.2,100.0,0,4820.35,"{""cannon"": 3625.35, ""drone"": 1172, ""drone_splash"": 23}","{""casts_analysis"": 1}",0.0,52.4,0
+ranged,barrage,1901,win,24.767,100.0,0,4820.35,"{""cannon"": 3931.17, ""drone"": 889.17}","{""casts_barrage"": 1}",0.0,46.1,0
+ranged,breach,1901,win,25.2,100.0,0,4820.35,"{""cannon"": 3625.35, ""drone"": 1172, ""drone_splash"": 23}",{},0.0,82.4,0
+ranged,emergency,1901,win,24.667,99.98,0,4820.35,"{""cannon"": 3794.35, ""drone"": 1026}","{""casts_emergency"": 1, ""casts_focus"": 1}",0.0,19.5,0
+ranged,counter,1901,win,25.2,100.0,0,4820.35,"{""cannon"": 3625.35, ""drone"": 1172, ""drone_splash"": 23}","{""casts_counter"": 1}",0.0,42.4,0
+ranged,fleet,1901,win,24.767,100.0,0,4820.35,"{""cannon"": 3369.17, ""drone"": 1451.17}","{""casts_fleet"": 1}",0.0,41.1,0
+ranged,total,1901,win,23.3,100.0,0,4820.35,"{""cannon"": 3904.35, ""drone"": 916}","{""casts_total"": 1}",0.0,11.7,0
+ranged,bastion,1901,win,25.2,100.0,0,4820.35,"{""cannon"": 3625.35, ""drone"": 1172, ""drone_splash"": 23}",{},0.0,82.4,0
+ranged,fleet_protect,1901,win,25.2,100.0,0,4820.35,"{""cannon"": 3625.35, ""drone"": 1172, ""drone_splash"": 23}","{""casts_fleet"": 1}",0.0,42.4,0
+ranged,fleet_jam,1901,win,25.2,100.0,0,4820.35,"{""cannon"": 3625.35, ""drone"": 1172, ""drone_splash"": 23}","{""casts_fleet"": 1}",0.0,42.4,0
+early_boss,none,1729,win,56.6,95.53,1,20471.46,"{""cannon"": 16900.73, ""drone"": 3570.73}",{},0.0,100.0,0
+early_boss,decoy,1729,win,56.6,95.53,1,20471.46,"{""cannon"": 16900.73, ""drone"": 3570.73}","{""casts_decoy"": 3}",0.0,99.2,0
+early_boss,focus,1729,win,49.7,95.36,1,20471.46,"{""cannon"": 17103.0, ""drone"": 3368.46}","{""casts_focus"": 3}",0.0,65.1,0
+early_boss,analysis,1729,win,56.6,95.53,1,20471.46,"{""cannon"": 16900.73, ""drone"": 3570.73}",{},0.0,100.0,0
+early_boss,barrage,1729,win,56.6,95.53,1,20471.46,"{""cannon"": 16900.73, ""drone"": 3570.73}","{""casts_barrage"": 3}",0.0,100.0,0
+early_boss,breach,1729,win,56.6,95.53,1,20471.46,"{""cannon"": 16900.73, ""drone"": 3570.73}",{},0.0,100.0,0
+early_boss,emergency,1729,win,54.233,92.82,1,20471.46,"{""cannon"": 16793.46, ""drone"": 3678.0}","{""casts_emergency"": 1, ""casts_focus"": 1}",0.0,100.0,0
+early_boss,counter,1729,win,48.1,96.83,1,20471.46,"{""cannon"": 17088.73, ""drone"": 3382.73}","{""casts_counter"": 2, ""counter_triggered"": 2}",0.0,90.2,0
+early_boss,fleet,1729,win,54.5,99.07,1,20471.46,"{""cannon"": 15873.46, ""drone"": 4598.0}","{""casts_fleet"": 3}",0.0,70.9,0
+early_boss,total,1729,win,48.367,98.04,1,20471.46,"{""cannon"": 16585.46, ""drone"": 3886.0}","{""casts_total"": 1}",0.0,100.0,0
+early_boss,bastion,1729,win,56.6,95.53,1,20471.46,"{""cannon"": 16900.73, ""drone"": 3570.73}",{},0.0,100.0,0
+early_boss,fleet_protect,1729,win,56.6,94.11,1,20471.46,"{""cannon"": 16900.73, ""drone"": 3570.73}","{""casts_fleet"": 3}",0.0,72.7,0
+early_boss,fleet_jam,1729,win,56.6,95.53,1,20471.46,"{""cannon"": 16900.73, ""drone"": 3570.73}","{""casts_fleet"": 3}",0.0,70.1,0
+early_boss,none,1901,win,55.6,100.0,1,20471.46,"{""cannon"": 16751.46, ""drone"": 3720}",{},0.0,100.0,0
+early_boss,decoy,1901,win,55.6,100.0,1,20471.46,"{""cannon"": 16751.46, ""drone"": 3720}","{""casts_decoy"": 3, ""redirected"": 1}",0.0,96.2,0
+early_boss,focus,1901,win,47.633,100.0,1,20471.46,"{""cannon"": 16924.46, ""drone"": 3547.0}","{""casts_focus"": 3}",0.0,58.9,0
+early_boss,analysis,1901,win,55.6,100.0,1,20471.46,"{""cannon"": 16751.46, ""drone"": 3720}",{},0.0,100.0,0
+early_boss,barrage,1901,win,55.6,100.0,1,20471.46,"{""cannon"": 16751.46, ""drone"": 3720}","{""casts_barrage"": 3}",0.0,97.8,0
+early_boss,breach,1901,win,55.6,100.0,1,20471.46,"{""cannon"": 16751.46, ""drone"": 3720}",{},0.0,100.0,0
+early_boss,emergency,1901,win,50.933,96.63,1,20471.46,"{""cannon"": 16703.46, ""drone"": 3768}","{""casts_emergency"": 1, ""casts_focus"": 1}",0.0,100.0,0
+early_boss,counter,1901,win,46.667,99.84,1,20471.46,"{""cannon"": 16567.46, ""drone"": 3904.0}","{""casts_counter"": 2, ""counter_triggered"": 2}",0.0,85.9,0
+early_boss,fleet,1901,win,51.9,94.05,1,20471.46,"{""cannon"": 15982.73, ""drone"": 4488.73}","{""casts_fleet"": 2}",0.0,100.0,0
+early_boss,total,1901,win,47.733,98.77,1,20471.46,"{""cannon"": 16671.46, ""drone"": 3800.0}","{""casts_total"": 1}",0.0,100.0,0
+early_boss,bastion,1901,win,55.6,100.0,1,20471.46,"{""cannon"": 16751.46, ""drone"": 3720}",{},0.0,100.0,0
+early_boss,fleet_protect,1901,win,55.6,96.0,1,20471.46,"{""cannon"": 16751.46, ""drone"": 3720}","{""casts_fleet"": 3}",0.0,66.1,0
+early_boss,fleet_jam,1901,win,55.6,100.0,1,20471.46,"{""cannon"": 16751.46, ""drone"": 3720}","{""casts_fleet"": 3}",0.0,66.1,0
+armor,none,1729,timeout,60.0,99.36,1,11097.68,"{""cannon"": 9145.68, ""drone"": 1952}",{},0.0,100.0,0
+armor,decoy,1729,timeout,60.0,99.36,1,11097.68,"{""cannon"": 9145.68, ""drone"": 1952}",{},0.0,100.0,0
+armor,focus,1729,timeout,60.0,100.0,1,12224.68,"{""cannon"": 10063.68, ""drone"": 2161}","{""casts_focus"": 3}",0.0,100.0,0
+armor,analysis,1729,timeout,60.0,99.36,1,11097.68,"{""cannon"": 9145.68, ""drone"": 1952}",{},0.0,100.0,0
+armor,barrage,1729,timeout,60.0,99.36,1,11097.68,"{""cannon"": 9145.68, ""drone"": 1952}","{""casts_barrage"": 3}",0.0,100.0,0
+armor,breach,1729,timeout,60.0,99.47,1,11503.68,"{""cannon"": 9431.68, ""drone"": 2072}","{""casts_breach"": 3}",0.0,91.3,0
+armor,emergency,1729,timeout,60.0,99.84,1,11413.68,"{""cannon"": 9421.0, ""drone"": 1992.68}","{""casts_emergency"": 1, ""casts_focus"": 1}",0.0,100.0,0
+armor,counter,1729,timeout,60.0,99.36,1,11097.68,"{""cannon"": 9145.68, ""drone"": 1952}","{""casts_counter"": 2}",0.0,100.0,0
+armor,fleet,1729,timeout,60.0,99.47,1,11296.68,"{""cannon"": 8682.68, ""drone"": 2614}","{""casts_fleet"": 3}",0.0,91.6,0
+armor,total,1729,timeout,60.0,100.0,1,12914.68,"{""cannon"": 10699.68, ""drone"": 2215}","{""casts_total"": 2}",0.0,60.6,0
+armor,bastion,1729,timeout,60.0,99.36,1,11097.68,"{""cannon"": 9145.68, ""drone"": 1952}",{},0.0,100.0,0
+armor,fleet_protect,1729,timeout,60.0,99.08,1,11097.68,"{""cannon"": 9145.68, ""drone"": 1952}","{""casts_fleet"": 3}",0.0,88.3,0
+armor,fleet_jam,1729,timeout,60.0,99.36,1,11097.68,"{""cannon"": 9145.68, ""drone"": 1952}","{""casts_fleet"": 3}",0.0,85.7,0
+armor,none,1901,timeout,60.0,99.77,1,11255.68,"{""cannon"": 9218.68, ""drone"": 2037}",{},0.0,100.0,0
+armor,decoy,1901,timeout,60.0,99.77,1,11255.68,"{""cannon"": 9218.68, ""drone"": 2037}",{},0.0,100.0,0
+armor,focus,1901,timeout,60.0,100.0,1,12577.68,"{""cannon"": 10354.68, ""drone"": 2223}","{""casts_focus"": 3}",0.0,100.0,0
+armor,analysis,1901,timeout,60.0,99.77,1,11255.68,"{""cannon"": 9218.68, ""drone"": 2037}",{},0.0,100.0,0
+armor,barrage,1901,timeout,60.0,99.77,1,11255.68,"{""cannon"": 9218.68, ""drone"": 2037}","{""casts_barrage"": 3}",0.0,100.0,0
+armor,breach,1901,timeout,60.0,99.91,1,11878.68,"{""cannon"": 9782.68, ""drone"": 2096}","{""casts_breach"": 3}",0.0,91.3,0
+armor,emergency,1901,timeout,60.0,99.69,1,11786.68,"{""cannon"": 9670.68, ""drone"": 2116.0}","{""casts_emergency"": 1, ""casts_focus"": 1}",0.0,100.0,0
+armor,counter,1901,timeout,60.0,99.77,1,11255.68,"{""cannon"": 9218.68, ""drone"": 2037}","{""casts_counter"": 2}",0.0,100.0,0
+armor,fleet,1901,timeout,60.0,99.96,1,11659.68,"{""cannon"": 9004, ""drone"": 2655.68}","{""casts_fleet"": 3}",0.0,91.6,0
+armor,total,1901,timeout,60.0,99.8,1,12987.68,"{""cannon"": 10867.68, ""drone"": 2120.0}","{""casts_total"": 2}",0.0,60.6,0
+armor,bastion,1901,timeout,60.0,99.77,1,11255.68,"{""cannon"": 9218.68, ""drone"": 2037}",{},0.0,100.0,0
+armor,fleet_protect,1901,timeout,60.0,99.54,1,11255.68,"{""cannon"": 9218.68, ""drone"": 2037}","{""casts_fleet"": 3}",0.0,88.3,0
+armor,fleet_jam,1901,timeout,60.0,99.77,1,11255.68,"{""cannon"": 9218.68, ""drone"": 2037}","{""casts_fleet"": 3}",0.0,85.7,0
+modules,none,1729,win,21.767,100.0,1,65051.71,"{""cannon"": 62627.71, ""drone"": 2424.0}",{},0.0,89.2,2
+modules,decoy,1729,win,21.767,100.0,1,65051.71,"{""cannon"": 62627.71, ""drone"": 2424.0}","{""casts_decoy"": 1}",0.0,59.2,2
+modules,focus,1729,win,21.333,100.0,1,65051.71,"{""cannon"": 63064.82, ""drone"": 1986.9}","{""casts_focus"": 1}",0.0,47.9,2
+modules,analysis,1729,win,21.767,100.0,1,65051.71,"{""cannon"": 62627.71, ""drone"": 2424.0}","{""casts_analysis"": 1}",0.0,59.2,2
+modules,barrage,1729,win,21.767,100.0,1,65051.71,"{""cannon"": 62627.71, ""drone"": 2424.0}","{""casts_barrage"": 1}",0.0,54.2,2
+modules,breach,1729,win,21.767,100.0,1,65051.71,"{""cannon"": 62627.71, ""drone"": 2424.0}",{},0.0,89.2,2
+modules,emergency,1729,win,20.467,100.0,1,65051.71,"{""cannon"": 62753.71, ""drone"": 2298.0}","{""casts_emergency"": 1, ""casts_focus"": 1}",0.0,25.3,2
+modules,counter,1729,win,20.033,100.0,1,65051.71,"{""cannon"": 62708.71, ""drone"": 2343.0}","{""casts_counter"": 1, ""counter_triggered"": 1}",0.0,44.0,2
+modules,fleet,1729,win,21.767,100.0,1,65051.71,"{""cannon"": 61717.71, ""drone"": 3334.0}","{""casts_fleet"": 1}",0.0,49.2,2
+modules,total,1729,win,18.333,100.0,1,65051.71,"{""cannon"": 62534.71, ""drone"": 2517.0}","{""casts_total"": 1}",0.0,13.9,2
+modules,bastion,1729,win,21.767,100.0,1,65051.71,"{""cannon"": 62627.71, ""drone"": 2424.0}",{},0.0,89.2,2
+modules,fleet_protect,1729,win,21.767,98.49,1,65051.71,"{""cannon"": 62627.71, ""drone"": 2424.0}","{""casts_fleet"": 1}",0.0,49.2,2
+modules,fleet_jam,1729,win,21.767,100.0,1,65051.71,"{""cannon"": 62627.71, ""drone"": 2424.0}","{""casts_fleet"": 1}",0.0,49.2,2
+modules,none,1901,win,21.767,100.0,1,65051.71,"{""cannon"": 62664.71, ""drone"": 2387.0}",{},0.0,89.2,2
+modules,decoy,1901,win,21.767,100.0,1,65051.71,"{""cannon"": 62664.71, ""drone"": 2387.0}","{""casts_decoy"": 1}",0.0,59.2,2
+modules,focus,1901,win,21.767,100.0,1,65051.71,"{""cannon"": 62751.82, ""drone"": 2299.9}","{""casts_focus"": 1}",0.0,49.2,2
+modules,analysis,1901,win,21.767,100.0,1,65051.71,"{""cannon"": 62664.71, ""drone"": 2387.0}","{""casts_analysis"": 1}",0.0,59.2,2
+modules,barrage,1901,win,21.767,100.0,1,65051.71,"{""cannon"": 62664.71, ""drone"": 2387.0}","{""casts_barrage"": 1}",0.0,54.2,2
+modules,breach,1901,win,21.767,100.0,1,65051.71,"{""cannon"": 62664.71, ""drone"": 2387.0}",{},0.0,89.2,2
+modules,emergency,1901,win,20.467,100.0,1,65051.71,"{""cannon"": 62456.71, ""drone"": 2595.0}","{""casts_emergency"": 1, ""casts_focus"": 1}",0.0,25.3,2
+modules,counter,1901,win,20.467,100.0,1,65051.71,"{""cannon"": 62443.71, ""drone"": 2608.0}","{""casts_counter"": 1, ""counter_triggered"": 1}",0.0,45.3,2
+modules,fleet,1901,win,20.9,100.0,1,65051.71,"{""cannon"": 61650.71, ""drone"": 3401.0}","{""casts_fleet"": 1}",0.0,46.6,2
+modules,total,1901,win,19.2,100.0,1,65051.71,"{""cannon"": 62036.71, ""drone"": 3015.0}","{""casts_total"": 1}",0.0,16.5,2
+modules,bastion,1901,win,21.767,100.0,1,65051.71,"{""cannon"": 62664.71, ""drone"": 2387.0}",{},0.0,89.2,2
+modules,fleet_protect,1901,win,21.767,98.49,1,65051.71,"{""cannon"": 62664.71, ""drone"": 2387.0}","{""casts_fleet"": 1}",0.0,49.2,2
+modules,fleet_jam,1901,win,21.767,100.0,1,65051.71,"{""cannon"": 62664.71, ""drone"": 2387.0}","{""casts_fleet"": 1}",0.0,49.2,2
+late_boss,none,1729,loss,49.167,0.0,1,570468.0,"{""cannon"": 560555.0, ""drone"": 9913.0}",{},0.0,100.0,0
+late_boss,decoy,1729,loss,59.967,0.0,1,706200.0,"{""cannon"": 693669.0, ""drone"": 12531.0}","{""casts_decoy"": 3, ""redirected"": 1}",0.0,100.0,0
+late_boss,focus,1729,win,54.3,2.29,1,766252.0,"{""cannon"": 752701.0, ""drone"": 13551}","{""casts_focus"": 3}",0.0,78.5,0
+late_boss,analysis,1729,loss,49.167,0.0,1,570468.0,"{""cannon"": 560555.0, ""drone"": 9913.0}",{},0.0,100.0,0
+late_boss,barrage,1729,loss,49.167,0.0,1,570468.0,"{""cannon"": 560555.0, ""drone"": 9913.0}","{""casts_barrage"": 3}",0.0,83.5,0
+late_boss,breach,1729,loss,49.167,0.0,1,570468.0,"{""cannon"": 560555.0, ""drone"": 9913.0}",{},0.0,100.0,0
+late_boss,emergency,1729,loss,56.267,0.0,1,733746.0,"{""cannon"": 720938.0, ""drone"": 12808.0}","{""casts_emergency"": 1, ""casts_focus"": 1}",0.0,100.0,0
+late_boss,counter,1729,loss,48.633,0.0,1,607769.0,"{""cannon"": 596890.0, ""drone"": 10879}","{""casts_counter"": 2, ""counter_triggered"": 1}",0.0,97.2,0
+late_boss,fleet,1729,loss,49.167,0.0,1,570468.0,"{""cannon"": 558109.0, ""drone"": 12359.0}","{""casts_fleet"": 2}",0.0,100.0,0
+late_boss,total,1729,loss,52.867,0.0,1,730365.0,"{""cannon"": 715887.0, ""drone"": 14478.0}","{""casts_total"": 2}",0.0,40.0,0
+late_boss,bastion,1729,loss,51.633,0.0,1,598368.0,"{""cannon"": 588097.0, ""drone"": 10271.0}","{""casts_bastion"": 1, ""debt_created"": 616.4508480000001, ""debt_paid"": 616.4508480000001}",0.0,91.0,0
+late_boss,fleet_protect,1729,loss,49.167,0.0,1,570468.0,"{""cannon"": 560555.0, ""drone"": 9913.0}","{""casts_fleet"": 2}",0.0,100.0,0
+late_boss,fleet_jam,1729,loss,49.167,0.0,1,570468.0,"{""cannon"": 560555.0, ""drone"": 9913.0}","{""casts_fleet"": 2}",0.0,100.0,0
+late_boss,none,1901,loss,50.933,0.0,1,612787.0,"{""cannon"": 601443.0, ""drone"": 11344.0}",{},0.0,100.0,0
+late_boss,decoy,1901,loss,50.933,0.0,1,612787.0,"{""cannon"": 601443.0, ""drone"": 11344.0}","{""casts_decoy"": 3}",0.0,87.2,0
+late_boss,focus,1901,win,56.933,1.73,1,766252.0,"{""cannon"": 752016.0, ""drone"": 14236.0}","{""casts_focus"": 3}",0.0,86.4,0
+late_boss,analysis,1901,loss,50.933,0.0,1,612787.0,"{""cannon"": 601443.0, ""drone"": 11344.0}",{},0.0,100.0,0
+late_boss,barrage,1901,loss,50.933,0.0,1,612787.0,"{""cannon"": 601443.0, ""drone"": 11344.0}","{""casts_barrage"": 3}",0.0,88.8,0
+late_boss,breach,1901,loss,50.933,0.0,1,612787.0,"{""cannon"": 601443.0, ""drone"": 11344.0}",{},0.0,100.0,0
+late_boss,emergency,1901,loss,54.733,0.0,1,705912.0,"{""cannon"": 693134.0, ""drone"": 12778}","{""casts_emergency"": 1, ""casts_focus"": 1}",0.0,100.0,0
+late_boss,counter,1901,timeout,60.0,4.44,1,766252.0,"{""cannon"": 752791.0, ""drone"": 13461.0}","{""casts_counter"": 2, ""counter_triggered"": 1}",0.0,100.0,0
+late_boss,fleet,1901,timeout,60.0,6.81,1,726123.0,"{""cannon"": 709231.0, ""drone"": 16892.0}","{""casts_fleet"": 3}",0.0,92.4,0
+late_boss,total,1901,loss,52.433,0.0,1,715069.0,"{""cannon"": 702068.0, ""drone"": 13001.0}","{""casts_total"": 2}",0.0,38.7,0
+late_boss,bastion,1901,loss,50.933,0.0,1,612787.0,"{""cannon"": 601443.0, ""drone"": 11344.0}","{""casts_bastion"": 1, ""debt_created"": 1411.8, ""debt_paid"": 1411.8}",0.0,95.0,0
+late_boss,fleet_protect,1901,loss,50.933,0.0,1,612787.0,"{""cannon"": 601443.0, ""drone"": 11344.0}","{""casts_fleet"": 3}",0.0,61.1,0
+late_boss,fleet_jam,1901,loss,50.933,0.0,1,612787.0,"{""cannon"": 601443.0, ""drone"": 11344.0}","{""casts_fleet"": 2}",0.0,100.0,0

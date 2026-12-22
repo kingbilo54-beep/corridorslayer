@@ -1,0 +1,457 @@
+{
+  "tests": 781,
+  "failed_modules": 0,
+  "seconds": 811.2,
+  "modules": [
+    {
+      "module": "test_armadillo_boss.py",
+      "tests": 10,
+      "exit_code": 0,
+      "seconds": 4.56
+    },
+    {
+      "module": "test_arsenal_integration.py",
+      "tests": 3,
+      "exit_code": 0,
+      "seconds": 4.06
+    },
+    {
+      "module": "test_arsenal_v2.py",
+      "tests": 15,
+      "exit_code": 0,
+      "seconds": 2.71
+    },
+    {
+      "module": "test_astral_centaur_finale.py",
+      "tests": 3,
+      "exit_code": 0,
+      "seconds": 2.56
+    },
+    {
+      "module": "test_attack_animation_routing.py",
+      "tests": 7,
+      "exit_code": 0,
+      "seconds": 4.77
+    },
+    {
+      "module": "test_bal_02_04_05.py",
+      "tests": 2,
+      "exit_code": 0,
+      "seconds": 2.3
+    },
+    {
+      "module": "test_bastion_v2.py",
+      "tests": 17,
+      "exit_code": 0,
+      "seconds": 2.72
+    },
+    {
+      "module": "test_boss_animation.py",
+      "tests": 20,
+      "exit_code": 0,
+      "seconds": 14.2
+    },
+    {
+      "module": "test_boss_animation_priorities.py",
+      "tests": 8,
+      "exit_code": 0,
+      "seconds": 12.18
+    },
+    {
+      "module": "test_boss_attack_sequences.py",
+      "tests": 6,
+      "exit_code": 0,
+      "seconds": 3.35
+    },
+    {
+      "module": "test_boss_chronology.py",
+      "tests": 3,
+      "exit_code": 0,
+      "seconds": 2.29
+    },
+    {
+      "module": "test_boss_hull_progression.py",
+      "tests": 6,
+      "exit_code": 0,
+      "seconds": 2.31
+    },
+    {
+      "module": "test_boss_phases.py",
+      "tests": 6,
+      "exit_code": 0,
+      "seconds": 3.02
+    },
+    {
+      "module": "test_boss_scaling_progression.py",
+      "tests": 6,
+      "exit_code": 0,
+      "seconds": 2.3
+    },
+    {
+      "module": "test_boss_v3_art.py",
+      "tests": 7,
+      "exit_code": 0,
+      "seconds": 4.65
+    },
+    {
+      "module": "test_boss_v3_lifecycle_poses.py",
+      "tests": 1,
+      "exit_code": 0,
+      "seconds": 18.95
+    },
+    {
+      "module": "test_boss_v3_motion.py",
+      "tests": 8,
+      "exit_code": 0,
+      "seconds": 11.56
+    },
+    {
+      "module": "test_boss_v3_transform_poses.py",
+      "tests": 1,
+      "exit_code": 0,
+      "seconds": 7.07
+    },
+    {
+      "module": "test_campaign_backgrounds.py",
+      "tests": 5,
+      "exit_code": 0,
+      "seconds": 1.12
+    },
+    {
+      "module": "test_campaign_reachability.py",
+      "tests": 5,
+      "exit_code": 0,
+      "seconds": 3.68
+    },
+    {
+      "module": "test_combat_hit_geometry.py",
+      "tests": 9,
+      "exit_code": 0,
+      "seconds": 2.35
+    },
+    {
+      "module": "test_combat_progression.py",
+      "tests": 3,
+      "exit_code": 0,
+      "seconds": 2.28
+    },
+    {
+      "module": "test_combat_test_arena.py",
+      "tests": 15,
+      "exit_code": 0,
+      "seconds": 10.69
+    },
+    {
+      "module": "test_commander_v2.py",
+      "tests": 22,
+      "exit_code": 0,
+      "seconds": 3.54
+    },
+    {
+      "module": "test_confirmed_repairs.py",
+      "tests": 16,
+      "exit_code": 0,
+      "seconds": 12.14
+    },
+    {
+      "module": "test_damage_scaling.py",
+      "tests": 2,
+      "exit_code": 0,
+      "seconds": 1.86
+    },
+    {
+      "module": "test_dreadmaw_mechanics.py",
+      "tests": 9,
+      "exit_code": 0,
+      "seconds": 2.67
+    },
+    {
+      "module": "test_drive_fire_rate.py",
+      "tests": 10,
+      "exit_code": 0,
+      "seconds": 7.67
+    },
+    {
+      "module": "test_drones_v2.py",
+      "tests": 18,
+      "exit_code": 0,
+      "seconds": 4.48
+    },
+    {
+      "module": "test_enemy_animation_system.py",
+      "tests": 26,
+      "exit_code": 0,
+      "seconds": 82.42
+    },
+    {
+      "module": "test_enemy_damage_balance.py",
+      "tests": 7,
+      "exit_code": 0,
+      "seconds": 2.19
+    },
+    {
+      "module": "test_enemy_damage_timing.py",
+      "tests": 16,
+      "exit_code": 0,
+      "seconds": 8.03
+    },
+    {
+      "module": "test_enemy_movement.py",
+      "tests": 12,
+      "exit_code": 0,
+      "seconds": 6.27
+    },
+    {
+      "module": "test_enemy_visual_transitions.py",
+      "tests": 7,
+      "exit_code": 0,
+      "seconds": 2.89
+    },
+    {
+      "module": "test_equipment_performance_display.py",
+      "tests": 3,
+      "exit_code": 0,
+      "seconds": 2.43
+    },
+    {
+      "module": "test_fortress_room_upgrade_ui.py",
+      "tests": 6,
+      "exit_code": 0,
+      "seconds": 57.57
+    },
+    {
+      "module": "test_hull_module_compatibility.py",
+      "tests": 8,
+      "exit_code": 0,
+      "seconds": 1.79
+    },
+    {
+      "module": "test_hull_progression.py",
+      "tests": 5,
+      "exit_code": 0,
+      "seconds": 2.4
+    },
+    {
+      "module": "test_idle_economy.py",
+      "tests": 9,
+      "exit_code": 0,
+      "seconds": 3.53
+    },
+    {
+      "module": "test_interior_command.py",
+      "tests": 26,
+      "exit_code": 0,
+      "seconds": 21.5
+    },
+    {
+      "module": "test_interior_hangar.py",
+      "tests": 24,
+      "exit_code": 0,
+      "seconds": 12.85
+    },
+    {
+      "module": "test_interior_map_art.py",
+      "tests": 5,
+      "exit_code": 0,
+      "seconds": 14.55
+    },
+    {
+      "module": "test_interior_v2.py",
+      "tests": 11,
+      "exit_code": 0,
+      "seconds": 13.84
+    },
+    {
+      "module": "test_logistics_v2.py",
+      "tests": 30,
+      "exit_code": 0,
+      "seconds": 3.23
+    },
+    {
+      "module": "test_main_cannon.py",
+      "tests": 3,
+      "exit_code": 0,
+      "seconds": 2.02
+    },
+    {
+      "module": "test_mantis_mechanics.py",
+      "tests": 10,
+      "exit_code": 0,
+      "seconds": 3.29
+    },
+    {
+      "module": "test_modular_ship_renderer.py",
+      "tests": 18,
+      "exit_code": 0,
+      "seconds": 9.82
+    },
+    {
+      "module": "test_modular_weapon_fx.py",
+      "tests": 7,
+      "exit_code": 0,
+      "seconds": 2.47
+    },
+    {
+      "module": "test_new_enemy_sets.py",
+      "tests": 5,
+      "exit_code": 0,
+      "seconds": 10.41
+    },
+    {
+      "module": "test_nexus_art.py",
+      "tests": 6,
+      "exit_code": 0,
+      "seconds": 10.66
+    },
+    {
+      "module": "test_nexus_fullscreen.py",
+      "tests": 1,
+      "exit_code": 0,
+      "seconds": 4.89
+    },
+    {
+      "module": "test_normal_enemy_integration.py",
+      "tests": 6,
+      "exit_code": 0,
+      "seconds": 7.08
+    },
+    {
+      "module": "test_player_weapon_art.py",
+      "tests": 5,
+      "exit_code": 0,
+      "seconds": 2.19
+    },
+    {
+      "module": "test_progression.py",
+      "tests": 20,
+      "exit_code": 0,
+      "seconds": 3.27
+    },
+    {
+      "module": "test_projectile_collision_integrity.py",
+      "tests": 14,
+      "exit_code": 0,
+      "seconds": 2.07
+    },
+    {
+      "module": "test_regressions.py",
+      "tests": 33,
+      "exit_code": 0,
+      "seconds": 43.75
+    },
+    {
+      "module": "test_save_slots.py",
+      "tests": 8,
+      "exit_code": 0,
+      "seconds": 4.84
+    },
+    {
+      "module": "test_ship_hardpoints.py",
+      "tests": 12,
+      "exit_code": 0,
+      "seconds": 13.59
+    },
+    {
+      "module": "test_shipyard_comparison.py",
+      "tests": 4,
+      "exit_code": 0,
+      "seconds": 14.73
+    },
+    {
+      "module": "test_shp07_shipyard.py",
+      "tests": 6,
+      "exit_code": 0,
+      "seconds": 13.08
+    },
+    {
+      "module": "test_skilltree_arena_ui.py",
+      "tests": 16,
+      "exit_code": 0,
+      "seconds": 66.84
+    },
+    {
+      "module": "test_skilltree_live.py",
+      "tests": 5,
+      "exit_code": 0,
+      "seconds": 5.52
+    },
+    {
+      "module": "test_skilltree_migration_preview.py",
+      "tests": 12,
+      "exit_code": 0,
+      "seconds": 1.35
+    },
+    {
+      "module": "test_skilltree_reference_consent.py",
+      "tests": 2,
+      "exit_code": 0,
+      "seconds": 0.5
+    },
+    {
+      "module": "test_skilltree_v2_foundation.py",
+      "tests": 13,
+      "exit_code": 0,
+      "seconds": 0.43
+    },
+    {
+      "module": "test_spire_walker_boss.py",
+      "tests": 16,
+      "exit_code": 0,
+      "seconds": 1.46
+    },
+    {
+      "module": "test_stage10_comparison.py",
+      "tests": 4,
+      "exit_code": 0,
+      "seconds": 1.46
+    },
+    {
+      "module": "test_survival_v2.py",
+      "tests": 16,
+      "exit_code": 0,
+      "seconds": 3.65
+    },
+    {
+      "module": "test_synthwave_ui.py",
+      "tests": 4,
+      "exit_code": 0,
+      "seconds": 3.23
+    },
+    {
+      "module": "test_tactical_combat.py",
+      "tests": 17,
+      "exit_code": 0,
+      "seconds": 3.2
+    },
+    {
+      "module": "test_target_acquisition_range.py",
+      "tests": 8,
+      "exit_code": 0,
+      "seconds": 2.56
+    },
+    {
+      "module": "test_targeted_technical_repairs.py",
+      "tests": 55,
+      "exit_code": 0,
+      "seconds": 162.72
+    },
+    {
+      "module": "test_upgrade_economy.py",
+      "tests": 6,
+      "exit_code": 0,
+      "seconds": 1.75
+    },
+    {
+      "module": "test_upgrade_unlock_ui.py",
+      "tests": 2,
+      "exit_code": 0,
+      "seconds": 12.92
+    },
+    {
+      "module": "test_upgrade_unlocks.py",
+      "tests": 9,
+      "exit_code": 0,
+      "seconds": 1.92
+    }
+  ]
+}

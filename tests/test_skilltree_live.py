@@ -218,6 +218,7 @@ class LiveSkillTests(unittest.TestCase):
         g._fire("v2_apply")
         g._fire("v2_back")
         g.modules.credits = 10000000
+        g.modules.cosmetic_hull = 2  # Cannon 2 requires hull 2.
         listed = module_upgrade_cost("kanonen", g.modules.get("kanonen").level)
         quote = g.modules.upgrade_quote("module", "kanonen")
         self.assertEqual(quote.credits, g.pve.logistics_runtime.stats.price(listed))

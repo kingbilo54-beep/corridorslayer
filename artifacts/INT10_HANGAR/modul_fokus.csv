@@ -1,0 +1,9 @@
+scenario,fleet,build,seed,result,seconds,hp_pct,phase2,first_module_s,all_modules_s,damage,dps,damage_sources,module_damage,modules_destroyed,hunter,bomber,siege,splash,prevented,jams,delay_s,charges_gained,tech_uses,tech_heal,d10_strikes,k8_chains,k10_triggers,bastion_absorbed,survival_heal,supply
+module_focus,JJJJJJ,D0,1729,timeout,60.0,96.03,0,12.53,21.87,23013.79,383.56,"{""drone"":23013.79}",5913.79,2,23013.79,0,0,0,0,0,0,0,0,0.0,0,0,0,0,0,0
+module_focus,JJJJJJ,D0,1901,timeout,60.0,96.37,0,11.5,20.57,24183.79,403.06,"{""drone"":24183.79}",5913.79,2,24183.79,0,0,0,0,0,0,0,0,0.0,0,0,0,0,0,0
+module_focus,JJJJJJ,D36,1729,timeout,60.0,97.86,1,8.33,14.17,37600.75,626.68,"{""drone"":33944.75,""drone_strike"":3656}",5913.79,2,33944.75,0,0,0,0,0,0,0,0,0.0,7,0,0,0,0,0
+module_focus,JJJJJJ,D36,1901,timeout,60.0,97.86,1,8.33,13.33,36917.75,615.3,"{""drone"":33261.75,""drone_strike"":3656}",5913.79,2,33261.75,0,0,0,0,0,0,0,0,0.0,8,0,0,0,0,0
+module_focus,JJJJLL,D0,1729,timeout,60.0,97.52,0,11.2,20.3,23791.79,396.53,"{""drone"":23791.79}",5913.79,2,16414.9,0,7376.9,0,0,0,0,0,0,0.0,0,0,0,0,0,0
+module_focus,JJJJLL,D0,1901,timeout,60.0,96.85,0,10.53,17.63,25049.79,417.5,"{""drone"":25049.79}",5913.79,2,17386.9,0,7662.9,0,0,0,0,0,0,0.0,0,0,0,0,0,0
+module_focus,JJJJLL,D36,1729,timeout,60.0,97.86,1,8.33,13.57,37401.75,623.36,"{""drone"":33745.75,""drone_strike"":3656}",5913.79,2,22667.86,0,11077.9,0,0,0,0,0,0,0.0,8,0,0,0,0,0
+module_focus,JJJJLL,D36,1901,timeout,60.0,97.86,1,8.27,13.57,37054.75,617.58,"{""drone"":33398.75,""drone_strike"":3656}",5913.79,2,23382.86,0,10015.9,0,0,0,0,0,0,0.0,8,0,0,0,0,0

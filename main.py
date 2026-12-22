@@ -184,6 +184,9 @@ import rpg_config
 import campaign_system
 import fortress_room_system
 import fortress_interior
+import fortress_map
+import interior_hangar as hangar
+import interior_command as command_room
 import ship_hardpoints
 import shipyard_preview
 import rpg_progression
@@ -3638,6 +3641,7 @@ class Game:
         self._skill_migration_open = False
         self._skill_migration_plan = None
         self._v2_actions_page = False
+        self._hangar_tech_open = False
         self._slot_mode = "load"
         self._slot_confirm = None
         self._slot_error = ""
@@ -3737,6 +3741,7 @@ class Game:
         self.sel_module = "kanonen"     # PAKET 7B: Werft-Auswahl
         # One authoritative route for the Fortress interior.
         self._fortress_nav_stack = ["ship"]
+        self._summon_from_interior = False
         self.selected_room_id = "command"
         self._werft_stage = None
         self._werft_panel = None
@@ -3943,6 +3948,7 @@ class Game:
         self._kill_seen = {"active": {"normal": 0, "elite": 0, "boss": 0},
                            "idle": {"normal": 0, "elite": 0, "boss": 0}}
         self._fortress_nav_stack = ["ship"]
+        self._summon_from_interior = False
         self.selected_room_id = "command"
         self.selected_sector = 0
         self.campaign_track = "planet"
@@ -4245,6 +4251,10 @@ class Game:
             return "central_junction"
         return current[1]
 
+    def _interior_available(self):
+        return fortress_map.map_available(self.modules.ship_hull_level,
+                                          self.modules.fortress_rooms)
+
     def _fortress_navigate(self, action, location_id=None):
         """Apply one transition to the Fortress route stack."""
         stack = self._fortress_nav_stack
@@ -4252,18 +4262,20 @@ class Game:
         if action == "ship":
             stack[:] = ["ship"]
         elif action == "junction":
-            if current == "ship" and int(getattr(self.rpg, "level", 1)) >= 15:
-                stack.append("junction")
-            elif int(getattr(self.rpg, "level", 1)) < 15:
-                stack[:] = ["ship"]
+            if not self._interior_available():
                 return False
+            if current == "ship":
+                stack.append("junction")
         elif action == "room":
-            if current != "junction" or location_id not in fortress_interior.LOCATIONS:
+            if (current != "junction" or not self._interior_available() or
+                    not fortress_map.accessible(location_id, self.modules.ship_hull_level,
+                                                self.modules.fortress_rooms)):
                 return False
             stack.append(("room", location_id))
-            room_id = fortress_interior.LOCATIONS[location_id].get("room_id")
-            if room_id in fortress_room_system.ROOMS:
-                self.selected_room_id = room_id
+            room = fortress_map.BY_ID[location_id]
+            self._fortress_last_room = location_id
+            if room.upgrade_key:
+                self.selected_room_id = room.upgrade_key
         elif action == "back":
             if current == "ship":
                 self.state = self.MENU
@@ -4272,6 +4284,15 @@ class Game:
         else:
             return False
         return True
+
+    def _exit_summoning(self):
+        self._ceremony = None
+        if self._summon_from_interior:
+            self._summon_from_interior = False
+            self._fortress_navigate("back")
+            self.state = self.RESEARCH
+        else:
+            self.state = self.MENU
 
     def _v2_loadout(self):
         from skilltree_v2.arsenal import Loadout
@@ -4292,6 +4313,8 @@ class Game:
         pve_system.PvECombat.mod). SYSTEM-SYNERGIE verstaerkt gear_mods.
         Hülle und Rumpf nutzen die gemeinsame Wachstumskurve. Das Schild
         reduziert den eingehenden Schaden."""
+        if new_round:
+            self._hangar_tech_open = False
         self._idle_params_cache = None
         v2 = self.skill_v2_profile is not None
         amp = 1.0 + (self.skills.modifiers().get("gear_amp", 0.0)
@@ -4369,6 +4392,7 @@ class Game:
                 rpg_config.TACTICAL_ABILITY_UNLOCKS.get("emp", False)
                 or rpg_config.TACTICAL_ABILITY_UNLOCKS.get("dodge", False))
             combat.hangar_level = self.modules.get("hangar").level
+            combat.configure_interior_hangar(self.modules.hangar_interior_rank, self.modules.interior_hangar_slots)
             combat.repair_level = self.modules.get("reparatur").level
             combat.ship_level = self.modules.ship_level
             # AUFTRAG 6: NG+-Grad auf beide Gefechte (Gegner/Beute-Skalierung)
@@ -4577,6 +4601,10 @@ class Game:
 
     def _prepare_room_loadout(self, combat):
         levels = getattr(self.modules, "fortress_rooms", {})
+        combat.configure_interior_command(self.modules.command_interior_rank,
+                                          self.modules.interior_command_loadout)
+        self._command_hud_key = None
+        self._command_aiming = False
         combat.room_scan_charges = fortress_room_system.scan_capacity(levels)
         combat.room_scan_timer = 0.0
         combat.repair_uses_left = max(0, int(levels.get("production", 0)))
@@ -4859,6 +4887,8 @@ class Game:
         if not self._collect_idle_loot():
             self.show_message("Idle-Puffer nicht gespeichert; Spiel bleibt geöffnet", 5.0)
             return
+        if not self.idle_mode and getattr(self.pve, "command_room", None):
+            self.pve.command_room.settle(self.pve._command_pay)
         if not self._save_modules():
             self.show_message("Spielstand konnte nicht gespeichert werden.", 5.0)
             return
@@ -4989,6 +5019,13 @@ class Game:
 
     def _press(self, pos):
         self._ptr = None
+        if self.state == self.PLAYING and getattr(self, "_command_aiming", False):
+            scale, ox, oy, aw, ah = self._view()
+            if scale > 0 and pygame.Rect(ox, oy, aw, ah).collidepoint(pos):
+                self._command_zone_point = ((pos[0]-ox)/scale, (pos[1]-oy)/scale)
+                self._command_aiming = False
+                self._command_hud_key = "barrage"
+            return
         if getattr(self, "_upgrade_panel", None):
             button = first_hit(self._ui, pos)
             if button and button.id in ("req_close", "req_buy"):
@@ -5132,6 +5169,11 @@ class Game:
             return
         if k != pygame.K_AC_BACK:            # Android-Zurueck-Taste
             return
+        if self.state == self.PLAYING and (getattr(self, "_command_hud_key", None) is not None
+                                          or getattr(self, "_command_aiming", False)):
+            self._command_hud_key = None
+            self._command_aiming = False
+            return
         if self.state == self.PLAYING:
             self.state = self.PAUSED
         elif self.state == self.CONFIRM:
@@ -5153,6 +5195,10 @@ class Game:
                 self._map_deselect()
             else:
                 self.state = self.MENU
+        elif self.state == self.RESEARCH:
+            self._fortress_navigate("back")
+        elif self.state == self.SUMMON:
+            self._exit_summoning()
         elif self.state == self.SKILLTREE and self.skill_v2_profile is not None:
             self._live_skill_action("back")
         elif self.state in (self.SETTINGS, self.RESEARCH, self.SKILLTREE,
@@ -5520,7 +5566,8 @@ class Game:
                 self.state = self.QUESTS_WEEKLY
             elif bid == "btn_milestones":
                 self.state = self.MILESTONES
-            elif bid == "btn_summon":           # PAKET 8: Beschwoerung
+            elif bid == "btn_summon":           # Schnellzugriff auf die Beschwörung
+                self._summon_from_interior = False
                 self.state = self.SUMMON
             elif bid == "menu_left":            # PAKET 8: Leisten-Scroll
                 self._menu_scroll = max(0.0, self._menu_scroll - u(150))
@@ -5583,7 +5630,7 @@ class Game:
         # ---------------- PAKET 8: BESCHWOERUNG ----------------
         if st == self.SUMMON:
             if bid == "sm_back":
-                self.state = self.MENU
+                self._exit_summoning()
             elif bid == "sm_tab_sum":
                 self._summon_tab = "summon"
             elif bid == "sm_tab_col":
@@ -5595,46 +5642,54 @@ class Game:
             return
 
         if st == self.RESEARCH:
-            fortress_action = (bid == "res_rooms" or bid == "deck_corridor" or
-                               bid == "room_exit" or bid == "room_craft" or
-                               bid.startswith(("deck_select_", "room_select_",
-                                               "room_upgrade_")))
-            if fortress_action and int(getattr(self.rpg, "level", 1)) < 15:
-                self._fortress_navigate("ship")
-                self.show_message(
-                    f"Fortress-Innenausbau ab Spielerlevel 15 · "
-                    f"aktuell Level {int(getattr(self.rpg, 'level', 1))}")
-                return
-            if (bid.startswith(("deck_select_", "room_select_", "room_upgrade_")) or
-                    bid in ("deck_corridor", "room_exit", "room_craft")) and \
-                    getattr(self, "_werft_view", "ship") != "rooms":
-                return
             if bid == "room_ship":
                 self._fortress_navigate("ship")
             elif bid == "res_rooms":
                 self._fortress_navigate("junction")
-            elif bid == "deck_corridor":
-                self._fortress_navigate("room", "central_corridor")
-            elif bid.startswith("deck_select_"):
-                location_id = bid[len("deck_select_"):]
-                if location_id in fortress_interior.LOCATIONS:
-                    self._fortress_navigate("room", location_id)
-            elif bid.startswith("room_select_"):
-                room_id = bid[len("room_select_"):]
-                if room_id in fortress_room_system.ROOMS:
-                    location_id = next((key for key, info in fortress_interior.LOCATIONS.items()
-                                         if info.get("room_id") == room_id), None)
-                    if location_id:
-                        self._fortress_navigate("room", location_id)
+            elif bid == "deck_corridor" or bid.startswith(("deck_select_", "room_select_")):
+                if bid == "deck_corridor":
+                    location_id = "central_corridor"
+                elif bid.startswith("deck_select_"):
+                    location_id = bid[len("deck_select_"):]
+                else:
+                    location_id = bid[len("room_select_"):]
+                if self._fortress_navigate("room", location_id) and location_id == "summoning":
+                    self._summon_from_interior = True
+                    self._summon_tab = "summon"
+                    self._summon_result = None
+                    self.state = self.SUMMON
             elif bid in ("room_exit", "res_back"):
                 self._fortress_navigate("back")
+            elif bid.startswith("hangar_slot_") and self._room_entered and self.selected_deck_id == "hangar_deck":
+                self._hangar_ui_slot = int(bid.rsplit("_", 1)[1])
+                self._hangar_ui_preview = self.modules.interior_hangar_slots[self._hangar_ui_slot]
+            elif bid.startswith("hangar_role_") and self._room_entered and self.selected_deck_id == "hangar_deck":
+                role = bid[len("hangar_role_"):]
+                self._hangar_ui_preview = role
+                slot = getattr(self, "_hangar_ui_slot", 0)
+                count = self._interior_hangar_slot_count()
+                allowed = (self.modules.get("hangar").level > 1 or role == "hunter") and hangar.slot_allowed(
+                    self.modules.interior_hangar_slots, slot, role, self.modules.hangar_interior_rank, count)
+                if allowed:
+                    try:
+                        self.modules.configure_interior_hangar(slot, role, count)
+                    except (ValueError, OSError) as exc:
+                        self.show_message(str(exc))
+            elif bid == "hangar_buy" and self._room_entered and self.selected_deck_id == "hangar_deck":
+                try:
+                    q = self.modules.upgrade_interior_hangar()
+                    self.show_message(f"HANGAR · RANG {q['rank']}")
+                    SFX.play("upgrade")
+                except (ValueError, OSError) as exc:
+                    self.show_message(str(exc))
+            elif bid.startswith("cmd_room_") and self._room_entered and self.selected_deck_id == "command":
+                self._command_room_action(bid)
             elif bid.startswith("room_upgrade_"):
                 room_id = bid[len("room_upgrade_"):]
+                if not self._room_entered or self.selected_deck_id != room_id:
+                    return
                 try:
                     quote = self.modules.upgrade_room(room_id)
-                    # A queued second release can still refer to the button
-                    # object drawn before this purchase. Disable that stale
-                    # hit target until the next frame rebuilds its quote.
                     button = self._ui.get(bid)
                     if button is not None:
                         button.enabled = False
@@ -5645,6 +5700,8 @@ class Game:
                 except (ValueError, OSError) as exc:
                     self.show_message(str(exc))
             elif bid == "room_craft":
+                if not self._room_entered or self.selected_deck_id != "production":
+                    return
                 try:
                     count = self.modules.craft_repair_cell()
                     self.show_message(f"Reparaturzelle gefertigt · Vorrat {count}")
@@ -5758,6 +5815,19 @@ class Game:
             return
 
         if st == self.PLAYING:
+            if bid.startswith("hud_cmd_") or bid == "hud_command":
+                self._command_hud_action(bid)
+                return
+            if getattr(self, "_hangar_tech_open", False):
+                if bid == "hud_tech_close":
+                    self._hangar_tech_open = False
+                elif bid.startswith("hud_tech_"):
+                    if self.pve.activate_hangar_tech(bid[len("hud_tech_"):]):
+                        self._hangar_tech_open = False
+                        self.show_message("TECHNIK · SYSTEMIMPULS AKTIV")
+                    else:
+                        self.show_message("TECHNIK · IMPULS DERZEIT OHNE WIRKUNG")
+                return
             if self.show_upgrades:
                 if bid == "upg_close":
                     self.show_upgrades = False
@@ -5769,6 +5839,8 @@ class Game:
                 self.state = self.PAUSED
             elif bid == "hud_sound":
                 self._toggle_sound()
+            elif bid == "hud_tech":
+                self._hangar_tech_open = True
             elif bid == "hud_guard":
                 self._shield_guard()
             elif bid == "hud_main_fire":
@@ -5831,6 +5903,10 @@ class Game:
                 self._toggle_sound()
             elif bid == "pau_giveup":
                 self._collect_idle_loot()
+                if not self.idle_mode and getattr(self.pve, "command_room", None):
+                    self.pve.command_room.settle(self.pve._command_pay)
+                self._command_hud_key = None
+                self._command_aiming = False
                 self.state = self.MENU
             return
 
@@ -5887,7 +5963,9 @@ class Game:
             return
         W, H = ui_kit.W, ui_kit.H
         width = min(W - u(28), u(510))
-        height = min(H - u(24), u(100) + len(quote.requirements) * u(25))
+        from upgrade_unlocks import detail_rows
+        details = detail_rows(quote.requirements)
+        height = min(H - u(24), u(100) + len(details) * u(25))
         panel = pygame.Rect(0, 0, width, height)
         panel.center = (W // 2, H // 2)
         overlay(SCREEN, 205)
@@ -5900,11 +5978,15 @@ class Game:
         button_h = min(u(34), max(1, panel.h // 6))
         row_top = panel.y + u(56)
         button_y = panel.bottom - button_h - u(12)
-        step = max(1, (button_y - row_top - u(4)) // len(quote.requirements))
-        for index, row in enumerate(quote.requirements):
-            col = GREEN if row.met else RED
-            text(SCREEN, row.text(), F(12), col,
-                 (panel.x + u(18), row_top + index * step))
+        step = max(1, (button_y - row_top - u(4)) // len(details))
+        for index, cells in enumerate(details):
+            for column, row in enumerate(cells):
+                col = GREEN if row.met else RED
+                cell_w = (panel.w - u(36)) // len(cells)
+                x = panel.x + u(18) + column * cell_w
+                value = row.text()
+                font = fit_font_box(value, 12, max(1, cell_w - u(4)), max(1, step - 1))
+                text(SCREEN, value, font, col, (x, row_top + index * step))
         bw = (panel.w - u(48)) // 2
         self._ui = {
             "req_close": Btn("req_close", pygame.Rect(panel.x + u(16), button_y, bw, button_h),
@@ -6245,7 +6327,7 @@ class Game:
         return info
 
     def _room_campaign_intel(self, sector):
-        level = int(getattr(self.modules, "fortress_rooms", {}).get("command", 0))
+        level = self.modules.command_interior_rank
         if level <= 0:
             return None
         profile = campaign_system.planet_profile(sector) or {}
@@ -6569,6 +6651,13 @@ class Game:
             grenze = W - u(8) - bw_up - u(8)
             if show_od:
                 grenze -= bw_od + u(8)
+            if (getattr(self.pve, "interior_hangar", None) is not None
+                    and self.pve.interior_hangar.has("tech", self.pve._hangar_count())
+                    and x + u(58) < grenze):
+                h = self.pve.interior_hangar
+                ui["hud_tech"] = Btn("hud_tech", pygame.Rect(x, bar.y + (bar.h-isz)//2, u(52), isz),
+                    "TECH", f"{h.charges}/2", GREEN, enabled=h.clock >= h.tech_ready and h.charges > 0)
+                x += u(58)
             _kurz = {"nova": "NOVA", "lyra": "LYRA", "ingenieur": "ING."}
             for ci, sk in enumerate(getattr(self.pve, "champ_skills", [])
                                     [:rpg_config.CHAMPION_HUD_BUTTONS]):
@@ -6583,6 +6672,21 @@ class Game:
                     _kurz.get(sk.get("key"), sk.get("hero", "?")[:5]),
                     sk.get("name", ""), AMBER, enabled=(cd0 <= 0))
                 x += bw_c + u(6)
+        if getattr(self, "_hangar_tech_open", False) and not self.idle_mode:
+            for i, (mode, label) in enumerate((("shield", "SCHILDWARTUNG"),
+                    ("dodge", "FLUGSTEUERUNG"), ("repair", "NOTINSTANDSETZUNG"))):
+                ui["hud_tech_" + mode] = Btn("hud_tech_" + mode, pygame.Rect(
+                    W//2-min(u(170), W//3), int(H*.35)+i*u(48),
+                    min(u(340), 2*(W//2-min(u(170), W//3))), u(42)), label, "SYSTEMIMPULS", CYAN)
+            ui["hud_tech_close"] = Btn("hud_tech_close", pygame.Rect(W//2-u(70), int(H*.35)+u(144),
+                u(140), u(36)), "SCHLIESSEN", "", MUTED)
+        if not self.idle_mode and getattr(self.pve, "command_room", None):
+            if getattr(self, "_command_hud_key", None) is not None:
+                return self._layout_command_hud()
+            command = self.pve.command_room
+            status = f"SCHULD {command.debt:,.0f}" if command.debt > 0 else f"{command.points:.0f}/100 KP"
+            ui["hud_command"] = Btn("hud_command", pygame.Rect(margin(), u(58), u(132), u(34)),
+                                    "BEFEHLE", status, CYAN)
         return ui
 
     def _layout_upgrades(self):
@@ -6647,12 +6751,12 @@ class Game:
             pygame.Rect(selector.x, action_y, action_w, action_h),
             "RUMPF", f"STUFE {ship_level}/{SHIP_MAX_LEVEL}", ICE,
             active=self.sel_module == "ship")
-        unlocked = self.rpg.level >= 15
+        unlocked = self._interior_available()
         ui["res_rooms"] = Btn("res_rooms",
             pygame.Rect(selector.x + action_w + gap, action_y,
                         selector.w - action_w - gap, action_h),
-            "INNENAUSBAU", "3 FUNKTIONSDECKS" if unlocked else
-            f"ERFORDERT LEVEL 15 · AKTUELL {self.rpg.level}",
+            "INNENAUSBAU", "SCHIFFSMAP" if unlocked else
+            f"ERFORDERT RUMPF 8 · AKTUELL {ship_level}",
             VIOLET, enabled=unlocked)
         cell_w = (selector.w - 3 * gap) // 4
         for index, key in enumerate(keys):
@@ -6671,11 +6775,386 @@ class Game:
         ui["res_upgrade"] = Btn("res_upgrade",
             pygame.Rect(panel.x + u(12), panel.bottom - action_h - u(10),
                         panel.w - u(24), action_h),
-            "MAXIMAL" if quote is None else "UPGRADE KAUFEN" if quote.ready else "GESPERRT",
+            "MAXIMAL" if quote is None else "UPGRADE KAUFEN" if quote.ready else "VORAUSSETZUNGEN",
             "" if quote is None else f"{quote.credits:,} Cr".replace(",", "."),
             GREEN if quote and quote.ready else VIOLET,
-            enabled=bool(quote and quote.ready))
+            enabled=quote is not None)
         return ui
+
+    def _fortress_map_area(self):
+        return pygame.Rect(margin(), u(82), ui_kit.W - 2 * margin(),
+                           max(2, ui_kit.H - u(124)))
+
+    def _fortress_map_rect(self):
+        return fortress_map.hull_rect(self.modules.ship_hull_level,
+                                      self._fortress_map_area(), modular_ships)
+
+
+    def _layout_command_room(self, ui):
+        W, H = ui_kit.W, ui_kit.H
+        rank = self.modules.command_interior_rank
+        page = getattr(self, "_command_room_page", 0) % 2
+        keys = list(command_room.COMMANDS)[page * 5:page * 5 + 5]
+        choice = getattr(self, "_command_room_choice", "decoy")
+        width = min(W - 2*margin(), u(660))
+        left = (W-width)//2
+        gap = u(8)
+        bw = (width-gap)//2
+        bh = max(u(32), int(H*.105))
+        for i, key in enumerate(keys):
+            c = command_room.COMMANDS[key]
+            label = ("AUSGERÜSTET" if key in self.modules.interior_command_loadout else
+                     f"R{command_room.HULLS[c.rank-1]}" if c.rank > rank else "VERFÜGBAR")
+            button = Btn("cmd_room_pick_"+key, pygame.Rect(left+(i%2)*(bw+gap),
+                int(H*.23)+(i//2)*(bh+gap), bw, bh), c.label.upper(), label,
+                CYAN if c.rank <= rank else MUTED)
+            button.active = choice == key
+            ui[button.id] = button
+        ui["cmd_room_page"] = Btn("cmd_room_page", pygame.Rect(left+bw+gap, int(H*.23)+2*(bh+gap),
+            bw, bh), "SEITE WECHSELN", f"{page+1}/2", VIOLET)
+        c = command_room.COMMANDS.get(choice, command_room.COMMANDS["decoy"])
+        chosen = choice in self.modules.interior_command_loadout
+        can = c.rank <= rank and (chosen or len(self.modules.interior_command_loadout) < command_room.slots(rank))
+        y = int(H*.79)
+        ui["cmd_room_toggle"] = Btn("cmd_room_toggle", pygame.Rect(left, y, bw, u(39)),
+            "ABLEGEN" if chosen else "AUSRÜSTEN", c.label, GREEN, enabled=can)
+        quote = self.modules.room_upgrade_quote("command")
+        ready = bool(quote and self.modules.ship_hull_level >= quote["hull"]
+            and self.modules.highest_campaign >= quote["campaign"]
+            and self.modules.credits >= quote["credits"] and self.modules.data_cores >= quote["cores"])
+        upgrade_label = ("MAXIMAL" if not quote else "AUSBAUEN" if ready else
+                         f"R{quote['hull']} ERFORDERLICH" if self.modules.ship_hull_level < quote["hull"]
+                         else "RESSOURCEN FEHLEN")
+        ui["room_upgrade_command"] = Btn("room_upgrade_command",
+            pygame.Rect(left+bw+gap, y, bw, u(39)), upgrade_label,
+            f"{quote['credits']:,} CR / {quote['cores']} C · R{quote['hull']}" if quote else "",
+            CYAN, enabled=ready)
+
+    def _draw_command_room(self):
+        W, H = ui_kit.W, ui_kit.H
+        rank = self.modules.command_interior_rank
+        choice = getattr(self, "_command_room_choice", "decoy")
+        c = command_room.COMMANDS.get(choice, command_room.COMMANDS["decoy"])
+        overlay(SCREEN, 105)
+        ui_kit.heading_text(SCREEN, "KOMMANDOZENTRALE", 16, CYAN, (W//2, u(18)), "midtop", int(W*.72))
+        status = (f"RANG {rank}/5 · {len(self.modules.interior_command_loadout)}/"
+                  f"{command_room.slots(rank)} PLÄTZE · {self.modules.credits:,} CR / "
+                  f"{self.modules.data_cores} CORES")
+        text(SCREEN, status, fit_font(status, 10, int(W*.8)), ICE, (W//2, u(49)), "midtop")
+        panel = pygame.Rect(max(margin(), (W-min(W-2*margin(), u(660)))//2), int(H*.65),
+                            min(W-2*margin(), u(660)), int(H*.12))
+        glass_panel(SCREEN, panel, accent=CYAN, radius=8, alpha=232)
+        lines = (f"{c.label.upper()} · {c.cost:.0f} KP · {c.cooldown:.0f} s",
+                 c.description)
+        for i, line in enumerate(lines):
+            text(SCREEN, line, fit_font(line, 10, panel.w-u(22)), CYAN if i == 0 else ICE,
+                 (panel.x+u(10), panel.y+u(5)+i*(panel.h//2)))
+        for bid, button in self._ui.items():
+            if bid == "snd_res" or bid == "res_back":
+                ui_kit.draw_compact_icon_btn(SCREEN, button, pressed=self._pressed(bid))
+            elif bid == "room_exit" or bid == "room_upgrade_command" or bid.startswith("cmd_room_"):
+                draw_compact_btn(SCREEN, button, pressed=self._pressed(bid))
+
+    def _command_room_action(self, bid):
+        if bid.startswith("cmd_room_pick_"):
+            key = bid[len("cmd_room_pick_"):]
+            if key in command_room.COMMANDS:
+                self._command_room_choice = key
+        elif bid == "cmd_room_page":
+            page = 1 - getattr(self, "_command_room_page", 0) % 2
+            self._command_room_page = page
+            self._command_room_choice = list(command_room.COMMANDS)[page*5]
+        elif bid == "cmd_room_toggle":
+            try:
+                self.modules.configure_interior_command(getattr(self, "_command_room_choice", "decoy"))
+            except (ValueError, OSError) as exc:
+                self.show_message(str(exc))
+
+    def _command_options(self, key):
+        enemies = sorted(self.pve._command_targets(), key=lambda e: (e.x, e.y, id(e)))
+        if key == "decoy":
+            enemies = [e for e in enemies if self.pve._command_decoy_eligible(e)]
+        if key == "breach":
+            enemies = [e for e in enemies if self.pve._command_closed_armor(e) is not None]
+        result = []
+        for e in enemies:
+            result.append((e, None))
+            if key in ("focus", "analysis"):
+                result.extend((e, m) for m in getattr(e, "boss_modules", ())
+                              if not m.destroyed and m.attackable)
+        return result
+
+    @staticmethod
+    def _command_option_name(pair):
+        if not pair or pair[0] is None:
+            return "KEIN ZIEL"
+        e, m = pair
+        name = str(getattr(e, "boss_name", "") or e.enemy_type).replace("_", " ").upper()
+        return name + (f" · {m.component_id}" if m else " · KÖRPER")
+
+    @staticmethod
+    def _command_pair_index(options, pair):
+        if pair:
+            for i, (e, m) in enumerate(options):
+                if e is pair[0] and m is pair[1]:
+                    return i
+        return -1
+
+    def _command_hud_args(self, key):
+        options = self._command_options(key)
+        primary = getattr(self, "_command_hud_primary", None)
+        alt = getattr(self, "_command_hud_alt", None)
+        if self._command_pair_index(options, primary) < 0:
+            primary = options[0] if options else (None, None)
+        alts = [p for p in options if not (p[0] is primary[0] and p[1] is primary[1])]
+        if self._command_pair_index(alts, alt) < 0:
+            alt = alts[0] if alts else (None, None)
+        self._command_hud_primary, self._command_hud_alt = primary, alt
+        mode = getattr(self, "_command_hud_mode", "")
+        reset = getattr(self, "_command_hud_reset", None)
+        point = getattr(self, "_command_zone_point", None)
+        if key == "barrage" and point is None and primary[0]:
+            point = (primary[0].x, primary[0].y)
+        return dict(target=primary[0], module=primary[1], alternate=alt[0],
+                    alternate_module=alt[1], mode=mode, reset_key=reset, point=point)
+
+    def _command_reset_options(self):
+        r = self.pve.command_room
+        return [k for k in r.loadout if k not in ("emergency", "total", "bastion")
+                and k not in r.active and r.ready.get(k, 0.)-r.clock >= 8.-1e-9]
+
+    def _command_modes(self):
+        roles = self.pve._hangar_roles()
+        return [mode for mode, ok in (("attack", bool(set(roles) & hangar.OFFENSIVE)),
+                ("protect", "shield" in roles), ("jam", "jammer" in roles)) if ok]
+
+    def _command_hud_rect(self):
+        W, H = ui_kit.W, ui_kit.H
+        w, h = min(W-u(20), u(520)), min(H-u(22), int(H*.72))
+        return pygame.Rect((W-w)//2, (H-h)//2, w, h)
+
+    def _layout_command_hud(self):
+        panel = self._command_hud_rect()
+        x, y, w, h = panel
+        key = self._command_hud_key
+        ui = {}
+        def button(bid, left, top, width, height, title, sub="", enabled=True):
+            ui[bid] = Btn(bid, pygame.Rect(left, top, width, height), title, sub, CYAN, enabled=enabled)
+        pad, gap = u(12), u(6)
+        inner = w-2*pad
+        button("hud_cmd_close", x+w-u(37), y+u(4), u(32), u(30), "×")
+        if not key:
+            for i, cmd in enumerate(self.pve.command_room.loadout):
+                c = command_room.COMMANDS[cmd]
+                runtime = self.pve.command_room
+                active = runtime.active.get(cmd)
+                remaining = max(0., runtime.ready.get(cmd, 0.) - runtime.clock)
+                if active:
+                    status = f"{'BEREIT' if active.armed else 'AKTIV'} · {max(0., active.until-runtime.clock):.1f} s"
+                elif remaining > 0:
+                    status = f"ABKLINGZEIT · {remaining:.1f} s"
+                elif cmd == "emergency" and runtime.emergency_used:
+                    status = "VERBRAUCHT"
+                else:
+                    status = f"{c.cost:.0f} KP · {c.cooldown:.0f} s"
+                button("hud_cmd_pick_"+cmd, x+pad, y+int(h*(.23+.19*i)), inner, int(h*.16),
+                       c.label.upper(), status)
+        else:
+            c = command_room.COMMANDS[key]
+            args = self._command_hud_args(key)
+            half = (inner-gap)//2
+            top = y+int(h*.43)
+            bh = max(u(30), int(h*.14))
+            if key in ("decoy", "focus", "analysis", "breach", "counter", "fleet", "barrage"):
+                button("hud_cmd_target", x+pad, top, half, bh, "ZIEL WECHSELN",
+                       self._command_option_name((args["target"], args["module"])))
+            if key == "analysis":
+                button("hud_cmd_alt", x+pad+half+gap, top, half, bh, "ZWEITES ZIEL",
+                       self._command_option_name((args["alternate"], args["alternate_module"])))
+            if key == "barrage":
+                button("hud_cmd_zone", x+pad+half+gap, top, half, bh, "ZONE SETZEN", "FELD ANTIPPEN")
+            if key == "fleet":
+                button("hud_cmd_mode", x+pad+half+gap, top, half, bh, "AUFTRAG",
+                       {"attack":"ANGRIFF","protect":"SCHUTZ","jam":"STÖRUNG"}.get(args["mode"], "KEINER"))
+            if key == "emergency":
+                button("hud_cmd_reset", x+pad, top, inner, bh, "SPERRE WÄHLEN",
+                       str(args["reset_key"] or "KEINE VERFÜGBAR").upper())
+            reason = self.pve.activate_interior_command(key, preview=True, **args)
+            button("hud_cmd_cast", x+pad, y+int(h*.64), inner, bh,
+                   "AUSLÖSEN", reason or f"{c.cost:.0f} KP", not reason)
+            button("hud_cmd_back", x+pad, y+int(h*.81), inner, bh, "ZURÜCK")
+        return ui
+
+    def _draw_command_hud(self):
+        panel = self._command_hud_rect()
+        overlay(SCREEN, 105)
+        glass_panel(SCREEN, panel, accent=CYAN, radius=12, alpha=245, width=2)
+        r = self.pve.command_room
+        key = self._command_hud_key
+        title = command_room.COMMANDS[key].label.upper() if key else "TAKTISCHE BEFEHLE"
+        text(SCREEN, title, fit_font(title, 14, panel.w-u(26)), CYAN,
+             (panel.centerx, panel.y+u(10)), "midtop")
+        line = f"{r.points:.0f}/100 KP"
+        if r.debt:
+            line += f" · BASTIONSSCHULD {r.debt:,.0f}"
+        text(SCREEN, line, fit_font(line, 10, panel.w-u(26)), AMBER,
+             (panel.centerx, panel.y+u(34)), "midtop")
+        if key:
+            desc = command_room.COMMANDS[key].description
+            text(SCREEN, desc, fit_font(desc, 10, panel.w-u(24)), ICE,
+                 (panel.centerx, panel.y+int(panel.h*.25)), "midtop")
+
+    def _command_hud_action(self, bid):
+        r = self.pve.command_room
+        if not r:
+            return
+        if bid == "hud_command":
+            self._command_hud_key = ""
+        elif bid == "hud_cmd_close":
+            self._command_hud_key = None
+        elif bid == "hud_cmd_back":
+            self._command_hud_key = ""
+        elif bid.startswith("hud_cmd_pick_"):
+            key = bid[len("hud_cmd_pick_"):]
+            if key not in r.loadout:
+                return
+            self._command_hud_key = key
+            self._command_hud_primary = self._command_hud_alt = None
+            self._command_zone_point = None
+            self._command_hud_mode = (self._command_modes() or [""])[0] if key == "fleet" else ""
+            self._command_hud_reset = (self._command_reset_options() or [None])[0]
+        elif bid == "hud_cmd_zone":
+            self._command_aiming = True
+            self._command_hud_key = None
+            self.show_message("SPERRFEUER · ZONE IM KAMPFFELD ANTIPPEN")
+        elif bid in ("hud_cmd_target", "hud_cmd_alt"):
+            key = self._command_hud_key
+            args = self._command_hud_args(key)
+            options = self._command_options(key)
+            attr = "_command_hud_primary"
+            if bid == "hud_cmd_alt":
+                options = [p for p in options if not (p[0] is args["target"] and p[1] is args["module"])]
+                attr = "_command_hud_alt"
+            if options:
+                i = self._command_pair_index(options, getattr(self, attr, None))
+                setattr(self, attr, options[(i+1) % len(options)])
+                if key == "barrage":
+                    self._command_zone_point = None
+        elif bid == "hud_cmd_mode":
+            modes = self._command_modes()
+            if modes:
+                current = getattr(self, "_command_hud_mode", "")
+                self._command_hud_mode = modes[(modes.index(current)+1) % len(modes)] if current in modes else modes[0]
+        elif bid == "hud_cmd_reset":
+            options = self._command_reset_options()
+            if options:
+                old = getattr(self, "_command_hud_reset", None)
+                i = options.index(old) if old in options else -1
+                self._command_hud_reset = options[(i+1) % len(options)]
+        elif bid == "hud_cmd_cast":
+            key = self._command_hud_key
+            if key in r.loadout:
+                error = self.pve.activate_interior_command(key, **self._command_hud_args(key))
+                if error:
+                    self.show_message(error)
+                else:
+                    self.show_message(command_room.COMMANDS[key].label.upper()+" · AKTIV")
+                    self._command_hud_key = None
+
+    def _draw_command_world(self, combat, scale, ox, oy):
+        r = getattr(combat, "command_room", None)
+        if not r or scale <= 0:
+            return
+        def pos(x, y):
+            return round(ox+x*scale), round(oy+y*scale)
+        for key, a in r.active.items():
+            if key == "barrage" and a.point:
+                center = pos(*a.point)
+                pygame.draw.circle(SCREEN, (63, 180, 218), center,
+                                   max(2, round(command_room.ZONE_RADIUS*scale)), 1)
+            elif key in ("focus", "breach", "counter", "analysis") and a.target:
+                center = pos(a.target.x, a.target.y)
+                pygame.draw.circle(SCREEN, (98, 225, 247), center, max(4, round(18*scale)), 1)
+        if "decoy" in r.active and combat._last_combat_center:
+            x, y = combat._last_combat_center
+            center = pos(x, y-command_room.DECOY_OFFSET if y >= 205 else y+command_room.DECOY_OFFSET)
+            pygame.draw.circle(SCREEN, (112, 220, 247), center, max(3, round(12*scale)), 1)
+            pygame.draw.line(SCREEN, (112, 220, 247), (center[0]-5, center[1]), (center[0]+5, center[1]), 1)
+
+    def _interior_hangar_slot_count(self):
+        fleet = getattr(self.pve, "drone_runtime", None)
+        if fleet:
+            return fleet.stats.count
+        return pve_sys.hangar_drone_count(self.modules.get("hangar").level,
+                                         self.pve.mod("extra_drones", 0))
+
+    def _layout_interior_hangar(self, ui):
+        W, H = ui_kit.W, ui_kit.H
+        m, gap = margin(), u(6)
+        count = self._interior_hangar_slot_count()
+        rank = self.modules.hangar_interior_rank
+        selected = min(5, max(0, getattr(self, "_hangar_ui_slot", 0)))
+        self._hangar_ui_slot = selected
+        sw = (W - 2*m - 5*gap) // 6
+        for i in range(6):
+            role = self.modules.interior_hangar_slots[i]
+            ui[f"hangar_slot_{i}"] = Btn(f"hangar_slot_{i}",
+                pygame.Rect(m + i*(sw+gap), int(H*.16), sw, int(H*.095)),
+                f"PLATZ {i+1}", hangar.LABELS[role] if i < count else "INAKTIV",
+                CYAN if selected == i else MUTED, enabled=i < count)
+            ui[f"hangar_slot_{i}"].active = selected == i
+        rw = (W - 2*m - 2*gap) // 3
+        for i, role in enumerate(hangar.ROLES):
+            available = rank >= hangar.UNLOCK[role]
+            slots = self.modules.interior_hangar_slots
+            loan = self.modules.get("hangar").level == 1
+            allowed = (not loan or role == "hunter") and hangar.slot_allowed(slots, selected, role, rank, count)
+            swap = allowed and sum(r == role for i, r in enumerate(slots) if i != selected) >= hangar.LIMIT[role]
+            label = ("AB HANGAR 2" if loan and role != "hunter" else
+                     "RUMPF " + str(hangar.HULLS[hangar.UNLOCK[role]-1]) if not available else
+                     "TAUSCHEN" if swap else "WÄHLEN" if allowed else "LIMIT ERREICHT")
+            ui["hangar_role_" + role] = Btn("hangar_role_" + role,
+                pygame.Rect(m + (i % 3)*(rw+gap), int(H*(.29 + .105*(i//3))), rw, int(H*.092)),
+                hangar.LABELS[role], label, CYAN if allowed else MUTED)
+            ui["hangar_role_" + role].active = self.modules.interior_hangar_slots[selected] == role
+        q = self.modules.hangar_interior_quote()
+        ready = bool(q and self.modules.ship_hull_level >= q["hull"]
+                     and self.modules.credits >= q["credits"] and self.modules.data_cores >= q["cores"])
+        ui["hangar_buy"] = Btn("hangar_buy",
+            pygame.Rect(W//2-min(u(220), W//3)//2, H-u(112), min(u(220), W//3), u(44)),
+            "HANGAR AUSBAUEN" if q else "MAXIMAL AUSGEBAUT",
+            (f"{q['credits']:,} CR · {q['cores']} CORES · R{q['hull']}" if q else ""),
+            GREEN, enabled=ready)
+        return ui
+
+    def _draw_interior_hangar(self):
+        W, H = ui_kit.W, ui_kit.H
+        rank = self.modules.hangar_interior_rank
+        count = self._interior_hangar_slot_count()
+        slot = min(5, max(0, getattr(self, "_hangar_ui_slot", 0)))
+        role = getattr(self, "_hangar_ui_preview", self.modules.interior_hangar_slots[slot])
+        ui_kit.heading_text(SCREEN, "INTERIOR · HANGAR", 16, CYAN, (W//2, u(22)), "midtop", int(W*.72))
+        subtitle = f"RANG {rank}/5 · {count}/6 PLÄTZE · {self.modules.credits:,} CR / {self.modules.data_cores} CORES"
+        text(SCREEN, subtitle, fit_font(subtitle, 9, W-2*margin()), ICE, (W//2, u(52)), "midtop")
+        for bid, button in self._ui.items():
+            if bid.startswith(("hangar_slot_", "hangar_role_")) or bid in ("hangar_buy", "room_exit"):
+                draw_compact_btn(SCREEN, button, pressed=self._pressed(bid))
+        panel = pygame.Rect(margin(), int(H*.53), W-2*margin(), int(H*.225))
+        glass_panel(SCREEN, panel, accent=CYAN, radius=8, alpha=218)
+        lines = [f"PLATZ {slot+1} · {hangar.LABELS[role].upper()}", hangar.DESCRIPTIONS[role],
+                 "FREI UMRÜSTBAR AUSSERHALB DES KAMPFES"]
+        q = self.modules.hangar_interior_quote()
+        if q:
+            lines[-1] = (f"NÄCHSTER RANG {q['rank']} · RUMPF {q['hull']} · "
+                         f"{q['credits']:,} CR / {q['cores']} CORES")
+        else:
+            lines[-1] = "HANGAR VOLLSTÄNDIG AUSGEBAUT"
+        detail = (f"FREISCHALTUNG · RANG {hangar.UNLOCK[role]} / R{hangar.HULLS[hangar.UNLOCK[role]-1]}"
+                  if rank < hangar.UNLOCK[role] else hangar.DETAILS[role])
+        lines.insert(2, detail)
+        for i, line in enumerate(lines):
+            text(SCREEN, line, fit_font(line, 9, panel.w-u(24)),
+                 (ICE, CYAN, ICE, MUTED)[i], (panel.x+u(12), panel.y+u(5)+i*(panel.h-u(8))//4))
 
     def _layout_fortress_rooms(self):
         W, H = ui_kit.W, ui_kit.H
@@ -6684,40 +7163,27 @@ class Game:
             "res_back": Btn("res_back", pygame.Rect(m, m, isz, isz), icon="back", accent=CYAN),
             "snd_res": Btn("snd_res", pygame.Rect(W - m - isz, m, isz, isz),
                            icon=("sound_off" if SFX.muted else "sound_on"), accent=MUTED),
-            "room_ship": Btn("room_ship", pygame.Rect(m + isz + u(10), m + u(4), u(118), u(34)),
-                             "AUSSENHÜLLE", "WERFT", CYAN),
         }
-        if int(getattr(self.rpg, "level", 1)) < 15:
+        if not self._interior_available():
             return ui
         if not self._room_entered:
-            room_locations = fortress_interior.LOCATION_ORDER
-            columns = 4 if W >= H else 2
-            rows = (len(room_locations) + columns - 1) // columns
-            gap = u(8)
-            grid = pygame.Rect(m, u(92), W - 2 * m, H - u(190))
-            card_w = max(1, (grid.width - (columns - 1) * gap) // columns)
-            card_h = max(1, min(u(166),
-                                (grid.height - (rows - 1) * gap) // rows))
-            self._room_cards = {}
-            for index, location_id in enumerate(room_locations):
-                row, col = divmod(index, columns)
-                rect = pygame.Rect(grid.x + col * (card_w + gap),
-                                   grid.y + row * (card_h + gap), card_w, card_h)
-                room_id = fortress_interior.LOCATIONS[location_id]["room_id"]
-                button_id = (f"room_select_{room_id}" if room_id
-                             else f"deck_select_{location_id}")
-                ui[button_id] = Btn(button_id, rect)
-                if room_id:
-                    self._room_cards[room_id] = rect
-            corridor_rect = pygame.Rect(W - m - isz - u(136), m + u(4), u(126), u(34))
-            ui["deck_corridor"] = Btn("deck_corridor", corridor_rect,
-                                      "KORRIDOR", "DECK 01", CYAN)
+            ui["room_ship"] = Btn("room_ship", pygame.Rect(m + isz + u(10), m + u(4), u(118), u(34)),
+                                  "AUSSENHÜLLE", "WERFT", CYAN)
+            ui.update(fortress_map.buttons(self._fortress_map_rect(),
+                                           self.modules.ship_hull_level,
+                                           self.modules.fortress_rooms,
+                                           self._fortress_map_area()))
         else:
             room_id = self.selected_deck_id
             button_w = min(u(340), W - 2 * m)
             ui["room_exit"] = Btn("room_exit", pygame.Rect(
                 W // 2 - button_w // 2, H - u(58), button_w, u(42)),
-                "ZUR JUNCTION", "ZURÜCK ZU DEN DECKS", CYAN)
+                "ZUR SCHIFFSMAP", "ZURÜCK ZUM INTERIOR", CYAN)
+            if self.selected_deck_id == "hangar_deck":
+                self._layout_interior_hangar(ui)
+            if room_id == "command":
+                self._layout_command_room(ui)
+                return ui
             if room_id in fortress_room_system.ROOMS:
                 action_w = min(u(360), max(u(180), (W - 3 * m) // 2))
                 ui[f"room_upgrade_{room_id}"] = Btn(
@@ -6771,48 +7237,52 @@ class Game:
         self._ui = self._layout_fortress_rooms()
         location_id = self.selected_deck_id
         room_id = fortress_interior.LOCATIONS.get(location_id, {}).get("room_id")
-        level = self.modules.fortress_rooms.get(room_id, 0) if room_id else 0
+        level = (self.modules.command_interior_rank if room_id == "command" else
+                 self.modules.fortress_rooms.get(room_id, 0) if room_id else 0)
         if self._room_entered:
             fortress_interior.draw_entered_room(SCREEN, location_id, level, self.elapsed)
+            shade = pygame.Surface((W, H), pygame.SRCALPHA)
+            shade.fill((2, 8, 15, 42))
+            SCREEN.blit(shade, (0, 0))
         else:
-            fortress_interior.draw_corridor(
-                SCREEN, self.elapsed, self.selected_room_id, self.modules.fortress_rooms)
-        shade = pygame.Surface((W, H), pygame.SRCALPHA)
-        shade.fill((2, 8, 15, 42))
-        SCREEN.blit(shade, (0, 0))
+            SCREEN.fill((5, 10, 20))
+            grid_bg(SCREEN, self.elapsed)
+            map_rect = self._fortress_map_rect()
+            map_area = self._fortress_map_area()
+            hovered_room = fortress_map.room_at(map_rect, self.modules.ship_hull_level,
+                self.modules.fortress_rooms, map_area, self._hover_pos)
+            fortress_map.draw_map(SCREEN, map_rect,
+                self.modules.ship_hull_level, self.modules.fortress_rooms,
+                modular_ships, self.elapsed, area=map_area,
+                hovered=hovered_room.key if hovered_room else None,
+                selected=getattr(self, "_fortress_last_room", None))
         ui_kit.draw_compact_icon_btn(SCREEN, self._ui["res_back"],
                                      pressed=self._pressed("res_back"))
-        draw_compact_btn(SCREEN, self._ui["room_ship"],
-                         pressed=self._pressed("room_ship"))
         ui_kit.draw_compact_icon_btn(SCREEN, self._ui["snd_res"],
                                      pressed=self._pressed("snd_res"))
         if not self._room_entered:
-            ui_kit.draw_compact_btn(SCREEN, self._ui["deck_corridor"],
-                                    pressed=self._pressed("deck_corridor"))
-            ui_kit.heading_text(SCREEN, "ZENTRALE JUNCTION", 16, CYAN,
-                                (W // 2, u(22)), "midtop", int(W * .75))
-            text(SCREEN, "WÄHLE EINEN RAUM", F(9), ICE,
-                 (W // 2, u(52)), "midtop")
-            selected = self.selected_deck_id
-            for location_id in fortress_interior.LOCATION_ORDER:
-                room_id_for_location = fortress_interior.LOCATIONS[location_id]["room_id"]
-                button_id = (f"room_select_{room_id_for_location}" if room_id_for_location
-                             else f"deck_select_{location_id}")
-                btn = self._ui[button_id]
-                card_level = (self.modules.fortress_rooms.get(room_id_for_location, 0)
-                              if room_id_for_location else 0)
-                footer = fortress_interior.draw_location_card(
-                    SCREEN, btn.rect, location_id,
-                    selected=(selected == location_id or
-                              (room_id_for_location and selected == room_id_for_location)),
-                    level=card_level,
-                    hovered=bool(self._hover_pos and btn.rect.collidepoint(self._hover_pos)))
-                label = fortress_interior.LOCATIONS[location_id]["label"]
-                if room_id_for_location:
-                    label += f"  ·  RANG {card_level}/{fortress_room_system.MAX_ROOM_LEVEL}"
-                text(SCREEN, label, fit_font(label, 8, footer.w),
-                     fortress_interior.LOCATIONS[location_id]["accent"],
-                     (footer.x, footer.centery), "midleft")
+            draw_compact_btn(SCREEN, self._ui["room_ship"], pressed=self._pressed("room_ship"))
+            ui_kit.heading_text(SCREEN, "INTERIOR · SCHIFFSMAP", 16, CYAN,
+                                (W // 2, u(20)), "midtop", int(W * .52))
+            hull = self.modules.ship_hull_level
+            status = (f"RUMPF {hull}/12 · PLANANSICHT R8" if hull < 8 else
+                      f"RUMPF {hull}/12 · RAUMZUGANG")
+            text(SCREEN, status, F(9), ICE, (W // 2, u(52)), "midtop")
+            if hovered_room:
+                unlocked = fortress_map.accessible(hovered_room.key, hull, self.modules.fortress_rooms)
+                legend = hovered_room.label.upper() + ("  ·  ZUGANG" if unlocked else
+                                                       f"  ·  RUMPF {hovered_room.hull} ERFORDERLICH")
+            else:
+                legend = "RAUM WÄHLEN  ·  GEDÄMPFT = RUMPF ERFORDERLICH"
+            text(SCREEN, legend, fit_font(legend, 8, W - 2 * margin()),
+                 MUTED, (W // 2, H - u(20)), "center")
+            return
+
+        if location_id == "hangar_deck":
+            self._draw_interior_hangar()
+            return
+        if location_id == "command":
+            self._draw_command_room()
             return
 
         info = fortress_interior.LOCATIONS.get(location_id, {})
@@ -7900,7 +8370,7 @@ class Game:
     def draw_research(self):
         """Render the existing ship and a comparison of actual combat values."""
         if getattr(self, "_werft_view", "ship") == "rooms":
-            if int(getattr(self.rpg, "level", 1)) >= 15:
+            if self._interior_available():
                 self.draw_fortress_rooms()
                 return
             self._fortress_navigate("ship")
@@ -8188,6 +8658,8 @@ class Game:
         SCREEN.set_clip(rect)
         try:
             self._draw_world(combat, s, ox, oy)
+            if not self.idle_mode:
+                self._draw_command_world(combat, s, ox, oy)
         finally:
             SCREEN.set_clip(None)
         col = (30, 60, 88)
@@ -8243,7 +8715,15 @@ class Game:
                 neon_text(SCREEN, "CREDIT-TAGESLIMIT ERREICHT", F(10), RED,
                           (W - m, m + u(64)), "topright")
         self._ui = self._layout_hud()
+        if getattr(self, "_command_hud_key", None) is not None and not self.idle_mode:
+            self._draw_command_hud()
         draw_action_bar(SCREEN, self._hud_bar_rect, CYAN, self.elapsed)
+        if getattr(self, "_hangar_tech_open", False) and not self.idle_mode:
+            panel = pygame.Rect(ui_kit.W//2-min(u(190), ui_kit.W//2-u(8)), int(ui_kit.H*.35)-u(38),
+                                min(u(380), ui_kit.W-u(16)), u(230))
+            glass_panel(SCREEN, panel, accent=CYAN, radius=12, alpha=245)
+            text(SCREEN, "TECHNIK · SYSTEMIMPULS", F(11), CYAN,
+                 (panel.centerx, panel.y+u(8)), "midtop")
         for bid, b in self._ui.items():
             draw_compact_btn(SCREEN, b, pressed=self._pressed(bid))
         # Uebertaktungs-Cooldown: duenne Fortschrittslinie im Button
@@ -8943,7 +9423,8 @@ class Game:
                 dx, dy = T(d.x, d.y)
                 sc = 0.55 + 0.45 * d.spawn_t        # gestaffelter Einflug
                 _draw_drone_sprite(SCREEN, int(dx), int(dy), d.angle,
-                                   scale=sc * s * 1.15, level=hang_l)
+                                   scale=sc * s * 1.15, level=hang_l,
+                                   role=getattr(d, "hangar_role", "hunter"))
 
         # Kampfeffekte: Projektiloptik, Spuren, Treffer, Explosionen, Muzzle
         # PAKET A3: Wirft combat_fx einen Fehler, schaltet der Schutzschalter
@@ -8954,6 +9435,26 @@ class Game:
         except Exception:
             self._fx_broken("draw")
             self.fx.draw(SCREEN, combat, T, s, self.elapsed)
+        for shot in getattr(combat, "projectiles", ()):
+            role = getattr(shot, "hangar_role", "hunter")
+            if role in ("bomber", "siege", "jammer"):
+                px, py = T(shot.x, shot.y)
+                color = {"bomber": (255, 166, 70), "siege": (255, 83, 91),
+                         "jammer": (195, 115, 255)}[role]
+                pygame.draw.circle(SCREEN, color, (int(px), int(py)), max(2, int(4*s)), 1)
+        hr = getattr(combat, "interior_hangar", None)
+        if hr:
+            for kind, pos, started, duration in hr.effects:
+                px, py = T(*pos)
+                progress = max(0., min(1., (hr.clock-started)/duration))
+                radius = (hangar.SPLASH_RADIUS if kind == "splash" else 24.) * s * (.35 + .65*progress)
+                color = ((255, 166, 70) if kind == "splash" else
+                         (195, 115, 255) if kind == "jam" else (107, 255, 162))
+                pygame.draw.circle(SCREEN, color, (int(px), int(py)), max(2, int(radius)), max(1, int(2*s)))
+        if hr and hr.barrier_hp > 0:
+            sx, sy = T(ship_x, ship_y)
+            pygame.draw.ellipse(SCREEN, (73, 226, 255),
+                (int(sx-43*s), int(sy-27*s), max(2, int(86*s)), max(2, int(54*s))), 2)
         if v2_warning_layer:
             # Keep authored enemy warnings above the optional player effects.
             _draw_boss_attacks(SCREEN, combat, T, s, _now_ms,
@@ -10215,8 +10716,9 @@ class Game:
         band.fill((4, 9, 18, 205))
         SCREEN.blit(band, (0, 0))
         self._draw_rpg_chips(u(64))
-        # Titel links neben dem Zurueck-Button (Tabs sitzen zentriert)
-        ui_kit.heading_text(SCREEN, "BESCHWOERUNG", 14, MAGENTA,
+        # Der bestehende Beschwörungsbildschirm ist auch aus der Kammer erreichbar.
+        title = "BESCHWÖRUNGSKAMMER" if self._summon_from_interior else "BESCHWOERUNG"
+        ui_kit.heading_text(SCREEN, title, 14, MAGENTA,
                             (margin() + icon_touch() + u(12), margin() + icon_touch() // 2),
                             "midleft", int(W * .32))
         for bid in ("sm_tab_sum", "sm_tab_col"):
@@ -10471,8 +10973,10 @@ class Game:
         elif st == self.TEST_ARENA and self.test_arena:
             self.draw_test_arena()
         else:
-            if st in (self.SKILLTREE, self.LOADING, self.QUESTS_DAILY,
-                      self.QUESTS_WEEKLY, self.SUMMON, self.MILESTONES):
+            if st == self.SUMMON and self._summon_from_interior:
+                fortress_map.draw_summoning_chamber(SCREEN, self.elapsed)
+            elif st in (self.SKILLTREE, self.LOADING, self.QUESTS_DAILY,
+                        self.QUESTS_WEEKLY, self.SUMMON, self.MILESTONES):
                 self._draw_menu_backdrop()
             if st == self.LOADING:
                 self.draw_loading()
@@ -10520,7 +11024,7 @@ class Game:
 _ship_scaled = {}
 
 
-def _draw_drone_sprite(surface, x, y, angle, scale=1.0, ghost=False, level=1):
+def _draw_drone_sprite(surface, x, y, angle, scale=1.0, ghost=False, level=1, role="hunter"):
     """PAKET 7C: Zeichnet eine Hangar-Drohne als EIGENE kleine Einheit:
     pfeilfoermiger Koerper in Flugrichtung, Gluehkern, Triebwerksspur.
     ghost=True  : blass (Werft-Vorschau, kein Glow/keine Ringe)
@@ -10532,6 +11036,10 @@ def _draw_drone_sprite(surface, x, y, angle, scale=1.0, ghost=False, level=1):
         body, glow = (150, 220, 208), (96, 170, 158)
     else:
         body, glow = (255, 96, 198), (255, 62, 177)     # Magenta-Werksfarbe
+    if role != "hunter":
+        body = glow = {"bomber": (255, 166, 70), "siege": (255, 83, 91),
+                       "shield": (73, 226, 255), "jammer": (195, 115, 255),
+                       "tech": (107, 255, 162)}.get(role, glow)
     ca, sa = math.cos(angle), math.sin(angle)
     # Triebwerksspur (hinter der Drohne)
     pygame.draw.line(surface, glow,
@@ -10546,6 +11054,18 @@ def _draw_drone_sprite(surface, x, y, angle, scale=1.0, ghost=False, level=1):
     pygame.draw.polygon(surface, body, pts, max(1, int(u(1.4))))
     # Gluehkern + additiver Glow (nur im Gefecht)
     pygame.draw.circle(surface, glow, (int(x), int(y)), max(1, int(r * 0.34)))
+    if role != "hunter":
+        if role == "bomber":
+            pygame.draw.circle(surface, glow, (int(x-ca*r*.5), int(y-sa*r*.5)), max(2, int(r*.6)), 1)
+        elif role == "siege":
+            pygame.draw.line(surface, glow, (x, y), (x+ca*r*2.1, y+sa*r*2.1), max(1, int(r*.3)))
+        elif role == "shield":
+            pygame.draw.circle(surface, glow, (int(x), int(y)), int(r*1.65), 2)
+        elif role == "jammer":
+            pygame.draw.line(surface, glow, (x-sa*r*1.4, y+ca*r*1.4),
+                             (x+sa*r*1.4, y-ca*r*1.4), 2)
+        elif role == "tech":
+            pygame.draw.rect(surface, glow, (int(x-r*.6), int(y-r*.6), max(2, int(r*1.2)), max(2, int(r*1.2))), 1)
     if not ghost:
         g = radial_glow_k(glow, int(r * 2.3), 0.32)
         surface.blit(g, g.get_rect(center=(int(x), int(y))),

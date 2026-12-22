@@ -166,7 +166,7 @@ class FortressArtworkTests(unittest.TestCase):
     def test_non_upgrade_decks_are_navigable_without_new_upgrade_mechanics(self):
         game = main.Game()
         game.state = game.RESEARCH
-        game.rpg.level = 15
+        game.modules.cosmetic_hull = 12
         game._fire("res_rooms")
         game._fire("deck_select_hangar_deck")
         self.assertTrue(game._room_entered)
@@ -178,19 +178,18 @@ class FortressArtworkTests(unittest.TestCase):
 
         game._fire("room_exit")
         self.assertEqual(game.selected_deck_id, "central_junction")
-    def test_fortress_deck_grid_includes_all_eight_rooms_inside_viewport(self):
+    def test_fortress_map_includes_all_eleven_rooms_inside_viewport(self):
         game = main.Game()
         game.state = game.RESEARCH
-        game.rpg.level = 15
+        game.modules.cosmetic_hull = 12
         game._fire("res_rooms")
         for size in ((960, 540), (1280, 720), (540, 960)):
             with self.subTest(size=size):
                 ui_kit.set_screen(*size)
                 ui = game._layout_fortress_rooms()
-                room_buttons = [b for key, b in ui.items()
-                                if key.startswith("room_select_") or
-                                key.startswith("deck_select_")]
-                self.assertEqual(len(room_buttons), 8)
+                from fortress_map import MapButton, ROOMS
+                room_buttons = [b for b in ui.values() if isinstance(b, MapButton)]
+                self.assertEqual(len(room_buttons), len(ROOMS))
                 bounds = pygame.Rect(0, 0, *size)
                 self.assertTrue(all(bounds.contains(button.rect)
                                     for button in room_buttons))
@@ -200,7 +199,7 @@ class FortressNavigationAndRoundStartTests(unittest.TestCase):
     def test_back_navigation_tracks_fortress_junction_and_multiple_rooms(self):
         game = main.Game()
         game.state = game.RESEARCH
-        game.rpg.level = 15
+        game.modules.cosmetic_hull = 12
 
         game._fire("res_rooms")
         self.assertEqual(game._fortress_nav_stack, ["ship", "junction"])
@@ -227,7 +226,7 @@ class FortressNavigationAndRoundStartTests(unittest.TestCase):
     def test_alternate_corridor_entry_returns_to_junction_then_ship(self):
         game = main.Game()
         game.state = game.RESEARCH
-        game.rpg.level = 15
+        game.modules.cosmetic_hull = 12
         game._fire("res_rooms")
         game._fire("deck_corridor")
         self.assertEqual(game._fortress_nav_stack[-1],
@@ -242,7 +241,7 @@ class FortressNavigationAndRoundStartTests(unittest.TestCase):
     def test_room_cannot_be_opened_from_stale_or_wrong_route(self):
         game = main.Game()
         game.state = game.RESEARCH
-        game.rpg.level = 15
+        game.modules.cosmetic_hull = 12
         game._fire("room_select_lab")
         self.assertEqual(game._fortress_nav_stack, ["ship"])
         self.assertFalse(game._room_entered)
@@ -485,7 +484,7 @@ class VisualIntegrationTests(unittest.TestCase):
     def test_fortress_rooms_select_enter_upgrade_view_and_exit(self):
         game = main.Game()
         game.state = game.RESEARCH
-        game.rpg.level = 15
+        game.modules.cosmetic_hull = 12
         game._fire("res_rooms")
         self.assertEqual(game._werft_view, "rooms")
         game._fire("room_select_lab")
@@ -498,23 +497,32 @@ class VisualIntegrationTests(unittest.TestCase):
         self.assertFalse(game._room_entered)
         self.assertIn("room_select_production", game._layout_fortress_rooms())
 
-    def test_fortress_gate_cannot_be_bypassed_before_level_15(self):
+    def test_fortress_gate_uses_hull_and_cannot_be_bypassed(self):
         game = main.Game()
         game.state = game.RESEARCH
-        game.rpg.level = 14
+        game.rpg.level = 99
+        game.modules.cosmetic_hull = 7
         self.assertFalse(game._layout_research()["res_rooms"].enabled)
-        self.assertIn("LEVEL 15", game._layout_research()["res_rooms"].sub)
+        self.assertIn("RUMPF 8", game._layout_research()["res_rooms"].sub)
         game._fire("res_rooms")
         self.assertEqual(game._werft_view, "ship")
         game._fortress_nav_stack[:] = ["ship", "junction"]
         game._fire("room_select_lab")
         self.assertFalse(game._room_entered)
-        self.assertEqual(game._werft_view, "ship")
+        game._fortress_nav_stack[:] = ["ship"]
+        game.modules.cosmetic_hull = 8
+        game.rpg.level = 1
+        game._fire("res_rooms")
+        game._fire("room_select_lab")
+        self.assertFalse(game._room_entered)
+        game.modules.cosmetic_hull = 9
+        game._fire("room_select_lab")
+        self.assertTrue(game._room_entered)
 
     def test_fortress_first_rank_costs_fit_first_campaign_income(self):
         first_rank_cost = sum(fortress_room_system.ROOMS[key]["ranks"][0][0]
                               for key in fortress_room_system.ROOMS)
-        self.assertEqual(first_rank_cost, 1550)
+        self.assertEqual(first_rank_cost, 1050)
         self.assertLess(first_rank_cost, 1900)
 
     def test_campaign_map_scene_paths_resolve_to_existing_images(self):
@@ -935,24 +943,25 @@ class FortressRoomRegressionTests(unittest.TestCase):
         modules = self._fresh_modules()
         modules.credits = 10000
         modules.data_cores = 50
-        modules.cosmetic_hull = 3
+        modules.credits = 20000
+        modules.cosmetic_hull = 10
         modules.highest_campaign = 2
         with mock.patch.object(modules, "save", return_value=True):
             quote = modules.upgrade_room("command")
-        self.assertEqual(quote["credits"], 500)
-        self.assertEqual(modules.fortress_rooms["command"], 1)
-        self.assertEqual((modules.credits, modules.data_cores), (9500, 48))
+        self.assertEqual(quote["credits"], 12000)
+        self.assertEqual(modules.fortress_rooms["command"], 2)
+        self.assertEqual((modules.credits, modules.data_cores), (8000, 46))
         with mock.patch.object(modules, "save", return_value=True):
             self.assertEqual(modules.upgrade_room("production")["credits"], 400)
             self.assertEqual(modules.craft_repair_cell(), 1)
         self.assertEqual(modules.repair_cells, 1)
-        self.assertEqual((modules.credits, modules.data_cores), (8780, 45))
+        self.assertEqual((modules.credits, modules.data_cores), (7280, 43))
 
     def test_failed_room_upgrade_and_cell_craft_leave_state_unchanged(self):
         modules = self._fresh_modules()
-        modules.credits = 10000
+        modules.credits = 20000
         modules.data_cores = 50
-        modules.cosmetic_hull = 2
+        modules.cosmetic_hull = 9
         before = (modules.credits, modules.data_cores,
                   dict(modules.fortress_rooms), modules.repair_cells)
         with mock.patch.object(modules, "save", return_value=False):

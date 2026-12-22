@@ -260,6 +260,12 @@ class ModularShipRenderer:
                                      (point[1] - by - bh / 2) * scale), angle)
         return center[0] + dx, center[1] + dy
 
+    def interior_anchor(self, hull, room_id, center, width, angle=0):
+        """Project the reserved interior exterior point with the hull transform."""
+        from fortress_map import exterior_anchor
+        return self.hull_coordinate(hull, exterior_anchor(hull, room_id, self),
+                                    center, width, angle)
+
     def engine_geometry(self, hull, engine, center, width, angle=0):
         """Return the same V2 mount transform used for the body and every nozzle."""
         h = max(1, min(12, int(hull))) - 1

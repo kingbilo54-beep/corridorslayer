@@ -45,7 +45,7 @@ LOCATIONS = {
     },
     "reactor_chamber": {
         "label": "Reaktorkammer",
-        "path": "reactro_chamber/Reactor_Chamber_Stage_1.png",
+        "paths": tuple(f"reactro_chamber/Reactor_Chamber_Stage_{n}.png" for n in range(1, 5)),
         "room_id": None, "accent": (237, 114, 255),
         "embedded_labels": ("top",),
     },
@@ -56,13 +56,13 @@ LOCATIONS = {
     },
     "navigation_center": {
         "label": "Navigation",
-        "path": "navigation_center/Navigation_Center_Stage_1.png",
+        "paths": tuple(f"navigation_center/Navigation_Center_Stage_{n}.png" for n in range(1, 5)),
         "room_id": None, "accent": (95, 220, 255),
         "embedded_labels": ("top", "bottom"),
     },
     "defense_center": {
         "label": "Verteidigungsleitstand",
-        "path": "defense_center/Defense_Center_Stage_1.png",
+        "paths": tuple(f"defense_center/Defense_Center_Stage_{n}.png" for n in range(1, 5)),
         "room_id": None, "accent": (255, 117, 129),
         "embedded_labels": ("top", "bottom"),
     },

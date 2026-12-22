@@ -121,8 +121,12 @@ class ShipyardFinalTests(unittest.TestCase):
     def test_maximum_and_locked_quotes_remain_authoritative(self):
         game = self.game
         game.sel_module = "kanonen"
-        self.assertFalse(game._layout_research()["res_upgrade"].enabled)
-        self.assertIsNotNone(game.modules.upgrade_quote("module", "kanonen"))
+        self.assertTrue(game._layout_research()["res_upgrade"].enabled)
+        self.assertFalse(game.modules.upgrade_quote("module", "kanonen").ready)
+        with patch.object(app.SFX, "play"):
+            game._fire("res_upgrade")
+        self.assertEqual(game._upgrade_panel, ("module", "kanonen"))
+        game._upgrade_panel = None
         game.modules.get("kanonen").level = game.modules.get("kanonen").max_level
         self.assertIsNone(game.modules.upgrade_quote("module", "kanonen"))
         self.assertFalse(game._layout_research()["res_upgrade"].enabled)

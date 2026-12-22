@@ -56,6 +56,7 @@ class Action:
     hit: bool = False
     facing_right: bool = False
     dodge_candidate: int | None = None
+    hangar_dodge_candidate: int | None = None
 
 
 def _toward(point, target, distance):
@@ -151,6 +152,7 @@ def advance(combat, enemy, cx, cy, dt, previous_player, *, attacks_enabled=True,
                 action.strike = (cx + side * max(0., reach - 8.), cy + dy)
             action.released = action.hit = False
             action.dodge_candidate = None
+            action.hangar_dodge_candidate = None
             enemy.anim_state, enemy.anim_elapsed = "attack", 0.
             enemy.anim_attack_t = spec.duration
             enemy.attack_cooldown = combat._normal_cooldown(enemy.enemy_type)
@@ -196,12 +198,20 @@ def advance(combat, enemy, cx, cy, dt, previous_player, *, attacks_enabled=True,
             else:
                 commander = getattr(combat, 'commander_runtime', None)
                 base = getattr(combat, '_dodge_base_center', None)
-                if (commander and base and combat.dodge_offset_y and
-                        combat.dodge_elapsed <= commander.stats.dodge_window + 1e-9 and
+                if (base and combat.dodge_offset_y and
                         geometry.bodies_touch(a, b, base, base,
                             shapes.shape(enemy.enemy_type, 'contact', frame, action.facing_right),
                             combat.ship_shape(), combat.ship_collision_angle)):
-                    action.dodge_candidate = commander.dodge_id
+                    if commander and combat.dodge_elapsed <= commander.stats.dodge_window + 1e-9:
+                        action.dodge_candidate = commander.dodge_id
+                    action.hangar_dodge_candidate = combat.interior_hangar.dodge_token
+                if new >= active_end - 1e-9 and action.hangar_dodge_candidate is not None:
+                    if not action.hit and action.hangar_dodge_candidate == combat.interior_hangar.dodge_token:
+                        command = getattr(combat, "command_room", None)
+                        if command:
+                            command.counter(enemy, "dodge")
+                        combat.interior_hangar.defense_success("dodge", combat._hangar_count())
+                    action.hangar_dodge_candidate = None
             if new >= active_end - 1e-9 and action.dodge_candidate is not None:
                 commander = getattr(combat, 'commander_runtime', None)
                 if commander and commander.dodge_id == action.dodge_candidate and not action.hit:

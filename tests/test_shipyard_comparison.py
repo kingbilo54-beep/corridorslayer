@@ -50,6 +50,7 @@ class ShipyardComparisonTests(unittest.TestCase):
 
     def test_preview_matches_each_real_purchase_without_mutating_live_state(self):
         game = self.game
+        game.modules.cosmetic_hull = 2  # All level-two modules fit this hull.
         for key in game.modules.modules:
             with self.subTest(module=key):
                 original_level = game.modules.get(key).level
@@ -72,7 +73,7 @@ class ShipyardComparisonTests(unittest.TestCase):
 
     def test_ship_selection_previews_before_purchase(self):
         game = self.game
-        game.modules.get("kanonen").level = 2
+        game.modules.get("antrieb").level = 2
         game.modules.get("huelle").level = 2
         game._sync_modules_to_combat(new_round=True)
         with patch.object(main.SFX, "play"):
@@ -88,7 +89,8 @@ class ShipyardComparisonTests(unittest.TestCase):
     def test_locked_and_maximum_paths_never_purchase(self):
         game = self.game
         game.modules.credits = 0
-        self.assertFalse(game._layout_research()["res_upgrade"].enabled)
+        self.assertTrue(game._layout_research()["res_upgrade"].enabled)
+        self.assertFalse(game.modules.upgrade_quote("module", "kanonen").ready)
         with patch.object(main.SFX, "play"):
             game._fire("res_upgrade")
         self.assertEqual(game.modules.get("kanonen").level, 1)

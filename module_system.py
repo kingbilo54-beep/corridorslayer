@@ -49,6 +49,7 @@ from rpg_config import (BAL_COST_MULT, DRIVE_FIRE_RATE_PER_LEVEL,
                         repair_regeneration)
 from save_store import data_file, legacy_file, read_json, write_json
 import fortress_room_system as fortress_rooms
+import interior_command as command_room
 import idle_economy
 import upgrade_unlocks
 import hull_progression as hull_stats
@@ -234,6 +235,9 @@ class FortressModules:
         # Key starten sauber bei 0.
         self.ng_plus = 0
         self.fortress_rooms = {key: 0 for key in fortress_rooms.ROOMS}
+        self.interior_command_loadout = list(command_room.DEFAULT)
+        self.interior_hangar_rank = 0
+        self.interior_hangar_slots = ["hunter"] * 6
         self.repair_cells = 0
         if not self.modules:
             self.modules = {
@@ -323,6 +327,8 @@ class FortressModules:
 
     def room_upgrade_quote(self, room_id):
         level = int(self.fortress_rooms.get(room_id, 0))
+        if room_id == "command":
+            return command_room.next_quote(level, self.ship_hull_level)
         return fortress_rooms.next_rank(room_id, level)
 
     def upgrade_room(self, room_id):
@@ -339,11 +345,74 @@ class FortressModules:
         old = (self.credits, self.data_cores, self.fortress_rooms[room_id])
         self.credits -= quote["credits"]
         self.data_cores -= quote["cores"]
-        self.fortress_rooms[room_id] += 1
+        if room_id == "command":
+            self.fortress_rooms[room_id] = quote["rank"]
+        else:
+            self.fortress_rooms[room_id] += 1
         if not self.save():
             self.credits, self.data_cores, self.fortress_rooms[room_id] = old
             raise OSError(self.save_error or "Raum-Upgrade konnte nicht gespeichert werden.")
         return quote
+
+    @property
+    def command_interior_rank(self):
+        return command_room.rank_for_hull(self.fortress_rooms.get("command", 0), self.ship_hull_level)
+
+    def configure_interior_command(self, key, index=None):
+        rank = self.command_interior_rank
+        if key not in command_room.COMMANDS or command_room.COMMANDS[key].rank > rank:
+            raise ValueError("Befehl nicht freigeschaltet.")
+        old = list(self.interior_command_loadout)
+        selected = command_room.clean_loadout(old, rank)
+        if key in selected:
+            selected.remove(key)
+        elif index is not None and 0 <= index < len(selected):
+            selected[index] = key
+        elif len(selected) < command_room.slots(rank):
+            selected.append(key)
+        else:
+            raise ValueError("Befehlsplätze belegt. Zuerst einen Befehl abwählen.")
+        self.interior_command_loadout = selected
+        if not self.save():
+            self.interior_command_loadout = old
+            raise OSError(self.save_error or "Befehle konnten nicht gespeichert werden.")
+
+    @property
+    def hangar_interior_rank(self):
+        from interior_hangar import rank_for_hull
+        return rank_for_hull(self.interior_hangar_rank, self.ship_hull_level)
+
+    def hangar_interior_quote(self):
+        from interior_hangar import next_rank_quote
+        return next_rank_quote(self.interior_hangar_rank, self.ship_hull_level)
+
+    def upgrade_interior_hangar(self):
+        quote = self.hangar_interior_quote()
+        if not quote:
+            raise ValueError("Der Hangar ist vollständig ausgebaut.")
+        if self.ship_hull_level < quote["hull"]:
+            raise ValueError(f"Rumpfstufe {quote['hull']} erforderlich.")
+        if self.credits < quote["credits"] or self.data_cores < quote["cores"]:
+            raise ValueError("Nicht genügend Credits oder Data Cores.")
+        old = self.credits, self.data_cores, self.interior_hangar_rank
+        self.credits -= quote["credits"]
+        self.data_cores -= quote["cores"]
+        self.interior_hangar_rank = quote["rank"]
+        if not self.save():
+            self.credits, self.data_cores, self.interior_hangar_rank = old
+            raise OSError(self.save_error or "Hangarausbau konnte nicht gespeichert werden.")
+        return quote
+
+    def configure_interior_hangar(self, index, role, active_count=None):
+        from interior_hangar import assign_slot
+        if self.get("hangar").level == 1 and role != "hunter":
+            raise ValueError("Die Leihdrohne bleibt eine Jägerdrohne.")
+        old = list(self.interior_hangar_slots)
+        self.interior_hangar_slots = assign_slot(
+            old, index, role, self.hangar_interior_rank, active_count)
+        if not self.save():
+            self.interior_hangar_slots = old
+            raise OSError(self.save_error or "Flotte konnte nicht gespeichert werden.")
 
     def craft_repair_cell(self):
         """Manufacture one active-use field repair cell."""
@@ -458,6 +527,9 @@ class FortressModules:
             ng_plus = max(0, int(data.get("ng_plus", 0)))
             skill_respec_pending = data.get("skill_respec_pending") is True
             room_levels = fortress_rooms.clean_levels(data.get("fortress_rooms", {}))
+            from interior_hangar import clean_slots
+            hangar_rank = max(0, min(5, int(data.get("interior_hangar_rank", 0))))
+            hangar_slots = clean_slots(data.get("interior_hangar_slots"))
             repair_cells = max(0, int(data.get("repair_cells", 0)))
             repair_cells = min(repair_cells, fortress_rooms.repair_capacity(room_levels))
             raw_levels = data.get("levels", {})
@@ -525,6 +597,11 @@ class FortressModules:
         self.ng_plus = ng_plus
         self.skill_respec_pending = skill_respec_pending
         self.fortress_rooms = room_levels
+        command_rank = command_room.rank_for_hull(room_levels.get("command", 0), cosmetic_hull)
+        self.interior_command_loadout = (command_room.clean_loadout(data.get("interior_command_loadout"), command_rank)
+            if command_rank else list(command_room.DEFAULT))
+        self.interior_hangar_rank = hangar_rank
+        self.interior_hangar_slots = hangar_slots
         self.repair_cells = repair_cells
         for key, level in module_levels.items():
             self.modules[key].level = level
@@ -562,6 +639,9 @@ class FortressModules:
                 "skill_respec_pending": bool(
                     getattr(self, "skill_respec_pending", False)),
                 "fortress_rooms": dict(self.fortress_rooms),
+                "interior_command_loadout": list(self.interior_command_loadout),
+                "interior_hangar_rank": self.interior_hangar_rank,
+                "interior_hangar_slots": list(self.interior_hangar_slots),
                 "repair_cells": int(self.repair_cells),
                 "saved_at": time.time(),
                 "play_time_s": float(self.play_time_s),

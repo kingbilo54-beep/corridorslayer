@@ -99,7 +99,7 @@ class FleetRuntime:
         else:
             self.focus_age = 0.0
 
-    def schedule(self, dt, has_targets, *, logistics=False):
+    def schedule(self, dt, has_targets, *, logistics=False, offensive_indices=None, interval_scales=None):
         """Return (offset, drone index, synchronized, strike) events.
 
         Pulling a shot forward preserves its original following deadline. No
@@ -108,20 +108,27 @@ class FleetRuntime:
         self.reconcile()
         start, end = self.clock, self.clock + max(0.0, dt)
         events = []
-        if not has_targets:
+        offensive = (set(range(self.stats.count)) if offensive_indices is None
+                     else set(offensive_indices))
+        scales = interval_scales or {}
+        # Non-offensive slots do not accumulate a backlog of shots.
+        for i in self.next_shots:
+            if i not in offensive:
+                self.next_shots[i] = max(self.next_shots[i], end)
+        if not has_targets or not offensive:
             for i, due in self.next_shots.items():
                 self.next_shots[i] = max(due, end)
             if self.next_sync <= end:
                 self.next_sync += 4 * (int((end - self.next_sync) // 4) + 1)
         else:
             while True:
-                due = min(self.next_shots.values(), default=float("inf"))
+                due = min((t for i, t in self.next_shots.items() if i in offensive), default=float("inf"))
                 sync = self.next_sync if self.stats.rank(8) else float("inf")
                 if min(due, sync) > end + 1e-9:
                     break
                 if sync <= due + 1e-9:
                     indices = [i for i, t in self.next_shots.items()
-                               if self.launches[i] <= sync + 1e-9 and t <= sync + .30 + 1e-9]
+                               if i in offensive and self.launches[i] <= sync + 1e-9 and t <= sync + .30 + 1e-9]
                     strike = bool(indices and self.stats.rank(10) and sync + 1e-9 >= self.strike_ready)
                     if indices:
                         self.metrics["sync_salvos"] += 1
@@ -129,13 +136,13 @@ class FleetRuntime:
                         self.strike_ready = sync + 8.0
                         self.metrics["strike_triggers"] += 1
                     for j, i in enumerate(indices):
-                        self.next_shots[i] += self.stats.interval(i, logistics)
+                        self.next_shots[i] += self.stats.interval(i, logistics) * scales.get(i, 1.)
                         events.append((max(0.0, sync - start), i, True, strike and j == 0))
                     self.next_sync += 4.0
                 else:
-                    indices = [i for i, t in self.next_shots.items() if abs(t - due) < 1e-9]
+                    indices = [i for i, t in self.next_shots.items() if i in offensive and abs(t - due) < 1e-9]
                     for i in indices:
-                        self.next_shots[i] += self.stats.interval(i, logistics)
+                        self.next_shots[i] += self.stats.interval(i, logistics) * scales.get(i, 1.)
                         events.append((max(0.0, due - start), i, False, False))
         self.clock = end
         for fx in self.effects:

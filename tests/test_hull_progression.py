@@ -45,6 +45,8 @@ class HullProgressionTests(unittest.TestCase):
         self.assertFalse(m.upgrade_quote("module", "huelle").ready)
         m.rpg_raw = {"progress": {"level": 32}}
         m.completed_stages = [(s, t) for s in range(1, 12) for t in range(1, 16)]
+        self.assertFalse(m.upgrade_quote("module", "huelle").ready)
+        m.cosmetic_hull = 12
         for level in range(15, hp.ARMOR_MAX_LEVEL):
             quote = m.upgrade_quote("module", "huelle")
             self.assertTrue(quote.ready)

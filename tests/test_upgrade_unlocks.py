@@ -32,18 +32,18 @@ class UpgradeUnlockTests(unittest.TestCase):
         m = self.modules
         m.cost_discount = 0.2
         m.completed_stages = [(1, 1)]
-        price = m.module_upgrade_price("kanonen")
+        price = m.module_upgrade_price("antrieb")
         m.credits = price - 1
-        self.assertFalse(m.upgrade_quote("module", "kanonen").ready)
+        self.assertFalse(m.upgrade_quote("module", "antrieb").ready)
         with self.assertRaises(ValueError):
-            m.upgrade("kanonen")
+            m.upgrade("antrieb")
         m.credits += 1
-        quote = m.upgrade_quote("module", "kanonen")
+        quote = m.upgrade_quote("module", "antrieb")
         self.assertTrue(quote.ready)
         self.assertEqual(quote.credits, price)
-        m.upgrade("kanonen")
-        self.assertEqual((m.credits, m.get("kanonen").level), (0, 2))
-        self.assertFalse(m.upgrade_quote("module", "kanonen").ready)
+        m.upgrade("antrieb")
+        self.assertEqual((m.credits, m.get("antrieb").level), (0, 2))
+        self.assertFalse(m.upgrade_quote("module", "antrieb").ready)
 
     def test_unique_campaign_progress_and_legacy_fallback(self):
         m = self.modules
@@ -135,11 +135,11 @@ class UpgradeUnlockTests(unittest.TestCase):
             m.complete_stage(1, stage, 0)
             self.progress.add_xp(rpg_config.campaign_xp(stage))
             if stage == 1:
-                m.upgrade("kanonen")
-                m.upgrade("huelle")
+                m.upgrade("antrieb")
         self.assertTrue(m.upgrade_quote("ship").ready)
         m.upgrade_ship()
-        self.assertEqual(m.ship_hull_level, 2)
+        m.upgrade("kanonen")
+        self.assertEqual((m.ship_hull_level, m.get("kanonen").level), (2, 2))
 
     def test_hull_four_can_be_unlocked_before_second_boss(self):
         m = self.modules
@@ -148,6 +148,8 @@ class UpgradeUnlockTests(unittest.TestCase):
         m.completed_stages = [(1, stage) for stage in range(1, 10)]
         for key, level in HULL_GATES[4].modules:
             m.get(key).level = level
+        key, level = HULL_GATES[4].alternatives[0]
+        m.get(key).level = level
         m.credits = m.ship_upgrade_cost()
         self.assertTrue(m.upgrade_quote("ship").ready)
 

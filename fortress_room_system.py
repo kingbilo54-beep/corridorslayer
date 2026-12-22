@@ -1,19 +1,14 @@
 """Fortress interior room progression and unique tactical unlocks."""
 from dataclasses import dataclass
+import interior_command as command
 
 ROOMS = {
     "command": {
         "name": "Kommandozentrale",
-        "description": "Einsatzlage und Boss-Intel vor dem Start",
-        # The three first-rank builds total 1,550 Cr, below the ~1,900 Cr
-        # first-campaign clear benchmark. Later ranks remain meaningful sinks
-        # but are sized against the hull progression they require.
-        "ranks": ((500, 2, 1, 1), (2100, 7, 3, 2), (6200, 18, 6, 4)),
-        "effects": (
-            "Bossmissionen und Flaggschiffziel sichtbar",
-            "Gegner-Fraktionen des Sektors sichtbar",
-            "Boss-Archetyp und Angriffsmuster sichtbar",
-        ),
+        "description": "Taktische Befehle und Kampagnen-Intel",
+        "ranks": tuple((credits, cores, hull, 1)
+                       for (credits, cores), hull in zip(command.PRICES, command.HULLS)),
+        "effects": tuple(f"Kommandorang {rank}" for rank in range(1, 6)),
     },
     "lab": {
         "name": "Forschungslabor",
@@ -36,6 +31,25 @@ ROOMS = {
         ),
     },
 }
+# Interior access is independent of the existing room-rank costs and effects.
+INTERIOR_HULL_UNLOCKS = {
+    "central_corridor": 8, "central_junction": 8, "command": 8,
+    "hangar_deck": 8, "summoning": 8, "lab": 9, "navigation_center": 9,
+    "production": 10, "defense_center": 10, "reactor_chamber": 11,
+    "crew_quarters": 11,
+}
+
+
+def interior_accessible(room_id, hull, levels):
+    threshold = INTERIOR_HULL_UNLOCKS.get(room_id)
+    return threshold is not None and (int(hull) >= threshold or
+        (room_id in ROOMS and int(levels.get(room_id, 0)) > 0))
+
+
+def interior_map_available(hull, levels):
+    return int(hull) >= 8 or any(int(levels.get(key, 0)) > 0 for key in ROOMS)
+
+
 MAX_ROOM_LEVEL = 3
 REPAIR_CELL_CREDIT_COST = 320
 REPAIR_CELL_CORE_COST = 1
@@ -54,7 +68,7 @@ def clean_levels(raw):
         if isinstance(value, bool):
             raise ValueError(f"Ungültige Raumstufe: {key}")
         level = int(value)
-        if not 0 <= level <= MAX_ROOM_LEVEL:
+        if not 0 <= level <= (5 if key == "command" else MAX_ROOM_LEVEL):
             raise ValueError(f"Raumstufe außerhalb des Bereichs: {key}")
         out[key] = level
     return out
@@ -63,10 +77,16 @@ def clean_levels(raw):
 def next_rank(room_id, current_level):
     if room_id not in ROOMS:
         raise KeyError(room_id)
+    if room_id == "command":
+        return command.next_quote(current_level, 0)
     level = int(current_level)
     if level >= MAX_ROOM_LEVEL:
         return None
     credits, cores, hull, campaign = ROOMS[room_id]["ranks"][level]
+    if level == 0:
+        hull = max(hull, INTERIOR_HULL_UNLOCKS[room_id])
+    if level == MAX_ROOM_LEVEL - 1:
+        hull = max(hull, 12)  # Full Interior expansion is available at R12.
     return {"credits": credits, "cores": cores, "hull": hull,
             "campaign": campaign, "effect": ROOMS[room_id]["effects"][level]}
 
@@ -80,5 +100,8 @@ def scan_capacity(room_levels):
 
 
 def room_effect(room_levels, room_id):
+    if room_id == "command":
+        rank = int(room_levels.get(room_id, 0))
+        return (f"Kommandorang {rank}" if rank else "Nicht gebaut")
     level = max(0, min(MAX_ROOM_LEVEL, int(room_levels.get(room_id, 0))))
     return ROOMS[room_id]["effects"][level - 1] if level else "Nicht gebaut"

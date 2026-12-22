@@ -60,6 +60,7 @@ class UpgradeCostCurveTests(unittest.TestCase):
         fortress = modules.FortressModules()
         fortress.cost_discount = 0.20
         fortress.credits = 100_000
+        fortress.cosmetic_hull = 2
         fortress.completed_stages = [(1, 1)]
         expected = round(modules.module_upgrade_cost("kanonen", 1) * 0.8)
         self.assertEqual(fortress.module_upgrade_price("kanonen"), expected)

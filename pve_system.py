@@ -18,6 +18,8 @@ import normal_enemy_shapes as normal_shapes
 from main_cannon import cannon_type
 from skilltree_v2 import arsenal
 from skilltree_v2.drones import FleetRuntime
+import interior_hangar as hangar
+import interior_command as command_room
 from skilltree_v2.bastion import BastionRuntime
 
 BREATH_CORE_RADIUS = 8.0
@@ -1335,6 +1337,9 @@ class Projectile:
     weapon_view: str = "standard"
     weapon_art_scale: float = 0.0
     weapon_modular_fx: bool = field(default=False, compare=False)
+    hangar_role: str = ""
+    hangar_base: float = 0.
+    hangar_dodge_id: int = 0
     damage_event_key: object = field(default_factory=object, repr=False, compare=False)
 
 @dataclass
@@ -1407,6 +1412,7 @@ class DroneUnit:
     fire_cd: float
     spawn_t: float = 0.0
     angle: float = 0.0
+    hangar_role: str = "hunter"
 
 class PvECombat:
     def __init__(self, is_idle=True, campaign_id=1, stage_id=1, ship_level=1,
@@ -1458,6 +1464,9 @@ class PvECombat:
         
         self.arsenal_runtime = None  # Explicit arena opt-in.
         self.drone_runtime = None
+        self.interior_hangar = hangar.HangarRuntime()
+        self.command_room = None
+        self._command_barrage_index = 0
         self.bastion_runtime = None
         self.survival_runtime = None
         self.commander_runtime = None
@@ -1679,9 +1688,10 @@ class PvECombat:
         bastion = self.bastion_runtime
         self.shield_guard_timer = bastion.stats.shield_duration if bastion else 1.15
         self.shield_guard_cd = bastion.stats.shield_ready if bastion else 5.0
+        self._shield_manual = manual
+        self.interior_hangar.begin_defense("shield", manual)
         if self.commander_runtime:
             self.commander_runtime.metrics['manual_inputs' if manual else 'assist_inputs'] += 1
-            self._shield_manual = manual
         if bastion:
             bastion.shield_started()
         boss = self.boss_ref
@@ -1692,8 +1702,10 @@ class PvECombat:
         return True
 
     def set_manual_target(self, enemy):
+        self._command_manual_target()
         if enemy is None:
             self.manual_target = self.manual_module = None
+            self.interior_hangar.select(None)
             return True
         if enemy not in self.enemies or enemy.hp <= 0:
             return False
@@ -1701,6 +1713,7 @@ class PvECombat:
             self.manual_target = self.manual_module = None
         else:
             self.manual_target, self.manual_module = enemy, None
+        self.interior_hangar.select(self.manual_target, self.manual_module)
         return True
 
     def toggle_main_fire(self):
@@ -1724,6 +1737,7 @@ class PvECombat:
         return count
 
     def set_manual_module(self, enemy, module):
+        self._command_manual_target()
         if enemy not in self.enemies or module not in getattr(enemy, "boss_modules", []):
             return False
         if module.destroyed or not module.attackable:
@@ -1732,6 +1746,7 @@ class PvECombat:
             self.manual_target = self.manual_module = None
         else:
             self.manual_target, self.manual_module = enemy, module
+        self.interior_hangar.select(self.manual_target, self.manual_module)
         return True
 
     def _dodge_offset(self, dt):
@@ -1762,13 +1777,18 @@ class PvECombat:
         duration = .6  # Keep the existing lateral movement and return trajectory.
         self.dodge_duration, self.dodge_timer, self.dodge_elapsed = duration, duration, 0.0
         self.dodge_cd = DODGE_CD if commander else 8.0
+        self.interior_hangar.begin_defense("dodge", not getattr(self, "_assisted_action", False))
         if commander:
             commander.begin_dodge(not getattr(self, "_assisted_action", False))
             commander.fx("dodge", self._last_combat_center or (100., 270.), duration=.45)
         return True
 
-    def _record_dodge_avoid(self, source=None, raw=0., *, eligible=None):
+    def _record_dodge_avoid(self, source=None, raw=0., *, eligible=None, hangar_eligible=True):
+        if self.command_room and source is not None:
+            self.command_room.counter(source, "dodge")
         self.dodge_avoided_hits += 1
+        if hangar_eligible:
+            self.interior_hangar.defense_success("dodge", self._hangar_count())
         recorder = getattr(self, "record_dodge_avoided", None)
         if callable(recorder): recorder()
         c = getattr(self, "commander_runtime", None)
@@ -1799,6 +1819,7 @@ class PvECombat:
         attack = getattr(target, "active_attack", None)
         success = isinstance(attack, InterruptibleAttack) and attack.interrupt()
         if success:
+            self._hangar_cancel_jam(target)
             if target.enemy_type == "dreadmaw_behemoth" and target.dreadmaw_state:
                 self._interrupt_dreadmaw(target)
             emit_combat_event(target, "interrupted",
@@ -1879,7 +1900,7 @@ class PvECombat:
             target, module = c.mark, c.module
             amount = c.defense(manual)
             if amount:
-                self._commander_strike(target, amount, "superiority", module)
+                self._commander_strike(target, amount * getattr(self, "_hangar_chain_ratio", 1.), "superiority", module)
 
     def _commander_assist(self, center, targets):
         c = self.commander_runtime
@@ -1973,6 +1994,7 @@ class PvECombat:
             if (id(target) not in c.immune and self._commander_can_interrupt(target)
                     and attack.interrupt()):
                 success = True
+                self._hangar_cancel_jam(target)
                 c.immune[id(target)] = (target, INTERRUPT_IMMUNITY)
                 if target.enemy_type == 'dreadmaw_behemoth' and target.dreadmaw_state:
                     self._interrupt_dreadmaw(target)
@@ -2011,6 +2033,7 @@ class PvECombat:
     def _resolve_boss_depletion(self, enemy):
         state = begin_depletion(enemy)
         if state:
+            self._hangar_cancel_jam(enemy)
             if enemy.enemy_type == "obsidian_mantis" and enemy.mantis_state:
                 enemy.mantis_state.reset()
                 enemy.boss_sequence_key = ""
@@ -2082,6 +2105,8 @@ class PvECombat:
         c = self.commander_runtime
         primary = next((e for e in (self.manual_target, c.mark if c else None)
                         if any(t is e for t in targets)), None) or min(targets, key=lambda e: e.x)
+        selected_module = self.manual_module if primary is self.manual_target else None
+        primary, selected_module = self._command_primary(primary, selected_module)
         others = sorted((e for e in targets if e is not primary), key=lambda e: (e.x, e.y))
         kx, ky = muzzle
         runtime.muzzle = (kx, ky)
@@ -2090,8 +2115,7 @@ class PvECombat:
             self.crit_buff_pct if self.crit_buff_t > 0 else 0.0)
         for lane in range(1 + runtime.stats.side_count):
             target = primary if lane == 0 or lane > len(others) else others[lane - 1]
-            module = (self.manual_module if target is primary and primary is self.manual_target
-                      else None)
+            module = selected_module if target is primary else None
             if module is not None and (module.destroyed or not module.attackable):
                 module = None
             tx, ty = module.world_position(target, cx) if module else (target.x, target.y)
@@ -2157,9 +2181,12 @@ class PvECombat:
         else:
             c = self.commander_runtime
             mark_bonus = c.bonus(enemy, module) if c else 0.
-            raw = p.damage * salvo.crit_factor * runtime.primary_bonus(salvo, enemy.is_boss, mark_bonus)
+            bonus = self._command_bonus(enemy, module, position=(x, y))
+            raw = p.damage * salvo.crit_factor * (runtime.primary_bonus(salvo, enemy.is_boss, mark_bonus) + bonus)
             before = module.hp if module is not None else enemy.hp
-            applied = self._apply_enemy_damage(enemy, raw, "cannon", module=module)
+            applied = self._apply_enemy_damage(enemy, raw, "cannon", module=module, command_direct=True)
+            if applied > 0 and p.arsenal_lane == 0:
+                self.interior_hangar.direct_hit(enemy, module, self._hangar_count())
             if applied <= 0:
                 return False
             if applied > 0:
@@ -2179,6 +2206,8 @@ class PvECombat:
                 runtime.metrics["critical_hits"] += int(salvo.critical)
                 if c and enemy.hp > 0 and not phase_locked(enemy) and (module is None or not module.destroyed):
                     extra = c.chain_hit(enemy, module)
+                    if extra:
+                        self._hangar_chain_ratio = 1.
                     if extra and enemy.hp > 0 and not phase_locked(enemy):
                         self._commander_strike(enemy, extra, 'chain', module, finalize=False)
                 if salvo.critical:
@@ -2202,7 +2231,7 @@ class PvECombat:
             self._arsenal_finish_target(enemy, removed, active_ids)
         return follow < runtime.stats.pierce_rank and salvo.secondary_used < arsenal.SECONDARY_CAP * salvo.main_value
 
-    def _apply_enemy_damage(self, enemy, raw, source="cannon", module=None):
+    def _apply_enemy_damage(self, enemy, raw, source="cannon", module=None, *, command_direct=False):
         raw = max(0.0, float(raw))
         if not enemy.is_boss and enemy.enemy_type in normal_enemies.PROFILES and enemy.hp <= 0:
             return 0
@@ -2255,15 +2284,23 @@ class PvECombat:
                 multiplier *= 1.0 + self.mod("boss_dmg_pct", 0.0)
             if state:
                 if state.armor_state == "closed":
-                    multiplier *= 1.0 - max(0.0, min(.95, state.closed_armor_dr))
+                    armor = max(0.0, min(.95, state.closed_armor_dr))
+                    if command_direct and self.command_room:
+                        armor = self.command_room.armor(enemy, module, armor)
+                    multiplier *= 1.0 - armor
                 if state.shield_active:
                     multiplier *= 1.0 - max(0.0, min(.95, state.shield_dr))
                 if state.vulnerable:
                     multiplier *= max(0.0, state.vulnerability_multiplier)
                 multiplier *= max(0.0, state.damage_multiplier)
             if enemy.is_boss and enemy.enemy_type == "colossal_armadillo":
-                multiplier *= armadillo_incoming_damage_multiplier(
-                    enemy.armadillo_state)
+                shell = armadillo_incoming_damage_multiplier(enemy.armadillo_state)
+                # The armadillo's shell is a separate, authored defense layer.
+                if (command_direct and self.command_room
+                        and not (state and state.armor_state == "closed")
+                        and enemy.armadillo_state in ("approach", "guarded", "windup")):
+                    shell = 1. - self.command_room.armor(enemy, None, 1. - shell)
+                multiplier *= shell
             if enemy.is_boss and enemy.enemy_type == "spire_walker":
                 if spire_generator_count(enemy) <= 0:
                     multiplier *= SPIRE_WALKER_COMBAT[
@@ -2460,6 +2497,260 @@ class PvECombat:
             result *= (0.75 * normal + 0.25 * charged) if stats.cadence else normal
         return result
 
+    def configure_interior_command(self, rank, loadout):
+        self.command_room = command_room.CommandRuntime(rank, loadout) if rank else None
+        self._command_barrage_index = 0
+
+    def _command_targets(self):
+        return [e for e in self.enemies if command_room.alive(e) and not phase_locked(e)
+                and self._in_player_range(e)]
+
+    @staticmethod
+    def _command_closed_armor(enemy):
+        if not enemy or not enemy.is_boss:
+            return None
+        state = enemy.defense_state
+        if state and state.armor_state == "closed":
+            return max(0., min(.95, state.closed_armor_dr))
+        if (enemy.enemy_type == "colossal_armadillo"
+                and enemy.armadillo_state in ("approach", "guarded", "windup")):
+            return 1. - armadillo_incoming_damage_multiplier(enemy.armadillo_state)
+        return None
+
+    def _command_protection(self, enemy, module=None):
+        if not command_room.alive(enemy, module) or phase_locked(enemy):
+            return 0.
+        if module is not None:
+            dr = module.dr if module.dr is not None else (enemy.dr if enemy.is_boss else 0.)
+            return max(0., 1. - max(0., min(.95, dr)))
+        m = 1. - enemy.dr if enemy.is_boss else 1.
+        state = enemy.defense_state if enemy.is_boss else None
+        if state:
+            if state.armor_state == "closed": m *= 1. - max(0., min(.95, state.closed_armor_dr))
+            if state.shield_active: m *= 1. - max(0., min(.95, state.shield_dr))
+            if state.vulnerable: m *= max(0., state.vulnerability_multiplier)
+            m *= max(0., state.damage_multiplier)
+        if enemy.is_boss and enemy.enemy_type == "colossal_armadillo":
+            m *= armadillo_incoming_damage_multiplier(enemy.armadillo_state)
+        return max(0., m)
+
+    def activate_interior_command(self, key, *, target=None, module=None, alternate=None,
+                                  alternate_module=None, point=None, mode="", reset_key=None, preview=False):
+        r = self.command_room
+        if not r or self.is_idle or self.is_defeated or self.stage_cleared:
+            return "Kommandozentrale nicht verfügbar"
+        targets = self._command_targets()
+        if target is None and key in ("decoy", "focus", "breach", "counter", "analysis", "fleet"):
+            target, module = self.manual_target, self.manual_module
+        if target is None and key in ("decoy", "focus", "breach", "counter", "analysis", "fleet"):
+            target = targets[0] if targets else None
+        valid = target is not None and any(e is target for e in targets)
+        if not valid:
+            target = module = None
+        if alternate is not None and not any(e is alternate for e in targets):
+            alternate = alternate_module = None
+        if key == "decoy":
+            eligible = self._command_decoy_eligible(target)
+        elif key == "breach":
+            eligible = self._command_closed_armor(target) is not None
+        elif key == "barrage":
+            eligible = point is not None and len(point) == 2 and all(math.isfinite(v) for v in point)
+        else:
+            eligible = True
+        kw = dict(hp=self.player_hp, max_hp=self.max_player_hp, target=target, module=module,
+                  alternate=alternate, alternate_module=alternate_module, point=point, mode=mode,
+                  reset_key=reset_key, eligible=eligible, roles=self._hangar_roles())
+        if preview:
+            return r.reason(key, **kw)
+        return r.cast(key, **kw)
+
+    def _command_protect_threshold(self):
+        r = self.command_room
+        a = r.active.get("fleet") if r else None
+        return command_room.PROTECT_THRESHOLD if a and a.mode == "protect" else 0.
+
+    def _command_pay(self, amount):
+        # Debt bypasses all shields and hit-triggered systems.
+        if amount <= 0 or self.player_hp <= 0:
+            return
+        before = self.player_hp
+        self.player_hp = max(0., before - amount)
+        if self.player_hp <= 0:
+            self._survival_rescue(True)
+        if self.player_hp <= 0 and self.mod("last_stand", 0) >= 1 and not self._last_stand_used:
+            self._last_stand_used = True
+            self.player_hp = max(1., self.max_player_hp * .30)
+
+    def _command_bonus(self, enemy, module=None, drone=False, position=None):
+        if not self.command_room:
+            return 0.
+        targets = self._command_targets() if "barrage" in self.command_room.active else ()
+        return self.command_room.direct_bonus(enemy, module, drone=drone,
+                                             targets=targets, position=position or (enemy.x, enemy.y))
+
+    @staticmethod
+    def _command_decoy_eligible(enemy):
+        if enemy is None:
+            return False
+        if not enemy.is_boss:
+            return bool(getattr(normal_enemies.PROFILES.get(enemy.enemy_type), "projectile", ""))
+        return any(s.kind == "projectile" and len(s.releases) <= 1
+                   for s in authored_bosses.sequences_for(enemy))
+
+    def _command_aim(self, enemy, origin, destination):
+        if not self.command_room or not self._command_decoy_eligible(enemy):
+            return destination
+        return self.command_room.decoy(enemy, origin, destination)
+
+    def _command_primary(self, fallback, module=None):
+        r = self.command_room
+        if not r:
+            return fallback, module
+        if "analysis" in r.active:
+            return r.analysis_target(fallback, self._command_protection)
+        if "barrage" in r.active:
+            candidates = r.barrage_targets(self._command_targets())
+            if len(candidates) >= 2:
+                target = candidates[self._command_barrage_index % len(candidates)]
+                self._command_barrage_index += 1
+                return target, None
+        return fallback, module
+
+    def _command_manual_target(self):
+        if self.command_room:
+            self.command_room.active.pop("analysis", None)
+            self.command_room.active.pop("barrage", None)
+
+    def configure_interior_hangar(self, rank, slots):
+        self.interior_hangar.configure(rank, slots)
+
+    def _hangar_count(self):
+        return sum(d.spawn_t > 0 for d in self.drones)
+
+    def _hangar_roles(self, count=None):
+        count = self._hangar_count() if count is None else count
+        return self.interior_hangar.roles(count, loan=self.hangar_level == 1)
+
+    def _hangar_offensive_ratio(self):
+        roles = self._hangar_roles()
+        return sum(r in hangar.OFFENSIVE for r in roles) / len(roles) if roles else 1.
+
+    def activate_hangar_tech(self, mode):
+        if self.is_idle:
+            return False
+        unlocked = (bool(self.commander_runtime.stats.rank(3)) if self.commander_runtime else
+                    bool(TACTICAL_ABILITY_UNLOCKS.get("dodge", False)
+                         or getattr(self, "arena_tactical_enabled", False)))
+        effect = self.interior_hangar.tech_use(mode, self._hangar_count(),
+            self.shield_guard_cd, self.dodge_cd, unlocked, self.player_hp, self.max_player_hp)
+        if effect is None:
+            return False
+        if mode == "shield":
+            self.shield_guard_cd -= effect
+        elif mode == "dodge":
+            self.dodge_cd -= effect
+        else:
+            self.player_hp = min(self.max_player_hp, self.player_hp + effect)
+        self.interior_hangar.effect("tech_" + mode, self._last_combat_center or (100., 270.))
+        return True
+
+    def _hangar_module(self, target):
+        if not target or not target.is_boss:
+            return None
+        return next((m for m in getattr(target, "boss_modules", ())
+                     if not m.destroyed and m.attackable), None)
+
+    def _hangar_jam_timer(self, enemy):
+        """Only timers which precede a not-yet-announced attack are eligible."""
+        if (enemy.hp <= 0 or phase_locked(enemy)
+                or (enemy.defense_state and enemy.defense_state.invulnerable)):
+            return None
+        attack = getattr(enemy, "active_attack", None)
+        if isinstance(attack, InterruptibleAttack) and attack.state not in ("idle", "complete"):
+            return None
+        c = self.commander_runtime
+        if c and id(enemy) in c.immune:
+            return None
+        if not enemy.is_boss:
+            action = enemy.normal_action
+            return "attack_cooldown" if action and action.stage == "approach" else None
+        if enemy.boss_attack_phase != "rest":
+            return None
+        if enemy.enemy_type == "colossal_armadillo" and enemy.boss_phase == 1:
+            return "armadillo_timer" if enemy.armadillo_state == "guarded" else None
+        if enemy.enemy_type == "spire_walker":
+            return None  # Multiple independent weapon timers; no single safe next attack.
+        if authored_bosses.owns_sequences(enemy):
+            if (not enemy.boss_sequence_key and not (enemy.mantis_state and
+                    (enemy.mantis_state.follow_up or enemy.mantis_state.stage == "triggered"))
+                    and not (enemy.dreadmaw_state and enemy.dreadmaw_state.action)):
+                return "boss_sequence_wait"
+            return None
+        if enemy.enemy_type == "dragon":
+            return None
+        return "boss_attack_timer" if enemy.enemy_type in BOSS_ATTACKS else None
+
+    def _hangar_can_jam(self, enemy):
+        lock = self.interior_hangar.jam_locks.get(id(enemy))
+        return (not lock or self.interior_hangar.clock + 1e-9 >= lock[1]) and bool(
+            self._hangar_jam_timer(enemy))
+
+    def _hangar_jam(self, enemy):
+        if not self._hangar_can_jam(enemy):
+            return False
+        timer = self._hangar_jam_timer(enemy)
+        delay = hangar.JAM_DELAY[int(enemy.is_boss)]
+        setattr(enemy, timer, max(0., getattr(enemy, timer)) + delay)
+        self.interior_hangar.jam_locks[id(enemy)] = (
+            enemy, self.interior_hangar.clock + hangar.JAM_LOCK[int(enemy.is_boss)],
+            timer, delay, enemy.boss_phase)
+        self.interior_hangar.effect("jam", (enemy.x, enemy.y))
+        self.interior_hangar.metrics["jams"] += 1
+        self.interior_hangar.metrics["delay_seconds"] += delay
+        return True
+
+    def _hangar_cancel_jam(self, enemy):
+        record = self.interior_hangar.jam_locks.get(id(enemy))
+        if record:
+            _, until, timer, delay, phase = record
+            if phase == enemy.boss_phase and self._hangar_jam_timer(enemy) == timer:
+                setattr(enemy, timer, max(0., getattr(enemy, timer) - delay))
+            self.interior_hangar.jam_locks[id(enemy)] = (enemy, until, "", 0., phase)
+
+    def _hangar_jammer_shot(self, dt, targets):
+        h = self.interior_hangar
+        if not self._hangar_roles().count("jammer") or h.clock < h.jam_ready:
+            return
+        drone = next((d for d in self.drones if d.spawn_t > 0 and
+                      self._hangar_roles()[d.idx] == "jammer"), None)
+        order = self.command_room.active.get("fleet") if self.command_room else None
+        preferred = order.target if order and order.mode == "jam" else None
+        target = (preferred if any(e is preferred and self._hangar_can_jam(e) for e in targets)
+                  else next((e for e in targets if self._hangar_can_jam(e)), None))
+        if drone is None or target is None:
+            return
+        dx, dy = target.x - drone.x, target.y - drone.y
+        dist = math.hypot(dx, dy) or 1.
+        self.projectiles.append(Projectile(drone.x, drone.y, dx / dist, dy / dist, 0.,
+            (198, 108, 255), 4, speed=hangar.JAM_SPEED, kind="player", is_drone=True,
+            target_owner_id=id(target), hangar_role="jammer"))
+        h.jam_ready = h.clock + hangar.JAM_CD
+        h.metrics["jam_shots"] += 1
+
+    def _hangar_splash(self, primary, x, y, base, removed, active_ids):
+        self.interior_hangar.effect("splash", (x, y), .45)
+        candidates = sorted((math.hypot(e.x-x, e.y-y), i, e)
+            for i, e in enumerate(self.enemies) if e is not primary and e.hp > 0
+            and id(e) not in removed and not phase_locked(e)
+            and not (e.defense_state and e.defense_state.invulnerable)
+            and math.hypot(e.x-x, e.y-y) <= hangar.SPLASH_RADIUS)
+        for _, _, target in candidates[:hangar.SPLASH_COUNT]:
+            before = target.hp
+            applied = self._apply_enemy_damage(target, base * hangar.SPLASH_FACTOR, "drone_splash")
+            self.interior_hangar.metrics["splash_damage"] += min(before, applied)
+            self._spawn_damage(target.x, target.y - 20, applied, (255, 166, 70))
+            self._arsenal_finish_target(target, removed, active_ids)
+
     def hangar_drone_damage_mult(self):
         """Hangarstufen 8-15 geben kumulativ jeweils +4% Schaden."""
         return hangar_damage_multiplier(self.hangar_level)
@@ -2482,19 +2773,26 @@ class PvECombat:
                            if any(t is e for t in valid)), None) if c else
                      marked if any(e is marked for e in valid) else self.manual_target)
         fleet.advance_targets(dt, requested, valid)
+        roles = self._hangar_roles(count)
+        offensive = {i for i, role in enumerate(roles) if role in hangar.OFFENSIVE}
         events = fleet.schedule(dt, bool(valid) and getattr(self, "auto_fire_enabled", True),
-                                logistics=bool(self.logistics_runtime and self.logistics_runtime.supply_active))
+                                logistics=bool(self.logistics_runtime and self.logistics_runtime.supply_active),
+                                offensive_indices=offensive,
+                                interval_scales={i: hangar.INTERVAL.get(r, 1.) for i, r in enumerate(roles)})
         leader = fleet.leader
         others = [e for e in valid if e is not leader]
         targets = ([leader] + others) if leader is not None else valid
         wedge = fleet.formation == "wedge"
         target_by_index = {}
         for d in self.drones:
+            d.hangar_role = roles[d.idx]
             launch = fleet.launches[d.idx]
             d.spawn_t = min(1.0, max(0.0, (fleet.clock - launch) * 1.7))
             if d.spawn_t <= 0:
                 continue
             target = (leader if wedge else targets[d.idx % len(targets)]) if targets else None
+            if d.hangar_role == "siege" and not requested and not wedge:
+                target = next((e for e in valid if self._hangar_module(e)), target)
             target_by_index[d.idx] = target
             if wedge:
                 row = (d.idx + 1) // 2
@@ -2518,15 +2816,18 @@ class PvECombat:
             if target is None:
                 continue
             module = (self.manual_module if target is self.manual_target else None)
+            if d.hangar_role == "siege" and not requested:
+                module = self._hangar_module(target)
             if module and (module.destroyed or not module.attackable):
                 module = None
             tx, ty = module.world_position(target, cx) if module else (target.x, target.y)
             dx, dy = tx - d.x, ty - d.y
             dist = math.hypot(dx, dy) or 1.0
-            shot = Projectile(d.x, d.y, dx / dist, dy / dist, fleet.stats.damage,
+            base = fleet.stats.damage
+            shot = Projectile(d.x, d.y, dx / dist, dy / dist, base * hangar.DAMAGE[d.hangar_role],
                               (255, 62, 177), 3, speed=700., kind="player", is_drone=True,
                               target_owner_id=id(target), fleet_wedge=wedge and fleet.active_count > 1,
-                              birth_delay=offset)
+                              birth_delay=offset, hangar_role=d.hangar_role, hangar_base=base)
             if module:
                 shot.target_module_id, shot.target_module_owner = module.component_id, id(target)
             self.projectiles.append(shot)
@@ -2545,13 +2846,16 @@ class PvECombat:
                 vx, vy = sx - cx, sy - cy
                 length = math.hypot(vx, vy) or 1.0
                 packet = Projectile(cx, cy, vx / length, vy / length,
-                                    .70 * fleet.stats.reference_dps, (120, 236, 255), 5,
+                                    .70 * fleet.stats.reference_dps * self._hangar_offensive_ratio(), (120, 236, 255), 5,
                                     speed=700., kind="player", is_drone=True, fleet_packet=True,
                                     target_owner_id=id(leader), birth_delay=offset)
                 if sm:
                     packet.target_module_id, packet.target_module_owner = sm.component_id, id(leader)
                 self.projectiles.append(packet)
                 fleet.effect("strike", (cx, cy), (sx, sy), .55)
+        if getattr(self, "auto_fire_enabled", True):
+            self._hangar_jammer_shot(dt, valid)
+
     def toggle_fleet_formation(self):
         return bool(self.drone_runtime and self.drone_runtime.toggle_formation())
 
@@ -2564,8 +2868,10 @@ class PvECombat:
                                 fleet.focus is not None)
             crit = min(arsenal.CRIT_CAP, stats.crit_chance +
                        (self.crit_buff_pct if self.crit_buff_t > 0 else 0.0))
-            return sum(stats.damage * (1 + crit) * (1 + z) / stats.interval(i)
-                       for i in range(stats.count))
+            roles = self._hangar_roles(stats.count)
+            return sum(stats.damage * hangar.DAMAGE[r] * (1 + crit) * (1 + z) /
+                       (stats.interval(i) * hangar.INTERVAL[r])
+                       for i, r in enumerate(roles) if r in hangar.OFFENSIVE)
         n = hangar_drone_count(self.hangar_level, self.mod("extra_drones", 0))
         if n <= 0:
             return 0.0
@@ -2575,8 +2881,8 @@ class PvECombat:
         rate_mult = max(0.4, self.mod("drone_rate_mult", 1.0))
         # Each drone fires on its own interval in update(). Sum its rate;
         # dividing by the mean interval underestimates the combined DPS.
-        shots_per_second = sum(1.0 / max(0.05, (1.15 + 0.18 * (i % 3)) * rate_mult)
-                               for i in range(n))
+        shots_per_second = sum(hangar.DAMAGE[r] / max(0.05, (1.15 + 0.18 * (i % 3)) * rate_mult * hangar.INTERVAL[r])
+                               for i, r in enumerate(self._hangar_roles(n)) if r in hangar.OFFENSIVE)
         return drone_dmg * self.expected_crit_mult() * shots_per_second
 
     def total_dps(self, boss_dr=0.0):
@@ -2588,6 +2894,10 @@ class PvECombat:
             * (1.0 - boss_dr) * (1.0 + self.mod("boss_dmg_pct", 0.0))
 
     def spawn_stage(self):
+        self.command_room = None
+        self._command_barrage_index = 0
+        self.interior_hangar = hangar.HangarRuntime(rank=self.interior_hangar.rank,
+            slots=list(self.interior_hangar.slots))
         self.enemies.clear()
         self.projectiles.clear()
         self.normal_deaths.clear()
@@ -3007,7 +3317,8 @@ class PvECombat:
             e.boss_sequence_key = e.boss_attack_key = action.key
             e.boss_sequence_elapsed = 0.
             e.boss_sequence_origin = (e.x, e.y)
-            e.boss_sequence_target = (cx, cy)
+            e.boss_sequence_target = (self._command_aim(e, (e.x, e.y), (cx, cy))
+                                      if action.kind == "projectile" and len(action.releases) <= 1 else (cx, cy))
             e.boss_sequence_facing_right = (False if ms else
                 cx > e.x if action.strike == "tail" else None)
             e.boss_sequence_hit = e.boss_sequence_released = False
@@ -3296,6 +3607,7 @@ class PvECombat:
         tips = [r for r in body if abs((r[2] if right else r[0]) - edge) <= 3.]
         tip = min(tips, key=lambda r: abs((r[1] + r[3]) * .5))
         mx, my = origin[0] + edge, origin[1] + (tip[1] + tip[3]) * .5
+        target = self._command_aim(enemy, (mx, my), target)
         dx, dy = target[0] - mx, target[1] - my
         distance = math.hypot(dx, dy) or 1.
         vx, vy = dx / distance, dy / distance
@@ -3316,12 +3628,14 @@ class PvECombat:
         p_speed = bh["proj_speed"] if bh else 250.0
         p_size = bh["proj_size"] if bh else 5
         p_col = ENEMY_FX_COL.get(e.enemy_type, (255, 0, 0))
-        dx, dy = cx - e.x, cy - e.y
-        dist = math.hypot(dx, dy) or 1
-        bx, by = dx / dist, dy / dist
         attack = ENEMY_ATTACKS.get(e.enemy_type,
                                   dict(projectile="plasma", count=1, spread=0, motion="straight"))
         mx, my = enemy_muzzle(e, cx)
+        aim_x, aim_y = (self._command_aim(e, (mx, my), (cx, cy))
+                        if attack["count"] == 1 and self._command_decoy_eligible(e) else (cx, cy))
+        dx, dy = aim_x - e.x, aim_y - e.y
+        dist = math.hypot(dx, dy) or 1
+        bx, by = dx / dist, dy / dist
         for i in range(attack["count"]):
             off = math.radians(attack["spread"]) * (i / max(1, attack["count"] - 1) - .5)
             ca, sa = math.cos(off), math.sin(off)
@@ -3765,7 +4079,7 @@ class PvECombat:
 
     # ---------------- PAKET 8.8c: GLUTBOMBEN & EISSPIESSE ----------------
     def _hostile_source(self, owner_id):
-        if not self.bastion_runtime or owner_id is None:
+        if owner_id is None or not (self.bastion_runtime or self.command_room):
             return None
         return next((e for e in self.enemies if id(e) == owner_id and e.hp > 0), None)
 
@@ -3963,7 +4277,19 @@ class PvECombat:
                 hostile=hostile and not self.is_idle, attack_id=attack_id, event_id=event_id,
                 reflectable=source is not None and hostile, continuous=continuous, interval=_interval)
             bastion.shield_elapsed = saved_elapsed
-            self.player_hp = max(1. if self.is_idle else 0., before - hit.hp_loss)
+            loss = hit.hp_loss
+            if self.command_room and hostile and "bastion" in self.command_room.active:
+                loss = max(0., hit.raw - hit.prevented - hit.absorbed - hit.barrier)
+            if hostile and not self.is_idle:
+                loss = self.interior_hangar.protect(loss, self.max_player_hp, self._hangar_count(),
+                    threshold=self._command_protect_threshold())
+                if hit.absorbed > 0:
+                    self.interior_hangar.defense_success("shield", self._hangar_count())
+                    if self.command_room:
+                        self.command_room.counter(source, "shield")
+                if self.command_room:
+                    loss = self.command_room.defer(loss, self.max_player_hp)
+            self.player_hp = max(1. if self.is_idle else 0., before - loss)
             after_damage = self.player_hp
             rescued = self._survival_rescue(hostile) if before > 0 and hit.hp_loss > 0 else False
             if u:
@@ -3987,13 +4313,17 @@ class PvECombat:
                 bastion.effect('barrier', (x, y), value=bastion.barrier_hp, duration=.6)
             bastion.metrics['hp_lost'] += max(0., before - after_damage)
             recorder = getattr(self, "record_player_damage_taken", None)
-            if callable(recorder): recorder(raw_amount, hit.hp_loss)
+            if callable(recorder): recorder(raw_amount, loss)
             self._record_collision_debug("player_damage", x=float(x), y=float(y), damage=hit.hp_loss)
-            return hit.hp_loss
+            return loss
         applied = raw_amount * (1.0 - self.mod("dr_pct", 0.0))
         if not self.is_idle and self.shield_guard_timer > 0.0:
             reduced = applied * 0.75
             applied *= 0.25
+            if hostile and reduced > 0:
+                self.interior_hangar.defense_success("shield", self._hangar_count())
+                if self.command_room:
+                    self.command_room.counter(source, "shield")
             if raw_amount > 0:
                 self.shield_guard_feedback_timer = 0.42
                 self.shield_guard_feedback_amount = max(1, int(reduced))
@@ -4001,6 +4331,11 @@ class PvECombat:
                     self._commander_defense(getattr(self, '_shield_manual', True))
         applied = max(0., applied) if continuous else max(1, int(applied))
         before = self.player_hp
+        if hostile and not self.is_idle and raw_amount > 0:
+            applied = self.interior_hangar.protect(applied, self.max_player_hp, self._hangar_count(),
+                threshold=self._command_protect_threshold())
+            if self.command_room:
+                applied = self.command_room.defer(applied, self.max_player_hp)
         if self.is_idle:
             self.player_hp = max(1.0, self.player_hp - applied)
         else:
@@ -4411,6 +4746,12 @@ class PvECombat:
             if c.assist:
                 self._commander_assist((float(base_cx), float(base_cy)), targets)
         self.combat_time += dt
+        if self.command_room and not self.is_idle:
+            self.command_room.advance(dt, bool(self._command_targets()), self._command_pay)
+            self.command_room.prune(self._command_targets())
+            if self.is_defeated:
+                return
+        self.interior_hangar.advance(dt, self.enemies)
         for effects in (self.normal_deaths, self.normal_impacts):
             for effect in effects:
                 effect["age"] += dt
@@ -4896,9 +5237,10 @@ class PvECombat:
             priority = self.manual_target if self.manual_target in visible_enemies else None
             target = priority if priority is not None else min(visible_enemies, key=lambda e: e.x)
             for _ in range(self._main_fire_salvos_due(dt)):
+                target, selected_module = self._command_primary(target, self.manual_module if target is self.manual_target else None)
                 SFX.play("shoot", 0.3)
                 kx, ky = cannon_positions[0]
-                module = self.manual_module if target is priority else None
+                module = selected_module
                 if module is not None and (module.destroyed or not module.attackable):
                     module = None
                 tx, ty = module.world_position(target, cx) if module else (target.x, target.y)
@@ -4948,7 +5290,9 @@ class PvECombat:
                          * (1.0 + self.mod("drone_dmg_pct", 0.0))
                          * self.hangar_drone_damage_mult())
             rate_mult = max(0.4, self.mod("drone_rate_mult", 1.0))
+            roles = self._hangar_roles(len(self.drones))
             for d in self.drones:
+                d.hangar_role = roles[d.idx]
                 d.spawn_t = min(1.0, d.spawn_t + dt * 1.7)
                 # Orbit um das Schiff (Ellipse, Staffel-Positionen via idx)
                 n = max(1, len(self.drones))
@@ -4960,7 +5304,7 @@ class PvECombat:
                 prev_x, prev_y = d.x, d.y
                 d.x += (tx - d.x) * k
                 d.y += (ty - d.y) * k
-                if visible_enemies:
+                if visible_enemies and d.hangar_role in hangar.OFFENSIVE:
                     module = None
                     if (self.manual_target in visible_enemies
                             and self.manual_module is not None
@@ -4970,18 +5314,21 @@ class PvECombat:
                     else:
                         tgt = min(visible_enemies,
                                   key=lambda e: math.hypot(e.x - d.x, e.y - d.y))
+                    if d.hangar_role == "siege" and self.manual_target is None:
+                        tgt = next((e for e in visible_enemies if self._hangar_module(e)), tgt)
+                        module = self._hangar_module(tgt)
                     target_x, target_y = (module.world_position(tgt, cx)
                                           if module else (tgt.x, tgt.y))
                     d.angle = math.atan2(target_y - d.y, target_x - d.x)
                     d.fire_cd -= dt
                     if d.fire_cd <= 0:
-                        d.fire_cd = (1.15 + 0.18 * (d.idx % 3)) * rate_mult
+                        d.fire_cd = (1.15 + 0.18 * (d.idx % 3)) * rate_mult * hangar.INTERVAL[d.hangar_role]
                         dx, dy = target_x - d.x, target_y - d.y
                         dist = math.hypot(dx, dy) or 1
                         projectile = Projectile(x=d.x, y=d.y, vx=dx / dist, vy=dy / dist,
-                                       damage=drone_dmg, color=(255, 62, 177),
+                                       damage=drone_dmg * hangar.DAMAGE[d.hangar_role], color=(255, 62, 177),
                                        size=3, speed=700.0, kind="player",
-                                       is_drone=True)
+                                       is_drone=True, hangar_role=d.hangar_role, hangar_base=drone_dmg)
                         projectile.target_module_id = module.component_id if module else None
                         projectile.target_module_owner = id(tgt) if module else None
                         projectile.target_owner_id = id(tgt)
@@ -4989,6 +5336,8 @@ class PvECombat:
                         self._record_arena_projectile("player", True)
                 else:
                     d.angle = math.atan2(d.y - prev_y, d.x - prev_x + 1e-6)
+            if getattr(self, "auto_fire_enabled", True):
+                self._hangar_jammer_shot(dt, visible_enemies)
 
         collision_index = None
         active_enemy_ids = None
@@ -5102,7 +5451,7 @@ class PvECombat:
                                 "ignored", reason="inactive", target_id=id(e),
                                 projectile_type=p.projectile_type)
                             continue
-                    if p.fleet_packet and id(e) != p.target_owner_id:
+                    if (p.fleet_packet or p.hangar_role == "jammer") and id(e) != p.target_owner_id:
                         continue
                     if enemy_removal_ids is not None and id(e) in enemy_removal_ids:
                         self._record_collision_debug(
@@ -5151,6 +5500,10 @@ class PvECombat:
                 for _along, e, module in intersections:
                     if enemy_removal_ids is not None and id(e) in enemy_removal_ids:
                         continue
+                    if p.hangar_role == "jammer":
+                        self._hangar_jam(e)
+                        projectile_removal_ids.add(id(p))
+                        break
                     if (e.enemy_type == "obsidian_mantis" and e.is_boss and e.mantis_state
                             and not p.is_drone and e.mantis_state.intercept()):
                         projectile_removal_ids.add(id(p))
@@ -5190,6 +5543,8 @@ class PvECombat:
                     if not p.piercing:
                         projectile_removal_ids.add(id(p))
                     dmg = p.damage
+                    if p.hangar_role == "siege" and module is not None and not module.destroyed and module.attackable:
+                        dmg *= hangar.SIEGE_MODULE_FACTOR
                     impact_x = prev_x + segment_x * _along
                     impact_y = prev_y + segment_y * _along
                     # AUFTRAG 8: LYRA ZIEL-OVERLAY addiert zeitweise
@@ -5198,23 +5553,39 @@ class PvECombat:
                                    if self.arsenal_runtime else self.mod("crit_chance", 0.0))
                     fleet = self.drone_runtime if p.is_drone else None
                     c = self.commander_runtime
+                    direct = (not p.fleet_packet and
+                              (p.hangar_role in hangar.OFFENSIVE if p.is_drone else p.weapon_level > 0))
+                    command_bonus = (self._command_bonus(e, module, drone=p.is_drone,
+                                     position=(impact_x, impact_y)) if direct else 0.)
                     if fleet and not p.fleet_packet:
                         z = fleet.stats.situation(p.fleet_wedge and e is fleet.leader,
                                                   e is fleet.focus)
-                        dmg *= 1.0 + min(arsenal.SITUATION_CAP, z + (c.bonus(e, module) if c else 0.))
+                        dmg *= (1.0 + min(arsenal.SITUATION_CAP, z + (c.bonus(e, module) if c else 0.))
+                                + command_bonus)
+                    else:
+                        dmg *= 1.0 + command_bonus
                     crit = (False if p.fleet_packet else random.random() < min(
                         arsenal.CRIT_CAP if self.arsenal_runtime else 1.0,
                         crit_chance + (self.crit_buff_pct if self.crit_buff_t > 0 else 0.0)))
                     if crit:
                         dmg *= 2.0 if self.arsenal_runtime else self.mod("crit_mult", 2.0)   # NEU PAKET 4: ZIELRECHNER/PANZERBRECHER
+                    hangar_before = (module.hp if module is not None else e.hp)
                     dmg = self._apply_enemy_damage(e, dmg,
                         "drone_strike" if p.fleet_packet else "drone" if p.is_drone else "cannon",
-                        module=module)
+                        module=module, command_direct=direct)
+                    if (dmg > 0 and not p.is_drone and p.weapon_level > 0
+                            and (p.arsenal_salvo is None or p.arsenal_lane == 0)):
+                        self.interior_hangar.direct_hit(e, module, self._hangar_count())
+                    if dmg > 0 and p.is_drone and p.hangar_role == "bomber" and enemy_removal_ids is not None:
+                        self._hangar_splash(e, impact_x, impact_y, p.hangar_base, enemy_removal_ids, active_enemy_ids)
+                    if p.is_drone and p.hangar_role in hangar.OFFENSIVE and not p.fleet_packet and dmg > 0:
+                        self.interior_hangar.metrics[p.hangar_role + "_damage"] += min(hangar_before, dmg)
                     if (c and fleet and not p.fleet_packet and dmg > 0 and e.hp > 0 and not phase_locked(e)
                             and (module is None or not module.destroyed)):
                         extra = c.chain_hit(e, module)
                         if extra:
-                            self._commander_strike(e, extra, 'chain', module, finalize=False)
+                            self._hangar_chain_ratio = self._hangar_offensive_ratio()
+                            self._commander_strike(e, extra * self._hangar_offensive_ratio(), 'chain', module, finalize=False)
                     if fleet and dmg > 0:
                         fleet.metrics["strike_hits" if p.fleet_packet else "hits"] += 1
                         fleet.metrics["strike_damage" if p.fleet_packet else "damage"] += dmg
@@ -5305,7 +5676,8 @@ class PvECombat:
                     (prev_x, prev_y), (p.x, p.y),
                     player_start, player_end, self.ship_shape(), (p.vx, p.vy), rear, front, core_radius,
                     self.ship_collision_angle)
-                if self.drone_runtime and p.interceptable and self.drone_runtime.can_intercept():
+                if (self.drone_runtime and p.interceptable and self._hangar_offensive_ratio() > 0
+                        and self.drone_runtime.can_intercept()):
                     intercept_t = _moving_circle_segment_time(
                         (prev_x, prev_y), (p.x, p.y), player_start, player_end, 70.0)
                     # Counterfactual at interception time, before any later shield changes.
@@ -5345,7 +5717,20 @@ class PvECombat:
                             if self.dodge_elapsed <= k.stats.dodge_window + 1e-9:
                                 p.commander_dodge_id = k.dodge_id
                         else:
-                            self._record_dodge_avoid(self._hostile_source(p.hostile_owner_id), p.damage)
+                            p.hangar_dodge_id = self.interior_hangar.dodge_token
+                            self._record_dodge_avoid(self._hostile_source(p.hostile_owner_id), p.damage,
+                                                     hangar_eligible=False)
+                        if self.commander_runtime:
+                            p.hangar_dodge_id = self.interior_hangar.dodge_token
+                if (p.hangar_dodge_id and p.hangar_dodge_id == self.interior_hangar.dodge_token
+                        and enemy_hit_t is None and not detonated):
+                    l, top, r, bottom = hit_geometry._bounds(self.ship_shape())
+                    bound = math.hypot(max(abs(l), abs(r)), max(abs(top), abs(bottom)))
+                    if (p.x-base_cx)*p.vx + (p.y-base_cy)*p.vy > bound + max(rear, front) + core_radius:
+                        p.hangar_dodge_id = 0
+                        if self.command_room:
+                            self.command_room.counter(self._hostile_source(p.hostile_owner_id), "dodge")
+                        self.interior_hangar.defense_success("dodge", self._hangar_count())
                 # Confirm that the shot has passed the whole ship before paying K9.
                 if (self.commander_runtime and p.commander_dodge_id > 0
                         and p.commander_dodge_id == self.commander_runtime.dodge_id
@@ -5424,7 +5809,9 @@ class PvECombat:
         # NEU: Stufe abgeschlossen, aber NICHT automatisch die nächste starten!
         if (not self.is_idle and not self.enemies and self.spawn_queue == 0
                 and not self.normal_deaths):
-            self.stage_cleared = True
+            if self.command_room:
+                self.command_room.settle(self._command_pay)
+            self.stage_cleared = not self.is_defeated
 
     # ---------------- SCHRITT 1a: Kill-Belohnung gebuendelt ------------
     def _grant_kill_rewards(self, enemy):

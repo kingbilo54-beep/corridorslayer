@@ -14,12 +14,12 @@ Die Liste enthält 120 Aufgaben. Status und Kennungen werden aus den folgenden E
 
 | Status | Anzahl |
 | --- | ---: |
-| Offen | 41 |
+| Offen | 40 |
 | In Bearbeitung | 1 |
 | Analysiert | 5 |
-| Teilweise umgesetzt | 47 |
-| Prüfung ausstehend | 6 |
-| Abgeschlossen | 11 |
+| Teilweise umgesetzt | 46 |
+| Prüfung ausstehend | 5 |
+| Abgeschlossen | 14 |
 | Zurückgestellt | 9 |
 | **Gesamt** | **120** |
 
@@ -103,7 +103,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 ### SHP – Modulare Schiffskonstruktion
 
-- **SHP-01: Einheitlichen Konstruktionsstandard definieren.** — Abgeschlossen · [Nachweis oder Bezug](reports/SHP_01_SCHIFFSKONSTRUKTION.md). Standard, Ebenenschema und geprüfter Assetbestand sind dokumentiert. Die verbindliche Ergänzung enthält Rumpfgrenzen, Wahlvoraussetzungen, Grafikbudget und Bestandskompatibilität. [Kompatibilitätskonzept](reports/SHP_01_RUMPF_MODUL_KOMPATIBILITAET.md)
+- **SHP-01: Einheitlichen Konstruktionsstandard definieren.** — Abgeschlossen · [Nachweis oder Bezug](reports/SHP_01_SCHIFFSKONSTRUKTION.md). Standard, Ebenenschema und geprüfter Assetbestand sind dokumentiert. Die verbindliche Ergänzung enthält Rumpfgrenzen, Wahlvoraussetzungen, Grafikbudget und Bestandskompatibilität. [Kompatibilitätskonzept](reports/SHP_01_RUMPF_MODUL_KOMPATIBILITAET.md) Die Matrix und Wahlbedingungen werden in der Werft durchgesetzt. [Kaufregeln und Prüfung](reports/SHP_KAUFREGELN_IMPLEMENTIERUNG.md)
 
 - **SHP-02: Zwölf modulare Grundrümpfe mit integrierten Modulaufnahmen produzieren.** — Abgeschlossen · [Produktionsbericht](reports/SHP_02_MODULARE_RUMPFGRAFIKEN.md). Zwölf Rümpfe mit 36 getrennten RGBA-Ebenen, Metadaten und Montagevorschauen liegen vor. Die Geometrieprüfung umfasst 973 zulässige Paare und 2.700 Paare einschließlich Altprofilen. Der produktive Renderer bleibt unverändert.
 
@@ -119,27 +119,27 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 ### INT – Interior V2
 
-- **INT-01: Interaktive Schnittansicht des Schiffes.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_interior.py). Raumbilder und Navigation sind vorhanden. Eine vollständige interaktive Schnittansicht ist nicht belegt.
+- **INT-01: Interaktive Schnittansicht des Schiffes.** — Abgeschlossen · [Interior V2](reports/INTERIOR_V2_ARCHITEKTUR.md). Die Schiffsmap nutzt die fünf Schnittbilder R8–R12 mit individuellen Trefferflächen, Hover und Auswahl. Nicht abgebildete Räume bleiben über die Zugangsliste erreichbar. [Bildabgleich und Pygame-Nachweise](reports/INTERIOR_V2_SCHIFFSMAP_ABNAHME.md).
 
-- **INT-02: Rumpfabhängige Raumfreischaltungen.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_room_system.py). Raumkäufe prüfen Rumpfanforderungen. Eine vollständige rumpfabhängige Freischaltung aller Räume fehlt. Geplante Zugänge beginnen bei R8 und staffeln sich bis R12. Bestandsräume bleiben erhalten. [Kompatibilitätskonzept](reports/SHP_01_RUMPF_MODUL_KOMPATIBILITAET.md)
+- **INT-02: Rumpfabhängige Raumfreischaltungen.** — Abgeschlossen · [Interior V2](reports/INTERIOR_V2_ARCHITEKTUR.md). R8–R11 öffnen die gestaffelten Zugänge. R12 erlaubt den vollständigen Ausbau. Gekaufte Altstufen bleiben über Schnittansicht oder Zugangsliste erreichbar. Die Freischaltungen verwenden unverändert die zentrale Raumlogik.
 
-- **INT-03: Funktionale Verbindung zwischen Außen- und Innenausbau.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_room_system.py). Drei Raumfunktionen wirken über bestehende Systeme. Die vollständige Verbindung zum Außenaufbau fehlt.
+- **INT-03: Funktionale Verbindung zwischen Außen- und Innenausbau.** — Teilweise umgesetzt · [Interior V2](reports/INTERIOR_V2_ARCHITEKTUR.md). Raumanker sind im modularen Renderer verfügbar. Sichtbare Außenüberlagerungen und ihre Ausbauzustände fehlen.
 
-- **INT-04: Doppelte Upgrade-Systeme vermeiden.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_room_system.py). Raumfunktionen und Werftmodule sind getrennt definiert. Ein vollständiger Abgleich auf doppelte Wirkungen fehlt.
+- **INT-04: Doppelte Upgrade-Systeme vermeiden.** — Teilweise umgesetzt · [Raumlogik](fortress_room_system.py). Die Schiffsmap nutzt die vorhandenen Raumränge und dieselbe Beschwörungslogik. Der vollständige Abgleich zukünftiger Systeme bleibt offen.
 
 - **INT-05: Individuelle Raumfunktionen ausarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_room_system.py). Kommando, Labor und Fertigung besitzen funktionale Ränge. Weitere Räume sind überwiegend Navigation.
 
-- **INT-06: Interior-Kosten und langfristige Progression.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_room_system.py). Kosten und Voraussetzungen der drei aktiven Räume sind definiert. Ein vollständiges Langzeitmodell aller Räume fehlt. Raumzugang und Raumränge getrennt halten. Die bestehende Kostenbasis bleibt unverändert. [Kompatibilitätskonzept](reports/SHP_01_RUMPF_MODUL_KOMPATIBILITAET.md)
+- **INT-06: Interior-Kosten und langfristige Progression.** — Teilweise umgesetzt · [Interior V2](reports/INTERIOR_V2_ARCHITEKTUR.md). Bestehende Preise bleiben erhalten. Raumzugang und letzte Ausbaustufe sind rumpfabhängig. Das langfristige Gesamtmodell bleibt offen.
 
-- **INT-07: Innenausbau äußerlich sichtbar machen.** — Offen · [Nachweis oder Bezug](reports/SHP_01_SCHIFFSKONSTRUKTION.md). Äußere Ausbauzustände sind im Standard geplant. Die sichtbare Verknüpfung mit Innenräumen fehlt. Sechs mögliche Außenüberlagerungen und gemeinsame Aufnahmen sind als spätere Produktion geplant. [Kompatibilitätskonzept](reports/SHP_01_RUMPF_MODUL_KOMPATIBILITAET.md)
+- **INT-07: Innenausbau äußerlich sichtbar machen.** — Teilweise umgesetzt · [Interior V2](reports/INTERIOR_V2_ARCHITEKTUR.md). Reservierte Außenanker sind über den modularen Renderer abrufbar. Sichtbare Überlagerungen bleiben ausstehend.
 
-- **INT-08: Eigenständige technologische Forschung.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_room_system.py). Das Labor bietet Scan-Impulse. Ein eigenständiges Forschungssystem ist nicht belegt.
+- **INT-08: Eigenständige technologische Forschung.** — Teilweise umgesetzt · [Forschungskonzept](reports/INT_08_FORSCHUNGSZENTRUM_KONZEPT.md) · [Bestehende Scan-Ränge](fortress_room_system.py). Elf Forschungsprojekte und ihre Grenzen sind vorgeschlagen. Die Umsetzung steht aus; zwei Projekte hängen von INT-12 und INT-13 ab.
 
 - **INT-09: Fertigungssystem und herstellbare Technologien.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_room_system.py). Fertigungsbucht produziert Reparaturzellen. Herstellbare Technologien fehlen.
 
-- **INT-10: Hangar und individuelle Drohnenkonfiguration.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_interior.py). Hangardeck und Drohnensystem sind vorhanden. Individuelle Konfiguration im Innenraum fehlt.
+- **INT-10: Hangar und individuelle Drohnenkonfiguration.** — Umgesetzt · [Konzept und Implementierung](reports/INT_10_HANGAR_KONZEPT.md) · [PvE-Prüfung](artifacts/INT10_HANGAR/vergleich_auswertung.md). Fünf Rumpfstufen, sechs Rollen, freie Platzbelegung, Systemimpulse und Bestandsschutz sind integriert. Manuelle Spielabnahme der vorläufigen Darstellung bleibt möglich.
 
-- **INT-11: Kommandozentrale und aktive taktische Fähigkeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_room_system.py). Kommando liefert Intel. Eine eigenständige aktive Kommandofähigkeit ist nicht belegt.
+- **INT-11: Kommandozentrale und aktive taktische Fähigkeiten.** — Umgesetzt · [Konzept und PvE-Prüfung](reports/INT_11_KOMMANDOZENTRALE_KONZEPT.md). Fünf Raumränge, zehn Befehle, Kommandopunkte, Belegung und Kampf-HUD sind integriert. [Messdaten](artifacts/INT11_KOMMANDO/vergleich.csv) und [Nexus-Vergleiche](artifacts/INT11_KOMMANDO/synergien.csv) dokumentieren die automatisierte Prüfung.
 
 - **INT-12: Reaktor- und Energiesystem.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_interior.py). Reaktorkammer und Reaktormodul existieren. Ein eigenes funktionales Raum-Energiesystem fehlt.
 
@@ -147,7 +147,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **INT-14: Navigation und Expeditionen.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_interior.py). Navigationsraum ist vorhanden. Expeditionen aus diesem Raum sind nicht implementiert.
 
-- **INT-15: Crew- und Championverwaltung.** — Teilweise umgesetzt · [Nachweis oder Bezug](champions/registry.json). Champions werden separat verwaltet. Eine vollständige Crew-Verwaltung im Interior ist nicht belegt.
+- **INT-15: Crew- und Championverwaltung.** — Teilweise umgesetzt · [Interior V2](reports/INTERIOR_V2_ARCHITEKTUR.md). Die Beschwörungskammer öffnet die bestehende Champion-Oberfläche. Eine eigenständige Crew-Verwaltung fehlt.
 
 - **INT-16: Sichtbare und messbare Auswirkungen des Innenausbaus im Kampf.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_room_system.py). Scan und Reparaturzellen wirken im Spiel. Sichtbare Außenänderungen durch den Innenausbau fehlen.
 
@@ -265,7 +265,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **TEC-02: Boss-HUD-Namen korrigieren.** — Prüfung ausstehend · [Nachweis oder Bezug](main.py). Boss-HUD ist im Renderer vorhanden. Eine gezielte vollständige Namensabnahme aller Begegnungen fehlt.
 
-- **TEC-03: Vollständige Versionierung relevanter Laufzeitdateien und Assets.** — Prüfung ausstehend · [Staging und Abhängigkeiten](reports/TEC_03_GITHUB_SYNCHRONISATION.md). Die lokale Auswahl und Git-LFS-Objekte sind geprüft. Commit und Push stehen aus.
+- **TEC-03: Vollständige Versionierung relevanter Laufzeitdateien und Assets.** — Abgeschlossen · [Synchronisationsprüfung](reports/TEC_03_GITHUB_SYNCHRONISATION.md). Der synchronisierte Commit bfc6b9e wurde auf dem Remote-Branch unabhängig bestätigt.
 
 - **TEC-04: Roadmap- und Dokumentationsverweise pflegen.** — Teilweise umgesetzt · [Nachweis oder Bezug](MASTER_ROADMAP.md). Zentrale Roadmap und Verweise sind angelegt. Laufende Pflege weiterer historischer Verweise bleibt erforderlich.
 
