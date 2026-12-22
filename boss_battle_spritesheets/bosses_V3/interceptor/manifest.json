@@ -1,0 +1,692 @@
+{
+  "schema_version": 1,
+  "boss_id": "interceptor",
+  "facing": "left",
+  "phase2_proposed": true,
+  "clips": {
+    "phase1/idle": {
+      "sheet": "sheets/phase1/idle.png",
+      "preview": "previews/phase1/idle.gif",
+      "source": "phase1_idle.png",
+      "kind": "idle",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        768,
+        512
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        384,
+        256
+      ],
+      "preview_frame_ms": 125,
+      "loop": true,
+      "unique_frames": 4,
+      "edge_flags": [
+        {
+          "frame": 2,
+          "reason": "alpha near frame edge"
+        }
+      ],
+      "source_timing": null,
+      "render_scale_to_idle": 1.0,
+      "anchor_method": "cell_center_hover",
+      "source_flipped_horizontally": false
+    },
+    "phase2/idle": {
+      "sheet": "sheets/phase2/idle.png",
+      "preview": "previews/phase2/idle.gif",
+      "source": "phase2_idle.png",
+      "kind": "idle",
+      "phase": 2,
+      "frame_count": 4,
+      "frame_size": [
+        768,
+        512
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        384,
+        256
+      ],
+      "preview_frame_ms": 125,
+      "loop": true,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 1.0,
+      "anchor_method": "cell_center_hover",
+      "source_flipped_horizontally": false
+    },
+    "phase1/locomotion": {
+      "sheet": "sheets/phase1/locomotion.png",
+      "preview": "previews/phase1/locomotion.gif",
+      "source": "phase1_support_atlas.png#row=0",
+      "kind": "locomotion",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "preview_frame_ms": 100,
+      "loop": true,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0,
+      "anchor_method": "cell_center_hover",
+      "source_flipped_horizontally": false
+    },
+    "phase1/hurt": {
+      "sheet": "sheets/phase1/hurt.png",
+      "preview": "previews/phase1/hurt.gif",
+      "source": "phase1_support_atlas.png#row=1",
+      "kind": "hurt",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "preview_frame_ms": 95,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0,
+      "anchor_method": "cell_center_hover",
+      "source_flipped_horizontally": false
+    },
+    "phase1/attack_prepare": {
+      "sheet": "sheets/phase1/attack_prepare.png",
+      "preview": "previews/phase1/attack_prepare.gif",
+      "source": "phase1_support_atlas.png#row=2",
+      "kind": "attack_prepare",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "preview_frame_ms": 145,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0,
+      "anchor_method": "cell_center_hover",
+      "source_flipped_horizontally": false
+    },
+    "phase1/recovery": {
+      "sheet": "sheets/phase1/recovery.png",
+      "preview": "previews/phase1/recovery.gif",
+      "source": "phase1_support_atlas.png#row=3",
+      "kind": "recovery",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "preview_frame_ms": 125,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0,
+      "anchor_method": "cell_center_hover",
+      "source_flipped_horizontally": false
+    },
+    "phase1/target_lances": {
+      "sheet": "sheets/phase1/target_lances.png",
+      "preview": "previews/phase1/target_lances.gif",
+      "source": "phase1_actions_01_atlas.png#row=0",
+      "kind": "action",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        444,
+        444
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        222,
+        222
+      ],
+      "preview_frame_ms": 120,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 1.7297,
+      "anchor_method": "cell_center_hover",
+      "source_flipped_horizontally": false
+    },
+    "phase1/violet_fan": {
+      "sheet": "sheets/phase1/violet_fan.png",
+      "preview": "previews/phase1/violet_fan.gif",
+      "source": "phase1_actions_01_atlas.png#row=1",
+      "kind": "action",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        444,
+        443
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.50113
+      ],
+      "anchor_px": [
+        222,
+        222
+      ],
+      "preview_frame_ms": 120,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 1.7297,
+      "anchor_method": "cell_center_hover",
+      "source_flipped_horizontally": false
+    },
+    "phase2/locomotion": {
+      "sheet": "sheets/phase2/locomotion.png",
+      "preview": "previews/phase2/locomotion.gif",
+      "source": "phase2_support_atlas.png#row=0",
+      "kind": "locomotion",
+      "phase": 2,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "preview_frame_ms": 100,
+      "loop": true,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0,
+      "anchor_method": "cell_center_hover",
+      "source_flipped_horizontally": false
+    },
+    "phase2/hurt": {
+      "sheet": "sheets/phase2/hurt.png",
+      "preview": "previews/phase2/hurt.gif",
+      "source": "phase2_support_atlas.png#row=1",
+      "kind": "hurt",
+      "phase": 2,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "preview_frame_ms": 95,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0,
+      "anchor_method": "cell_center_hover",
+      "source_flipped_horizontally": false
+    },
+    "phase2/attack_prepare": {
+      "sheet": "sheets/phase2/attack_prepare.png",
+      "preview": "previews/phase2/attack_prepare.gif",
+      "source": "phase2_support_atlas.png#row=2",
+      "kind": "attack_prepare",
+      "phase": 2,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "preview_frame_ms": 145,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0,
+      "anchor_method": "cell_center_hover",
+      "source_flipped_horizontally": false
+    },
+    "phase2/recovery": {
+      "sheet": "sheets/phase2/recovery.png",
+      "preview": "previews/phase2/recovery.gif",
+      "source": "phase2_support_atlas.png#row=3",
+      "kind": "recovery",
+      "phase": 2,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "preview_frame_ms": 125,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0,
+      "anchor_method": "cell_center_hover",
+      "source_flipped_horizontally": false
+    },
+    "phase2/target_lances_phase2": {
+      "sheet": "sheets/phase2/target_lances_phase2.png",
+      "preview": "previews/phase2/target_lances_phase2.gif",
+      "source": "phase2_actions_01_atlas.png#row=0",
+      "kind": "action",
+      "phase": 2,
+      "frame_count": 4,
+      "frame_size": [
+        444,
+        444
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        222,
+        222
+      ],
+      "preview_frame_ms": 120,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 1.7297,
+      "anchor_method": "cell_center_hover",
+      "source_flipped_horizontally": false
+    },
+    "phase2/violet_fan_phase2": {
+      "sheet": "sheets/phase2/violet_fan_phase2.png",
+      "preview": "previews/phase2/violet_fan_phase2.gif",
+      "source": "phase2_actions_01_atlas.png#row=1",
+      "kind": "action",
+      "phase": 2,
+      "frame_count": 4,
+      "frame_size": [
+        444,
+        443
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.50113
+      ],
+      "anchor_px": [
+        222,
+        222
+      ],
+      "preview_frame_ms": 120,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 1.7297,
+      "anchor_method": "cell_center_hover",
+      "source_flipped_horizontally": false
+    },
+    "transition/transformation": {
+      "sheet": "sheets/transition/transformation.png",
+      "preview": "previews/transition/transformation.gif",
+      "source": "lifecycle_atlas.png#rows=0,1",
+      "kind": "transformation",
+      "phase": null,
+      "frame_count": 8,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        8,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "preview_frame_ms": 145,
+      "loop": false,
+      "unique_frames": 8,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0,
+      "anchor_method": "cell_center_hover",
+      "source_flipped_horizontally": false
+    },
+    "phase1/death": {
+      "sheet": "sheets/phase1/death.png",
+      "preview": "previews/phase1/death.gif",
+      "source": "lifecycle_atlas.png#row=2",
+      "kind": "death",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "preview_frame_ms": 175,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [
+        {
+          "frame": 2,
+          "reason": "alpha near frame edge"
+        },
+        {
+          "frame": 3,
+          "reason": "alpha near frame edge"
+        }
+      ],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0,
+      "anchor_method": "cell_center_hover",
+      "source_flipped_horizontally": false
+    },
+    "phase2/death": {
+      "sheet": "sheets/phase2/death.png",
+      "preview": "previews/phase2/death.gif",
+      "source": "lifecycle_atlas.png#row=3",
+      "kind": "death",
+      "phase": 2,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "preview_frame_ms": 175,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [
+        {
+          "frame": 2,
+          "reason": "alpha near frame edge"
+        },
+        {
+          "frame": 3,
+          "reason": "alpha near frame edge"
+        }
+      ],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0,
+      "anchor_method": "cell_center_hover",
+      "source_flipped_horizontally": false
+    },
+    "effects/laser": {
+      "sheet": "sheets/effects/laser.png",
+      "preview": "previews/effects/laser.gif",
+      "source": "effects_01_atlas.png#row=0",
+      "kind": "effect",
+      "phase": null,
+      "frame_count": 4,
+      "frame_size": [
+        444,
+        444
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        222,
+        222
+      ],
+      "preview_frame_ms": 85,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": null,
+      "anchor_method": "suggested_effect_center",
+      "source_flipped_horizontally": false
+    },
+    "effects/plasma": {
+      "sheet": "sheets/effects/plasma.png",
+      "preview": "previews/effects/plasma.gif",
+      "source": "effects_01_atlas.png#row=1",
+      "kind": "effect",
+      "phase": null,
+      "frame_count": 4,
+      "frame_size": [
+        444,
+        443
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.50113
+      ],
+      "anchor_px": [
+        222,
+        222
+      ],
+      "preview_frame_ms": 85,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": null,
+      "anchor_method": "suggested_effect_center",
+      "source_flipped_horizontally": false
+    }
+  },
+  "planned_actions": {
+    "1": [
+      {
+        "key": "target_lances",
+        "kind": "projectile",
+        "effect": "laser",
+        "impact": "",
+        "origin": "existing"
+      },
+      {
+        "key": "violet_fan",
+        "kind": "projectile",
+        "effect": "plasma",
+        "impact": "",
+        "origin": "existing"
+      }
+    ],
+    "2": [
+      {
+        "key": "target_lances_phase2",
+        "kind": "projectile",
+        "effect": "laser",
+        "impact": "",
+        "origin": "proposed"
+      },
+      {
+        "key": "violet_fan_phase2",
+        "kind": "projectile",
+        "effect": "plasma",
+        "impact": "",
+        "origin": "proposed"
+      }
+    ]
+  }
+}

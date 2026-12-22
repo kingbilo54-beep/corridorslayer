@@ -1,0 +1,1251 @@
+{
+  "schema_version": 1,
+  "status": "production_preview_only",
+  "level_groups": {
+    "1": [
+      1,
+      3
+    ],
+    "2": [
+      4,
+      6
+    ],
+    "3": [
+      7,
+      9
+    ],
+    "4": [
+      10,
+      12
+    ],
+    "5": [
+      13,
+      15
+    ]
+  },
+  "visual_accents": {
+    "brightness_increase_by_level": {
+      "1": 0.0,
+      "2": 0.05,
+      "3": 0.1,
+      "4": 0.0,
+      "5": 0.05,
+      "6": 0.1,
+      "7": 0.0,
+      "8": 0.05,
+      "9": 0.1,
+      "10": 0.0,
+      "11": 0.05,
+      "12": 0.1,
+      "13": 0.0,
+      "14": 0.05,
+      "15": 0.1
+    },
+    "method": "Brightness on saturated cyan/magenta pixels only; alpha and anchors unchanged."
+  },
+  "views": {
+    "standard": "hulls 1-10",
+    "late": "hulls 11-12"
+  },
+  "weapons": {
+    "motif_01": {
+      "standard": {
+        "frame_px": [
+          1024,
+          768
+        ],
+        "mount_anchor_px": [
+          381,
+          601
+        ],
+        "muzzles_idle_px": [
+          [
+            902,
+            496
+          ]
+        ],
+        "direction_unit": [
+          0.898,
+          0.44
+        ],
+        "fire_frame_count": 6,
+        "columns": 3,
+        "rows": 2,
+        "fps": 26,
+        "loop": false,
+        "emit_frame": 1,
+        "muzzles_by_frame": [
+          [
+            [
+              902,
+              496
+            ]
+          ],
+          [
+            [
+              880,
+              485
+            ]
+          ],
+          [
+            [
+              850,
+              471
+            ]
+          ],
+          [
+            [
+              868,
+              479
+            ]
+          ],
+          [
+            [
+              889,
+              490
+            ]
+          ],
+          [
+            [
+              902,
+              496
+            ]
+          ]
+        ],
+        "recoil_fraction": [
+          0,
+          0.025,
+          0.06,
+          0.04,
+          0.015,
+          0
+        ],
+        "source": "sources/gun1_standard.png",
+        "note": "Mechanical recoil is a translated cut-out barrel layer beneath the fixed housing."
+      },
+      "late": {
+        "frame_px": [
+          1024,
+          768
+        ],
+        "mount_anchor_px": [
+          376,
+          580
+        ],
+        "muzzles_idle_px": [
+          [
+            949,
+            560
+          ]
+        ],
+        "direction_unit": [
+          0.951,
+          0.309
+        ],
+        "fire_frame_count": 6,
+        "columns": 3,
+        "rows": 2,
+        "fps": 26,
+        "loop": false,
+        "emit_frame": 1,
+        "muzzles_by_frame": [
+          [
+            [
+              949,
+              560
+            ]
+          ],
+          [
+            [
+              926,
+              553
+            ]
+          ],
+          [
+            [
+              894,
+              542
+            ]
+          ],
+          [
+            [
+              912,
+              548
+            ]
+          ],
+          [
+            [
+              935,
+              556
+            ]
+          ],
+          [
+            [
+              949,
+              560
+            ]
+          ]
+        ],
+        "recoil_fraction": [
+          0,
+          0.025,
+          0.06,
+          0.04,
+          0.015,
+          0
+        ],
+        "source": "sources/gun1_late.png",
+        "note": "Mechanical recoil is a translated cut-out barrel layer beneath the fixed housing."
+      }
+    },
+    "motif_02": {
+      "standard": {
+        "frame_px": [
+          1024,
+          768
+        ],
+        "mount_anchor_px": [
+          363,
+          636
+        ],
+        "muzzles_idle_px": [
+          [
+            948,
+            547
+          ]
+        ],
+        "direction_unit": [
+          0.898,
+          0.44
+        ],
+        "fire_frame_count": 6,
+        "columns": 3,
+        "rows": 2,
+        "fps": 26,
+        "loop": false,
+        "emit_frame": 1,
+        "muzzles_by_frame": [
+          [
+            [
+              948,
+              547
+            ]
+          ],
+          [
+            [
+              926,
+              536
+            ]
+          ],
+          [
+            [
+              896,
+              522
+            ]
+          ],
+          [
+            [
+              914,
+              530
+            ]
+          ],
+          [
+            [
+              935,
+              541
+            ]
+          ],
+          [
+            [
+              948,
+              547
+            ]
+          ]
+        ],
+        "recoil_fraction": [
+          0,
+          0.025,
+          0.06,
+          0.04,
+          0.015,
+          0
+        ],
+        "source": "sources/gun2_standard.png",
+        "note": "Mechanical recoil is a translated cut-out barrel layer beneath the fixed housing."
+      },
+      "late": {
+        "frame_px": [
+          1024,
+          768
+        ],
+        "mount_anchor_px": [
+          361,
+          538
+        ],
+        "muzzles_idle_px": [
+          [
+            968,
+            519
+          ]
+        ],
+        "direction_unit": [
+          0.951,
+          0.309
+        ],
+        "fire_frame_count": 6,
+        "columns": 3,
+        "rows": 2,
+        "fps": 26,
+        "loop": false,
+        "emit_frame": 1,
+        "muzzles_by_frame": [
+          [
+            [
+              968,
+              519
+            ]
+          ],
+          [
+            [
+              945,
+              512
+            ]
+          ],
+          [
+            [
+              913,
+              501
+            ]
+          ],
+          [
+            [
+              931,
+              507
+            ]
+          ],
+          [
+            [
+              954,
+              515
+            ]
+          ],
+          [
+            [
+              968,
+              519
+            ]
+          ]
+        ],
+        "recoil_fraction": [
+          0,
+          0.025,
+          0.06,
+          0.04,
+          0.015,
+          0
+        ],
+        "source": "sources/gun2_late.png",
+        "note": "Mechanical recoil is a translated cut-out barrel layer beneath the fixed housing."
+      }
+    },
+    "motif_03": {
+      "standard": {
+        "frame_px": [
+          1024,
+          768
+        ],
+        "mount_anchor_px": [
+          368,
+          628
+        ],
+        "muzzles_idle_px": [
+          [
+            923,
+            493
+          ],
+          [
+            811,
+            560
+          ]
+        ],
+        "direction_unit": [
+          0.898,
+          0.44
+        ],
+        "fire_frame_count": 6,
+        "columns": 3,
+        "rows": 2,
+        "fps": 26,
+        "loop": false,
+        "emit_frame": 1,
+        "muzzles_by_frame": [
+          [
+            [
+              923,
+              493
+            ],
+            [
+              811,
+              560
+            ]
+          ],
+          [
+            [
+              901,
+              482
+            ],
+            [
+              789,
+              549
+            ]
+          ],
+          [
+            [
+              871,
+              468
+            ],
+            [
+              759,
+              535
+            ]
+          ],
+          [
+            [
+              889,
+              476
+            ],
+            [
+              777,
+              543
+            ]
+          ],
+          [
+            [
+              910,
+              487
+            ],
+            [
+              798,
+              554
+            ]
+          ],
+          [
+            [
+              923,
+              493
+            ],
+            [
+              811,
+              560
+            ]
+          ]
+        ],
+        "recoil_fraction": [
+          0,
+          0.025,
+          0.06,
+          0.04,
+          0.015,
+          0
+        ],
+        "source": "sources/gun3_standard.png",
+        "note": "Mechanical recoil is a translated cut-out barrel layer beneath the fixed housing."
+      },
+      "late": {
+        "frame_px": [
+          1024,
+          768
+        ],
+        "mount_anchor_px": [
+          358,
+          533
+        ],
+        "muzzles_idle_px": [
+          [
+            977,
+            444
+          ],
+          [
+            909,
+            558
+          ]
+        ],
+        "direction_unit": [
+          0.951,
+          0.309
+        ],
+        "fire_frame_count": 6,
+        "columns": 3,
+        "rows": 2,
+        "fps": 26,
+        "loop": false,
+        "emit_frame": 1,
+        "muzzles_by_frame": [
+          [
+            [
+              977,
+              444
+            ],
+            [
+              909,
+              558
+            ]
+          ],
+          [
+            [
+              954,
+              437
+            ],
+            [
+              886,
+              551
+            ]
+          ],
+          [
+            [
+              922,
+              426
+            ],
+            [
+              854,
+              540
+            ]
+          ],
+          [
+            [
+              940,
+              432
+            ],
+            [
+              872,
+              546
+            ]
+          ],
+          [
+            [
+              963,
+              440
+            ],
+            [
+              895,
+              554
+            ]
+          ],
+          [
+            [
+              977,
+              444
+            ],
+            [
+              909,
+              558
+            ]
+          ]
+        ],
+        "recoil_fraction": [
+          0,
+          0.025,
+          0.06,
+          0.04,
+          0.015,
+          0
+        ],
+        "source": "sources/gun3_late.png",
+        "note": "Mechanical recoil is a translated cut-out barrel layer beneath the fixed housing."
+      }
+    },
+    "motif_04": {
+      "standard": {
+        "frame_px": [
+          1024,
+          768
+        ],
+        "mount_anchor_px": [
+          363,
+          615
+        ],
+        "muzzles_idle_px": [
+          [
+            946,
+            487
+          ],
+          [
+            841,
+            558
+          ],
+          [
+            765,
+            625
+          ]
+        ],
+        "direction_unit": [
+          0.898,
+          0.44
+        ],
+        "fire_frame_count": 6,
+        "columns": 3,
+        "rows": 2,
+        "fps": 26,
+        "loop": false,
+        "emit_frame": 1,
+        "muzzles_by_frame": [
+          [
+            [
+              946,
+              487
+            ],
+            [
+              841,
+              558
+            ],
+            [
+              765,
+              625
+            ]
+          ],
+          [
+            [
+              924,
+              476
+            ],
+            [
+              819,
+              547
+            ],
+            [
+              743,
+              614
+            ]
+          ],
+          [
+            [
+              894,
+              462
+            ],
+            [
+              789,
+              533
+            ],
+            [
+              713,
+              600
+            ]
+          ],
+          [
+            [
+              912,
+              470
+            ],
+            [
+              807,
+              541
+            ],
+            [
+              731,
+              608
+            ]
+          ],
+          [
+            [
+              933,
+              481
+            ],
+            [
+              828,
+              552
+            ],
+            [
+              752,
+              619
+            ]
+          ],
+          [
+            [
+              946,
+              487
+            ],
+            [
+              841,
+              558
+            ],
+            [
+              765,
+              625
+            ]
+          ]
+        ],
+        "recoil_fraction": [
+          0,
+          0.025,
+          0.06,
+          0.04,
+          0.015,
+          0
+        ],
+        "source": "sources/gun4_standard.png",
+        "note": "Mechanical recoil is a translated cut-out barrel layer beneath the fixed housing."
+      },
+      "late": {
+        "frame_px": [
+          1024,
+          768
+        ],
+        "mount_anchor_px": [
+          340,
+          517
+        ],
+        "muzzles_idle_px": [
+          [
+            969,
+            432
+          ],
+          [
+            947,
+            517
+          ],
+          [
+            911,
+            615
+          ]
+        ],
+        "direction_unit": [
+          0.951,
+          0.309
+        ],
+        "fire_frame_count": 6,
+        "columns": 3,
+        "rows": 2,
+        "fps": 26,
+        "loop": false,
+        "emit_frame": 1,
+        "muzzles_by_frame": [
+          [
+            [
+              969,
+              432
+            ],
+            [
+              947,
+              517
+            ],
+            [
+              911,
+              615
+            ]
+          ],
+          [
+            [
+              946,
+              425
+            ],
+            [
+              924,
+              510
+            ],
+            [
+              888,
+              608
+            ]
+          ],
+          [
+            [
+              914,
+              414
+            ],
+            [
+              892,
+              499
+            ],
+            [
+              856,
+              597
+            ]
+          ],
+          [
+            [
+              932,
+              420
+            ],
+            [
+              910,
+              505
+            ],
+            [
+              874,
+              603
+            ]
+          ],
+          [
+            [
+              955,
+              428
+            ],
+            [
+              933,
+              513
+            ],
+            [
+              897,
+              611
+            ]
+          ],
+          [
+            [
+              969,
+              432
+            ],
+            [
+              947,
+              517
+            ],
+            [
+              911,
+              615
+            ]
+          ]
+        ],
+        "recoil_fraction": [
+          0,
+          0.025,
+          0.06,
+          0.04,
+          0.015,
+          0
+        ],
+        "source": "sources/gun4_late.png",
+        "note": "Mechanical recoil is a translated cut-out barrel layer beneath the fixed housing."
+      }
+    },
+    "motif_05": {
+      "standard": {
+        "frame_px": [
+          1024,
+          768
+        ],
+        "mount_anchor_px": [
+          367,
+          617
+        ],
+        "muzzles_idle_px": [
+          [
+            950,
+            509
+          ],
+          [
+            813,
+            632
+          ]
+        ],
+        "direction_unit": [
+          0.898,
+          0.44
+        ],
+        "fire_frame_count": 6,
+        "columns": 3,
+        "rows": 2,
+        "fps": 26,
+        "loop": false,
+        "emit_frame": 1,
+        "muzzles_by_frame": [
+          [
+            [
+              950,
+              509
+            ],
+            [
+              813,
+              632
+            ]
+          ],
+          [
+            [
+              928,
+              498
+            ],
+            [
+              791,
+              621
+            ]
+          ],
+          [
+            [
+              898,
+              484
+            ],
+            [
+              761,
+              607
+            ]
+          ],
+          [
+            [
+              916,
+              492
+            ],
+            [
+              779,
+              615
+            ]
+          ],
+          [
+            [
+              937,
+              503
+            ],
+            [
+              800,
+              626
+            ]
+          ],
+          [
+            [
+              950,
+              509
+            ],
+            [
+              813,
+              632
+            ]
+          ]
+        ],
+        "recoil_fraction": [
+          0,
+          0.025,
+          0.06,
+          0.04,
+          0.015,
+          0
+        ],
+        "source": "sources/gun5_standard.png",
+        "note": "Mechanical recoil is a translated cut-out barrel layer beneath the fixed housing."
+      },
+      "late": {
+        "frame_px": [
+          1024,
+          768
+        ],
+        "mount_anchor_px": [
+          351,
+          522
+        ],
+        "muzzles_idle_px": [
+          [
+            984,
+            457
+          ],
+          [
+            907,
+            587
+          ]
+        ],
+        "direction_unit": [
+          0.951,
+          0.309
+        ],
+        "fire_frame_count": 6,
+        "columns": 3,
+        "rows": 2,
+        "fps": 26,
+        "loop": false,
+        "emit_frame": 1,
+        "muzzles_by_frame": [
+          [
+            [
+              984,
+              457
+            ],
+            [
+              907,
+              587
+            ]
+          ],
+          [
+            [
+              961,
+              450
+            ],
+            [
+              884,
+              580
+            ]
+          ],
+          [
+            [
+              929,
+              439
+            ],
+            [
+              852,
+              569
+            ]
+          ],
+          [
+            [
+              947,
+              445
+            ],
+            [
+              870,
+              575
+            ]
+          ],
+          [
+            [
+              970,
+              453
+            ],
+            [
+              893,
+              583
+            ]
+          ],
+          [
+            [
+              984,
+              457
+            ],
+            [
+              907,
+              587
+            ]
+          ]
+        ],
+        "recoil_fraction": [
+          0,
+          0.025,
+          0.06,
+          0.04,
+          0.015,
+          0
+        ],
+        "source": "sources/gun5_late.png",
+        "note": "Mechanical recoil is a translated cut-out barrel layer beneath the fixed housing."
+      }
+    }
+  },
+  "effects": {
+    "motif_01": {
+      "source": "sources/fx1.png",
+      "projectile": {
+        "frame_px": [
+          256,
+          128
+        ],
+        "anchor_px": [
+          128,
+          64
+        ]
+      },
+      "muzzle": {
+        "frame_px": [
+          320,
+          192
+        ],
+        "anchor_px": [
+          20,
+          96
+        ],
+        "frames": 6,
+        "columns": 3,
+        "rows": 2,
+        "fps": 32
+      },
+      "impact": {
+        "frame_px": [
+          256,
+          256
+        ],
+        "anchor_px": [
+          128,
+          128
+        ],
+        "frames": 8,
+        "columns": 4,
+        "rows": 2,
+        "fps": 28
+      },
+      "animation_method": "Resampled generated effect artwork with expansion and fade."
+    },
+    "motif_02": {
+      "source": "sources/fx2.png",
+      "projectile": {
+        "frame_px": [
+          256,
+          128
+        ],
+        "anchor_px": [
+          128,
+          64
+        ]
+      },
+      "muzzle": {
+        "frame_px": [
+          320,
+          192
+        ],
+        "anchor_px": [
+          20,
+          96
+        ],
+        "frames": 6,
+        "columns": 3,
+        "rows": 2,
+        "fps": 32
+      },
+      "impact": {
+        "frame_px": [
+          256,
+          256
+        ],
+        "anchor_px": [
+          128,
+          128
+        ],
+        "frames": 8,
+        "columns": 4,
+        "rows": 2,
+        "fps": 28
+      },
+      "animation_method": "Resampled generated effect artwork with expansion and fade."
+    },
+    "motif_03": {
+      "source": "sources/fx3.png",
+      "projectile": {
+        "frame_px": [
+          256,
+          128
+        ],
+        "anchor_px": [
+          128,
+          64
+        ]
+      },
+      "muzzle": {
+        "frame_px": [
+          320,
+          192
+        ],
+        "anchor_px": [
+          20,
+          96
+        ],
+        "frames": 6,
+        "columns": 3,
+        "rows": 2,
+        "fps": 32
+      },
+      "impact": {
+        "frame_px": [
+          256,
+          256
+        ],
+        "anchor_px": [
+          128,
+          128
+        ],
+        "frames": 8,
+        "columns": 4,
+        "rows": 2,
+        "fps": 28
+      },
+      "animation_method": "Resampled generated effect artwork with expansion and fade."
+    },
+    "motif_04": {
+      "source": "sources/fx4.png",
+      "projectile": {
+        "frame_px": [
+          256,
+          128
+        ],
+        "anchor_px": [
+          128,
+          64
+        ]
+      },
+      "muzzle": {
+        "frame_px": [
+          320,
+          192
+        ],
+        "anchor_px": [
+          20,
+          96
+        ],
+        "frames": 6,
+        "columns": 3,
+        "rows": 2,
+        "fps": 32
+      },
+      "impact": {
+        "frame_px": [
+          256,
+          256
+        ],
+        "anchor_px": [
+          128,
+          128
+        ],
+        "frames": 8,
+        "columns": 4,
+        "rows": 2,
+        "fps": 28
+      },
+      "animation_method": "Resampled generated effect artwork with expansion and fade."
+    },
+    "motif_05": {
+      "source": "sources/fx5.png",
+      "projectile": {
+        "frame_px": [
+          256,
+          128
+        ],
+        "anchor_px": [
+          128,
+          64
+        ]
+      },
+      "muzzle": {
+        "frame_px": [
+          320,
+          192
+        ],
+        "anchor_px": [
+          20,
+          96
+        ],
+        "frames": 6,
+        "columns": 3,
+        "rows": 2,
+        "fps": 32
+      },
+      "impact": {
+        "frame_px": [
+          256,
+          256
+        ],
+        "anchor_px": [
+          128,
+          128
+        ],
+        "frames": 8,
+        "columns": 4,
+        "rows": 2,
+        "fps": 28
+      },
+      "animation_method": "Resampled generated effect artwork with expansion and fade."
+    }
+  },
+  "placement": "Use each hull's main_cannon anchor, matching view, and preview width rule.",
+  "preview_width_rule": "hull_bounds_width * (0.115 + 0.010 * zero_based_motif)",
+  "legacy": "Show actual K level by visual group even above hull limit; no profile changes.",
+  "mount_overlays": "mounts/hull_XX/weapon_front_lip.png with origin in adjacent metadata.json",
+  "layer_order": [
+    "hull",
+    "sockets",
+    "cannon",
+    "foreground_armor",
+    "weapon_front_lip",
+    "muzzle_fx"
+  ],
+  "runtime": "Not loaded by the current game."
+}

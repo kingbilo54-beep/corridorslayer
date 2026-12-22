@@ -1,0 +1,455 @@
+{
+  "level": 4,
+  "source": "kanonen_lvl_4.png",
+  "design_name": "Zwillingsfeuer",
+  "visual_family": "Mechanische Zwillingskanone",
+  "barrel_count": 2,
+  "views": {
+    "standard": {
+      "view": "standard",
+      "folder": "standard",
+      "fire_direction_unit": [
+        0.90849,
+        0.417906
+      ],
+      "angle_screen_cw_deg": 24.7024,
+      "mount_anchor_px": [
+        97,
+        180
+      ],
+      "muzzles_idle_px": [
+        [
+          228,
+          107
+        ],
+        [
+          197,
+          120
+        ]
+      ],
+      "clips": [
+        {
+          "barrel": 1,
+          "first_frame": 0,
+          "frame_count": 6,
+          "emit_frame": 0,
+          "emit_local_frame": 0,
+          "active_muzzle_px_by_frame": [
+            [
+              225,
+              105
+            ],
+            [
+              217,
+              102
+            ],
+            [
+              220,
+              103
+            ],
+            [
+              223,
+              105
+            ],
+            [
+              226,
+              106
+            ],
+            [
+              228,
+              107
+            ]
+          ]
+        },
+        {
+          "barrel": 2,
+          "first_frame": 6,
+          "frame_count": 6,
+          "emit_frame": 6,
+          "emit_local_frame": 0,
+          "active_muzzle_px_by_frame": [
+            [
+              194,
+              118
+            ],
+            [
+              186,
+              115
+            ],
+            [
+              189,
+              116
+            ],
+            [
+              192,
+              118
+            ],
+            [
+              195,
+              119
+            ],
+            [
+              197,
+              120
+            ]
+          ]
+        }
+      ],
+      "assets": {
+        "cannon_idle.png": {
+          "frame_px": [
+            252,
+            228
+          ],
+          "frames": 1,
+          "columns": 1,
+          "rows": 1,
+          "fps": 0,
+          "loop": false,
+          "anchor_px": [
+            97,
+            180
+          ]
+        },
+        "cannon_fire_sheet.png": {
+          "frame_px": [
+            252,
+            228
+          ],
+          "frames": 12,
+          "columns": 6,
+          "rows": 2,
+          "fps": 26,
+          "loop": false,
+          "anchor_px": [
+            97,
+            180
+          ]
+        },
+        "muzzle_flash_sheet.png": {
+          "frame_px": [
+            110,
+            78
+          ],
+          "frames": 6,
+          "columns": 6,
+          "rows": 1,
+          "fps": 32,
+          "loop": false,
+          "anchor_px": [
+            18,
+            20
+          ]
+        },
+        "projectile.png": {
+          "frame_px": [
+            128,
+            92
+          ],
+          "frames": 1,
+          "columns": 1,
+          "rows": 1,
+          "fps": 0,
+          "loop": false,
+          "anchor_px": [
+            34,
+            28
+          ]
+        },
+        "impact_sheet.png": {
+          "frame_px": [
+            116,
+            112
+          ],
+          "frames": 10,
+          "columns": 5,
+          "rows": 2,
+          "fps": 28,
+          "loop": false,
+          "anchor_px": [
+            58,
+            56
+          ]
+        }
+      }
+    },
+    "spaet": {
+      "view": "spaet",
+      "folder": "spaet",
+      "fire_direction_unit": [
+        0.924927,
+        0.380145
+      ],
+      "angle_screen_cw_deg": 22.3427,
+      "mount_anchor_px": [
+        97,
+        164
+      ],
+      "muzzles_idle_px": [
+        [
+          228,
+          111
+        ],
+        [
+          197,
+          123
+        ]
+      ],
+      "clips": [
+        {
+          "barrel": 1,
+          "first_frame": 0,
+          "frame_count": 6,
+          "emit_frame": 0,
+          "emit_local_frame": 0,
+          "active_muzzle_px_by_frame": [
+            [
+              225,
+              110
+            ],
+            [
+              217,
+              107
+            ],
+            [
+              220,
+              108
+            ],
+            [
+              223,
+              110
+            ],
+            [
+              226,
+              111
+            ],
+            [
+              228,
+              111
+            ]
+          ]
+        },
+        {
+          "barrel": 2,
+          "first_frame": 6,
+          "frame_count": 6,
+          "emit_frame": 6,
+          "emit_local_frame": 0,
+          "active_muzzle_px_by_frame": [
+            [
+              194,
+              122
+            ],
+            [
+              186,
+              119
+            ],
+            [
+              189,
+              120
+            ],
+            [
+              192,
+              121
+            ],
+            [
+              195,
+              123
+            ],
+            [
+              197,
+              123
+            ]
+          ]
+        }
+      ],
+      "assets": {
+        "cannon_idle.png": {
+          "frame_px": [
+            252,
+            212
+          ],
+          "frames": 1,
+          "columns": 1,
+          "rows": 1,
+          "fps": 0,
+          "loop": false,
+          "anchor_px": [
+            97,
+            164
+          ]
+        },
+        "cannon_fire_sheet.png": {
+          "frame_px": [
+            252,
+            212
+          ],
+          "frames": 12,
+          "columns": 6,
+          "rows": 2,
+          "fps": 26,
+          "loop": false,
+          "anchor_px": [
+            97,
+            164
+          ]
+        },
+        "muzzle_flash_sheet.png": {
+          "frame_px": [
+            110,
+            78
+          ],
+          "frames": 6,
+          "columns": 6,
+          "rows": 1,
+          "fps": 32,
+          "loop": false,
+          "anchor_px": [
+            18,
+            20
+          ]
+        },
+        "projectile.png": {
+          "frame_px": [
+            128,
+            92
+          ],
+          "frames": 1,
+          "columns": 1,
+          "rows": 1,
+          "fps": 0,
+          "loop": false,
+          "anchor_px": [
+            34,
+            28
+          ]
+        },
+        "impact_sheet.png": {
+          "frame_px": [
+            116,
+            112
+          ],
+          "frames": 10,
+          "columns": 5,
+          "rows": 2,
+          "fps": 28,
+          "loop": false,
+          "anchor_px": [
+            58,
+            56
+          ]
+        }
+      }
+    }
+  },
+  "hulls": {
+    "ship_lvl_1.png": {
+      "view": "standard",
+      "anchor_in_original_hull_px": [
+        909,
+        417
+      ],
+      "scale": 1.22807018,
+      "placement": "visueller Vorschlag"
+    },
+    "ship_lvl_2.png": {
+      "view": "standard",
+      "anchor_in_original_hull_px": [
+        234,
+        111
+      ],
+      "scale": 0.36268556,
+      "placement": "visueller Vorschlag"
+    },
+    "ship_lvl_3.png": {
+      "view": "standard",
+      "anchor_in_original_hull_px": [
+        248,
+        101
+      ],
+      "scale": 0.4247076,
+      "placement": "visueller Vorschlag"
+    },
+    "ship_lvl_4.png": {
+      "view": "standard",
+      "anchor_in_original_hull_px": [
+        384,
+        159
+      ],
+      "scale": 0.44017094,
+      "placement": "visueller Vorschlag"
+    },
+    "ship_lvl_5.png": {
+      "view": "standard",
+      "anchor_in_original_hull_px": [
+        466,
+        158
+      ],
+      "scale": 0.38596491,
+      "placement": "visueller Vorschlag"
+    },
+    "ship_lvl_6.png": {
+      "view": "standard",
+      "anchor_in_original_hull_px": [
+        474,
+        158
+      ],
+      "scale": 0.39473684,
+      "placement": "visueller Vorschlag"
+    },
+    "ship_lvl_7.png": {
+      "view": "standard",
+      "anchor_in_original_hull_px": [
+        479,
+        251
+      ],
+      "scale": 0.4215587,
+      "placement": "visueller Vorschlag"
+    },
+    "ship_lvl_8.png": {
+      "view": "standard",
+      "anchor_in_original_hull_px": [
+        481,
+        251
+      ],
+      "scale": 0.40817589,
+      "placement": "visueller Vorschlag"
+    },
+    "ship_lvl_9.png": {
+      "view": "standard",
+      "anchor_in_original_hull_px": [
+        478,
+        252
+      ],
+      "scale": 0.38157895,
+      "placement": "visueller Vorschlag"
+    },
+    "ship_lvl_10.png": {
+      "view": "standard",
+      "anchor_in_original_hull_px": [
+        583,
+        406
+      ],
+      "scale": 0.39991003,
+      "placement": "visueller Vorschlag"
+    },
+    "ship_lvl_11.png": {
+      "view": "spaet",
+      "anchor_in_original_hull_px": [
+        671,
+        329
+      ],
+      "scale": 0.36735268,
+      "placement": "visueller Vorschlag"
+    },
+    "ship_lvl_12.png": {
+      "view": "spaet",
+      "anchor_in_original_hull_px": [
+        771,
+        354
+      ],
+      "scale": 0.42706928,
+      "placement": "visueller Vorschlag"
+    }
+  }
+}

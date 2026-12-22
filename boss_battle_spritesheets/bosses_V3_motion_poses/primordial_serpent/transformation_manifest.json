@@ -1,0 +1,15 @@
+{
+  "transition/transformation": {
+    "sheet": "transformation.png",
+    "frame_size": [
+      1152,
+      768
+    ],
+    "frame_count": 10,
+    "anchor_px": [
+      576,
+      609
+    ],
+    "scale_width": 768
+  }
+}

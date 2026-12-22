@@ -1,0 +1,2008 @@
+{
+  "Arsenal": {
+    "size": [
+      1920,
+      1080
+    ],
+    "title": "ARSENAL",
+    "color": "#ff168c",
+    "nodes": [
+      {
+        "name": "Waffenmeisterschaft",
+        "center": [
+          658,
+          302
+        ],
+        "radius": 78,
+        "label_center": [
+          658,
+          410
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Waffenmeisterschaft"
+        ]
+      },
+      {
+        "name": "Mehrfachlauf",
+        "center": [
+          978,
+          302
+        ],
+        "radius": 78,
+        "label_center": [
+          978,
+          410
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Mehrfachlauf"
+        ]
+      },
+      {
+        "name": "Sprengspitze",
+        "center": [
+          1298,
+          302
+        ],
+        "radius": 78,
+        "label_center": [
+          1298,
+          410
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Sprengspitze"
+        ]
+      },
+      {
+        "name": "Schnellfeuer",
+        "center": [
+          658,
+          539
+        ],
+        "radius": 78,
+        "label_center": [
+          658,
+          647
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Schnellfeuer"
+        ]
+      },
+      {
+        "name": "Durchschlag",
+        "center": [
+          978,
+          539
+        ],
+        "radius": 78,
+        "label_center": [
+          978,
+          647
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Durchschlag"
+        ]
+      },
+      {
+        "name": "Salventakt",
+        "center": [
+          1298,
+          539
+        ],
+        "radius": 78,
+        "label_center": [
+          1298,
+          647
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Salventakt"
+        ]
+      },
+      {
+        "name": "Feuerleitrechner",
+        "center": [
+          658,
+          776
+        ],
+        "radius": 78,
+        "label_center": [
+          658,
+          884
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Feuerleitrechner"
+        ]
+      },
+      {
+        "name": "Zielkalibrierung",
+        "center": [
+          978,
+          776
+        ],
+        "radius": 78,
+        "label_center": [
+          978,
+          884
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Zielkalibrierung"
+        ]
+      },
+      {
+        "name": "Bossvisier",
+        "center": [
+          1298,
+          776
+        ],
+        "radius": 78,
+        "label_center": [
+          1298,
+          884
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Bossvisier"
+        ]
+      },
+      {
+        "name": "Übertaktung",
+        "center": [
+          1654,
+          539
+        ],
+        "radius": 115,
+        "label_center": [
+          1654,
+          714
+        ],
+        "label_size": [
+          326,
+          55
+        ],
+        "font_size": 36,
+        "lines": [
+          "Übertaktung"
+        ]
+      }
+    ],
+    "routes": [
+      [
+        [
+          658,
+          302
+        ],
+        [
+          978,
+          302
+        ]
+      ],
+      [
+        [
+          978,
+          302
+        ],
+        [
+          1298,
+          302
+        ]
+      ],
+      [
+        [
+          1298,
+          302
+        ],
+        [
+          1432,
+          302
+        ],
+        [
+          1476,
+          346
+        ],
+        [
+          1476,
+          402
+        ],
+        [
+          1556,
+          482
+        ],
+        [
+          1654,
+          539
+        ]
+      ],
+      [
+        [
+          658,
+          539
+        ],
+        [
+          978,
+          539
+        ]
+      ],
+      [
+        [
+          978,
+          539
+        ],
+        [
+          1298,
+          539
+        ]
+      ],
+      [
+        [
+          1298,
+          539
+        ],
+        [
+          1654,
+          539
+        ]
+      ],
+      [
+        [
+          658,
+          776
+        ],
+        [
+          978,
+          776
+        ]
+      ],
+      [
+        [
+          978,
+          776
+        ],
+        [
+          1298,
+          776
+        ]
+      ],
+      [
+        [
+          1298,
+          776
+        ],
+        [
+          1432,
+          776
+        ],
+        [
+          1476,
+          732
+        ],
+        [
+          1476,
+          676
+        ],
+        [
+          1556,
+          596
+        ],
+        [
+          1654,
+          539
+        ]
+      ]
+    ]
+  },
+  "Drohnenkommando": {
+    "size": [
+      1920,
+      1080
+    ],
+    "title": "DROHNENKOMMANDO",
+    "color": "#cc65ff",
+    "nodes": [
+      {
+        "name": "Startstaffel",
+        "center": [
+          658,
+          302
+        ],
+        "radius": 78,
+        "label_center": [
+          658,
+          410
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Startstaffel"
+        ]
+      },
+      {
+        "name": "Hangartaktik",
+        "center": [
+          978,
+          302
+        ],
+        "radius": 78,
+        "label_center": [
+          978,
+          410
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Hangartaktik"
+        ]
+      },
+      {
+        "name": "Flankendeckung",
+        "center": [
+          1298,
+          302
+        ],
+        "radius": 78,
+        "label_center": [
+          1298,
+          410
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Flankendeckung"
+        ]
+      },
+      {
+        "name": "Taktkühlung",
+        "center": [
+          658,
+          539
+        ],
+        "radius": 78,
+        "label_center": [
+          658,
+          647
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Taktkühlung"
+        ]
+      },
+      {
+        "name": "Flugformation",
+        "center": [
+          978,
+          539
+        ],
+        "radius": 78,
+        "label_center": [
+          978,
+          647
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Flugformation"
+        ]
+      },
+      {
+        "name": "Synchronfeuer",
+        "center": [
+          1298,
+          539
+        ],
+        "radius": 78,
+        "label_center": [
+          1298,
+          647
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Synchronfeuer"
+        ]
+      },
+      {
+        "name": "Zielprotokoll",
+        "center": [
+          658,
+          776
+        ],
+        "radius": 78,
+        "label_center": [
+          658,
+          884
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Zielprotokoll"
+        ]
+      },
+      {
+        "name": "Fokusgedächtnis",
+        "center": [
+          978,
+          776
+        ],
+        "radius": 78,
+        "label_center": [
+          978,
+          884
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Fokusgedächtnis"
+        ]
+      },
+      {
+        "name": "Feuerkonzentration",
+        "center": [
+          1298,
+          776
+        ],
+        "radius": 78,
+        "label_center": [
+          1298,
+          884
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Feuerkonzentration"
+        ]
+      },
+      {
+        "name": "Staffelschlag",
+        "center": [
+          1654,
+          539
+        ],
+        "radius": 115,
+        "label_center": [
+          1654,
+          714
+        ],
+        "label_size": [
+          326,
+          55
+        ],
+        "font_size": 36,
+        "lines": [
+          "Staffelschlag"
+        ]
+      }
+    ],
+    "routes": [
+      [
+        [
+          658,
+          302
+        ],
+        [
+          978,
+          302
+        ]
+      ],
+      [
+        [
+          978,
+          302
+        ],
+        [
+          1298,
+          302
+        ]
+      ],
+      [
+        [
+          1298,
+          302
+        ],
+        [
+          1432,
+          302
+        ],
+        [
+          1476,
+          346
+        ],
+        [
+          1476,
+          402
+        ],
+        [
+          1556,
+          482
+        ],
+        [
+          1654,
+          539
+        ]
+      ],
+      [
+        [
+          658,
+          539
+        ],
+        [
+          978,
+          539
+        ]
+      ],
+      [
+        [
+          978,
+          539
+        ],
+        [
+          1298,
+          539
+        ]
+      ],
+      [
+        [
+          1298,
+          539
+        ],
+        [
+          1654,
+          539
+        ]
+      ],
+      [
+        [
+          658,
+          776
+        ],
+        [
+          978,
+          776
+        ]
+      ],
+      [
+        [
+          978,
+          776
+        ],
+        [
+          1298,
+          776
+        ]
+      ],
+      [
+        [
+          1298,
+          776
+        ],
+        [
+          1432,
+          776
+        ],
+        [
+          1476,
+          732
+        ],
+        [
+          1476,
+          676
+        ],
+        [
+          1556,
+          596
+        ],
+        [
+          1654,
+          539
+        ]
+      ]
+    ]
+  },
+  "Bastion": {
+    "size": [
+      1920,
+      1080
+    ],
+    "title": "BASTION",
+    "color": "#00e8ff",
+    "nodes": [
+      {
+        "name": "Verstärkte Hülle",
+        "center": [
+          658,
+          302
+        ],
+        "radius": 78,
+        "label_center": [
+          658,
+          410
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Verstärkte Hülle"
+        ]
+      },
+      {
+        "name": "Impulsverlängerung",
+        "center": [
+          978,
+          302
+        ],
+        "radius": 78,
+        "label_center": [
+          978,
+          410
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Impulsverlängerung"
+        ]
+      },
+      {
+        "name": "Notbarriere",
+        "center": [
+          1298,
+          302
+        ],
+        "radius": 78,
+        "label_center": [
+          1298,
+          410
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Notbarriere"
+        ]
+      },
+      {
+        "name": "Impulsschild",
+        "center": [
+          658,
+          539
+        ],
+        "radius": 78,
+        "label_center": [
+          658,
+          647
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Impulsschild"
+        ]
+      },
+      {
+        "name": "Absorptionsspeicher",
+        "center": [
+          978,
+          539
+        ],
+        "radius": 78,
+        "label_center": [
+          978,
+          647
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Absorptionsspeicher"
+        ]
+      },
+      {
+        "name": "Gegendruck",
+        "center": [
+          1298,
+          539
+        ],
+        "radius": 78,
+        "label_center": [
+          1298,
+          647
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Gegendruck"
+        ]
+      },
+      {
+        "name": "Abfangfeld",
+        "center": [
+          658,
+          776
+        ],
+        "radius": 78,
+        "label_center": [
+          658,
+          884
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Abfangfeld"
+        ]
+      },
+      {
+        "name": "Spiegelpanzer",
+        "center": [
+          978,
+          776
+        ],
+        "radius": 78,
+        "label_center": [
+          978,
+          884
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Spiegelpanzer"
+        ]
+      },
+      {
+        "name": "Präzisionsblock",
+        "center": [
+          1298,
+          776
+        ],
+        "radius": 78,
+        "label_center": [
+          1298,
+          884
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Präzisionsblock"
+        ]
+      },
+      {
+        "name": "Schildnova",
+        "center": [
+          1654,
+          539
+        ],
+        "radius": 115,
+        "label_center": [
+          1654,
+          714
+        ],
+        "label_size": [
+          326,
+          55
+        ],
+        "font_size": 36,
+        "lines": [
+          "Schildnova"
+        ]
+      }
+    ],
+    "routes": [
+      [
+        [
+          658,
+          302
+        ],
+        [
+          978,
+          302
+        ]
+      ],
+      [
+        [
+          978,
+          302
+        ],
+        [
+          1298,
+          302
+        ]
+      ],
+      [
+        [
+          1298,
+          302
+        ],
+        [
+          1432,
+          302
+        ],
+        [
+          1476,
+          346
+        ],
+        [
+          1476,
+          402
+        ],
+        [
+          1556,
+          482
+        ],
+        [
+          1654,
+          539
+        ]
+      ],
+      [
+        [
+          658,
+          539
+        ],
+        [
+          978,
+          539
+        ]
+      ],
+      [
+        [
+          978,
+          539
+        ],
+        [
+          1298,
+          539
+        ]
+      ],
+      [
+        [
+          1298,
+          539
+        ],
+        [
+          1654,
+          539
+        ]
+      ],
+      [
+        [
+          658,
+          776
+        ],
+        [
+          978,
+          776
+        ]
+      ],
+      [
+        [
+          978,
+          776
+        ],
+        [
+          1298,
+          776
+        ]
+      ],
+      [
+        [
+          1298,
+          776
+        ],
+        [
+          1432,
+          776
+        ],
+        [
+          1476,
+          732
+        ],
+        [
+          1476,
+          676
+        ],
+        [
+          1556,
+          596
+        ],
+        [
+          1654,
+          539
+        ]
+      ]
+    ]
+  },
+  "Kommandant": {
+    "size": [
+      1920,
+      1080
+    ],
+    "title": "KOMMANDANT",
+    "color": "#46baff",
+    "nodes": [
+      {
+        "name": "Schwachstellenmarkierung",
+        "center": [
+          245,
+          302
+        ],
+        "radius": 78,
+        "label_center": [
+          245,
+          410
+        ],
+        "label_size": [
+          310,
+          80
+        ],
+        "font_size": 34,
+        "lines": [
+          "Schwachstellen-",
+          "markierung"
+        ]
+      },
+      {
+        "name": "Forschungs-Scan",
+        "center": [
+          564,
+          302
+        ],
+        "radius": 78,
+        "label_center": [
+          564,
+          410
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Forschungs-Scan"
+        ]
+      },
+      {
+        "name": "Signalbruch",
+        "center": [
+          883,
+          302
+        ],
+        "radius": 78,
+        "label_center": [
+          883,
+          410
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Signalbruch"
+        ]
+      },
+      {
+        "name": "Führungsausbildung",
+        "center": [
+          245,
+          539
+        ],
+        "radius": 78,
+        "label_center": [
+          245,
+          647
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Führungsausbildung"
+        ]
+      },
+      {
+        "name": "Befehlsrhythmus",
+        "center": [
+          564,
+          539
+        ],
+        "radius": 78,
+        "label_center": [
+          564,
+          647
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Befehlsrhythmus"
+        ]
+      },
+      {
+        "name": "Befehlskette",
+        "center": [
+          883,
+          539
+        ],
+        "radius": 78,
+        "label_center": [
+          883,
+          647
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Befehlskette"
+        ]
+      },
+      {
+        "name": "Manöverfenster",
+        "center": [
+          245,
+          776
+        ],
+        "radius": 78,
+        "label_center": [
+          245,
+          884
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Manöverfenster"
+        ]
+      },
+      {
+        "name": "EMP-Freigabe",
+        "center": [
+          564,
+          776
+        ],
+        "radius": 78,
+        "label_center": [
+          564,
+          884
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "EMP-Freigabe"
+        ]
+      },
+      {
+        "name": "Gegenmanöver",
+        "center": [
+          883,
+          776
+        ],
+        "radius": 78,
+        "label_center": [
+          883,
+          884
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Gegenmanöver"
+        ]
+      },
+      {
+        "name": "Taktische Überlegenheit",
+        "center": [
+          1239,
+          539
+        ],
+        "radius": 115,
+        "label_center": [
+          1239,
+          714
+        ],
+        "label_size": [
+          326,
+          80
+        ],
+        "font_size": 36,
+        "lines": [
+          "Taktische",
+          "Überlegenheit"
+        ]
+      }
+    ],
+    "routes": [
+      [
+        [
+          245,
+          302
+        ],
+        [
+          564,
+          302
+        ]
+      ],
+      [
+        [
+          564,
+          302
+        ],
+        [
+          883,
+          302
+        ]
+      ],
+      [
+        [
+          883,
+          302
+        ],
+        [
+          1017,
+          302
+        ],
+        [
+          1061,
+          346
+        ],
+        [
+          1061,
+          402
+        ],
+        [
+          1141,
+          482
+        ],
+        [
+          1239,
+          539
+        ]
+      ],
+      [
+        [
+          245,
+          539
+        ],
+        [
+          564,
+          539
+        ]
+      ],
+      [
+        [
+          564,
+          539
+        ],
+        [
+          883,
+          539
+        ]
+      ],
+      [
+        [
+          883,
+          539
+        ],
+        [
+          1239,
+          539
+        ]
+      ],
+      [
+        [
+          245,
+          776
+        ],
+        [
+          564,
+          776
+        ]
+      ],
+      [
+        [
+          564,
+          776
+        ],
+        [
+          883,
+          776
+        ]
+      ],
+      [
+        [
+          883,
+          776
+        ],
+        [
+          1017,
+          776
+        ],
+        [
+          1061,
+          732
+        ],
+        [
+          1061,
+          676
+        ],
+        [
+          1141,
+          596
+        ],
+        [
+          1239,
+          539
+        ]
+      ]
+    ]
+  },
+  "Logistik": {
+    "size": [
+      1920,
+      1080
+    ],
+    "title": "LOGISTIK",
+    "color": "#ffab36",
+    "nodes": [
+      {
+        "name": "Kriegskasse",
+        "center": [
+          245,
+          302
+        ],
+        "radius": 78,
+        "label_center": [
+          245,
+          410
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Kriegskasse"
+        ]
+      },
+      {
+        "name": "Kernseparator",
+        "center": [
+          564,
+          302
+        ],
+        "radius": 78,
+        "label_center": [
+          564,
+          410
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Kernseparator"
+        ]
+      },
+      {
+        "name": "Werftkontrakte",
+        "center": [
+          883,
+          302
+        ],
+        "radius": 78,
+        "label_center": [
+          883,
+          410
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Werftkontrakte"
+        ]
+      },
+      {
+        "name": "Schrottverwertung",
+        "center": [
+          245,
+          539
+        ],
+        "radius": 78,
+        "label_center": [
+          245,
+          647
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Schrottverwertung"
+        ]
+      },
+      {
+        "name": "Feldkonverter",
+        "center": [
+          564,
+          539
+        ],
+        "radius": 78,
+        "label_center": [
+          564,
+          647
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Feldkonverter"
+        ]
+      },
+      {
+        "name": "Bergungsfenster",
+        "center": [
+          883,
+          539
+        ],
+        "radius": 78,
+        "label_center": [
+          883,
+          647
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Bergungsfenster"
+        ]
+      },
+      {
+        "name": "Schichtbetrieb",
+        "center": [
+          245,
+          776
+        ],
+        "radius": 78,
+        "label_center": [
+          245,
+          884
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Schichtbetrieb"
+        ]
+      },
+      {
+        "name": "Systemabgleich",
+        "center": [
+          564,
+          776
+        ],
+        "radius": 78,
+        "label_center": [
+          564,
+          884
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Systemabgleich"
+        ]
+      },
+      {
+        "name": "Ersatzteilreserve",
+        "center": [
+          883,
+          776
+        ],
+        "radius": 78,
+        "label_center": [
+          883,
+          884
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Ersatzteilreserve"
+        ]
+      },
+      {
+        "name": "Kampfversorgung",
+        "center": [
+          1239,
+          539
+        ],
+        "radius": 115,
+        "label_center": [
+          1239,
+          714
+        ],
+        "label_size": [
+          326,
+          55
+        ],
+        "font_size": 36,
+        "lines": [
+          "Kampfversorgung"
+        ]
+      }
+    ],
+    "routes": [
+      [
+        [
+          245,
+          302
+        ],
+        [
+          564,
+          302
+        ]
+      ],
+      [
+        [
+          564,
+          302
+        ],
+        [
+          883,
+          302
+        ]
+      ],
+      [
+        [
+          883,
+          302
+        ],
+        [
+          1017,
+          302
+        ],
+        [
+          1061,
+          346
+        ],
+        [
+          1061,
+          402
+        ],
+        [
+          1141,
+          482
+        ],
+        [
+          1239,
+          539
+        ]
+      ],
+      [
+        [
+          245,
+          539
+        ],
+        [
+          564,
+          539
+        ]
+      ],
+      [
+        [
+          564,
+          539
+        ],
+        [
+          883,
+          539
+        ]
+      ],
+      [
+        [
+          883,
+          539
+        ],
+        [
+          1239,
+          539
+        ]
+      ],
+      [
+        [
+          245,
+          776
+        ],
+        [
+          564,
+          776
+        ]
+      ],
+      [
+        [
+          564,
+          776
+        ],
+        [
+          883,
+          776
+        ]
+      ],
+      [
+        [
+          883,
+          776
+        ],
+        [
+          1017,
+          776
+        ],
+        [
+          1061,
+          732
+        ],
+        [
+          1061,
+          676
+        ],
+        [
+          1141,
+          596
+        ],
+        [
+          1239,
+          539
+        ]
+      ]
+    ]
+  },
+  "Ueberleben": {
+    "size": [
+      1920,
+      1080
+    ],
+    "title": "ÜBERLEBEN",
+    "color": "#39fa85",
+    "nodes": [
+      {
+        "name": "Nano-Reparatur",
+        "center": [
+          245,
+          302
+        ],
+        "radius": 78,
+        "label_center": [
+          245,
+          410
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Nano-Reparatur"
+        ]
+      },
+      {
+        "name": "Reparaturzelle",
+        "center": [
+          564,
+          302
+        ],
+        "radius": 78,
+        "label_center": [
+          564,
+          410
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Reparaturzelle"
+        ]
+      },
+      {
+        "name": "Lebensentzug",
+        "center": [
+          883,
+          302
+        ],
+        "radius": 78,
+        "label_center": [
+          883,
+          410
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Lebensentzug"
+        ]
+      },
+      {
+        "name": "Wartungsdrohne",
+        "center": [
+          245,
+          539
+        ],
+        "radius": 78,
+        "label_center": [
+          245,
+          647
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Wartungsdrohne"
+        ]
+      },
+      {
+        "name": "Triageprotokoll",
+        "center": [
+          564,
+          539
+        ],
+        "radius": 78,
+        "label_center": [
+          564,
+          647
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Triageprotokoll"
+        ]
+      },
+      {
+        "name": "Reparaturbrücke",
+        "center": [
+          883,
+          539
+        ],
+        "radius": 78,
+        "label_center": [
+          883,
+          647
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Reparaturbrücke"
+        ]
+      },
+      {
+        "name": "Überschusswandler",
+        "center": [
+          245,
+          776
+        ],
+        "radius": 78,
+        "label_center": [
+          245,
+          884
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Überschusswandler"
+        ]
+      },
+      {
+        "name": "Reparaturkaskade",
+        "center": [
+          564,
+          776
+        ],
+        "radius": 78,
+        "label_center": [
+          564,
+          884
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Reparaturkaskade"
+        ]
+      },
+      {
+        "name": "Notfallheilung",
+        "center": [
+          883,
+          776
+        ],
+        "radius": 78,
+        "label_center": [
+          883,
+          884
+        ],
+        "label_size": [
+          310,
+          55
+        ],
+        "font_size": 34,
+        "lines": [
+          "Notfallheilung"
+        ]
+      },
+      {
+        "name": "Umkehrimpuls",
+        "center": [
+          1239,
+          539
+        ],
+        "radius": 115,
+        "label_center": [
+          1239,
+          714
+        ],
+        "label_size": [
+          326,
+          55
+        ],
+        "font_size": 36,
+        "lines": [
+          "Umkehrimpuls"
+        ]
+      }
+    ],
+    "routes": [
+      [
+        [
+          245,
+          302
+        ],
+        [
+          564,
+          302
+        ]
+      ],
+      [
+        [
+          564,
+          302
+        ],
+        [
+          883,
+          302
+        ]
+      ],
+      [
+        [
+          883,
+          302
+        ],
+        [
+          1017,
+          302
+        ],
+        [
+          1061,
+          346
+        ],
+        [
+          1061,
+          402
+        ],
+        [
+          1141,
+          482
+        ],
+        [
+          1239,
+          539
+        ]
+      ],
+      [
+        [
+          245,
+          539
+        ],
+        [
+          564,
+          539
+        ]
+      ],
+      [
+        [
+          564,
+          539
+        ],
+        [
+          883,
+          539
+        ]
+      ],
+      [
+        [
+          883,
+          539
+        ],
+        [
+          1239,
+          539
+        ]
+      ],
+      [
+        [
+          245,
+          776
+        ],
+        [
+          564,
+          776
+        ]
+      ],
+      [
+        [
+          564,
+          776
+        ],
+        [
+          883,
+          776
+        ]
+      ],
+      [
+        [
+          883,
+          776
+        ],
+        [
+          1017,
+          776
+        ],
+        [
+          1061,
+          732
+        ],
+        [
+          1061,
+          676
+        ],
+        [
+          1141,
+          596
+        ],
+        [
+          1239,
+          539
+        ]
+      ]
+    ]
+  }
+}

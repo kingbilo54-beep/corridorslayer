@@ -1,0 +1,77 @@
+VOID LURKER | Produktionsbericht
+44 PNGs exportiert, davon 35 Körper und 9 separate Effekte. Keine Datei fehlt.
+RGBA, Zellen 256 × 256 px, zeilenweise ab Frame 1. Die Liste unten gibt die
+Rasterplätze an, einschließlich transparenter Ausblendphasen. Keine Spieltests.
+OK = Export und Sichtprüfung ohne auffälligen Befund. Prüfen = vor Einbau testen.
+Die generierten Zeichnungen variieren bei Maske, Proportionen und Körpergröße.
+Nahtlose Loops und pixelgenaue Anschlüsse sind nicht bestätigt.
+
+Kampfereignisse (Vorschläge, 1-basiert)
+03 Dash 7–18 Bewegung, kein eigener Schuss.
+06 und 27 Teleportstoß 15, 07 Nahkampf 8, 08 Kombo 7/15/23,
+32 Phase-2-Kombo 10/14/22. Treffer nur bei Körperkontakt.
+09 lädt, 10 löst in 8 genau ein Projektil aus. 36 Flug 1–16 bis Kollision,
+37 Einschlag ab 1, kein zweiter Schaden.
+11 und 28 laden bis 24. 12 mit 38 und 29 mit 39 jeweils 1–24 als
+durchgehenden Strahl an der Maske abspielen. Keine Zusatzsalve.
+14 und 31 starten 41 bzw. 43 in Frame 16. Warnung 1–8, aktiv 9–24,
+Abklingen 25–32. 15 startet in 16 das Feld 42, aktiv 1–24 im Loop.
+40 Portal rein visuell. 22 erst bei null HP der ersten Form.
+35 und 44 synchron ab Frame 1, kein zusätzlicher Angriff.
+
+Manuelle Prüfung
+03, 08, 15, 27, 31, 32, 41, 43 – Randkontakt einzelner Posen oder Partikel.
+06–08, 27, 32 – Schlagspitzen und Hitboxen im Spiel abgleichen.
+10 – Rückstoßframes 10–13 gespiegelt, Übergang prüfen.
+12, 29, 38, 39 – Maskenposition und Strahlbreite schwanken.
+16–19 – Transparenz wechselt, Idle und Bewegung zusätzlich auf 70 % gesetzt.
+22–35 – Magenta-Intensität variiert. 30 farblich nachbearbeitet.
+35 – Körper bleibt sichtbar, Endpose noch aufrecht und dunkel.
+36, 37, 41, 43, 44 – Alpha bereinigt, Restschleier möglich.
+04 und 25 verschwinden ab 15. 40 endet transparent. 44 klingt ab 29 aus.
+
+1 idle.png 16 4×4 OK
+2 move.png 32 8×4 OK
+3 void_dash.png 24 6×4 Prüfen
+4 teleport_out.png 16 4×4 OK
+5 teleport_in.png 16 4×4 OK
+6 teleport_attack.png 24 6×4 Prüfen
+7 melee_attack.png 16 4×4 Prüfen
+8 melee_combo.png 32 8×4 Prüfen
+9 void_projectile_prepare.png 16 4×4 OK
+10 void_projectile_attack.png 16 4×4 Prüfen
+11 void_beam_prepare.png 24 6×4 OK
+12 void_beam_attack.png 24 6×4 Prüfen
+13 void_beam_recovery.png 16 4×4 OK
+14 dimensional_rift_cast.png 24 6×4 OK
+15 gravity_distortion_cast.png 24 6×4 Prüfen
+16 ethereal_enter.png 16 4×4 Prüfen
+17 ethereal_idle.png 16 4×4 Prüfen
+18 ethereal_move.png 32 8×4 Prüfen
+19 ethereal_exit.png 16 4×4 Prüfen
+20 recovery.png 16 4×4 OK
+21 damage_taken.png 8 4×2 OK
+22 phase2_transform.png 32 8×4 Prüfen
+23 phase2_idle.png 16 4×4 Prüfen
+24 phase2_move.png 32 8×4 Prüfen
+25 phase2_teleport_out.png 16 4×4 Prüfen
+26 phase2_teleport_in.png 16 4×4 Prüfen
+27 phase2_teleport_attack.png 24 6×4 Prüfen
+28 phase2_beam_prepare.png 24 6×4 Prüfen
+29 phase2_beam_attack.png 24 6×4 Prüfen
+30 phase2_beam_recovery.png 16 4×4 Prüfen
+31 phase2_rift_cast.png 24 6×4 Prüfen
+32 phase2_attack.png 32 8×4 Prüfen
+33 phase2_recovery.png 16 4×4 Prüfen
+34 phase2_damage_taken.png 8 4×2 Prüfen
+35 death.png 32 8×4 Prüfen
+36 fx_void_projectile.png 16 4×4 Prüfen
+37 fx_void_impact.png 16 4×4 Prüfen
+38 fx_void_beam.png 24 6×4 Prüfen
+39 fx_phase2_void_beam.png 24 6×4 Prüfen
+40 fx_teleport_portal.png 24 6×4 OK
+41 fx_dimensional_rift.png 32 8×4 Prüfen
+42 fx_gravity_distortion.png 24 6×4 OK
+43 fx_phase2_rift.png 32 8×4 Prüfen
+44 fx_dimensional_collapse.png 32 8×4 Prüfen
+960 Rasterplätze

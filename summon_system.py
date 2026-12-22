@@ -22,6 +22,7 @@ Grundsaetze:
 import math
 import os
 import random
+from collections import OrderedDict
 
 import pygame
 
@@ -32,7 +33,18 @@ _SPRITE_DIR = os.path.join(_BASE_DIR, "summon", "units")
 _FX_DIR = os.path.join(_BASE_DIR, "champions", "summon_fx")
 _sprite_cache = {}
 _portrait_cache = {}
-_ceremony_cache = {}
+_ceremony_cache = OrderedDict()
+_CEREMONY_CACHE_MAX = 4
+
+
+def _clean_count(value, maximum, minimum=0):
+    if isinstance(value, bool):
+        return minimum
+    try:
+        number = int(value)
+    except (TypeError, ValueError, OverflowError):
+        return minimum
+    return max(minimum, min(int(maximum), number))
 
 
 class SummonSystem:
@@ -44,6 +56,10 @@ class SummonSystem:
         # Gefecht (main._sync_modules_to_combat / pve_system). Nur
         # BESSENE Helden sind ausruestbar; ein Key sitzt nur EINMAL.
         self.equipped = [None] * rcfg.CHAMPION_SLOTS
+        self.pity_epic = 0
+        self.pity_legendary = 0
+        self.champion_levels = {}
+        self.champion_xp = {}
 
     # ---------------- AUFTRAG 8: Champion-Ausruestung ----------------
     def equip(self, slot, key):
@@ -76,7 +92,20 @@ class SummonSystem:
         for key in self.equipped:
             unit = rcfg.UNITS_BY_KEY.get(key) if key else None
             if unit and unit.get("hero") and key in self.owned:
-                out.append((key, unit))
+                level = max(1, min(rcfg.CHAMPION_MAX_LEVEL,
+                                   int(self.champion_levels.get(key, 1))))
+                steps = level - 1
+                scaled = dict(unit)
+                stats = dict(unit.get("stats") or {})
+                stats["dmg_mult"] = float(stats.get("dmg_mult", 1.0)) \
+                    + steps * rcfg.CHAMPION_DAMAGE_PER_LEVEL
+                stats["rate_mult"] = float(stats.get("rate_mult", 1.0)) \
+                    * (1.0 + steps * rcfg.CHAMPION_RATE_PER_LEVEL)
+                stats["hp"] = float(stats.get("hp", 0.0)) \
+                    + steps * rcfg.CHAMPION_HP_PER_LEVEL
+                scaled["stats"] = stats
+                scaled["champion_level"] = level
+                out.append((key, scaled))
         return out
 
     # ---------------- Kosten / Chancen ----------------
@@ -99,13 +128,47 @@ class SummonSystem:
         r = rng.random()
         acc = 0.0
         chosen = rcfg.RARITY_ORDER[-1]
-        for rar in rcfg.RARITY_ORDER:
-            acc += float(rcfg.SUMMON_RATES.get(rar, 0.0))
-            if r < acc:
-                chosen = rar
-                break
+        if self.pity_legendary + 1 >= rcfg.SUMMON_LEGENDARY_PITY:
+            chosen = "L"
+        elif self.pity_epic + 1 >= rcfg.SUMMON_EPIC_PITY:
+            epic_plus = (float(rcfg.SUMMON_RATES.get("E", 0.0))
+                         + float(rcfg.SUMMON_RATES.get("L", 0.0)))
+            chosen = ("E" if epic_plus <= 0 or
+                      r < float(rcfg.SUMMON_RATES.get("E", 0.0)) / epic_plus
+                      else "L")
+        else:
+            for rar in rcfg.RARITY_ORDER:
+                acc += float(rcfg.SUMMON_RATES.get(rar, 0.0))
+                if r < acc:
+                    chosen = rar
+                    break
         pool = rcfg.units_of_rarity(chosen)
-        return pool[rng.randrange(len(pool))] if pool else rcfg.UNITS[0]
+        unit = pool[rng.randrange(len(pool))] if pool else rcfg.UNITS[0]
+        self.pity_legendary = (0 if chosen == "L" else self.pity_legendary + 1)
+        self.pity_epic = (0 if chosen in ("E", "L")
+                          else self.pity_epic + 1)
+        return unit
+
+    def _grant_champion_duplicate_xp(self, key):
+        unit = rcfg.UNITS_BY_KEY.get(key)
+        if not unit or not unit.get("hero"):
+            return 0
+        self.champion_levels.setdefault(key, 1)
+        xp = int(self.champion_xp.get(key, 0)) + rcfg.SUMMON_HERO_DUPLICATE_XP
+        ups = 0
+        level = self.champion_levels[key]
+        while level < rcfg.CHAMPION_MAX_LEVEL:
+            need = rcfg.champion_xp_for_level(level)
+            if need is None or xp < need:
+                break
+            xp -= need
+            level += 1
+            ups += 1
+        if level >= rcfg.CHAMPION_MAX_LEVEL:
+            xp = 0
+        self.champion_levels[key] = level
+        self.champion_xp[key] = xp
+        return ups
 
     def pull(self, cores, kind="single", rng=None):
         """Beschwörung ausfuehren. `cores` = verfuegbare Data Cores.
@@ -125,8 +188,19 @@ class SummonSystem:
             dup = 0 if is_new else int(
                 rcfg.RARITY_INFO[unit["rarity"]]["dup_credits"])
             credits_back += dup
+            if unit.get("hero"):
+                if is_new:
+                    self.champion_levels[unit["key"]] = 1
+                    self.champion_xp[unit["key"]] = 0
+                champion_ups = (0 if is_new else
+                                self._grant_champion_duplicate_xp(unit["key"]))
+            else:
+                champion_ups = 0
             results.append({"key": unit["key"], "new": is_new,
-                            "dup_credits": dup})
+                            "dup_credits": dup,
+                            "champion_level": self.champion_levels.get(unit["key"], 1)
+                            if unit.get("hero") else 0,
+                            "champion_levelups": champion_ups})
         return {"spent": cost, "results": results,
                 "credits_back": credits_back}
 
@@ -188,7 +262,11 @@ class SummonSystem:
     # ---------------- Persistenz ----------------
     def serialize(self):
         return {"owned": {k: int(v) for k, v in self.owned.items()},
-                "equipped": list(self.equipped)}
+                "equipped": list(self.equipped),
+                "pity_epic": int(self.pity_epic),
+                "pity_legendary": int(self.pity_legendary),
+                "champion_levels": dict(self.champion_levels),
+                "champion_xp": dict(self.champion_xp)}
 
     def restore(self, data):
         if not isinstance(data, dict):
@@ -207,6 +285,44 @@ class SummonSystem:
                 if count > 0:
                     clean_owned[str(key)] = count
             self.owned = clean_owned
+        # New fields are optional so all existing saves remain valid.
+        self.pity_epic = _clean_count(data.get("pity_epic", 0),
+                                     max(0, rcfg.SUMMON_EPIC_PITY - 1))
+        self.pity_legendary = _clean_count(
+            data.get("pity_legendary", 0),
+            max(0, rcfg.SUMMON_LEGENDARY_PITY - 1))
+        levels = data.get("champion_levels", {})
+        xp = data.get("champion_xp", {})
+        clean_levels, clean_xp = {}, {}
+        if isinstance(levels, dict):
+            for key, value in levels.items():
+                unit = rcfg.UNITS_BY_KEY.get(key)
+                if unit and unit.get("hero") and key in self.owned:
+                    clean_levels[key] = _clean_count(
+                        value, rcfg.CHAMPION_MAX_LEVEL, minimum=1)
+        if isinstance(xp, dict):
+            for key, value in xp.items():
+                unit = rcfg.UNITS_BY_KEY.get(key)
+                if unit and unit.get("hero") and key in self.owned:
+                    clean_xp[key] = _clean_count(value, 10**9)
+        for key, count in self.owned.items():
+            unit = rcfg.UNITS_BY_KEY.get(key)
+            if unit and unit.get("hero"):
+                clean_levels.setdefault(key, 1)
+                clean_xp.setdefault(key, 0)
+        self.champion_levels, self.champion_xp = clean_levels, clean_xp
+        for key, level in list(self.champion_levels.items()):
+            xp_now = self.champion_xp.get(key, 0)
+            while level < rcfg.CHAMPION_MAX_LEVEL:
+                need = rcfg.champion_xp_for_level(level)
+                if need is None or xp_now < need:
+                    break
+                xp_now -= need
+                level += 1
+            if level >= rcfg.CHAMPION_MAX_LEVEL:
+                xp_now = 0
+            self.champion_levels[key] = level
+            self.champion_xp[key] = xp_now
         # AUFTRAG 8: Champion-Slots zuruecklesen - nur gueltige, besessene
         # Helden (alte Saves ohne den Key behalten die Leer-Slots).
         eq = data.get("equipped")
@@ -256,13 +372,13 @@ class SummonSystem:
             return _portrait_cache[ck]
         img = None
         try:
-            path = os.path.join(_BASE_DIR, unit["dir"], "portrait.jpg")
+            path = os.path.join(_BASE_DIR, unit.get("portrait", unit["dir"] + "/portrait.jpg"))
             img = pygame.image.load(path).convert()
             if height:
                 w = max(1, int(img.get_width() * height / img.get_height()))
                 img = pygame.transform.smoothscale(img, (w, height))
         except Exception:
-            img = None
+            img = SummonSystem.sprite(key, height)
         _portrait_cache[ck] = img
         return img
 
@@ -274,7 +390,7 @@ def _hero_sprite(unit, size=None):
     """figure.png eines Helden, proportional in das size-Quadrat passt
     (keine Verzerrung der schmalen Charakter-Formate)."""
     try:
-        path = os.path.join(_BASE_DIR, unit["dir"], "figure.png")
+        path = os.path.join(_BASE_DIR, unit.get("sprite", unit["dir"] + "/figure.png"))
         img = pygame.image.load(path).convert_alpha()
     except Exception:
         return None
@@ -301,6 +417,7 @@ def ceremony_assets(tier, size):
     gross), embers (Funken), flash, glow (weicher Schein), accent."""
     ck = (tier, size)
     if ck in _ceremony_cache:
+        _ceremony_cache.move_to_end(ck)
         return _ceremony_cache[ck]
     W, H = size
 
@@ -418,6 +535,9 @@ def ceremony_assets(tier, size):
            "energy_pm": [premultiply(s) for s in energy],
            "flash_pm": premultiply(flash)}
     _ceremony_cache[ck] = out
+    _ceremony_cache.move_to_end(ck)
+    while len(_ceremony_cache) > _CEREMONY_CACHE_MAX:
+        _ceremony_cache.popitem(last=False)
     return out
 
 

@@ -19,7 +19,8 @@ import json
 from pathlib import Path
 # SCHRITT 3: Globale Skill-Kostenbremse liegt zentral im BALANCE-Block
 # von rpg_config.py und wird nur noch importiert (Wert identisch).
-from rpg_config import SKILL_COST_MULT, SKILL_PRICE_MULT, SKILL_PRICE_STRONG_MULT
+from rpg_config import (SKILL_COST_MULT, SKILL_PRICE_MULT, SKILL_PRICE_STRONG_MULT,
+                        QUICK_FIRE_INTERVAL_FACTOR)
 from save_store import data_file, legacy_file, read_json, write_json
 
 SAVE_PATH = data_file("corridor_slayer_skills.json")
@@ -57,7 +58,7 @@ SKILL_TREE = [
               reqs=[["vert_panzerung", 1]]),
         _node("vert_schild", "ABFANG-FELD", "Reduziert allen erlittenen Schaden.", 2, [25, 50],
               reqs=[["vert_panzerung", 2]]),
-        _node("vert_kuehlung", "NOTKÜHLUNG", "Feuerrate +25% solange Huelle unter 30%.", 1, [40],
+        _node("vert_kuehlung", "NOTKÜHLUNG", "Feuerintervall -25% solange Huelle unter 30%.", 1, [40],
               reqs=[["vert_nano", 2]]),
         _node("vert_puls", "PULSGENERATOR", "Nach einem Treffer: 2 Gegen-Pulse auf naechste Gegner.", 4, [10, 20, 30, 40],
               reqs=[["vert_schild", 1]]),
@@ -106,7 +107,11 @@ SKILL_TREE = [
 def effect_text(node_id, lvl):
     """Kurztext des aktuellen Effekts fuer eine gegebene Stufe (0 = noch nicht trainiert)."""
     if node_id == "waffen_dmg": return f"+{10 * lvl}% Kanonenschaden"
-    if node_id == "waffen_rate": return f"-{6 * lvl}% Feuerintervall"
+    if node_id == "waffen_rate":
+        factor = QUICK_FIRE_INTERVAL_FACTOR ** lvl
+        interval = f"{(1.0 - factor) * 100:.1f}".replace(".", ",")
+        rate = f"{(1.0 / factor - 1.0) * 100:.1f}".replace(".", ",")
+        return f"-{interval}% Intervall / +{rate}% Feuerrate"
     if node_id == "waffen_salve": return f"+{lvl} Projektil/Salve"
     if node_id == "waffen_krit": return f"{5 * lvl}% Krit-Chance (2.0x Schaden)"
     if node_id == "waffen_kritschaden": return f"Krit-Schaden x{2.0 + 0.25 * lvl:.2f}"
@@ -115,7 +120,7 @@ def effect_text(node_id, lvl):
     if node_id == "vert_kondensator": return f"+{150 * lvl} max. Huelle (flach)"
     if node_id == "vert_nano": return f"+{lvl} HP/s Reparatur"
     if node_id == "vert_schild": return f"-{10 * lvl}% erlittener Schaden"
-    if node_id == "vert_kuehlung": return "Feuerrate +25% unter 30% HP" if lvl else "-"
+    if node_id == "vert_kuehlung": return "Intervall -25% unter 30% HP" if lvl else "-"
     if node_id == "vert_puls": return f"Gegen-Pulse fuer {2.0 + 0.5 * lvl:.1f}s nach Treffer"
     if node_id == "vert_wille": return "1x pro Gefecht: 30% Huelle statt Untergang" if lvl else "-"
     if node_id == "ener_leitung": return f"+{8 * lvl}% Drohnen-Schaden"
@@ -191,11 +196,14 @@ for _b in SKILL_TREE:
 class SkillTree:
     """Persistenter Zustand aller Skill-Stufen + Uebersetzung in Combat-Mods."""
 
-    def __init__(self):
+    def __init__(self, save_path=None, persistence_enabled=True):
+        self.save_path = save_path
+        self.persistence_enabled = persistence_enabled
         self.levels = {}
         self.save_error = None
         self.load_error = None
-        self.load()
+        if self.persistence_enabled:
+            self.load()
 
     # ---------- Abfragen ----------
     def level_of(self, node_id):
@@ -267,18 +275,23 @@ class SkillTree:
 
     def save(self):
         self.save_error = None
+        if not self.persistence_enabled:
+            return True
         try:
             payload = {"levels": dict(self.levels)}
-            write_json(SAVE_PATH, payload)
+            write_json(self.save_path if self.save_path is not None else SAVE_PATH, payload)
             return True
         except (OSError, TypeError, ValueError) as exc:
             self.save_error = str(exc)
             return False
 
     def load(self):
+        if not self.persistence_enabled:
+            return
         self.load_error = None
         try:
-            data = read_json(SAVE_PATH, legacy_file("corridor_slayer_skills.json"))
+            data = read_json(self.save_path if self.save_path is not None else SAVE_PATH,
+                             None if self.save_path is not None else legacy_file("corridor_slayer_skills.json"))
             if data is None:
                 self.levels = {}
                 return
@@ -300,8 +313,9 @@ class SkillTree:
         return {
             # --- OFFENSIV ---
             "dmg_pct": 0.10 * L("waffen_dmg") + 0.08 * L("off_durchschlag"),
-            "rate_mult": 0.94 ** L("waffen_rate"),
-            "extra_cannons": L("waffen_salve"),
+            "pierce": L("off_durchschlag"),
+            "rate_mult": QUICK_FIRE_INTERVAL_FACTOR ** L("waffen_rate"),
+            "cannon_multilauf": L("waffen_salve"),
             "crit_chance": 0.05 * L("waffen_krit"),
             "crit_mult": 2.0 + 0.25 * L("waffen_kritschaden"),
             # --- DEFENSIV ---

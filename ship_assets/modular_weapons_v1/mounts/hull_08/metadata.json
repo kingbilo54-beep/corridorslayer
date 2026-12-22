@@ -1,0 +1,38 @@
+{
+  "origin_px": [
+    1206,
+    750
+  ],
+  "canvas_px": [
+    2048,
+    1536
+  ],
+  "anchor_px": [
+    1334,
+    732
+  ],
+  "polygon_px": [
+    [
+      1218,
+      750
+    ],
+    [
+      1298,
+      777
+    ],
+    [
+      1423,
+      812
+    ],
+    [
+      1465,
+      872
+    ],
+    [
+      1206,
+      875
+    ]
+  ],
+  "source": "ship_assets/modular_v1/hull_08/layers",
+  "layer": "after foreground_armor; before muzzle effects"
+}

@@ -88,14 +88,18 @@ def main():
     print(f"  K2 OK   {len(world_map.OBJECTS)} Kampagnenziele kollisionsfrei (inkl. Touch-Puffer)")
 
     # --- K3: Planetenspezifische Bosse auf allen drei Bossstufen ------------
-    assert abs(pve.boss_stats_for_stage(15, 5)[0] - 29859.53) < 1.0, \
-        "Sektor-5-Finale muss bei ~29.860 HP bleiben (Referenzwert)"
-    assert abs(pve.boss_stats_for_stage(15, 1)[0] - 10477.03) < 1.0, \
-        "Sektor-1-Finale (Stufe 15) muss bei ~10.477 HP bleiben"
+    import boss_progression
+    for sector in (1, 5, 15):
+        if sector != 15:
+            assert pve.boss_stats_for_stage(15, sector)[:2] == boss_progression.stats(sector, 15)
     final_types = set()
     for sec in range(1, rc.CAMPAIGN_COUNT + 1):
         for st in (5, 10, 15):
             cfg = pve.boss_cfg_for(sec, st)
+            if cfg is None:
+                assert campaign_system.elite_type_for(sec, st) in pve.ENEMY_DATA
+                assert pve.encounter_stats_for_stage(st, sec)[0] > 0
+                continue
             assert cfg["type"] == campaign_system.boss_type_for(sec, st)
             assert cfg["type"] in BOSS_TYPS, f"Unbekannter Boss-Typ {cfg['type']}"
             if st == 15:

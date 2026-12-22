@@ -1,0 +1,9 @@
+{
+  "compatible_pairs": 92,
+  "legacy_pairs": 88,
+  "hulls": 12,
+  "generated_production_pngs": 35,
+  "additional_mount_overlays": 12,
+  "animated_previews": 5,
+  "checks": "All 180 hull/level placements rendered and muzzle positions inside canvas."
+}

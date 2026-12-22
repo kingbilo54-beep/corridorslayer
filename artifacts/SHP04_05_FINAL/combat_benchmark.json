@@ -1,0 +1,310 @@
+[
+  {
+    "resolution": [
+      960,
+      540
+    ],
+    "encounter": "group",
+    "seed": 1901,
+    "frames": 120,
+    "frame": {
+      "samples": 120,
+      "median_ms": 10.196,
+      "p95_ms": 15.406,
+      "max_ms": 731.027
+    },
+    "update": {
+      "samples": 120,
+      "median_ms": 1.17,
+      "p95_ms": 1.827,
+      "max_ms": 98.793
+    },
+    "draw": {
+      "samples": 120,
+      "median_ms": 8.977,
+      "p95_ms": 13.934,
+      "max_ms": 632.234
+    },
+    "warm_frame": {
+      "samples": 90,
+      "median_ms": 9.893,
+      "p95_ms": 12.857,
+      "max_ms": 94.623
+    },
+    "ship": {
+      "samples": 120,
+      "median_ms": 1.535,
+      "p95_ms": 2.806,
+      "max_ms": 15.277
+    },
+    "background": {
+      "samples": 120,
+      "median_ms": 1.259,
+      "p95_ms": 1.698,
+      "max_ms": 46.575
+    },
+    "first_frame_ms": 731.027,
+    "setup_ms": 232.916,
+    "peak_enemies": 10,
+    "peak_projectiles": 3,
+    "memory_before": {
+      "working_set": 760020992,
+      "private_bytes": 1134043136,
+      "peak_working_set": 761155584
+    },
+    "memory_after": {
+      "working_set": 811450368,
+      "private_bytes": 1183850496,
+      "peak_working_set": 832122880
+    },
+    "ship_cache": {
+      "raw": {
+        "bytes": 22453440,
+        "budget": 83886080,
+        "entries": 14,
+        "hits": 306,
+        "misses": 14,
+        "evictions": 0
+      },
+      "rendered": {
+        "bytes": 2538280,
+        "budget": 100663296,
+        "entries": 141,
+        "hits": 1207,
+        "misses": 141,
+        "evictions": 0
+      }
+    }
+  },
+  {
+    "resolution": [
+      960,
+      540
+    ],
+    "encounter": "boss",
+    "seed": 1901,
+    "frames": 120,
+    "frame": {
+      "samples": 120,
+      "median_ms": 10.401,
+      "p95_ms": 28.14,
+      "max_ms": 584.744
+    },
+    "update": {
+      "samples": 120,
+      "median_ms": 1.198,
+      "p95_ms": 1.799,
+      "max_ms": 3.185
+    },
+    "draw": {
+      "samples": 120,
+      "median_ms": 9.048,
+      "p95_ms": 26.683,
+      "max_ms": 583.098
+    },
+    "warm_frame": {
+      "samples": 90,
+      "median_ms": 10.966,
+      "p95_ms": 26.07,
+      "max_ms": 86.686
+    },
+    "ship": {
+      "samples": 120,
+      "median_ms": 1.154,
+      "p95_ms": 3.036,
+      "max_ms": 4.694
+    },
+    "background": {
+      "samples": 120,
+      "median_ms": 1.37,
+      "p95_ms": 2.299,
+      "max_ms": 49.023
+    },
+    "first_frame_ms": 584.744,
+    "setup_ms": 32.954,
+    "peak_enemies": 1,
+    "peak_projectiles": 5,
+    "memory_before": {
+      "working_set": 811454464,
+      "private_bytes": 1183850496,
+      "peak_working_set": 832122880
+    },
+    "memory_after": {
+      "working_set": 822530048,
+      "private_bytes": 1195323392,
+      "peak_working_set": 848351232
+    },
+    "ship_cache": {
+      "raw": {
+        "bytes": 22453440,
+        "budget": 83886080,
+        "entries": 14,
+        "hits": 499,
+        "misses": 14,
+        "evictions": 0
+      },
+      "rendered": {
+        "bytes": 2656680,
+        "budget": 100663296,
+        "entries": 166,
+        "hits": 2526,
+        "misses": 166,
+        "evictions": 0
+      }
+    }
+  },
+  {
+    "resolution": [
+      1280,
+      720
+    ],
+    "encounter": "group",
+    "seed": 1901,
+    "frames": 120,
+    "frame": {
+      "samples": 120,
+      "median_ms": 14.528,
+      "p95_ms": 20.948,
+      "max_ms": 123.706
+    },
+    "update": {
+      "samples": 120,
+      "median_ms": 1.351,
+      "p95_ms": 2.157,
+      "max_ms": 3.37
+    },
+    "draw": {
+      "samples": 120,
+      "median_ms": 13.052,
+      "p95_ms": 19.223,
+      "max_ms": 122.357
+    },
+    "warm_frame": {
+      "samples": 90,
+      "median_ms": 14.705,
+      "p95_ms": 20.739,
+      "max_ms": 26.583
+    },
+    "ship": {
+      "samples": 120,
+      "median_ms": 1.969,
+      "p95_ms": 3.523,
+      "max_ms": 109.676
+    },
+    "background": {
+      "samples": 120,
+      "median_ms": 2.428,
+      "p95_ms": 4.379,
+      "max_ms": 29.281
+    },
+    "first_frame_ms": 123.706,
+    "setup_ms": 39.642,
+    "peak_enemies": 10,
+    "peak_projectiles": 3,
+    "memory_before": {
+      "working_set": 1467658240,
+      "private_bytes": 1850830848,
+      "peak_working_set": 1480323072
+    },
+    "memory_after": {
+      "working_set": 817082368,
+      "private_bytes": 1190957056,
+      "peak_working_set": 1486938112
+    },
+    "ship_cache": {
+      "raw": {
+        "bytes": 22453440,
+        "budget": 83886080,
+        "entries": 14,
+        "hits": 750,
+        "misses": 14,
+        "evictions": 0
+      },
+      "rendered": {
+        "bytes": 4079332,
+        "budget": 100663296,
+        "entries": 247,
+        "hits": 3792,
+        "misses": 247,
+        "evictions": 0
+      }
+    }
+  },
+  {
+    "resolution": [
+      1280,
+      720
+    ],
+    "encounter": "boss",
+    "seed": 1901,
+    "frames": 120,
+    "frame": {
+      "samples": 120,
+      "median_ms": 15.251,
+      "p95_ms": 48.04,
+      "max_ms": 62.282
+    },
+    "update": {
+      "samples": 120,
+      "median_ms": 1.276,
+      "p95_ms": 2.184,
+      "max_ms": 2.853
+    },
+    "draw": {
+      "samples": 120,
+      "median_ms": 13.885,
+      "p95_ms": 46.49,
+      "max_ms": 61.152
+    },
+    "warm_frame": {
+      "samples": 90,
+      "median_ms": 16.045,
+      "p95_ms": 48.04,
+      "max_ms": 62.282
+    },
+    "ship": {
+      "samples": 120,
+      "median_ms": 1.504,
+      "p95_ms": 2.573,
+      "max_ms": 3.003
+    },
+    "background": {
+      "samples": 120,
+      "median_ms": 2.54,
+      "p95_ms": 4.817,
+      "max_ms": 35.267
+    },
+    "first_frame_ms": 58.629,
+    "setup_ms": 41.2,
+    "peak_enemies": 1,
+    "peak_projectiles": 5,
+    "memory_before": {
+      "working_set": 817082368,
+      "private_bytes": 1190957056,
+      "peak_working_set": 1486938112
+    },
+    "memory_after": {
+      "working_set": 819937280,
+      "private_bytes": 1194844160,
+      "peak_working_set": 1486938112
+    },
+    "ship_cache": {
+      "raw": {
+        "bytes": 22453440,
+        "budget": 83886080,
+        "entries": 14,
+        "hits": 943,
+        "misses": 14,
+        "evictions": 0
+      },
+      "rendered": {
+        "bytes": 4287876,
+        "budget": 100663296,
+        "entries": 272,
+        "hits": 5111,
+        "misses": 272,
+        "evictions": 0
+      }
+    }
+  }
+]

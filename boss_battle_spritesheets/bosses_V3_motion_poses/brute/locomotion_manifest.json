@@ -1,0 +1,30 @@
+{
+  "phase1/locomotion": {
+    "sheet": "phase1_locomotion.png",
+    "frame_size": [
+      1027,
+      862
+    ],
+    "frame_count": 8,
+    "anchor_px": [
+      513,
+      669
+    ],
+    "scale_width": 685,
+    "scale_from_generated": 1.54381
+  },
+  "phase2/locomotion": {
+    "sheet": "phase2_locomotion.png",
+    "frame_size": [
+      1030,
+      862
+    ],
+    "frame_count": 8,
+    "anchor_px": [
+      515,
+      678
+    ],
+    "scale_width": 686,
+    "scale_from_generated": 1.56924
+  }
+}

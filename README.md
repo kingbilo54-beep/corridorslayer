@@ -4,6 +4,16 @@ CORRIDOR SLAYER is a Python 2D shooter built with Pygame. The game runtime
 supports Python 3.10, 3.11, and 3.12 on Windows. The core runtime dependencies
 are listed in `requirements.txt`.
 
+## Project layout
+
+- `main.py` starts the game with `python main.py` from this folder.
+- Runtime modules remain at the project root. `skilltree_v2/` contains the v2 skill system.
+- `bg/` contains campaign backgrounds, `enemys/` and `new_normal_enemy_assets/` contain enemy art, and `boss_battle_spritesheets/` contains boss sheets.
+- `ship_interiors_10_pngs/` contains room artwork. Sprite sheets remain separated by animation.
+- `tools/` contains maintenance and simulation scripts, `tests/` contains automated tests, `reports/` contains audits and stage reports, and `artifacts/` contains rendered reviews.
+- [Master Roadmap](MASTER_ROADMAP.md) is the authoritative development roadmap.
+- [Historical roadmap](ROADMAP.md) retains the previous project status and report links.
+
 ## Windows setup
 
 Install Python 3.12, then open PowerShell in this folder and run:
@@ -27,8 +37,8 @@ python tools/check_orientation.py
 ```
 
 The test and check scripts use temporary files for their own data. They do
-not alter the player's save files. `simulate_boss.py` and
-`simulate_campaign.py` run combat-balance simulations without opening a game
+not alter the player's save files. `tools/simulate_boss.py` and
+`tools/simulate_campaign.py` run combat-balance simulations without opening a game
 window.
 
 ## Optional features and tools

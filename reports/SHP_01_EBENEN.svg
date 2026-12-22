@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="720" viewBox="0 0 1120 720" role="img" aria-labelledby="title desc">
+<title id="title">SHP-01 Ebenenschema</title>
+<desc id="desc">Schematische Explosionszeichnung eines nach rechts gerichteten Schiffs mit Rumpf, Aufnahmen, Modulen, Vordergrundpanzerung und Effekten.</desc>
+<defs>
+  <linearGradient id="hull" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#557991"/><stop offset="1" stop-color="#263b54"/></linearGradient>
+  <linearGradient id="plate" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#9bb6c5"/><stop offset="1" stop-color="#49667c"/></linearGradient>
+  <linearGradient id="fx"><stop stop-color="#a772ff" stop-opacity="0"/><stop offset=".6" stop-color="#56e8ff"/><stop offset="1" stop-color="#e7feff"/></linearGradient>
+  <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#6ce2ec"/></marker>
+</defs>
+<rect width="1120" height="720" rx="18" fill="#0c1624"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#e1edf5">
+<text x="34" y="43" font-size="24" font-weight="700">SHP-01 · Ebenenschema</text>
+<text x="34" y="68" font-size="15" fill="#9db3c7">Explosionsansicht · schematisch, ohne Maßstab</text>
+<path d="M640 53H755" stroke="#6ce2ec" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="768" y="58" font-size="15" fill="#6ce2ec">Bug / Schussrichtung</text>
+<g stroke="#7291a7" stroke-width="1.5" stroke-dasharray="5 6" opacity=".8">
+<path d="M278 135V648"/><path d="M493 135V648"/><path d="M605 135V648"/>
+</g>
+<!-- schematic slices, each at a different vertical position -->
+<g stroke-linejoin="round">
+<!-- base hull -->
+<g transform="translate(0 565)" stroke="#80a1b7" stroke-width="2">
+<path d="M185 40L293 12 533 9 686 44 543 78 292 79Z" fill="url(#hull)"/>
+<path d="M185 40L292 79 543 78 686 44 663 62 546 94 291 96 200 59Z" fill="#26394e"/>
+<path d="M240 38L310 24 517 22 610 43 520 61 317 61Z" fill="none" stroke="#9ab4c5"/>
+<path d="M314 24L348 60M482 22L464 61" stroke="#83a1b3"/>
+</g>
+<!-- sockets -->
+<g transform="translate(0 465)" stroke="#6ce2ec" stroke-width="2">
+<path d="M243 40L279 28 321 36 283 50Z" fill="#225568"/>
+<path d="M451 39L494 25 544 36 499 52Z" fill="#225568"/>
+<path d="M259 39L280 33 303 38 282 44Z" fill="#101d2e"/>
+<path d="M469 39L496 30 524 37 497 46Z" fill="#101d2e"/>
+</g>
+<!-- module -->
+<g transform="translate(0 349)" stroke="#a3bdcf" stroke-width="2">
+<path d="M240 43L274 28 312 34 325 47 282 59 245 54Z" fill="url(#plate)"/>
+<path d="M240 43L245 54 282 59 325 47" fill="none"/>
+<path d="M458 48L475 28 513 23 538 39 518 54 477 61Z" fill="url(#plate)"/>
+<path d="M507 30L597 20 616 26 615 35 535 44Z" fill="#617e95"/>
+<path d="M597 20L616 26 615 35 598 30Z" fill="#152938"/>
+</g>
+<!-- foreground armor -->
+<g transform="translate(0 239)" stroke="#a7bece" stroke-width="2">
+<path d="M226 48L270 36 290 47 251 62Z" fill="url(#plate)"/>
+<path d="M440 53L470 37 488 42 478 53 509 58 533 49 552 54 513 71 466 70Z" fill="url(#plate)"/>
+<path d="M238 51L253 59M450 55L466 65 510 66" fill="none" stroke="#5b768d"/>
+</g>
+<!-- effects -->
+<g transform="translate(0 120)">
+<path d="M270 41Q209 12 164 30Q212 39 181 49Q224 53 270 47Z" fill="url(#fx)"/>
+<path d="M611 24L661 14 640 25 674 28 639 31 657 39 611 33Z" fill="#95f5ff" opacity=".9"/>
+<circle cx="613" cy="28" r="8" fill="#e1ffff"/>
+<path d="M680 28H711" stroke="#6ce2ec" stroke-width="2" marker-end="url(#arrow)"/>
+</g>
+</g>
+<g font-size="17" font-weight="700">
+<text x="785" y="149" fill="#8debf4">5 · Effekte</text>
+<text x="785" y="263" fill="#c6d7e5">4 · Vordergrundpanzerung</text>
+<text x="785" y="373" fill="#c6d7e5">3 · Austauschbare Module</text>
+<text x="785" y="490" fill="#8debf4">2 · Modulaufnahmen</text>
+<text x="785" y="590" fill="#c6d7e5">1 · Grundrumpf</text>
+</g>
+<g font-size="14" fill="#9db3c7">
+<text x="785" y="171">Abgas und Mündungsfeuer</text>
+<text x="785" y="285">Deckt die Modulbasis ab</text>
+<text x="785" y="395">Antrieb und Hauptkanone</text>
+<text x="785" y="512">Feste Sockel und Anker</text>
+<text x="785" y="612">Gemeinsame Silhouette</text>
+<text x="34" y="688">Gestrichelte Linien markieren beispielhafte gemeinsame Montageachsen.</text>
+</g>
+</g>
+</svg>

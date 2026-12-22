@@ -1,0 +1,29 @@
+﻿path;frames;columns;rows;width;height;frame_ms;duration_ms;loop;anchor_x;anchor_y;trigger_0;trigger_1;active_0;fx;impact;unique;mechanic
+p1/idle.png;16;4;4;480;416;80;1280;1;240;208;;;;;;16;Idle
+p1/hover_glide.png;24;6;4;480;416;50;1200;1;240;208;;;;;;24;Bewegung
+p1/hurt.png;8;4;2;480;416;50;400;0;240;208;;;;;;7;Treffer
+p1/beam.png;20;5;4;480;416;50;1000;0;240;208;9;10;9-15;fx/beam_core;fx/ice_impact;19;Angriff 1
+p1/ice_breath.png;20;5;4;480;416;50;1000;0;240;208;9;10;9-15;fx/ice_cone;fx/ice_impact;19;Angriff 2
+p1/tail_lash.png;24;6;4;480;416;50;1200;0;240;208;11;12;11-13;fx/tail_arc;fx/ice_impact;23;Spezial
+p1/recover.png;8;4;2;480;416;50;400;0;240;208;;;;;;8;Erholung
+p1/death.png;20;5;4;480;416;70;1400;0;240;208;;;;;;20;Tod
+p1/prepare.png;12;4;3;480;416;50;600;0;240;208;;;;;;11;Vorbereitung
+p1/p1_to_p2.png;28;7;4;480;416;50;1400;0;240;208;;;;;;28;Verwandlung
+p1/frost_charge.png;16;4;4;480;416;70;1120;1;240;208;;;;;;16;Sonderhaltung
+p2/idle.png;16;4;4;480;416;80;1280;1;240;208;;;;;;16;Idle
+p2/hover_glide.png;24;6;4;480;416;50;1200;1;240;208;;;;;;24;Bewegung
+p2/hurt.png;8;4;2;480;416;50;400;0;240;208;;;;;;7;Treffer
+p2/crystal_beam.png;20;5;4;480;416;50;1000;0;240;208;9;10;9-15;fx/crystal_ray;fx/ice_impact;19;Angriff 1
+p2/shard_breath.png;20;5;4;480;416;50;1000;0;240;208;9,9;10,10;9-15,9-9;fx/ice_cone,fx/ice_shard;fx/ice_impact;19;Angriff 2
+p2/ice_barrage.png;24;6;4;480;416;50;1200;0;240;208;11;12;11-11;fx/ice_shard;fx/ice_impact;23;Spezial
+p2/recover.png;8;4;2;480;416;50;400;0;240;208;;;;;;8;Erholung
+p2/death.png;20;5;4;480;416;70;1400;0;240;208;;;;;;20;Tod
+p2/prepare.png;12;4;3;480;416;50;600;0;240;208;;;;;;11;Vorbereitung
+p2/p2_to_p1.png;28;7;4;480;416;50;1400;0;240;208;;;;;;28;Verwandlung
+p2/crystal_charge.png;16;4;4;480;416;70;1120;1;240;208;;;;;;16;Sonderhaltung
+fx/beam_core.png;12;4;3;480;192;50;600;1;470;96;;;;;;12;beam
+fx/ice_cone.png;12;4;3;480;192;50;600;1;470;96;;;;;;12;beam
+fx/crystal_ray.png;12;4;3;480;192;50;600;1;470;96;;;;;;12;beam
+fx/ice_shard.png;12;4;3;152;104;50;600;1;76;52;;;;;;12;shot
+fx/ice_impact.png;12;4;3;256;256;50;600;0;128;128;;;;;;12;hit
+fx/tail_arc.png;12;4;3;256;256;50;600;0;128;128;;;;;;12;slash

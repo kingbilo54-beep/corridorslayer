@@ -1,0 +1,36 @@
+OBSIDIAN MANTIS · 456 Frames · 22 separate RGBA-PNGs
+19 Körperanimationen und 3 Effekte. Keine Dateien fehlen.
+320 × 320 px pro Frame, zeilenweise von links nach rechts. Blickrichtung links.
+Bodenlinie ca. y=285 bei Bodenkontakt. Dash und Effekte haben eigene Anker.
+Alle Raster, Alphakanäle und Außenränder technisch geprüft. OK bezeichnet visuell plausible Sheets, keinen Test im Spiel.
+
+idle.png                           16 Frames   4 × 4   Prüfen
+walk.png                           32 Frames   8 × 4   Prüfen
+dash.png                           24 Frames   6 × 4   OK
+blade_slash_1.png                  16 Frames   4 × 4   OK
+blade_slash_2.png                  16 Frames   4 × 4   OK
+blade_combo.png                    32 Frames   8 × 4   Prüfen
+piercing_attack.png                16 Frames   4 × 4   OK
+cross_slash.png                    24 Frames   6 × 4   OK
+counter_prepare.png                16 Frames   4 × 4   OK
+counter_idle.png                   16 Frames   4 × 4   Prüfen
+counter_attack.png                 24 Frames   6 × 4   Prüfen
+recovery.png                       16 Frames   4 × 4   OK
+damage_taken.png                   8 Frames   4 × 2   OK
+phase2_transform.png               24 Frames   6 × 4   Prüfen
+phase2_idle.png                    16 Frames   4 × 4   Prüfen
+phase2_walk.png                    32 Frames   8 × 4   Prüfen
+phase2_dash.png                    24 Frames   6 × 4   Prüfen
+phase2_attack.png                  32 Frames   8 × 4   Prüfen
+death.png                          24 Frames   6 × 4   OK
+effects/fx_blade_slash.png         16 Frames   4 × 4   OK
+effects/fx_cross_slash.png         16 Frames   4 × 4   OK
+effects/fx_blade_impact.png        16 Frames   4 × 4   OK
+
+Manuelle Prüfung vor dem Einbau
+• idle, walk, counter_idle, phase2_idle, phase2_walk – Loop-Übergänge und Fußkontakt bei Spielgeschwindigkeit prüfen. Einzelne Beinpositionen und Proportionen variieren.
+• counter_attack – Ausgangshaltung höher als am Ende der Kontervorbereitung.
+• blade_combo und phase2_attack – Trefferzeitpunkte anhand der sichtbaren Bögen mit den Hitboxen abgleichen.
+• phase2_transform, phase2_idle, phase2_walk, phase2_dash und phase2_attack – Flammengröße, Goldanteil und Haltung wechseln leicht zwischen Sheets.
+• Das letzte Impact-Bild ist nahezu transparent. Die Restpartikel klingen aus.
+Die Vorlage zeigt nur wenige Posen. Exakte anatomische Übereinstimmung in allen Frames und nahtlose Loops sind nicht bestätigt.

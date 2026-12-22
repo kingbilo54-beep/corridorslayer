@@ -1,0 +1,265 @@
+C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\animated_gif.py:40: DeprecationWarning: pygame.image.fromstring deprecated since 2.3.0
+  frames.append(pygame.image.fromstring(
+WARNING:root:Campaign background pack unavailable C:\Users\bsahi\AppData\Local\Temp\tmpc23z3l1l\bad.bgpack: Unsupported image format
+WARNING:root:Campaign background pack unavailable C:\Users\bsahi\AppData\Local\Temp\tmp6jr9u1gh\missing.bgpack: [Errno 2] No such file or directory: 'C:\\Users\\bsahi\\AppData\\Local\\Temp\\tmp6jr9u1gh\\missing.bgpack'
+C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\main.py:841: DeprecationWarning: 'mode' parameter is deprecated and will be removed in Pillow 13 (2026-10-15)
+  sheet = Image.fromarray(rgba, "RGBA")
+C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\tests\test_fortress_room_upgrade_ui.py:89: DeprecationWarning: pygame.image.tostring deprecated since 2.3.0
+  art_before = pygame.image.tostring(
+C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\tests\test_fortress_room_upgrade_ui.py:99: DeprecationWarning: pygame.image.tostring deprecated since 2.3.0
+  art_after = pygame.image.tostring(
+C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\tests\test_regressions.py:128: DeprecationWarning: pygame.image.tostring deprecated since 2.3.0
+  self.assertNotEqual(pygame.image.tostring(canvas, "RGBA"),
+C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\tests\test_regressions.py:129: DeprecationWarning: pygame.image.tostring deprecated since 2.3.0
+  pygame.image.tostring(later, "RGBA"))
+C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\tests\test_regressions.py:136: DeprecationWarning: pygame.image.tostring deprecated since 2.3.0
+  self.assertNotEqual(pygame.image.tostring(later, "RGBA"),
+C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\tests\test_regressions.py:137: DeprecationWarning: pygame.image.tostring deprecated since 2.3.0
+  pygame.image.tostring(hover, "RGBA"))
+C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\tests\test_regressions.py:138: DeprecationWarning: pygame.image.tostring deprecated since 2.3.0
+  self.assertNotEqual(pygame.image.tostring(hover, "RGBA"),
+C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\tests\test_regressions.py:139: DeprecationWarning: pygame.image.tostring deprecated since 2.3.0
+  pygame.image.tostring(selected, "RGBA"))
+C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\tests\test_regressions.py:198: DeprecationWarning: pygame.image.tostring deprecated since 2.3.0
+  starter = pygame.image.tostring(main.SCREEN, "RGB")
+C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\tests\test_regressions.py:209: DeprecationWarning: pygame.image.tostring deprecated since 2.3.0
+  upgraded = pygame.image.tostring(main.SCREEN, "RGB")
+ERROR:corridor_slayer.save:Spielstand konnte nicht gespeichert werden
+Traceback (most recent call last):
+  File "C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\module_system.py", line 577, in save
+    write_json(self.save_path if self.save_path is not None else SAVE_PATH, payload)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\save_store.py", line 65, in write_json
+    _atomic_write_bytes(target, text.encode("utf-8"))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\save_store.py", line 79, in _atomic_write_bytes
+    os.replace(temp_path, target)
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\bsahi\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 1176, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\bsahi\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 1180, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\Users\bsahi\AppData\Local\Python\pythoncore-3.14-64\Lib\unittest\mock.py", line 1241, in _execute_mock_call
+    raise effect
+OSError: interrupted
+ERROR:corridor_slayer:Spielstand-Fehler: interrupted
+C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\tests\test_targeted_technical_repairs.py:163: DeprecationWarning: pygame.image.tostring deprecated since 2.3.0
+  frames.append(pygame.image.tostring(surface, "RGBA"))
+ERROR:corridor_slayer.save:Spielstand konnte nicht geladen werden
+Traceback (most recent call last):
+  File "C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\module_system.py", line 446, in load
+    room_levels = fortress_rooms.clean_levels(data.get("fortress_rooms", {}))
+  File "C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\fortress_room_system.py", line 58, in clean_levels
+    raise ValueError(f"Raumstufe außerhalb des Bereichs: {key}")
+ValueError: Raumstufe außerhalb des Bereichs: lab
+ERROR:corridor_slayer.save:Spielstand konnte nicht geladen werden
+Traceback (most recent call last):
+  File "C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\module_system.py", line 463, in load
+    1, min(module.max_level, int(levels.get(key, 1))))
+                             ~~~^^^^^^^^^^^^^^^^^^^^
+ValueError: invalid literal for int() with base 10: 'not-a-number'
+----------------------------------------------------------------------
+Ran 673 tests in 351.237s
+
+OK
+Sound-System bereit (Sound-Toggle in den Einstellungen).
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild
+OK: Intro-Video geladen (120 Frames) <- intro2.mp4
+OK: Defeat-Video geladen (96 Frames) <- defeat_animation.mp4
+OK: Defeat-Fallback-Sequenz aktiv (96 Frames).
+OK: Victory-Video geladen (120 Frames) <- victory_screen.mp4
+OK: Eigene Schild-Grafiken gefunden <- C:\Users\bsahi\Desktop\corridorSlayers\corridorslayer-github\schild

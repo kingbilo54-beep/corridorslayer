@@ -12,6 +12,9 @@ KEINE anderen Datei darf Balance-Werte dieses Systems hart kodieren.
 Nur diese Datei aendern, um zu balancen.
 """
 import math
+import json
+import os
+import re
 
 # ----------------------------------------------------------------------
 # Ressourcen
@@ -29,10 +32,56 @@ QUANTUM_NAME = "QUANTUM"          # Premium-Waehrung (Anzeige im HUD)
 # NEU PAKET 4: Globale Balancing-Koeffizienten (wirken auch auf Excel-Werte)
 BAL_PLAYER_DMG = 1.6    # Kanonenschaden x1.6  -> Grundausstattung traegt die ersten Stufen
 BAL_PLAYER_RATE = 0.88  # Feuerintervall x0.88 -> schneller
+DRIVE_FIRE_RATE_PER_LEVEL = 0.08  # +8 % tatsaechliche Feuerrate je Antriebsstufe
+QUICK_FIRE_INTERVAL_FACTOR = 0.94
+EMERGENCY_COOLING_INTERVAL_FACTOR = 0.75
 BAL_PLAYER_HP = 1.4     # Huelle x1.4
 BAL_ENEMY_HP = 0.85     # Gegner-HP x0.85
 BAL_ENEMY_DMG = 0.7     # Gegner-Schaden x0.7
 BAL_BOSS_HP = 1.25      # PAKET 8.8: Boss-HP x1.25 (vorher x0.7 - Boss viel zu leicht)
+
+
+# Hauptkanone: geprüfte Kaufkurve.
+MAIN_CANNON_BASE_DAMAGE = 19.2
+MAIN_CANNON_EARLY_GROWTH = 1.22
+MAIN_CANNON_LATE_GROWTH = 1.94
+MAIN_CANNON_EARLY_PURCHASES = 3
+
+
+def drive_fire_rate_multiplier(level):
+    """Linearer Feuerratenbonus des Antriebs ohne Skill-/Championeffekte."""
+    level = max(1, int(level))
+    return 1.0 + DRIVE_FIRE_RATE_PER_LEVEL * (level - 1)
+
+
+def cannon_base_damage(level, base_damage, level_multiplier):
+    """Grundschaden der Hauptkanone vor Boni. Alte Argumente bleiben kompatibel."""
+    purchases = max(0, int(level) - 1)
+    return (MAIN_CANNON_BASE_DAMAGE
+            * MAIN_CANNON_EARLY_GROWTH ** min(purchases, MAIN_CANNON_EARLY_PURCHASES)
+            * MAIN_CANNON_LATE_GROWTH ** max(0, purchases - MAIN_CANNON_EARLY_PURCHASES))
+
+
+def support_cannon_base_damage(level, base_damage, level_multiplier):
+    """Bisherige Grundkurve für Drohnen und unterstützende Fähigkeiten."""
+    return (float(base_damage) * float(level_multiplier) ** (max(1, int(level)) - 1)
+            * BAL_PLAYER_DMG)
+
+
+def hangar_drone_count(level, extra=0):
+    """Drohnen sind erst ab Hangarstufe 2 verfügbar."""
+    level = max(1, int(level))
+    return max(0, min(6, level - 1 + int(extra))) if level > 1 else 0
+
+
+def hangar_damage_multiplier(level):
+    return 1.0 + 0.04 * max(0, min(8, int(level) - 7))
+
+
+def repair_regeneration(level, repair_per_level):
+    """Grundregeneration einschließlich Reparaturmodul, ohne Skills."""
+    level = max(1, int(level))
+    return 1.5 + (level * float(repair_per_level) if level > 1 else 0.0)
 
 # PAKET 8.4: OEKONOMIE-BREMSKLOETZE (Ressourcen-Flut stoppen).
 #   BAL_CREDITS       : ALLE Kill-Belohnungen (aktiv + idle) x0.45
@@ -138,6 +187,18 @@ PLAYER_XP_STEP = 55
 PLAYER_MAX_LEVEL = 60
 LEVEL_REWARD_CORES = 1
 QUANTUM_SKILL_RESET_COST = 120
+
+# Dauerhafte, linear begrenzte Spieler-Levelboni. Diese Werte werden nur
+# aus dem gespeicherten Level abgeleitet und brauchen keine Save-Migration.
+PLAYER_LEVEL_DAMAGE_PER_LEVEL = 0.006
+PLAYER_LEVEL_HP_PER_LEVEL = 0.008
+
+
+def player_level_bonuses(level):
+    """Additive, gedeckelte Kampfboni aus dem Spielerlevel."""
+    steps = max(0, min(PLAYER_MAX_LEVEL, int(level)) - 1)
+    return {"dmg_pct": steps * PLAYER_LEVEL_DAMAGE_PER_LEVEL,
+            "hp_pct": steps * PLAYER_LEVEL_HP_PER_LEVEL}
 
 # ----------------------------------------------------------------------
 # KAMPAGNEN-XP
@@ -250,6 +311,23 @@ WEEKLY_BONUS = {"xp": 5000, "credits": 2500, "quantum": 40, "cores": 2}
 SUMMON_COST_SINGLE = 4            # Data Cores pro Einzelbeschoerung
 SUMMON_COST_MULTI = 34            # 10x-Beschoerung (Rabatt ~15 %)
 SUMMON_MULTI_COUNT = 10
+SUMMON_EPIC_PITY = 20
+SUMMON_LEGENDARY_PITY = 60
+SUMMON_HERO_DUPLICATE_XP = 25
+CHAMPION_MAX_LEVEL = 20
+CHAMPION_XP_BASE = 100
+CHAMPION_XP_STEP = 35
+CHAMPION_DAMAGE_PER_LEVEL = 0.012
+CHAMPION_RATE_PER_LEVEL = 0.003
+CHAMPION_HP_PER_LEVEL = 6
+
+
+def champion_xp_for_level(level):
+    """Erforderliche Duplikat-EP fuer den naechsten Championrang."""
+    level = max(1, int(level))
+    if level >= CHAMPION_MAX_LEVEL:
+        return None
+    return CHAMPION_XP_BASE + CHAMPION_XP_STEP * (level - 1)
 
 # Offizielle Zieh-Wahrscheinlichkeiten (in der UI transparent angezeigt)
 SUMMON_RATES = {"C": 0.60, "R": 0.27, "E": 0.10, "L": 0.03}
@@ -321,23 +399,45 @@ UNITS = [
 #                     attack.jpg / special.png / skill_icon.png = Reserve
 # `stats` sind wie bei den Drohnen definiert, werden aber NICHT
 # automatisch angewendet (spaetere Hangar-Anbindung kann sie lesen).
-HEROES = [
-    {"key": "ingenieur", "name": "INGENIEUR", "rarity": "R", "hero": True,
-     "dir": "champions/ingenieur",
-     "desc": "Feldtechniker der Bunker-Infanterie. Haelt Systeme unter "
-             "Feuer laufend und improvisiert Waffen aus Schrott.",
-     "stats": {"dmg_mult": 1.15, "rate_mult": 1.05, "hp": 95}},
-    {"key": "lyra", "name": "LYRA", "rarity": "E", "hero": True,
-     "dir": "champions/lyra",
-     "desc": "Taktikerin mit Gefechtsfeld-Overlay. Sieht Feindbewegungen, "
-             "bevor sie auf den Scannern erscheinen.",
-     "stats": {"dmg_mult": 1.55, "rate_mult": 1.15, "hp": 105}},
-    {"key": "nova", "name": "NOVA", "rarity": "E", "hero": True,
-     "dir": "champions/nova",
-     "desc": "Sturmtruppin mit Plasmakanone. Entlaedt Energiestoesse, "
-             "die Panzerungen aufschmelzen.",
-     "stats": {"dmg_mult": 1.70, "rate_mult": 1.20, "hp": 120}},
-]
+def load_champion_registry(path=None):
+    """Load project-relative champion data and reject ambiguous IDs."""
+    path = path or os.path.join(os.path.dirname(__file__), "champions", "registry.json")
+    with open(path, "r", encoding="utf-8") as stream:
+        data = json.load(stream)
+    entries = data.get("champions") if isinstance(data, dict) else None
+    if not isinstance(entries, list):
+        raise ValueError("champions/registry.json must contain a champions list")
+    seen, heroes, skills = set(), [], {}
+    for item in entries:
+        if not isinstance(item, dict):
+            raise ValueError("champion entries must be objects")
+        key = item.get("id")
+        if not isinstance(key, str) or not re.fullmatch(r"[a-z][a-z0-9_]*", key) or key in seen:
+            raise ValueError(f"invalid or duplicate champion id: {key!r}")
+        seen.add(key)
+        if item.get("rarity") not in RARITY_INFO:
+            raise ValueError(f"invalid rarity for champion {key}")
+        for field in ("name", "description", "sprite", "portrait"):
+            if not isinstance(item.get(field), str) or not item[field].strip():
+                raise ValueError(f"champion {key} requires {field}")
+        stats = item.get("stats")
+        if not isinstance(stats, dict) or any(k not in stats for k in ("dmg_mult", "rate_mult", "hp")):
+            raise ValueError(f"champion {key} has incomplete stats")
+        ability = item.get("ability")
+        hero = {"key": key, "name": item["name"], "rarity": item["rarity"],
+                "hero": True, "dir": f"champions/{key}",
+                "desc": item["description"], "stats": dict(stats),
+                "sprite": item["sprite"], "portrait": item["portrait"]}
+        if ability is not None:
+            if not isinstance(ability, dict) or not isinstance(ability.get("name"), str):
+                raise ValueError(f"champion {key} has invalid ability")
+            hero["ability"] = dict(ability)
+            skills[key] = dict(ability)
+        heroes.append(hero)
+    return heroes, skills
+
+
+HEROES, CHAMPION_SKILLS = load_champion_registry()
 
 # ----------------------------------------------------------------------
 # AUFTRAG 8: CHAMPIONS - AUSRUESTUNG & FAEHIGKEITEN
@@ -349,18 +449,12 @@ HEROES = [
 #     main._sync_modules_to_combat (ohne SYSTEM-SYNERGIE-Verstaerkung).
 #   * Faehigkeit: EINE aktive Faehigkeit je Champion, ausloesbar im
 #     Gefecht (pve_system.PvECombat.activate_champ_skill); im HUD
-#     erscheinen zunaechst maximal ZWEI Skill-Buttons (CHAMPION_HUD_BUTTONS).
+#     erscheinen maximal drei Skill-Buttons; schmale Layouts blenden bei
+#     Platzmangel am Ende der Leiste weitere Buttons aus.
 CHAMPION_SLOTS = 3
-CHAMPION_HUD_BUTTONS = 2
+CHAMPION_HUD_BUTTONS = 3
 # Effektfelder (mult/crit_pct/dur/heal_pct) liest pve_system.activate_champ_skill.
-CHAMPION_SKILLS = {
-    "nova": {"name": "PLASMASTOSS", "cd": 12.0, "mult": 4.0,
-             "desc": "Energieschuss: 4x Kanonenschaden aufs vorderste Ziel"},
-    "lyra": {"name": "ZIEL-OVERLAY", "cd": 18.0, "crit_pct": 0.25, "dur": 6.0,
-             "desc": "6 s lang +25% Krit-Chance"},
-    "ingenieur": {"name": "FELD-REPARATUR", "cd": 25.0, "heal_pct": 0.12,
-                  "desc": "Heilt sofort 12% der max. Huille"},
-}
+# Champion-Faehigkeiten kommen aus champions/registry.json.
 
 # Gesamt-Pool der Beschwörung: Drohnen + Helden
 ALL_PULLABLE = UNITS + HEROES
@@ -448,6 +542,8 @@ IDLE_SAVE_HEARTBEAT_S = 30.0       # alle 30 s sichern (saved_at bleibt frisch)
 IDLE_TAPER = ((3600, 0.55), (10800, 0.30), (8 * 3600, 0.15))
 IDLE_ACTIVE_KPM = 18               # konservative aktive Kills/min (Simulator-Messwert)
 IDLE_REPORT_ACTIVE_MIN = 45        # Bericht <= Ertrag von 45 Min aktivem Spielen
+IDLE_POWER_MAX_MULT = 3.0          # Idle-Beute profitiert, bleibt aber begrenzt
+IDLE_POWER_MULT_EXP = 0.5           # abnehmender Grenznutzen fuer DPS-Boni
 # AUFTRAG 22: LIVE-IDLE in derselben Waehrung deckeln wie den Offline-
 # Bericht. Vorher: Cores 1/60 Kills OHNE Cap (~105 je 8 h-Sitzung,
 # Offline-Cap: 20) und das 8-h-Max lebte NUR in der Sitzung - jeder
@@ -455,6 +551,10 @@ IDLE_REPORT_ACTIVE_MIN = 45        # Bericht <= Ertrag von 45 Min aktivem Spiele
 # im Save), 8 h Idle-Einkommen und 20 Cores je Fenster.
 IDLE_LIVE_WINDOW_S = 24 * 3600     # Fensterlaenge (rollierend, Save-persistiert)
 IDLE_LIVE_CORE_CAP = 20            # Live-Idle-Cores je Fenster (= Offline-Cap)
+
+# Tactical combat abilities are deliberately disabled for regular progression
+# until unlock criteria are designed. The developer arena bypasses this map.
+TACTICAL_ABILITY_UNLOCKS = {"emp": False, "dodge": False}
 
 
 def idle_tapered_seconds(capped_s):
@@ -475,13 +575,14 @@ def idle_tapered_seconds(capped_s):
     return total
 
 
-def idle_report_cap_credits(nominal, credit_pct=0.0):
+def idle_report_cap_credits(nominal, credit_pct=0.0, power_mult=1.0):
     """Absoluter Berichts-Deckel (AUFTRAG 18): Ertrag von
     IDLE_REPORT_ACTIVE_MIN Minuten aktiver Beststufe. nominal ist der
     nominale Kill-Ertrag (pve_system.stage_nominal_reward, vor allen
     Multiplikatoren), credit_pct der Skill-Bonus wie im aktiven Gefecht."""
     minutes = float(IDLE_REPORT_ACTIVE_MIN)
-    return nominal * float(IDLE_ACTIVE_KPM) * minutes \
+    power = max(1.0, min(IDLE_POWER_MAX_MULT, float(power_mult)))
+    return nominal * float(IDLE_ACTIVE_KPM) * minutes * power \
         * float(BAL_CREDITS) * (1.0 + max(0.0, float(credit_pct)))
 
 # ----------------------------------------------------------------------

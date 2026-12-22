@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "hull_level": 4,
+  "canvas_px": [
+    2048,
+    1536
+  ],
+  "source_size_px": [
+    1520,
+    1035
+  ],
+  "source_bbox_px": [
+    49,
+    66,
+    1488,
+    960
+  ],
+  "hull_bounds_px": [
+    64,
+    171,
+    1920,
+    1193
+  ],
+  "pivot_px": [
+    1024,
+    768
+  ],
+  "view": "standard",
+  "anchors_px": {
+    "main_cannon": [
+      1266,
+      723
+    ],
+    "engine_body": [
+      219,
+      470
+    ]
+  },
+  "layer_order": [
+    "rear_fx",
+    "hull",
+    "sockets",
+    "installed_modules",
+    "foreground_armor",
+    "front_fx"
+  ],
+  "limits": {
+    "cannon": 5,
+    "engine": 6,
+    "shield": 6,
+    "armor": 8,
+    "reactor": 5,
+    "hangar": 6,
+    "radar": 6,
+    "repair": 7
+  },
+  "visual_tiers": {
+    "gun": [
+      1,
+      4,
+      7,
+      10,
+      12
+    ],
+    "engine": [
+      1,
+      4,
+      7,
+      10,
+      13
+    ]
+  },
+  "preview_placements": {
+    "K1_A1": {
+      "visual_levels": [
+        1,
+        1
+      ],
+      "cannon_muzzle_px": [
+        1375.66,
+        667.57
+      ],
+      "cannon_muzzles_px": [
+        [
+          1375.66,
+          667.57
+        ]
+      ],
+      "cannon_fire_direction_unit": [
+        0.89799,
+        0.440015
+      ],
+      "engine_nozzle_px": [
+        142.43,
+        440.57
+      ]
+    },
+    "K1_A6": {
+      "visual_levels": [
+        1,
+        4
+      ],
+      "cannon_muzzle_px": [
+        1375.66,
+        667.57
+      ],
+      "cannon_muzzles_px": [
+        [
+          1375.66,
+          667.57
+        ]
+      ],
+      "cannon_fire_direction_unit": [
+        0.89799,
+        0.440015
+      ],
+      "engine_nozzle_px": [
+        168.14,
+        421.63
+      ]
+    },
+    "K5_A1": {
+      "visual_levels": [
+        4,
+        1
+      ],
+      "cannon_muzzle_px": [
+        1391.14,
+        653.9
+      ],
+      "cannon_muzzles_px": [
+        [
+          1391.14,
+          653.9
+        ],
+        [
+          1361.62,
+          666.29
+        ]
+      ],
+      "cannon_fire_direction_unit": [
+        0.90849,
+        0.417906
+      ],
+      "engine_nozzle_px": [
+        142.43,
+        440.57
+      ]
+    },
+    "K5_A6": {
+      "visual_levels": [
+        4,
+        4
+      ],
+      "cannon_muzzle_px": [
+        1391.14,
+        653.9
+      ],
+      "cannon_muzzles_px": [
+        [
+          1391.14,
+          653.9
+        ],
+        [
+          1361.62,
+          666.29
+        ]
+      ],
+      "cannon_fire_direction_unit": [
+        0.90849,
+        0.417906
+      ],
+      "engine_nozzle_px": [
+        168.14,
+        421.63
+      ]
+    },
+    "K15_A15": {
+      "visual_levels": [
+        12,
+        13
+      ],
+      "cannon_muzzle_px": [
+        1438.4,
+        717.8
+      ],
+      "cannon_muzzles_px": [
+        [
+          1438.4,
+          717.8
+        ],
+        [
+          1400.8,
+          737.0
+        ]
+      ],
+      "cannon_fire_direction_unit": [
+        0.89799,
+        0.440015
+      ],
+      "engine_nozzle_px": [
+        218.84,
+        470.31
+      ]
+    }
+  },
+  "outer_mount_candidates_source_px": {
+    "shield": [
+      1300,
+      640
+    ],
+    "armor": [
+      1200,
+      740
+    ],
+    "reactor": [
+      700,
+      325
+    ],
+    "hangar": [
+      280,
+      420
+    ],
+    "radar": [
+      540,
+      180
+    ],
+    "repair": [
+      460,
+      580
+    ]
+  },
+  "outer_mount_candidates_canvas_px": {
+    "shield": [
+      1733,
+      937
+    ],
+    "armor": [
+      1600,
+      1070
+    ],
+    "reactor": [
+      933,
+      517
+    ],
+    "hangar": [
+      372,
+      643
+    ],
+    "radar": [
+      719,
+      323
+    ],
+    "repair": [
+      612,
+      857
+    ]
+  },
+  "outer_mount_candidates_status": "Reserved surfaces for future art, not final module placements.",
+  "interior_reserved_source_px": {},
+  "interior_reserved_canvas_px": {},
+  "interior_unlock": "Later decisions govern room access; all covers remain closed.",
+  "legacy_display_policy": "Preview uses the actual K/A level through the five visual tiers even above the proposed hull cap. No profile data is changed. Runtime policy remains a separate decision.",
+  "production_note": "Generated master split into disjoint transparent layers. Preview modules are existing project assets."
+}

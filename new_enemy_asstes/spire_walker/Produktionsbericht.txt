@@ -1,0 +1,57 @@
+SPIRE WALKER | Produktionsbericht
+35 von 44 Sheets exportiert • 792 belegte Zellen • 28 Körperanimationen und 7 Effekte
+RGBA-PNG, 320 × 320 px pro Zelle. Zeilenweise von links oben lesen.
+Die Raster und der Inhalt jeder Zelle wurden geprüft. Die Anzahl bezeichnet belegte Zellen, keine Garantie für unterschiedliche Posen. Keine Prüfung im Spiel.
+
+Referenz und Module
+Das GIF wurde für die Blickrichtung nach links gespiegelt. Erkennbar sind ein leuchtender Kopfbereich und Gelenke, aber keine eindeutig abgrenzbaren Generatoren mit eigenen Halterungen. Daher fehlen 29–37 einschließlich des modularen Körpers. Die Trefferreaktion 15 und Effekt 43 sind rein visuell. Sie liefern keine Zielpunkte. Als Notbetrieb wurden verstärkte cyanfarbene Leuchtlinien gewählt.
+
+Visuelle Prüfung
+Export = als Entwurf verwendbar. Prüfen = vor Einbau gezielt nacharbeiten.
+Für alle Sheets sind pixelgenaue Anatomie, Maßstab über Zustandswechsel und nahtlose Loops nicht garantiert. Die Position der Füße und die Länge der Gliedmaßen schwanken teils. Effekte können an Zellgrenzen enden. Bei 41, 42 und 44 enthalten die letzten Bilder nur schwache Reste.
+
+Nr  Datei                              Frames  Raster  Ergebnis
+01  idle.png                          16      4×4     Export
+02  heavy_walk.png                    32      8×4     Prüfen – Schrittlänge und Bodenkontakt
+03  heavy_advance.png                 32      8×4     Prüfen – Gewichtsverlagerung und Loop
+04  siege_deploy.png                  24      6×4     Prüfen – Übergang zu 05
+05  siege_idle.png                    16      4×4     Prüfen – Haltung gegenüber 04 und 06
+06  siege_release.png                 24      6×4     Prüfen – Rückkehr zur Ruhepose
+07  heavy_stomp.png                   24      6×4     Prüfen – Aufsetzen in Frame 12 nicht eindeutig
+08  heavy_melee_attack.png            24      6×4     Export
+09  beam_charge.png                   24      6×4     Prüfen – Ladepunkt gegenüber 10 versetzt
+10  beam_attack.png                   24      6×4     Prüfen – Handposition schwankt
+11  beam_recovery.png                 24      6×4     Export
+12  energy_projectile_attack.png      16      4×4     Prüfen – kurze Energiespur bei der Abgabe
+13  energy_barrage.png                32      8×4     Prüfen – Lichtblitze und Rückstoß bei 8/16/24
+14  energy_overload.png               24      6×4     Prüfen – Energie überdeckt Details
+15  generator_damage_reaction.png     16      4×4     Prüfen – keine separat erkennbare Trefferstelle
+16  power_failure.png                 24      6×4     Prüfen – Übergang zu 17
+17  weakened_idle.png                 16      4×4     Export
+18  recovery.png                      16      4×4     Export
+19  damage_taken.png                   8      4×2     Export
+20  phase2_transform.png              32      8×4     Prüfen – Zeitpunkte und Übergang zu 21
+21  phase2_idle.png                   16      4×4     Prüfen – Notbeleuchtung variiert
+22  phase2_heavy_walk.png             32      8×4     Prüfen – Standfüße und Leuchtintensität
+23  phase2_beam_charge.png            24      6×4     Prüfen – Ladepunkt gegenüber 24
+24  phase2_beam_attack.png            24      6×4     Prüfen – Emissionspunkt und Helligkeit schwanken
+25  phase2_beam_recovery.png          16      4×4     Prüfen – Notbeleuchtung klingt zu stark ab
+26  phase2_attack.png                 32      8×4     Prüfen – Entladung überlagert Körper und Zellränder
+27  phase2_damage_taken.png            8      4×2     Prüfen – Farbintensität gegenüber 21
+28  death.png                         32      8×4     Prüfen – Zeitpunkt des Zusammenbruchs und Restlicht
+29  generator_01_idle.png             –       –       Fehlt, kein eindeutiges Modul
+30  generator_01_charge.png           –       –       Fehlt, kein eindeutiges Modul
+31  generator_01_damage.png           –       –       Fehlt, kein eindeutiges Modul
+32  generator_01_destroyed.png        –       –       Fehlt, kein eindeutiges Modul
+33  generator_02_idle.png             –       –       Fehlt, kein eindeutiges Modul
+34  generator_02_charge.png           –       –       Fehlt, kein eindeutiges Modul
+35  generator_02_damage.png           –       –       Fehlt, kein eindeutiges Modul
+36  generator_02_destroyed.png        –       –       Fehlt, kein eindeutiges Modul
+37  generator_mount_body.png          –       –       Fehlt, kein eindeutiges Modul
+38  fx_primary_beam.png               24      6×4     Prüfen – Strahlenden und Anschluss prüfen
+39  fx_phase2_beam.png                24      6×4     Prüfen – Richtung visuell schwach erkennbar
+40  fx_energy_projectile.png          16      4×4     Prüfen – Größe im Loop schwankt
+41  fx_energy_impact.png              16      4×4     Export
+42  fx_ground_shockwave.png           24      6×4     Export
+43  fx_generator_destruction.png      24      6×4     Prüfen – mechanischer Rest bleibt sichtbar
+44  fx_reactor_overload.png           32      8×4     Export

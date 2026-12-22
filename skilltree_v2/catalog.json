@@ -1,0 +1,1946 @@
+{
+  "schema_version": 2,
+  "revision": "2026-12-17",
+  "trees": [
+    "Arsenal",
+    "Drohnenkommando",
+    "Bastion",
+    "Überleben",
+    "Kommandant",
+    "Logistik"
+  ],
+  "awards": {
+    "levels": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40,
+      44,
+      48,
+      52,
+      56,
+      60
+    ],
+    "sector_sp": 2,
+    "sectors": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "boss_sp": 3,
+    "bosses": [
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        10
+      ],
+      [
+        5,
+        10
+      ],
+      [
+        8,
+        10
+      ],
+      [
+        12,
+        10
+      ]
+    ],
+    "ng_sp": 4,
+    "ng_grades": [
+      1,
+      2,
+      3
+    ],
+    "max_sp": 90
+  },
+  "reset": {
+    "base_cores": 24,
+    "cores_per_invested_sp": 3
+  },
+  "skills": [
+    {
+      "id": "A1",
+      "name": "Waffenmeisterschaft",
+      "tree": "Arsenal",
+      "path": "Feuerkraft",
+      "tier": 1,
+      "costs": [
+        1,
+        1,
+        1
+      ],
+      "min_tree_sp": 0,
+      "requires_all": [],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Hauptkanone trifft härter. Addiere 0,10r zum Schadensbonus der Kanone.",
+        "Wirkung maximal": "+30 % des unmodifizierten Kanonengrundschadens",
+        "Status": "vorhanden",
+        "Aufwand": "klein",
+        "Andere Skills": "A4 behält den Haupttreffer und leitet pro Nebenprojektil 35 % davon ab.",
+        "Werft": "Kanone liefert die Basis, Rumpfbonus liegt im selben Topf.",
+        "Champions": "Passive Schadensboni addieren sich. Nova und Drohnen erben A1 nicht.",
+        "Visueller Effekt": "Hellerer Kern am vorhandenen Lauf.",
+        "Balancing-Risiko": "Vererbung würde mehrere Systeme zugleich steigern."
+      }
+    },
+    {
+      "id": "A2",
+      "name": "Schnellfeuer",
+      "tree": "Arsenal",
+      "path": "Schnellfeuer",
+      "tier": 1,
+      "costs": [
+        1,
+        1,
+        1
+      ],
+      "min_tree_sp": 0,
+      "requires_all": [],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Erhöhe die Hauptwaffenfrequenz um 0,05r im Frequenzbonus.",
+        "Wirkung maximal": "+15 % Frequenz bei sonst leerem Topf",
+        "Status": "vorhanden",
+        "Aufwand": "klein",
+        "Andere Skills": "A10 teilt den Frequenzdeckel.",
+        "Werft": "Antrieb bestimmt das Basisintervall.",
+        "Champions": "Champion-Feuerrate steckt bereits im Grundtakt.",
+        "Visueller Effekt": "Schnellerer Mündungsrhythmus.",
+        "Balancing-Risiko": "Bildratenabhängiger Timer verfälscht den Gewinn."
+      }
+    },
+    {
+      "id": "A3",
+      "name": "Feuerleitrechner",
+      "tree": "Arsenal",
+      "path": "Präzision",
+      "tier": 1,
+      "costs": [
+        1,
+        1,
+        1
+      ],
+      "min_tree_sp": 0,
+      "requires_all": [],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Erhöhe Projektiltempo auf 600(1+0,08r) und horizontale Erfassungsdistanz ab Mündung auf R₀(1+0,06r).",
+        "Wirkung maximal": "744 Einheiten/s und +18 % Distanz",
+        "Status": "erweitern",
+        "Aufwand": "mittel",
+        "Andere Skills": "Früherer Salvenbeginn hilft A8.",
+        "Werft": "Radar bleibt ein Wirtschaftsmodul. R₀ stammt aus der Kampfgeometrie.",
+        "Champions": "Markierung von K1 beachtet dieselbe Zielbarkeit.",
+        "Visueller Effekt": "Kürzere Flugzeit, vorgezogener Erfassungsbogen.",
+        "Balancing-Risiko": "Ein bloß höheres Tempo verändert die reale Reichweite nicht."
+      }
+    },
+    {
+      "id": "A4",
+      "name": "Mehrfachlauf",
+      "tree": "Arsenal",
+      "path": "Feuerkraft",
+      "tier": 2,
+      "costs": [
+        2,
+        2
+      ],
+      "min_tree_sp": 4,
+      "requires_all": [
+        {
+          "id": "A1",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Der Hauptlauf schießt für Dₕ. Jeder zusätzliche Lauf schießt für 0,35Dₕ. Bei r Zusatzläufen ist die Summe Dₕ(1+0,35r).",
+        "Wirkung maximal": "100 % Haupttreffer plus zweimal 35 %, zusammen 170 % bei drei Treffern",
+        "Status": "erweitern",
+        "Aufwand": "mittel",
+        "Andere Skills": "A5 rechnet vom einzelnen Projektil, A7 einmal vom Hauptschusswert. A8 zählt je Salven-ID.",
+        "Werft": "Eine Mündung je Rumpf, vorhandene Winkel verwenden.",
+        "Champions": "Ein Krit-Wurf je Salve, Lyra verändert die Wahrscheinlichkeit.",
+        "Visueller Effekt": "Kräftiger zentraler Schuss mit bis zu zwei schmaleren Flankenspuren.",
+        "Balancing-Risiko": "Treffer und Fehlschüsse je Projektil werten. Keine Neuverteilung auf den Hauptschuss."
+      }
+    },
+    {
+      "id": "A5",
+      "name": "Durchschlag",
+      "tree": "Arsenal",
+      "path": "Schnellfeuer",
+      "tier": 2,
+      "costs": [
+        2,
+        2
+      ],
+      "min_tree_sp": 4,
+      "requires_all": [
+        {
+          "id": "A2",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Je Projektil bis r weitere Gegner entlang der Flugbahn. Der erste Folgetreffer erhält 25 %, der zweite 12,5 % des eigenen kritbereinigten Primärwerts. A5+A7 zusammen höchstens 0,45J je Salve, J = Hauptschusswert nach Krit.",
+        "Wirkung maximal": "Bis 2 Folgeziele je Projektil, gemeinsame Flächengrenze 45 % von J",
+        "Status": "erweitern",
+        "Aufwand": "mittel",
+        "Andere Skills": "Beim ersten Primärkontakt A7 für anwesende Nachbarn zuerst buchen. A5 verbraucht den Rest in Kontaktreihenfolge.",
+        "Werft": "Schnelle Kanonen nutzen Streckenprüfung.",
+        "Champions": "Ein Krit wird vom Primärpaket geerbt, kein zweiter Wurf.",
+        "Visueller Effekt": "Spur läuft hinter dem ersten Ziel aus.",
+        "Balancing-Risiko": "Mehrteiliger Boss darf nicht als Gegnergruppe zählen."
+      }
+    },
+    {
+      "id": "A6",
+      "name": "Zielkalibrierung",
+      "tree": "Arsenal",
+      "path": "Präzision",
+      "tier": 2,
+      "costs": [
+        2,
+        2
+      ],
+      "min_tree_sp": 4,
+      "requires_all": [
+        {
+          "id": "A3",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Addiere 0,03r zur Krit-Chance der Hauptkanone.",
+        "Wirkung maximal": "+6 Prozentpunkte",
+        "Status": "vorhanden",
+        "Aufwand": "klein",
+        "Andere Skills": "A9 erhöht den Wert eines Krits.",
+        "Werft": "Reaktor liefert die Basischance.",
+        "Champions": "Lyra addiert ihren zeitweisen Bonus vor dem Deckel.",
+        "Visueller Effekt": "Kurzer sternförmiger Trefferblitz nur beim Krit.",
+        "Balancing-Risiko": "Krit-Chance am Deckel im HUD ausweisen."
+      }
+    },
+    {
+      "id": "A7",
+      "name": "Sprengspitze",
+      "tree": "Arsenal",
+      "path": "Feuerkraft",
+      "tier": 3,
+      "costs": [
+        3
+      ],
+      "min_tree_sp": 12,
+      "requires_all": [
+        {
+          "id": "A4",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Erster Primärkontakt verteilt insgesamt 0,25J an bis zu zwei andere Ziele in Radius 90. J ist der Hauptschusswert dieser Salve nach Krit, vor Zielboni. Genau eine Explosion je Salven-ID.",
+        "Wirkung maximal": "25 % von J, zusammen mit A5 höchstens 45 % von J",
+        "Status": "erweitern",
+        "Aufwand": "mittel",
+        "Andere Skills": "A5 und A7 zusammen höchstens 0,45Sₜ.",
+        "Werft": "Radius in Weltkoordinaten, unabhängig vom Kanonensprite.",
+        "Champions": "Nova löst keine Sprengspitze aus.",
+        "Visueller Effekt": "Kurzer Ring im tatsächlichen Radius.",
+        "Balancing-Risiko": "Überlappende Module eines Bosses dürfen keinen Zweittreffer erzeugen."
+      }
+    },
+    {
+      "id": "A8",
+      "name": "Salventakt",
+      "tree": "Arsenal",
+      "path": "Schnellfeuer",
+      "tier": 3,
+      "costs": [
+        3
+      ],
+      "min_tree_sp": 12,
+      "requires_all": [
+        {
+          "id": "A5",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Jede vierte Hauptsalve nach drei erfolgreichen Salven erhält +0,20 im direkten Situationsbonus. Höchstens ein Zählschritt je Salve.",
+        "Wirkung maximal": "+20 % auf die vierte Salve, ideal im Mittel +5 Prozentpunkte",
+        "Status": "neu",
+        "Aufwand": "mittel",
+        "Andere Skills": "A10 kann den vierten Schuss gezielt verdichten.",
+        "Werft": "Schneller Antrieb verkürzt die Zeit zwischen Zyklen.",
+        "Champions": "Championtreffer zählen nicht mit.",
+        "Visueller Effekt": "Drei kleine Mündungssegmente, dann ein heller Schuss.",
+        "Balancing-Risiko": "Viele Projektile dürfen den Zähler nicht sofort füllen."
+      }
+    },
+    {
+      "id": "A9",
+      "name": "Bossvisier",
+      "tree": "Arsenal",
+      "path": "Präzision",
+      "tier": 3,
+      "costs": [
+        3
+      ],
+      "min_tree_sp": 12,
+      "requires_all": [
+        {
+          "id": "A6",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Erhöhe den Hauptwaffen-Kritmultiplikator um 0,20 und addiere gegen einen Boss 0,08 zum Situationsbonus der Hauptkanone.",
+        "Wirkung maximal": "Krit ×2,20 und +8 Prozentpunkte gegen Bosse",
+        "Status": "erweitern",
+        "Aufwand": "klein",
+        "Andere Skills": "K1 und A8 teilen den Situationsdeckel.",
+        "Werft": "Reaktor erhöht die Eintrittschance.",
+        "Champions": "Lyras Overlay nutzt den gemeinsamen Krit-Deckel.",
+        "Visueller Effekt": "Kerbe am Boss-Fadenkreuz, kräftigerer Kritblitz.",
+        "Balancing-Risiko": "Zusätzlich angewandter alter Bossjäger verdoppelt den Effekt."
+      }
+    },
+    {
+      "id": "A10",
+      "name": "Übertaktung",
+      "tree": "Arsenal",
+      "path": "Gemeinsamer Abschluss",
+      "tier": 4,
+      "costs": [
+        6
+      ],
+      "min_tree_sp": 24,
+      "requires_all": [
+        {
+          "id": "A8",
+          "rank": 1
+        }
+      ],
+      "requires_any": [
+        {
+          "id": "A7",
+          "rank": 1
+        },
+        {
+          "id": "A9",
+          "rank": 1
+        }
+      ],
+      "capstone": true,
+      "concept": {
+        "Wirkung je Rang / Formel": "Aktiv für 6 s: +0,25 zum Kanonen-Frequenzbonus. Abklingzeit 30 s ab Auslösung.",
+        "Wirkung maximal": "25 Prozentpunkte für 6 s, ideale Belegung 20 %",
+        "Status": "erweitern",
+        "Aufwand": "mittel",
+        "Andere Skills": "A2 und L10 teilen den Frequenzdeckel.",
+        "Werft": "Antrieb setzt den Grundtakt.",
+        "Champions": "K5 verkürzt nur Championfähigkeiten.",
+        "Visueller Effekt": "Verdichtete Mündungspulse, abklingende Laufglut.",
+        "Balancing-Risiko": "Dauerschleife bei Cooldown-Verkürzung vermeiden."
+      }
+    },
+    {
+      "id": "D1",
+      "name": "Startstaffel",
+      "tree": "Drohnenkommando",
+      "path": "Staffelstärke",
+      "tier": 1,
+      "costs": [
+        1,
+        1,
+        1
+      ],
+      "min_tree_sp": 0,
+      "requires_all": [],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Schalte mit Rang 1 bei Hangar 1 eine einzelne Leihdrohne mit 35 % normaler Projektilstärke frei. Für alle offensiven Drohnen +0,05r zum Drohnenschadensbonus.",
+        "Wirkung maximal": "Leihdrohne oder reguläre Flotte, +15 Prozentpunkte",
+        "Status": "erweitern",
+        "Aufwand": "mittel",
+        "Andere Skills": "D4 greift erst mit regulärem Hangar.",
+        "Werft": "Hangar 2 ersetzt die Leihdrohne, ohne sie zu addieren.",
+        "Champions": "Sammlungsbonus liegt im selben Schadenstopf.",
+        "Visueller Effekt": "Eine Drohne startet aus dem Hangar.",
+        "Balancing-Risiko": "Anzeige und realer Spawn müssen bei Hangar 1 übereinstimmen."
+      }
+    },
+    {
+      "id": "D2",
+      "name": "Taktkühlung",
+      "tree": "Drohnenkommando",
+      "path": "Formation",
+      "tier": 1,
+      "costs": [
+        1,
+        1,
+        1
+      ],
+      "min_tree_sp": 0,
+      "requires_all": [],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Addiere 0,05r zur Drohnenfrequenz.",
+        "Wirkung maximal": "+15 % bei leerem Frequenzbonus",
+        "Status": "vorhanden",
+        "Aufwand": "klein",
+        "Andere Skills": "D8 bündelt die bereits geplanten Schüsse.",
+        "Werft": "Jeder Drohnentimer behält sein Grundintervall.",
+        "Champions": "Champion-Kanonentempo gilt nicht für Drohnen.",
+        "Visueller Effekt": "Kürzere Lichtpulse am Triebwerk.",
+        "Balancing-Risiko": "Gemeinsamer Kanonentimer käme doppelt zur Anwendung."
+      }
+    },
+    {
+      "id": "D3",
+      "name": "Zielprotokoll",
+      "tree": "Drohnenkommando",
+      "path": "Zielführung",
+      "tier": 1,
+      "costs": [
+        1,
+        1,
+        1
+      ],
+      "min_tree_sp": 0,
+      "requires_all": [],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Staffel übernimmt das gültige manuelle oder markierte Ziel innerhalb 0,60−0,12r s, sonst reguläre Zielwahl. Erste Übernahme des Ziels aktiviert Fokus.",
+        "Wirkung maximal": "0,24 s Übernahmezeit",
+        "Status": "erweitern",
+        "Aufwand": "mittel",
+        "Andere Skills": "D6 hält Fokus beim Wechsel länger, K1 liefert ein Ziel.",
+        "Werft": "Hangarzahl verändert die Frist nicht.",
+        "Champions": "Lyra vergibt allein keine K1-Markierung.",
+        "Visueller Effekt": "Kurzer Zielvektor vom Formationsführer.",
+        "Balancing-Risiko": "Häufige vollständige Zielsuchen belasten Mobilgeräte."
+      }
+    },
+    {
+      "id": "D4",
+      "name": "Hangartaktik",
+      "tree": "Drohnenkommando",
+      "path": "Staffelstärke",
+      "tier": 2,
+      "costs": [
+        2,
+        2
+      ],
+      "min_tree_sp": 4,
+      "requires_all": [
+        {
+          "id": "D1",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Bei Hangar ≥2 steige auf min(6,Hangar−1+r) reguläre Drohnen. Jeder durch 6 blockierte Zusatzplatz gibt +0,04 im Drohnenschadensbonus.",
+        "Wirkung maximal": "Bis +2 Drohnen oder +8 Prozentpunkte, anteilig mischbar",
+        "Status": "erweitern",
+        "Aufwand": "mittel",
+        "Andere Skills": "D1-Leihdrohne bleibt einzeln.",
+        "Werft": "Hangar 7 erreicht sechs bereits ohne Skill.",
+        "Champions": "Sammlungsbonus wird addiert.",
+        "Visueller Effekt": "Neue Position besetzt, bei voller Staffel glüht eine Waffenfassung.",
+        "Balancing-Risiko": "Kein Bonus für belegbare und blockierte Plätze zugleich."
+      }
+    },
+    {
+      "id": "D5",
+      "name": "Flugformation",
+      "tree": "Drohnenkommando",
+      "path": "Formation",
+      "tier": 2,
+      "costs": [
+        2,
+        2
+      ],
+      "min_tree_sp": 4,
+      "requires_all": [
+        {
+          "id": "D2",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Wechsle frei mit 3 s Sperre zwischen Fächer (getrennte Ziele) und Keil (ein Ziel). Keil +0,04r im Drohnen-Situationsbonus bei gemeinsamem Ziel.",
+        "Wirkung maximal": "Wahl der Formation, Keil +8 Prozentpunkte",
+        "Status": "neu",
+        "Aufwand": "mittel",
+        "Andere Skills": "D8 zieht im Keil Schüsse vor, im Fächer bleiben die Ziele getrennt.",
+        "Werft": "Bestehende Hangarpositionen bilden die Formation.",
+        "Champions": "Markierung hat Vorrang im Keil, Fächer respektiert manuelle Auswahl des Führers.",
+        "Visueller Effekt": "V oder weiter Bogen, kein dauerhaftes Netz.",
+        "Balancing-Risiko": "Ohne Zielprüfung erhielte auch der Fächer den Einzelzielbonus."
+      }
+    },
+    {
+      "id": "D6",
+      "name": "Zielgedächtnis",
+      "tree": "Drohnenkommando",
+      "path": "Zielführung",
+      "tier": 2,
+      "costs": [
+        2,
+        2
+      ],
+      "min_tree_sp": 4,
+      "requires_all": [
+        {
+          "id": "D3",
+          "rank": 2
+        },
+        {
+          "id": "D1",
+          "rank": 1
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Beim Verlust eines Fokusziels bleibt Fokus 0,75r s für ein neues gültiges Ziel erhalten. Normaler Aufbau nach 1 s ununterbrochener Zielhaltung.",
+        "Wirkung maximal": "1,5 s Übertragsfenster",
+        "Status": "neu",
+        "Aufwand": "klein",
+        "Andere Skills": "D3 erlaubt sofortigen Fokus bei gültiger Übernahme, D9 benötigt ihn.",
+        "Werft": "Flugreichweite bleibt unverändert.",
+        "Champions": "Markiertes Folgeziel kann Fokus übernehmen.",
+        "Visueller Effekt": "Ein kleiner Zielring wandert beim Wechsel mit.",
+        "Balancing-Risiko": "Fokus zwischen Kämpfen löschen."
+      }
+    },
+    {
+      "id": "D7",
+      "name": "Flankendeckung",
+      "tree": "Drohnenkommando",
+      "path": "Staffelstärke",
+      "tier": 3,
+      "costs": [
+        3
+      ],
+      "min_tree_sp": 12,
+      "requires_all": [
+        {
+          "id": "D4",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Im Fächer fängt die äußerste Drohne alle 6 s automatisch ein reguläres, abfangbares Projektil nahe dem Schiff ab (Radius 70).",
+        "Wirkung maximal": "Maximal 1 Abfangvorgang in 6 s",
+        "Status": "neu",
+        "Aufwand": "mittel",
+        "Andere Skills": "Keil aus D5 gibt diesen Schutz auf.",
+        "Werft": "Mindestens eine aktive Offensivdrohne erforderlich. Ohne erlernten Formationswechsel gilt der Fächer als Ausgangsformation.",
+        "Champions": "EMP und Abfang prüfen dasselbe Projektil auf Gültigkeit.",
+        "Visueller Effekt": "Seitliches Aufblitzen am Schnittpunkt.",
+        "Balancing-Risiko": "Bossstrahlen, Kontakt und Phasenangriffe bleiben gültige Gefahren."
+      }
+    },
+    {
+      "id": "D8",
+      "name": "Synchronfeuer",
+      "tree": "Drohnenkommando",
+      "path": "Formation",
+      "tier": 3,
+      "costs": [
+        3
+      ],
+      "min_tree_sp": 12,
+      "requires_all": [
+        {
+          "id": "D5",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Alle 4 s die nächsten regulären Schüsse im Zeitfenster 0,30 s auf den Anker vorziehen. Betroffene Timer bis zu ihrem ursprünglichen Folgetermin sperren.",
+        "Wirkung maximal": "Eine gebündelte Salve je 4 s, identische Schusszahl",
+        "Status": "neu",
+        "Aufwand": "mittel",
+        "Andere Skills": "D10 fügt bei bereiter 8-s-Sperre und fälligem Schuss genau ein Paket hinzu.",
+        "Werft": "Individuelle Hangarintervalle bleiben maßgeblich.",
+        "Champions": "Nova und Reparaturdrohnen gehören nicht zur Staffel.",
+        "Visueller Effekt": "Zeitgleiche, kurze Verbindungsblitze.",
+        "Balancing-Risiko": "Vorziehen plus normaler Timer wäre ein Gratisschuss."
+      }
+    },
+    {
+      "id": "D9",
+      "name": "Feuerkonzentration",
+      "tree": "Drohnenkommando",
+      "path": "Zielführung",
+      "tier": 3,
+      "costs": [
+        3
+      ],
+      "min_tree_sp": 12,
+      "requires_all": [
+        {
+          "id": "D6",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Drohnen erhalten +0,10 Situationsbonus auf ihr gültiges Fokusziel.",
+        "Wirkung maximal": "+10 Prozentpunkte während Fokus",
+        "Status": "neu",
+        "Aufwand": "klein",
+        "Andere Skills": "D3 und D6 stabilisieren Fokus.",
+        "Werft": "Reaktor erhöht nur die Grundschussstärke.",
+        "Champions": "K1 teilt den Situationsdeckel.",
+        "Visueller Effekt": "Ein gemeinsamer Zielring schließt sich.",
+        "Balancing-Risiko": "Fokus auf verschwundene Ziele verwerfen."
+      }
+    },
+    {
+      "id": "D10",
+      "name": "Staffelschlag",
+      "tree": "Drohnenkommando",
+      "path": "Gemeinsamer Abschluss",
+      "tier": 4,
+      "costs": [
+        6
+      ],
+      "min_tree_sp": 24,
+      "requires_all": [
+        {
+          "id": "D8",
+          "rank": 1
+        }
+      ],
+      "requires_any": [
+        {
+          "id": "D7",
+          "rank": 1
+        },
+        {
+          "id": "D9",
+          "rank": 1
+        }
+      ],
+      "capstone": true,
+      "concept": {
+        "Wirkung je Rang / Formel": "Beim Synchronfenster mit mindestens einem tatsächlich fälligen Drohnenschuss zusätzlich ein gemeinsames Paket von 0,70P·s auf das gültige Führungsziel. Interne Sperre 8 s.",
+        "Wirkung maximal": "Maximal 0,0875P Zusatz-DPS im Dauerkampf",
+        "Status": "neu",
+        "Aufwand": "mittel",
+        "Andere Skills": "D8 liefert den Auslöser, D5 das Ziel. Eigene 8-s-Sperre je Staffel.",
+        "Werft": "Skaliert über das Referenzschiff P, nicht nochmals pro Drohne.",
+        "Champions": "Kein neuer Krit-Wurf durch Lyra.",
+        "Visueller Effekt": "Ein gerichteter Bündelblitz zum Ziel.",
+        "Balancing-Risiko": "Leeres Synchronfenster darf keinen Schaden erzeugen."
+      }
+    },
+    {
+      "id": "B1",
+      "name": "Verstärkte Hülle",
+      "tree": "Bastion",
+      "path": "Hülle",
+      "tier": 1,
+      "costs": [
+        1,
+        1,
+        1
+      ],
+      "min_tree_sp": 0,
+      "requires_all": [],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Addiere 0,06r zum HP-Prozentbonus.",
+        "Wirkung maximal": "+18 % der flachen Gesamthülle",
+        "Status": "vorhanden",
+        "Aufwand": "klein",
+        "Andere Skills": "U9 profitiert vom größeren Puffer.",
+        "Werft": "Panzerung und Rumpf liefern flache HP.",
+        "Champions": "Champion-HP liegt vor dem Prozentbonus.",
+        "Visueller Effekt": "Dezent verstärkte Hüllenkontur.",
+        "Balancing-Risiko": "Midfight-Neuberechnung darf keine Heilung auslösen."
+      }
+    },
+    {
+      "id": "B2",
+      "name": "Impulsschild",
+      "tree": "Bastion",
+      "path": "Schildführung",
+      "tier": 1,
+      "costs": [
+        1,
+        1,
+        1
+      ],
+      "min_tree_sp": 0,
+      "requires_all": [],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Aktiver Schildimpuls reduziert verbleibenden Schaden um 0,75+0,02r.",
+        "Wirkung maximal": "81 % im Impuls",
+        "Status": "erweitern",
+        "Aufwand": "klein",
+        "Andere Skills": "B5 speichert den wirklich abgefangenen Betrag.",
+        "Werft": "Separat nach Modulreduktion verrechnen.",
+        "Champions": "Feld-Reparatur heilt erst verlorene HP.",
+        "Visueller Effekt": "Dichterer Schildbogen nur im Impuls.",
+        "Balancing-Risiko": "Keine doppelte Absorption für denselben Treffer."
+      }
+    },
+    {
+      "id": "B3",
+      "name": "Abfangfeld",
+      "tree": "Bastion",
+      "path": "Vergeltung",
+      "tier": 1,
+      "costs": [
+        1,
+        1,
+        1
+      ],
+      "min_tree_sp": 0,
+      "requires_all": [],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Addiere 0,025r zur dauerhaften Schadensreduktion, Gesamthöchstwert 60 %.",
+        "Wirkung maximal": "+7,5 Prozentpunkte",
+        "Status": "vorhanden",
+        "Aufwand": "klein",
+        "Andere Skills": "B2 wirkt auf den Rest.",
+        "Werft": "Schildmodul kommt zuerst in den DR-Topf.",
+        "Champions": "Kein Multiplikator aus Champion-HP.",
+        "Visueller Effekt": "Kurzes Raster auf der getroffenen Seite.",
+        "Balancing-Risiko": "DR und HP dürfen nicht beide denselben Rohschaden reduzieren."
+      }
+    },
+    {
+      "id": "B4",
+      "name": "Impulsverlängerung",
+      "tree": "Bastion",
+      "path": "Hülle",
+      "tier": 2,
+      "costs": [
+        2,
+        2
+      ],
+      "min_tree_sp": 4,
+      "requires_all": [
+        {
+          "id": "B1",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Schilddauer 1,15+0,15r s. Vorschlag: feste Wiederbereitschaft 6,15 s ab Aktivierung.",
+        "Wirkung maximal": "1,45 s pro Impuls",
+        "Status": "erweitern",
+        "Aufwand": "klein",
+        "Andere Skills": "B2 verstärkt die Dauerwirkung.",
+        "Werft": "Schildmodul verlängert die Dauer nicht.",
+        "Champions": "K5 erfasst keine Schild-CD.",
+        "Visueller Effekt": "Schildrand bleibt sichtbar bis zum Ende.",
+        "Balancing-Risiko": "Unklare Anzeige von aktiver Zeit und Rest-CD."
+      }
+    },
+    {
+      "id": "B5",
+      "name": "Absorptionsspeicher",
+      "tree": "Bastion",
+      "path": "Schildführung",
+      "tier": 2,
+      "costs": [
+        2,
+        2
+      ],
+      "min_tree_sp": 4,
+      "requires_all": [
+        {
+          "id": "B2",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Speicher e in Sekunden. Bei echter Impulsabsorption A addiere 14A/H Sekunden. Kapazität 1,5r s. Während eines gültigen Kampfziels zusätzlich 0,10 s je Kampfsekunde. Entlade aktiv gegen ein gültiges Ziel für min(2,40 s, e)·P, leere e, CD 8 s.",
+        "Wirkung maximal": "3 s Speicher, normale Entladung maximal 2,40P·s alle 8 s. B10 ersetzt die Ausgaberegel.",
+        "Status": "neu",
+        "Aufwand": "mittel",
+        "Andere Skills": "B8 verbessert die Ladung, B10 die Entladung.",
+        "Werft": "H ist aktuelle Maximalhülle, P kommt aus der Werftreferenz.",
+        "Champions": "Champion-Heilung lädt keine Energie.",
+        "Visueller Effekt": "Bis zu drei gefüllte Segmente am Schild.",
+        "Balancing-Risiko": "Reine Tank-HP als Schadensmultiplikator vermeiden."
+      }
+    },
+    {
+      "id": "B6",
+      "name": "Spiegelpanzer",
+      "tree": "Bastion",
+      "path": "Vergeltung",
+      "tier": 2,
+      "costs": [
+        2,
+        2
+      ],
+      "min_tree_sp": 4,
+      "requires_all": [
+        {
+          "id": "B3",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Reflektiere 0,12r des durch den Impuls absorbierten A als terminales Paket auf den Verursacher. Pro Angriff höchstens 0,35P·s. Zusätzlich höchstens 0,35P·s in jedem gleitenden 1-s-Fenster für Spiegelpanzer insgesamt.",
+        "Wirkung maximal": "24 % der Absorption, höchstens 0,35P·s je Angriff und je gleitender Sekunde",
+        "Status": "neu",
+        "Aufwand": "mittel",
+        "Andere Skills": "B5 darf dasselbe Primärereignis einmal speichern.",
+        "Werft": "Schildmodul senkt A vor der Spiegelung.",
+        "Champions": "Champion- und Selbstschaden lösen keinen Spiegel aus.",
+        "Visueller Effekt": "Kurzer rücklaufender Lichtstrahl.",
+        "Balancing-Risiko": "Strahlticks gruppieren, keine Reflexion einer Reflexion."
+      }
+    },
+    {
+      "id": "B7",
+      "name": "Notbarriere",
+      "tree": "Bastion",
+      "path": "Hülle",
+      "tier": 3,
+      "costs": [
+        3
+      ],
+      "min_tree_sp": 12,
+      "requires_all": [
+        {
+          "id": "B4",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Beim Unterschreiten von 35 % H ein separater Schildpool von 0,08H für 4 s, einmal je Gefecht. Prüfung nach überlebtem Treffer.",
+        "Wirkung maximal": "8 % H als Puffer für Folgetreffer",
+        "Status": "neu",
+        "Aufwand": "mittel",
+        "Andere Skills": "Reihenfolge nach B2, Pool speist B5/B6 nicht.",
+        "Werft": "Panzerung bestimmt Größe des Pools.",
+        "Champions": "Ingenieur kann den einmaligen Trigger nicht erneuern.",
+        "Visueller Effekt": "Kurzer zweiter Ring mit Restanzeige.",
+        "Balancing-Risiko": "Wiederholte Schwellenüberquerung darf nicht erneut auslösen."
+      }
+    },
+    {
+      "id": "B8",
+      "name": "Gegendruck",
+      "tree": "Bastion",
+      "path": "Schildführung",
+      "tier": 3,
+      "costs": [
+        3
+      ],
+      "min_tree_sp": 12,
+      "requires_all": [
+        {
+          "id": "B5",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Steigere die autonome Ladung von B5 bei gültigem Kampfziel um 0,10 s je Sekunde.",
+        "Wirkung maximal": "Gesamt 0,20 s/s",
+        "Status": "neu",
+        "Aufwand": "klein",
+        "Andere Skills": "Ermöglicht B10 auch gegen selten angreifende Bosse.",
+        "Werft": "P bindet Schaden an den Werftstand.",
+        "Champions": "Scanpausen sparen keine neue Gefechtszeit außerhalb des Kampfes an.",
+        "Visueller Effekt": "Segmente pulsieren auch zwischen Treffern.",
+        "Balancing-Risiko": "Auf Menüs, Einflug und unverwundbare Ziele prüfen."
+      }
+    },
+    {
+      "id": "B9",
+      "name": "Präzisionsblock",
+      "tree": "Bastion",
+      "path": "Vergeltung",
+      "tier": 3,
+      "costs": [
+        3
+      ],
+      "min_tree_sp": 12,
+      "requires_all": [
+        {
+          "id": "B6",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "In den ersten 0,25 s des Impulses steigt die Absorption auf 90 %, falls ein gegnerischer Angriff trifft.",
+        "Wirkung maximal": "90 % in diesem Fenster, danach regulärer B2-Wert",
+        "Status": "neu",
+        "Aufwand": "mittel",
+        "Andere Skills": "Lädt B5 stärker, ohne einen zweiten Treffer zu erzeugen.",
+        "Werft": "Schildmodul bleibt erste Schicht.",
+        "Champions": "Kombinierbar mit K10 bei tatsächlich gelungenem Block.",
+        "Visueller Effekt": "Heller Rand beim Kontakt, kein Dauerblitz.",
+        "Balancing-Risiko": "Strahlen nur am ersten Kontakt je Angriff für Timing-Boni werten."
+      }
+    },
+    {
+      "id": "B10",
+      "name": "Schildnova",
+      "tree": "Bastion",
+      "path": "Gemeinsamer Abschluss",
+      "tier": 4,
+      "costs": [
+        6
+      ],
+      "min_tree_sp": 24,
+      "requires_all": [
+        {
+          "id": "B8",
+          "rank": 1
+        }
+      ],
+      "requires_any": [
+        {
+          "id": "B7",
+          "rank": 1
+        },
+        {
+          "id": "B9",
+          "rank": 1
+        }
+      ],
+      "capstone": true,
+      "concept": {
+        "Wirkung je Rang / Formel": "Ersetzt die B5-Auszahlung durch min(3,00 s, 1,35e)·P, dieselbe 8-s-CD. Ein Ziel erhält 100 %, sonst 70 % Hauptziel und 30 % verteilt auf bis zu zwei Nachbarn in Radius 100.",
+        "Wirkung maximal": "3,00P·s je Entladung",
+        "Status": "neu",
+        "Aufwand": "mittel",
+        "Andere Skills": "B8 lädt auch ohne Treffer. Andere Bäume können gleichzeitig ihren vollen eigenen Betrag ausgeben.",
+        "Werft": "Kein eigenständiger Schaden aus Schildstufe zusätzlich zu P.",
+        "Champions": "Kein Krit und keine Zielmarken-Multiplikation.",
+        "Visueller Effekt": "Gerichteter Stoß mit Ring um das Primärziel.",
+        "Balancing-Risiko": "Langes Horten und Zusatzgegner dürfen die Auszahlung nicht vervielfachen."
+      }
+    },
+    {
+      "id": "U1",
+      "name": "Nano-Reparatur",
+      "tree": "Überleben",
+      "path": "Reparatur",
+      "tier": 1,
+      "costs": [
+        1,
+        1,
+        1
+      ],
+      "min_tree_sp": 0,
+      "requires_all": [],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Addiere 2r HP/s zur passiven Gefechtsregeneration.",
+        "Wirkung maximal": "+6 HP/s",
+        "Status": "vorhanden",
+        "Aufwand": "klein",
+        "Andere Skills": "U3 kann überschüssige passive Heilung verwerten.",
+        "Werft": "Additiv zur Reparaturmodul-Kurve einschließlich Stufe-1-Sonderfall.",
+        "Champions": "Feld-Reparatur ist ein separater Heilimpuls.",
+        "Visueller Effekt": "Kurzes wanderndes Reparaturlicht an beschädigter Hülle.",
+        "Balancing-Risiko": "Keine Regeneration nach Zerstörung."
+      }
+    },
+    {
+      "id": "U2",
+      "name": "Wartungsdrohne",
+      "tree": "Überleben",
+      "path": "Drohnenmedizin",
+      "tier": 1,
+      "costs": [
+        1,
+        1,
+        1
+      ],
+      "min_tree_sp": 0,
+      "requires_all": [],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Eine defensive Drohne repariert alle 4 s um 0,004rH. Erster Tick nach 4 s Gefechtszeit.",
+        "Wirkung maximal": "1,2 % H je Impuls",
+        "Status": "neu",
+        "Aufwand": "mittel",
+        "Andere Skills": "U5 verstärkt bei niedrigen HP, U3 verwertet Überschuss.",
+        "Werft": "Eigener rein defensiver Begleiter, belegt keinen offensiven Hangarplatz.",
+        "Champions": "Sammlungs-Drohnenbonus gilt nur für offensive Projektile.",
+        "Visueller Effekt": "Kurzer gerichteter Reparaturstrahl.",
+        "Balancing-Risiko": "Einheiten und Partikel nicht pro Rang vervielfachen."
+      }
+    },
+    {
+      "id": "U3",
+      "name": "Überschusswandler",
+      "tree": "Überleben",
+      "path": "Energierückfluss",
+      "tier": 1,
+      "costs": [
+        1,
+        1,
+        1
+      ],
+      "min_tree_sp": 0,
+      "requires_all": [],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Je wirksam angebotener, an der HP-Grenze überschüssiger zugelassener Heilung O addiere 20r·O/H Sekunden zum Speicher u (max. 2 s). Alle 4 s bei gültigem Ziel automatisch min(1,20 s, u)·P auszahlen und u leeren.",
+        "Wirkung maximal": "Bis 2 s Speicher, reguläre Auszahlung höchstens 1,20P·s alle 4 s. U10 ersetzt die Ausgaberegel.",
+        "Status": "neu",
+        "Aufwand": "mittel",
+        "Andere Skills": "U1/U2 speisen, U7 und U9 sind ausgeschlossen.",
+        "Werft": "Regeneration der Werft ist zugelassen.",
+        "Champions": "Ingenieurs aktive Heilung ist zugelassen, nur einmal pro Einsatz.",
+        "Visueller Effekt": "Überschuss läuft sichtbar von der Hülle zum Gegner.",
+        "Balancing-Risiko": "Schaden aus dem Wandler darf keinen Lebensentzug auslösen."
+      }
+    },
+    {
+      "id": "U4",
+      "name": "Reparaturzelle",
+      "tree": "Überleben",
+      "path": "Reparatur",
+      "tier": 2,
+      "costs": [
+        2,
+        2
+      ],
+      "min_tree_sp": 4,
+      "requires_all": [
+        {
+          "id": "U1",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Eine eingesetzte Festungs-Reparaturzelle erhält zusätzlich 0,025rH rohe Heilung. Ohne verfügbare Zelle verstärkt der Rang ausschließlich U1 um +r HP/s, sofern U1 gelernt ist.",
+        "Wirkung maximal": "+5 % H pro Zelle oder +2 HP/s auf U1",
+        "Status": "erweitern",
+        "Aufwand": "mittel",
+        "Andere Skills": "U3 verarbeitet den Überschuss aus einer einzigen zusammengefassten Heilung.",
+        "Werft": "Reparaturmodul erzeugt keine Zellen.",
+        "Champions": "Feld-Reparatur verbraucht keine Zelle und erhält diesen Bonus nicht.",
+        "Visueller Effekt": "Zellensymbol sendet einen Ring.",
+        "Balancing-Risiko": "Keine Gratisladung durch Kauf, Ausrüsten oder Nachladen."
+      }
+    },
+    {
+      "id": "U5",
+      "name": "Triageprotokoll",
+      "tree": "Überleben",
+      "path": "Drohnenmedizin",
+      "tier": 2,
+      "costs": [
+        2,
+        2
+      ],
+      "min_tree_sp": 4,
+      "requires_all": [
+        {
+          "id": "U2",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Unter 35 % H multipliziere U2-Heilung um 1+0,25r. Schwelle unmittelbar vor dem Tick prüfen.",
+        "Wirkung maximal": "×1,50 auf den Drohnentick",
+        "Status": "neu",
+        "Aufwand": "klein",
+        "Andere Skills": "B1 vergrößert den absoluten Puffer.",
+        "Werft": "Defensiver Diensttakt bleibt 4 s.",
+        "Champions": "Champion-Heilung kann die Triage-Bedingung beenden.",
+        "Visueller Effekt": "Doppelter Reparaturstrahl bei Triage.",
+        "Balancing-Risiko": "Schwellenhüpfen darf keinen Extra-Tick auslösen."
+      }
+    },
+    {
+      "id": "U6",
+      "name": "Reparaturkaskade",
+      "tree": "Überleben",
+      "path": "Energierückfluss",
+      "tier": 2,
+      "costs": [
+        2,
+        2
+      ],
+      "min_tree_sp": 4,
+      "requires_all": [
+        {
+          "id": "U3",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Nach einer echten Nettoheilung von mindestens 1 % H in einem Ereignis lade u zusätzlich um 0,25r s. Sperre 4 s. Zulässige Quellen wie U3.",
+        "Wirkung maximal": "Bis 0,50 s Ladung pro 4 s auch bei verletzter Hülle",
+        "Status": "neu",
+        "Aufwand": "klein",
+        "Andere Skills": "U3 ist für die Ausgabe nötig.",
+        "Werft": "Regeneration wird für diese Prüfung pro fixer Sekunde gesammelt.",
+        "Champions": "Ingenieur kann einmal beim Heilen laden.",
+        "Visueller Effekt": "Ladung fließt vom Reparaturpunkt zum Wandler.",
+        "Balancing-Risiko": "Keine Trigger beim Aufteilen eines Ticks oder bei bloßem Überschuss."
+      }
+    },
+    {
+      "id": "U7",
+      "name": "Lebensentzug",
+      "tree": "Überleben",
+      "path": "Reparatur",
+      "tier": 3,
+      "costs": [
+        3
+      ],
+      "min_tree_sp": 12,
+      "requires_all": [
+        {
+          "id": "U4",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Nur echte HP-Verluste am Ziel aus direkten Haupttreffern heilen 0,025 des Verlusts. Gleitende 1-s-Obergrenze 0,006H.",
+        "Wirkung maximal": "2,5 % Lebensentzug, max. 0,6 % H pro Sekunde",
+        "Status": "neu",
+        "Aufwand": "mittel",
+        "Andere Skills": "Erhöht Überleben, speist weder U3 noch U6.",
+        "Werft": "Kanonenschaden beeinflusst die Heilmenge bis zur Grenze.",
+        "Champions": "Krit darf über echten Schaden mitwirken. Nova ist ausgeschlossen.",
+        "Visueller Effekt": "Dünner Rückfluss bei tatsächlich geheilten HP.",
+        "Balancing-Risiko": "Overkill, Schilde des Gegners und Sekundärtreffer liefern keine Heilung."
+      }
+    },
+    {
+      "id": "U8",
+      "name": "Reparaturbrücke",
+      "tree": "Überleben",
+      "path": "Drohnenmedizin",
+      "tier": 3,
+      "costs": [
+        3
+      ],
+      "min_tree_sp": 12,
+      "requires_all": [
+        {
+          "id": "U5",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "U2 gibt bei seinem regulären Tick und gültigem Ziel zusätzlich 0,32P·s terminalen Schaden ab, auch wenn die Hülle verletzt ist.",
+        "Wirkung maximal": "0,08P mittlere Zusatz-DPS",
+        "Status": "neu",
+        "Aufwand": "mittel",
+        "Andere Skills": "Brücke und Wandler zahlen unabhängig im selben Takt aus. Beide erzeugen terminalen Schaden.",
+        "Werft": "P wächst mit der Werft, Drohnenschadensboni verstärken die Brücke nicht.",
+        "Champions": "Feld-Reparatur erzeugt keinen Brückentick.",
+        "Visueller Effekt": "Strahl springt für einen Moment vom Schiff zum Gegner.",
+        "Balancing-Risiko": "Zweites Schadensereignis darf keine Heilquelle werden."
+      }
+    },
+    {
+      "id": "U9",
+      "name": "Notfallheilung",
+      "tree": "Überleben",
+      "path": "Energierückfluss",
+      "tier": 3,
+      "costs": [
+        3
+      ],
+      "min_tree_sp": 12,
+      "requires_all": [
+        {
+          "id": "U6",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Ein tödlicher Treffer lässt einmal je Gefecht 0,18H verbleiben. Als Rettung nach allen Schutzschichten auflösen.",
+        "Wirkung maximal": "Einmalig 18 % H, keine Ladung",
+        "Status": "erweitern",
+        "Aufwand": "mittel",
+        "Andere Skills": "B7 kann beim selben Treffer nicht zusätzlich auslösen, U3/U6 sind gesperrt.",
+        "Werft": "Aktuelle maximale Hülle ist der Bezug.",
+        "Champions": "Feld-Reparatur darf regulär danach genutzt werden.",
+        "Visueller Effekt": "Weißer Herzschlag und verbrauchtes Rettungssymbol.",
+        "Balancing-Risiko": "Schnellladen darf die Rettung nicht erneuern."
+      }
+    },
+    {
+      "id": "U10",
+      "name": "Umkehrimpuls",
+      "tree": "Überleben",
+      "path": "Gemeinsamer Abschluss",
+      "tier": 4,
+      "costs": [
+        6
+      ],
+      "min_tree_sp": 24,
+      "requires_all": [
+        {
+          "id": "U8",
+          "rank": 1
+        },
+        {
+          "id": "U3",
+          "rank": 1
+        }
+      ],
+      "requires_any": [
+        {
+          "id": "U7",
+          "rank": 1
+        },
+        {
+          "id": "U9",
+          "rank": 1
+        }
+      ],
+      "capstone": true,
+      "concept": {
+        "Wirkung je Rang / Formel": "Ersetzt die reguläre U3-Ausgabe durch P × min(1,55 s, 1,30u + 0,20 s × I[HP ≥ 90 % H]). Takt 4 s bei gültigem Ziel, danach u leeren.",
+        "Wirkung maximal": "1,55P·s pro 4 s, bei Vollhülle mindestens 0,20P·s",
+        "Status": "neu",
+        "Aufwand": "mittel",
+        "Andere Skills": "U8 liefert separat bis 0,32P·s. Beide Impulse zusammen bis 1,87P·s je 4 s.",
+        "Werft": "Reparaturmodul füllt u bei voller Hülle.",
+        "Champions": "Ingenieur hilft als Burstquelle, ohne den 4-s-Takt zu verkürzen.",
+        "Visueller Effekt": "Spürbar breiterer gerichteter Heilungsimpuls zum Gegner.",
+        "Balancing-Risiko": "Häufige Heilungen dürfen keine Extraausgaben auslösen."
+      }
+    },
+    {
+      "id": "K1",
+      "name": "Schwachstellenmarkierung",
+      "tree": "Kommandant",
+      "path": "Aufklärung",
+      "tier": 1,
+      "costs": [
+        1,
+        1,
+        1
+      ],
+      "min_tree_sp": 0,
+      "requires_all": [],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Markiert bei Bereitschaft automatisch das gültige priorisierte Ziel (manuelle Anwahl vor Führungsziel vor vorderstem Ziel). 4 s aktiv, 12 s CD ab Setzen. Direkte Haupt- und Drohnentreffer erhalten +0,03r Situationsbonus.",
+        "Wirkung maximal": "+9 Prozentpunkte für 4 s, automatisch",
+        "Status": "neu",
+        "Aufwand": "mittel",
+        "Andere Skills": "D3 kann übernehmen. K8 und K10 verbrauchen pro Marke je einen eigenen Auslöser.",
+        "Werft": "Zielbarkeit und Bossmodule haben Vorrang.",
+        "Champions": "Lyra erhöht separat die Krit-Chance.",
+        "Visueller Effekt": "Offene Zielklammer mit ablaufender Kerbe.",
+        "Balancing-Risiko": "Zielwechsel erneuert weder Marke noch CD. Bei Zielverlust endet die Marke."
+      }
+    },
+    {
+      "id": "K2",
+      "name": "Führungsausbildung",
+      "tree": "Kommandant",
+      "path": "Führung",
+      "tier": 1,
+      "costs": [
+        1,
+        1,
+        1
+      ],
+      "min_tree_sp": 0,
+      "requires_all": [],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Erhöhe die positiven passiven Ausrüstungsbeiträge des Champions um den Faktor 1+0,04r. Nur Schadens-, Frequenzüberschuss und flache HP.",
+        "Wirkung maximal": "+12 % des jeweiligen Bonusanteils",
+        "Status": "erweitern",
+        "Aufwand": "klein",
+        "Andere Skills": "K5 wirkt separat auf aktive Fähigkeiten.",
+        "Werft": "Werftgrundwerte und Sammlungsboni bleiben eigene Beiträge.",
+        "Champions": "Beispiel Nova 1,70 wird 1+0,70×1,12=1,784.",
+        "Visueller Effekt": "Kurzer Randpuls am ausgerüsteten Porträt.",
+        "Balancing-Risiko": "Kein Multiplizieren der neutralen 1 eines Champions."
+      }
+    },
+    {
+      "id": "K3",
+      "name": "Manöverfenster",
+      "tree": "Kommandant",
+      "path": "Gegenmaßnahmen",
+      "tier": 1,
+      "costs": [
+        1,
+        1,
+        1
+      ],
+      "min_tree_sp": 0,
+      "requires_all": [],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Reaktion „Ausweichen“ auf der Taktiktaste. Eigene CD 16 s. Fenster 0,16+0,04r s für den ersten ausweichbaren Angriff. In Assistenz bei fälligem vorhergesagtem Einschlag auslösbar.",
+        "Wirkung maximal": "0,28 s Reaktionsfenster, 1 Angriff",
+        "Status": "erweitern",
+        "Aufwand": "mittel",
+        "Andere Skills": "Bei aktivem Schildimpuls wartet die Assistenz. K9 reagiert auf tatsächliches Ausweichen.",
+        "Werft": "Antrieb gewährt keine freie Bewegung.",
+        "Champions": "Championfähigkeiten können parallel wirken.",
+        "Visueller Effekt": "Seitliche kurze Triebwerksspur mit eindeutiger Rückkehrposition.",
+        "Balancing-Risiko": "Kein dauerhafter Positionswechsel, keine Immunität gegen jede Quelle."
+      }
+    },
+    {
+      "id": "K4",
+      "name": "Forschungs-Scan",
+      "tree": "Kommandant",
+      "path": "Aufklärung",
+      "tier": 2,
+      "costs": [
+        2,
+        2
+      ],
+      "min_tree_sp": 4,
+      "requires_all": [
+        {
+          "id": "K1",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Ein verbrauchter verfügbarer Labor-Scan verlängert K1 auf dem markierten Ziel um r s, maximal einmal je Marke. Ohne einsatzbereiten Scan zeigt K4 den nächsten freigegebenen Telegraphen 0,10r s früher als HUD-Hinweis.",
+        "Wirkung maximal": "+2 s Markendauer oder 0,20 s Vorwarnung",
+        "Status": "erweitern",
+        "Aufwand": "mittel",
+        "Andere Skills": "Scan bleibt freiwillig. Die Marke arbeitet auch ohne Festungsraum oder zusätzliche Eingabe.",
+        "Werft": "Laborstufe und Ladungen bleiben maßgeblich.",
+        "Champions": "Lyra ersetzt keinen Scan.",
+        "Visueller Effekt": "Bestehender Scanring oder kleines Vorwarnsymbol.",
+        "Balancing-Risiko": "Kein Leak verdeckter Angriffe, nur bereits festgelegte Telegraphen."
+      }
+    },
+    {
+      "id": "K5",
+      "name": "Befehlsrhythmus",
+      "tree": "Kommandant",
+      "path": "Führung",
+      "tier": 2,
+      "costs": [
+        2,
+        2
+      ],
+      "min_tree_sp": 4,
+      "requires_all": [
+        {
+          "id": "K2",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Champion-CD = Basis-CD/(1+0,08r), harte Untergrenze 75 % der Basis-CD.",
+        "Wirkung maximal": "16 % höhere Einsatzfrequenz, CD ×0,8621",
+        "Status": "erweitern",
+        "Aufwand": "klein",
+        "Andere Skills": "Verbessert Champions unabhängig von K8. Eine bloße Aktivierung erzeugt keinen weiteren Kettenschritt.",
+        "Werft": "Antrieb beeinflusst keine Champion-CD.",
+        "Champions": "Gilt für Feld-Reparatur, Ziel-Overlay und Plasmastoß.",
+        "Visueller Effekt": "Zweite Markierung am Cooldownring.",
+        "Balancing-Risiko": "Identitätswechsel oder Pause dürfen CDs nicht zurücksetzen."
+      }
+    },
+    {
+      "id": "K6",
+      "name": "EMP-Freigabe",
+      "tree": "Kommandant",
+      "path": "Gegenmaßnahmen",
+      "tier": 2,
+      "costs": [
+        2,
+        2
+      ],
+      "min_tree_sp": 4,
+      "requires_all": [
+        {
+          "id": "K3",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Reaktion „EMP“ auf derselben Taktiktaste wie K3. Eigene CD 18 s, Radius 120. Abfangbare Geschosse pausieren 0,30r s. In Assistenz bei passendem Telegraphen auslösbar.",
+        "Wirkung maximal": "0,60 s Projektilpause",
+        "Status": "erweitern",
+        "Aufwand": "mittel",
+        "Andere Skills": "K7 kann den Telegraphen unterbrechen. Scan und EMP benutzen die längere Restpause.",
+        "Werft": "Radar vergrößert weder Radius noch Dauer.",
+        "Champions": "Mit Labor-Scan gilt die längere Restpause.",
+        "Visueller Effekt": "Gezackter Ring mit fester Außenkante.",
+        "Balancing-Risiko": "Scan und EMP dürfen dasselbe Projektil nicht dauerhaft anhalten."
+      }
+    },
+    {
+      "id": "K7",
+      "name": "Signalbruch",
+      "tree": "Kommandant",
+      "path": "Aufklärung",
+      "tier": 3,
+      "costs": [
+        3
+      ],
+      "min_tree_sp": 12,
+      "requires_all": [
+        {
+          "id": "K4",
+          "rank": 2
+        },
+        {
+          "id": "K6",
+          "rank": 1
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "EMP während unterbrechbarem Telegraphen bricht genau einen Angriff ab, gibt 0,80P·s Schaden. Ziel danach 12 s gegen weitere Unterbrechung immun. Bei klar markiertem ununterbrechbarem Telegraphen: nur 0,40P·s.",
+        "Wirkung maximal": "Ein Abbruch je geeignetem EMP, kontrollierte Ersatzwirkung",
+        "Status": "neu",
+        "Aufwand": "hoch",
+        "Andere Skills": "K6 und ein gültiger Telegraph erforderlich. Die gewählte manuelle oder assistierte Auslösung nutzt dieselbe 18-s-CD.",
+        "Werft": "P gibt ein skalierendes Angriffspaket.",
+        "Champions": "Nova löst keinen Abbruch aus.",
+        "Visueller Effekt": "Telegraph bricht sichtbar, geschützter Angriff zeigt geschlossenes Schloss.",
+        "Balancing-Risiko": "Ausfall zentraler Bossmuster verhindern."
+      }
+    },
+    {
+      "id": "K8",
+      "name": "Befehlskette",
+      "tree": "Kommandant",
+      "path": "Führung",
+      "tier": 3,
+      "costs": [
+        3
+      ],
+      "min_tree_sp": 12,
+      "requires_all": [
+        {
+          "id": "K5",
+          "rank": 2
+        },
+        {
+          "id": "K1",
+          "rank": 1
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Der erste direkte Haupt- oder offensive Drohnentreffer auf das markierte Ziel verursacht automatisch zusätzlich 0,75P·s. Einmal je Marke. Derselbe Treffer kann nur einen K8-Auslöser setzen.",
+        "Wirkung maximal": "0,75P·s pro Marke, maximal 0,0625P im Dauermittel",
+        "Status": "neu",
+        "Aufwand": "mittel",
+        "Andere Skills": "K1 liefert die Marke. K10 kann danach eine einzige bestätigte Reaktion auswerten.",
+        "Werft": "Auch ein direkter Kanonentreffer ohne Hangar oder Champion genügt.",
+        "Champions": "Markierung und Folgetreffer funktionieren ohne Champion.",
+        "Visueller Effekt": "Beim ersten direkten Treffer schließt sich eine Zielklammer.",
+        "Balancing-Risiko": "Terminale Pakete und Mehrfachlauf dürfen keine weitere K8-Auslösung erzeugen."
+      }
+    },
+    {
+      "id": "K9",
+      "name": "Gegenmanöver",
+      "tree": "Kommandant",
+      "path": "Gegenmaßnahmen",
+      "tier": 3,
+      "costs": [
+        3
+      ],
+      "min_tree_sp": 12,
+      "requires_all": [
+        {
+          "id": "K6",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Erfolgreiches K3 verursacht 0,75P·s an der Quelle oder, falls ungültig, am aktuellen gültigen Ziel.",
+        "Wirkung maximal": "Maximal ein Paket je Ausweich-CD",
+        "Status": "neu",
+        "Aufwand": "mittel",
+        "Andere Skills": "K3, manuell oder assistiert. Derselbe vermiedene Treffer kann keine Schildladung erzeugen.",
+        "Werft": "Schaden basiert auf P, nicht auf Rohschaden des Bosses.",
+        "Champions": "Lyra verstärkt kein Gegenmanöver.",
+        "Visueller Effekt": "Blasser Rückvektor zum Angreifer.",
+        "Balancing-Risiko": "Ein Angriff mit vielen Partikeln bleibt ein Angriff."
+      }
+    },
+    {
+      "id": "K10",
+      "name": "Taktische Überlegenheit",
+      "tree": "Kommandant",
+      "path": "Gemeinsamer Abschluss",
+      "tier": 4,
+      "costs": [
+        6
+      ],
+      "min_tree_sp": 24,
+      "requires_all": [
+        {
+          "id": "K8",
+          "rank": 1
+        },
+        {
+          "id": "K1",
+          "rank": 1
+        }
+      ],
+      "requires_any": [
+        {
+          "id": "K7",
+          "rank": 1
+        },
+        {
+          "id": "K9",
+          "rank": 1
+        }
+      ],
+      "capstone": true,
+      "concept": {
+        "Wirkung je Rang / Formel": "Nach einem K8-Treffer innerhalb derselben Marke belohnt die erste erfolgreiche Abwehrreaktion: 1,40P·s bei manuellem Timing, 0,80P·s bei Assistenz. Zulässig sind bestätigter Schildblock, Ausweichen oder EMP-Kontakt. Höchstens einmal je Marke.",
+        "Wirkung maximal": "Manuell 1,40P·s, assistiert 0,80P·s je erfolgreicher Marke",
+        "Status": "neu",
+        "Aufwand": "hoch",
+        "Andere Skills": "K1 und K8 laufen automatisch. Ein zeitlich folgender gültiger Abwehrerfolg schließt die Kette.",
+        "Werft": "Weder Extra-Ladungen noch rückgesetzte Modul-CDs.",
+        "Champions": "Championaktivierung ist für die Kette entbehrlich und zählt allein nicht als Abwehr.",
+        "Visueller Effekt": "Die erste Klammer schließt beim Treffer, die zweite beim bestätigten Abwehrerfolg.",
+        "Balancing-Risiko": "Manuell und assistiert teilen den Auslöser derselben Marke. Bei gleichzeitigem Input gewinnt die manuelle Wahl."
+      }
+    },
+    {
+      "id": "L1",
+      "name": "Kriegskasse",
+      "tree": "Logistik",
+      "path": "Beschaffung",
+      "tier": 1,
+      "costs": [
+        1,
+        1,
+        1
+      ],
+      "min_tree_sp": 0,
+      "requires_all": [],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Addiere 0,025r auf die nominalen aktiven Kill-Credits, im selben Bonusfeld wie Radar.",
+        "Wirkung maximal": "+7,5 Prozentpunkte auf nominale Kill-Credits",
+        "Status": "vorhanden",
+        "Aufwand": "klein",
+        "Andere Skills": "L6 verstärkt den Radar-Anteil. L10 ergänzt einen von den im Baum investierten SP abhängigen Bonus.",
+        "Werft": "Radar wirkt auf denselben Grundbetrag.",
+        "Champions": "Kein Bonus auf Championbeschwörung oder Questgutschrift.",
+        "Visueller Effekt": "Kleiner separater Plusbetrag in der Beutezeile.",
+        "Balancing-Risiko": "Projektilquelle oder Killhilfe darf keine zweite Auszahlung anlegen."
+      }
+    },
+    {
+      "id": "L2",
+      "name": "Schrottverwertung",
+      "tree": "Logistik",
+      "path": "Verwertung",
+      "tier": 1,
+      "costs": [
+        1,
+        1,
+        1
+      ],
+      "min_tree_sp": 0,
+      "requires_all": [],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Erhalte im aktiven Kampf 1 Ladung pro regulärem Kill, gegen einen zielbaren Boss alternativ 1 pro 4 s. Höchstens 1/s aus Kills, Kapazität 2+r. Aktiv alle Ladungen für je 0,25P·s ausgeben, CD 8 s.",
+        "Wirkung maximal": "5 Ladungen, bis 1,25P·s je Einsatz",
+        "Status": "neu",
+        "Aufwand": "mittel",
+        "Andere Skills": "L5 erhöht den Betrag je Ladung. L8 ergänzt im Telegraphen ein einziges Paket je Ausgabe.",
+        "Werft": "P ist die Werftreferenz. Ladungen sind flüchtige Kampfzustände.",
+        "Champions": "Champion-Kills zählen als derselbe einzelne Kill.",
+        "Visueller Effekt": "Kleine Fragmente laufen zum Konverter.",
+        "Balancing-Risiko": "Keine Sammelobjekte, keine Credits aus Ladungen, keine Beute aus Beschwörungen."
+      }
+    },
+    {
+      "id": "L3",
+      "name": "Schichtbetrieb",
+      "tree": "Logistik",
+      "path": "Systempflege",
+      "tier": 1,
+      "costs": [
+        1,
+        1,
+        1
+      ],
+      "min_tree_sp": 0,
+      "requires_all": [],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Passive Creditrate ×(1+0,02r). Bei L10 kommt 0,01 pro Logistik-SP über 30 hinzu, maximal 0,06 extra. Karenz und Tagesdeckel bleiben separat.",
+        "Wirkung maximal": "+6 % vor Deckel, mit vollem Baum +12 %",
+        "Status": "erweitern",
+        "Aufwand": "klein",
+        "Andere Skills": "L1 und der Radar-Creditanteil aus L6 betreffen aktive Kill-Credits. Nur L3 mit der in L10 beschriebenen Vertiefung steigert die passive Skillrate.",
+        "Werft": "Radar wird nur dort berücksichtigt, wo der bestehende Idlepfad ihn bereits enthält.",
+        "Champions": "Championaktionen erzeugen keine Offline-Schrottladung.",
+        "Visueller Effekt": "Eigener Posten im Idle-Bericht.",
+        "Balancing-Risiko": "Kein Multiplikator auf den Höchstbetrag."
+      }
+    },
+    {
+      "id": "L4",
+      "name": "Kernseparator",
+      "tree": "Logistik",
+      "path": "Beschaffung",
+      "tier": 2,
+      "costs": [
+        2,
+        2
+      ],
+      "min_tree_sp": 4,
+      "requires_all": [
+        {
+          "id": "L1",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Pro berechtigtem aktivem Kill ein zusätzlicher Wurf mit p=0,01r auf genau einen Core, höchstens 3 Bonus-Cores pro rollenden 24 h.",
+        "Wirkung maximal": "2 % Chance vor Tagesgrenze",
+        "Status": "erweitern",
+        "Aufwand": "klein",
+        "Andere Skills": "Data Cores kaufen keinen SP, L7 rabattiert keine Cores.",
+        "Werft": "Zusätzlich zum separaten Radarwurf, niemals auf Core-Funde erneut würfeln.",
+        "Champions": "Killautor ändert die Chance nicht.",
+        "Visueller Effekt": "Ein getrennter Kernpunkt bei tatsächlichem Gewinn.",
+        "Balancing-Risiko": "Mehrere Teilziele desselben Kills dürfen keine neuen Würfe auslösen."
+      }
+    },
+    {
+      "id": "L5",
+      "name": "Feldkonverter",
+      "tree": "Logistik",
+      "path": "Verwertung",
+      "tier": 2,
+      "costs": [
+        2,
+        2
+      ],
+      "min_tree_sp": 4,
+      "requires_all": [
+        {
+          "id": "L2",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "L2 erhält zusätzlich 0,05r P·s je verbrauchter Ladung.",
+        "Wirkung maximal": "+0,10P·s je Ladung, insgesamt 0,35P·s",
+        "Status": "neu",
+        "Aufwand": "klein",
+        "Andere Skills": "L8 verbessert den Einsatz im Bosskampf.",
+        "Werft": "Kein Verstärken durch Werft-Rabatte.",
+        "Champions": "Kein Krit und keine Zielmarken-Multiplikation.",
+        "Visueller Effekt": "Konverter leuchtet proportional zu den ausgegebenen Ladungen.",
+        "Balancing-Risiko": "Kein Bonus auf gespeicherte und ausgegebene Ladung zugleich."
+      }
+    },
+    {
+      "id": "L6",
+      "name": "Systemabgleich",
+      "tree": "Logistik",
+      "path": "Systempflege",
+      "tier": 2,
+      "costs": [
+        2,
+        2
+      ],
+      "min_tree_sp": 4,
+      "requires_all": [
+        {
+          "id": "L3",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Verstärke ausschließlich den vorhandenen Radar-Credit-Bonus und die passive Modulregeneration über der Grundregeneration um Faktor 1+0,03r.",
+        "Wirkung maximal": "+6 % auf genau diese zwei Modulbeiträge",
+        "Status": "erweitern",
+        "Aufwand": "klein",
+        "Andere Skills": "U3 profitiert über tatsächlichen Überschuss. L1 und der Radar-Zusatz werden auf den nominalen Killwert addiert.",
+        "Werft": "Radar-Core-Chance, Rumpf, Schild und Reaktor sind ausgenommen.",
+        "Champions": "Passive Championwerte sind ausgenommen.",
+        "Visueller Effekt": "Zwei verbundene Statuslichter in der Werftansicht.",
+        "Balancing-Risiko": "Globales gear_amp würde DPS und Wirtschaft gleichzeitig vervielfachen."
+      }
+    },
+    {
+      "id": "L7",
+      "name": "Werftkontrakte",
+      "tree": "Logistik",
+      "path": "Beschaffung",
+      "tier": 3,
+      "costs": [
+        3
+      ],
+      "min_tree_sp": 12,
+      "requires_all": [
+        {
+          "id": "L4",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Reguläre Modul-Creditpreise um 4 % senken. Mit L10 zusätzlich 0,5 Prozentpunkte pro Logistik-SP über 30, maximal 3 Punkte extra. Endpreis aufrunden.",
+        "Wirkung maximal": "4 %, bei vollem Baum 7 % Modulrabatt",
+        "Status": "erweitern",
+        "Aufwand": "klein",
+        "Andere Skills": "Einkommensplus und Rabatt zusammen getrennt bewerten.",
+        "Werft": "Vorhandene Kaufbedingungen zusätzlich zum Preis prüfen.",
+        "Champions": "Keine Beschwörungsrabatte.",
+        "Visueller Effekt": "Zeige Originalpreis und Endpreis.",
+        "Balancing-Risiko": "Keine Kauf-Verkauf-Schleife oder Rückerstattung zum Listenpreis."
+      }
+    },
+    {
+      "id": "L8",
+      "name": "Bergungsfenster",
+      "tree": "Logistik",
+      "path": "Verwertung",
+      "tier": 3,
+      "costs": [
+        3
+      ],
+      "min_tree_sp": 12,
+      "requires_all": [
+        {
+          "id": "L5",
+          "rank": 2
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "Im Bosskampf bei bestehender Telegraphenphase L2 auslösen: +0,45P·s einmal pro Einsatz bei mindestens einer Ladung.",
+        "Wirkung maximal": "0,45P·s einmal pro qualifiziertem Einsatz, maximal 0,05625P im Dauermittel",
+        "Status": "neu",
+        "Aufwand": "mittel",
+        "Andere Skills": "Macht auch Teilausgaben von L2 interessant.",
+        "Werft": "Kein Verbrauch von Werftressourcen.",
+        "Champions": "Ein durch K7 bereits abgebrochener Telegraph gilt als beendet.",
+        "Visueller Effekt": "Konverterrahmen leuchtet während des Fensters.",
+        "Balancing-Risiko": "Ohne gültigen Boss entsteht kein Bergungsfenster. Berechtigte normale Kills liefern weiter L2-Ladungen."
+      }
+    },
+    {
+      "id": "L9",
+      "name": "Ersatzteilreserve",
+      "tree": "Logistik",
+      "path": "Systempflege",
+      "tier": 3,
+      "costs": [
+        3
+      ],
+      "min_tree_sp": 12,
+      "requires_all": [
+        {
+          "id": "L6",
+          "rank": 2
+        },
+        {
+          "id": "L2",
+          "rank": 1
+        }
+      ],
+      "requires_any": [],
+      "capstone": false,
+      "concept": {
+        "Wirkung je Rang / Formel": "L2-Ausgabe von mindestens zwei Ladungen repariert 0,035H. Eine Heilung je Einsatz, ohne Überschussverwertung.",
+        "Wirkung maximal": "3,5 % H pro qualifiziertem Einsatz",
+        "Status": "neu",
+        "Aufwand": "klein",
+        "Andere Skills": "U3/U6 erhalten keine Ladung.",
+        "Werft": "H bestimmt den Betrag, Reparaturmodul gibt keinen Zweitbonus.",
+        "Champions": "Feld-Reparatur bleibt unabhängig.",
+        "Visueller Effekt": "Zwei Fragmente wandern sichtbar an die Hülle.",
+        "Balancing-Risiko": "Schrott darf keine Heil-Schaden-Schrott-Kette starten."
+      }
+    },
+    {
+      "id": "L10",
+      "name": "Kampfversorgung",
+      "tree": "Logistik",
+      "path": "Gemeinsamer Abschluss",
+      "tier": 4,
+      "costs": [
+        6
+      ],
+      "min_tree_sp": 24,
+      "requires_all": [
+        {
+          "id": "L8",
+          "rank": 1
+        }
+      ],
+      "requires_any": [
+        {
+          "id": "L7",
+          "rank": 1
+        },
+        {
+          "id": "L9",
+          "rank": 1
+        }
+      ],
+      "capstone": true,
+      "concept": {
+        "Wirkung je Rang / Formel": "Ab drei verbrauchten L2-Ladungen +0,20 Frequenzbonus für Hauptkanone und Offensivdrohnen für 6 s, CD 12 s. Passiv +[0,02+0,01x] auf aktive Kill-Credits relativ zum gleichen Schiff ohne Logistik. x = min(6, max(0, im Baum bezahlte SP − 30)). L3 und L7 erhalten ihre angegebenen Zusatzstufen.",
+        "Wirkung maximal": "+20 Prozentpunkte für bis 50 % der Zeit, +8 % aktive Referenz-Credits aus L10 bei 36 SP",
+        "Status": "neu",
+        "Aufwand": "mittel",
+        "Andere Skills": "Die Kampfwirkung und die Zusatzerträge haben getrennte Auslöser. Passive Mehrerträge setzen den jeweiligen Grundknoten voraus.",
+        "Werft": "Antrieb und Drohnen haben weiter getrennte Timer.",
+        "Champions": "Champion-Cooldowns profitieren nicht.",
+        "Visueller Effekt": "Kurzer amberfarbener Stromweg von Konverter zu Kanone und Hangar.",
+        "Balancing-Risiko": "Kein Dauerbuff durch volle Ladungen oder Mehrfachkills."
+      }
+    }
+  ]
+}

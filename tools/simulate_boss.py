@@ -33,6 +33,7 @@ from pathlib import Path
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, BASE)
 
+from hull_progression import maximum_hp
 import pve_system as pve        # noqa: E402  (echte Boss-/Formel-Konstanten)
 import rpg_config as rcfg       # noqa: E402
 
@@ -140,9 +141,7 @@ def build_player(mod_levels, hull_lvl, skill_points, stage, campaign=1):
         "dmg_pct": 0.03 * max(0, hull_lvl - 1),
     }
     combat.gear_mods = gear
-    base_hp = 700.0 + (mod_levels["huelle"] - 1) * 100
-    base_hp += 80 * (hull_lvl - 1)
-    combat.max_player_hp = base_hp
+    combat.max_player_hp = maximum_hp(hull_lvl, mod_levels["huelle"])
     combat.player_hp = combat.max_player_hp
     return combat
 

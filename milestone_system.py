@@ -1,0 +1,129 @@
+# -*- coding: utf-8 -*-
+"""Lifetime progression milestones with save-safe, one-time rewards."""
+from __future__ import annotations
+
+MILESTONES = (
+    {"id": "level_5", "metric": "level", "goal": 5,
+     "name": "ERSTER SCHRITT", "desc": "Spielerlevel 5 erreichen",
+     "rewards": {"credits": 500, "cores": 2, "xp": 100}},
+    {"id": "level_15", "metric": "level", "goal": 15,
+     "name": "KAMPFERPROBT", "desc": "Spielerlevel 15 erreichen",
+     "rewards": {"credits": 1800, "cores": 4, "xp": 300}},
+    {"id": "level_30", "metric": "level", "goal": 30,
+     "name": "VETERAN", "desc": "Spielerlevel 30 erreichen",
+     "rewards": {"credits": 6000, "cores": 8, "quantum": 2}},
+    {"id": "level_60", "metric": "level", "goal": 60,
+     "name": "LEGENDE", "desc": "Maximales Spielerlevel erreichen",
+     "rewards": {"credits": 18000, "cores": 20, "quantum": 8}},
+    {"id": "clears_15", "metric": "stage_clears", "goal": 15,
+     "name": "SEKTOR-PATROUILLE", "desc": "15 Missionen abschliessen",
+     "rewards": {"credits": 1200, "cores": 3, "xp": 180}},
+    {"id": "clears_75", "metric": "stage_clears", "goal": 75,
+     "name": "FLOTTE IM EINSATZ", "desc": "75 Missionen abschliessen",
+     "rewards": {"credits": 7500, "cores": 10, "quantum": 3}},
+    {"id": "clears_225", "metric": "stage_clears", "goal": 225,
+     "name": "GALAXIEBEZWINGER", "desc": "Alle 225 Missionen abschliessen",
+     "rewards": {"credits": 30000, "cores": 30, "quantum": 12}},
+    {"id": "kills_100", "metric": "kills", "goal": 100,
+     "name": "ERSTER ABSCHUSS", "desc": "100 Gegner aktiv besiegen",
+     "rewards": {"credits": 500, "xp": 120}},
+    {"id": "kills_1000", "metric": "kills", "goal": 1000,
+     "name": "GEFAECHTSERPROBT", "desc": "1.000 Gegner aktiv besiegen",
+     "rewards": {"credits": 4000, "cores": 6, "xp": 400}},
+    {"id": "bosses_5", "metric": "boss_kills", "goal": 5,
+     "name": "BOSSJAEGER", "desc": "5 Bosse aktiv besiegen",
+     "rewards": {"credits": 5000, "cores": 8, "quantum": 2}},
+    {"id": "summons_10", "metric": "summons", "goal": 10,
+     "name": "VERSTAERKUNG", "desc": "10 Einheiten beschwoeren",
+     "rewards": {"credits": 1200, "cores": 3}},
+    {"id": "summons_50", "metric": "summons", "goal": 50,
+     "name": "FLOTTENAUFBAU", "desc": "50 Einheiten beschwoeren",
+     "rewards": {"credits": 6000, "cores": 10, "quantum": 3}},
+    {"id": "upgrades_10", "metric": "upgrades", "goal": 10,
+     "name": "WERFT-INGENIEUR", "desc": "10 Verbesserungen kaufen",
+     "rewards": {"credits": 1600, "cores": 4}},
+    {"id": "upgrades_50", "metric": "upgrades", "goal": 50,
+     "name": "FLOTTE AUFGERUESTET", "desc": "50 Verbesserungen kaufen",
+     "rewards": {"credits": 10000, "cores": 12, "quantum": 4}},
+    {"id": "champion_ranks_10", "metric": "champion_ranks", "goal": 10,
+     "name": "CHAMPION-ELITE", "desc": "10 Champion-Rangaufstiege erzielen",
+     "rewards": {"credits": 5000, "cores": 8, "quantum": 3}},
+)
+
+_BY_ID = {item["id"]: item for item in MILESTONES}
+_METRICS = {item["metric"] for item in MILESTONES}
+
+
+class MilestoneSystem:
+    def __init__(self):
+        self.progress = {metric: 0 for metric in _METRICS}
+        self.claimed = set()
+
+    def record(self, metric, amount=1):
+        if metric not in _METRICS or metric == "level":
+            return 0
+        try:
+            amount = int(amount)
+        except (TypeError, ValueError, OverflowError):
+            return 0
+        if amount <= 0:
+            return 0
+        self.progress[metric] = max(0, int(self.progress.get(metric, 0))) + amount
+        return amount
+
+    def set_level(self, level):
+        try:
+            level = max(0, int(level))
+        except (TypeError, ValueError, OverflowError):
+            return
+        self.progress["level"] = max(self.progress.get("level", 0), level)
+
+    def progress_of(self, milestone):
+        item = _BY_ID.get(milestone) if isinstance(milestone, str) else milestone
+        if not item:
+            return 0
+        return min(item["goal"], max(0, int(self.progress.get(item["metric"], 0))))
+
+    def is_claimed(self, milestone_id):
+        return milestone_id in self.claimed
+
+    def claimable(self, milestone_id):
+        item = _BY_ID.get(milestone_id)
+        return bool(item and milestone_id not in self.claimed
+                    and self.progress_of(item) >= item["goal"])
+
+    def claim(self, milestone_id):
+        item = _BY_ID.get(milestone_id)
+        if not item or not self.claimable(milestone_id):
+            return None
+        self.claimed.add(milestone_id)
+        return dict(item["rewards"])
+
+    def claimable_count(self):
+        return sum(self.claimable(item["id"]) for item in MILESTONES)
+
+    def serialize(self):
+        return {"version": 1,
+                "progress": {key: int(max(0, value))
+                             for key, value in self.progress.items()},
+                "claimed": sorted(self.claimed)}
+
+    def restore(self, data):
+        if not isinstance(data, dict):
+            return
+        raw = data.get("progress", {})
+        if isinstance(raw, dict):
+            clean = dict(self.progress)
+            for metric in _METRICS:
+                value = raw.get(metric, clean[metric])
+                if isinstance(value, bool):
+                    continue
+                try:
+                    clean[metric] = max(0, int(value))
+                except (TypeError, ValueError, OverflowError):
+                    continue
+            self.progress = clean
+        claimed = data.get("claimed", [])
+        if isinstance(claimed, (list, tuple, set)):
+            self.claimed = {key for key in claimed
+                            if isinstance(key, str) and key in _BY_ID}

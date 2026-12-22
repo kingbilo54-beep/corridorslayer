@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "counts": {
+    "weapon_png": 20,
+    "effect_png": 15,
+    "mount_overlays": 12,
+    "compatible_pairs": 92,
+    "legacy_pairs": 88,
+    "fire_frames": 60,
+    "effect_frames": 70,
+    "placements_rendered": 180
+  },
+  "errors": []
+}

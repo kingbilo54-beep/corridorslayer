@@ -1,0 +1,122 @@
+{
+  "carrier": {
+    "idle_size": [
+      404,
+      194
+    ],
+    "canvas": [
+      130,
+      70
+    ]
+  },
+  "crystal": {
+    "idle_size": [
+      235,
+      272
+    ],
+    "canvas": [
+      96,
+      84
+    ]
+  },
+  "eye": {
+    "idle_size": [
+      271,
+      242
+    ],
+    "canvas": [
+      160,
+      72
+    ]
+  },
+  "hive": {
+    "idle_size": [
+      266,
+      251
+    ],
+    "canvas": [
+      110,
+      92
+    ]
+  },
+  "husk": {
+    "idle_size": [
+      308,
+      146
+    ],
+    "canvas": [
+      74,
+      44
+    ]
+  },
+  "interceptor": {
+    "idle_size": [
+      274,
+      168
+    ],
+    "canvas": [
+      198,
+      116
+    ]
+  },
+  "lancer": {
+    "idle_size": [
+      230,
+      270
+    ],
+    "canvas": [
+      178,
+      154
+    ]
+  },
+  "medusa": {
+    "idle_size": [
+      242,
+      286
+    ],
+    "canvas": [
+      166,
+      90
+    ]
+  },
+  "shard": {
+    "idle_size": [
+      227,
+      147
+    ],
+    "canvas": [
+      78,
+      58
+    ]
+  },
+  "skitter": {
+    "idle_size": [
+      291,
+      100
+    ],
+    "canvas": [
+      60,
+      46
+    ]
+  },
+  "stalker": {
+    "idle_size": [
+      280,
+      207
+    ],
+    "canvas": [
+      96,
+      60
+    ]
+  },
+  "wraith": {
+    "idle_size": [
+      302,
+      133
+    ],
+    "canvas": [
+      72,
+      44
+    ]
+  }
+}

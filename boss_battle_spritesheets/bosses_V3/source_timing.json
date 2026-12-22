@@ -1,0 +1,959 @@
+{
+  "dragon": {
+    "1": {
+      "ice_bite": {
+        "clip": "bite",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "ice_claw": {
+        "clip": "claw_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "ice_tail": {
+        "clip": "tail_whip",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 24,
+        "active_start": 10,
+        "active_end": 16,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.0,
+        "source": "boss_attack_sequences.py"
+      },
+      "ice_breath": {
+        "clip": "ice_breath",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 5,
+        "active_end": 12,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "ice_beam": {
+        "clip": "ice_beam",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 6,
+        "active_end": 12,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      }
+    }
+  },
+  "astral_centaur": {
+    "1": {
+      "astral_lances": {
+        "clip": "ranged_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "centaur_charge": {
+        "clip": "charge_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "centaur_sweep": {
+        "clip": "meele_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      }
+    },
+    "2": {
+      "astral_lances": {
+        "clip": "ranged_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "centaur_charge": {
+        "clip": "charge_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "centaur_sweep": {
+        "clip": "meele_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      }
+    }
+  },
+  "colossal_armadillo": {
+    "1": {},
+    "2": {
+      "armadillo_shell_bash": {
+        "clip": "phase2_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 10,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      }
+    }
+  },
+  "corrupted_gryphon": {
+    "1": {
+      "talon_dive": {
+        "clip": "dive_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 8,
+        "active_end": 12,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "wing_sweep": {
+        "clip": "attack2",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "talon_sweep": {
+        "clip": "attack1",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      }
+    },
+    "2": {
+      "talon_dive": {
+        "clip": "dive_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 8,
+        "active_end": 12,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "wing_sweep": {
+        "clip": "attack2",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "talon_sweep": {
+        "clip": "attack1",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      }
+    }
+  },
+  "dreadmaw_behemoth": {
+    "1": {
+      "dreadmaw_bite": {
+        "clip": "bite_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 6,
+        "active_end": 10,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "dreadmaw_claw": {
+        "clip": "claw_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "dreadmaw_slam": {
+        "clip": "ground_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 8,
+        "active_end": 10,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "dreadmaw_discharge": {
+        "clip": "energy_discharge",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      }
+    },
+    "2": {
+      "dreadmaw_p2_slam": {
+        "clip": "phase2_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 20,
+        "active_start": 15,
+        "active_end": 19,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.666667,
+        "source": "boss_attack_sequences.py"
+      },
+      "dreadmaw_p2_discharge": {
+        "clip": "phase2_attack",
+        "fps": 12.0,
+        "first": 20,
+        "last_exclusive": 32,
+        "active_start": 24,
+        "active_end": 28,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.0,
+        "source": "boss_attack_sequences.py"
+      }
+    }
+  },
+  "obsidian_mantis": {
+    "1": {
+      "blade_slash_1": {
+        "clip": "blade_slash_1",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 6,
+        "active_end": 9,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "blade_slash_2": {
+        "clip": "blade_slash_2",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 5,
+        "active_end": 12,
+        "hit_frames": [
+          5,
+          10
+        ],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "piercing_attack": {
+        "clip": "piercing_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 10,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "cross_slash": {
+        "clip": "cross_slash",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 24,
+        "active_start": 10,
+        "active_end": 16,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.0,
+        "source": "boss_attack_sequences.py"
+      },
+      "mantis_combo": {
+        "clip": "blade_combo",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 32,
+        "active_start": 6,
+        "active_end": 24,
+        "hit_frames": [
+          6,
+          14,
+          22
+        ],
+        "release_frames": [],
+        "duration_seconds": 2.666667,
+        "source": "boss_attack_sequences.py"
+      },
+      "mantis_dash": {
+        "clip": "dash",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 24,
+        "active_start": 6,
+        "active_end": 16,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.0,
+        "source": "boss_attack_sequences.py"
+      },
+      "mantis_counter": {
+        "clip": "counter_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 24,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.0,
+        "source": "boss_attack_sequences.py"
+      }
+    },
+    "2": {
+      "mantis_p2_slash": {
+        "clip": "phase2_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 32,
+        "active_start": 8,
+        "active_end": 25,
+        "hit_frames": [
+          8,
+          12,
+          20
+        ],
+        "release_frames": [],
+        "duration_seconds": 2.666667,
+        "source": "boss_attack_sequences.py"
+      },
+      "mantis_p2_dash": {
+        "clip": "phase2_dash",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 24,
+        "active_start": 6,
+        "active_end": 16,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.0,
+        "source": "boss_attack_sequences.py"
+      }
+    }
+  },
+  "void_lurker": {
+    "1": {
+      "void_melee": {
+        "clip": "melee_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 10,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "void_combo": {
+        "clip": "melee_combo",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 32,
+        "active_start": 6,
+        "active_end": 24,
+        "hit_frames": [
+          6,
+          14,
+          22
+        ],
+        "release_frames": [],
+        "duration_seconds": 2.666667,
+        "source": "boss_attack_sequences.py"
+      },
+      "void_teleport": {
+        "clip": "teleport_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 24,
+        "active_start": 14,
+        "active_end": 18,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.0,
+        "source": "boss_attack_sequences.py"
+      },
+      "void_bolt": {
+        "clip": "void_projectile_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "void_beam": {
+        "clip": "void_beam_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 24,
+        "active_start": 4,
+        "active_end": 20,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.0,
+        "source": "boss_attack_sequences.py"
+      },
+      "void_rift": {
+        "clip": "dimensional_rift_cast",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 24,
+        "active_start": 15,
+        "active_end": 19,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.0,
+        "source": "boss_attack_sequences.py"
+      },
+      "void_gravity": {
+        "clip": "gravity_distortion_cast",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 24,
+        "active_start": 15,
+        "active_end": 19,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.0,
+        "source": "boss_attack_sequences.py"
+      }
+    },
+    "2": {
+      "void_p2_combo": {
+        "clip": "phase2_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 32,
+        "active_start": 9,
+        "active_end": 23,
+        "hit_frames": [
+          9,
+          13,
+          21
+        ],
+        "release_frames": [],
+        "duration_seconds": 2.666667,
+        "source": "boss_attack_sequences.py"
+      },
+      "void_p2_teleport": {
+        "clip": "phase2_teleport_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 24,
+        "active_start": 14,
+        "active_end": 18,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.0,
+        "source": "boss_attack_sequences.py"
+      },
+      "void_p2_beam": {
+        "clip": "phase2_beam_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 24,
+        "active_start": 4,
+        "active_end": 20,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.0,
+        "source": "boss_attack_sequences.py"
+      },
+      "void_p2_rift": {
+        "clip": "phase2_rift_cast",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 24,
+        "active_start": 15,
+        "active_end": 19,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.0,
+        "source": "boss_attack_sequences.py"
+      }
+    }
+  },
+  "lich_dragon": {
+    "1": {
+      "lich_bite": {
+        "clip": "bite_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "lich_claw": {
+        "clip": "claw_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "lich_tail": {
+        "clip": "tail_whip",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 24,
+        "active_start": 10,
+        "active_end": 16,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.0,
+        "source": "boss_attack_sequences.py"
+      },
+      "lich_dive": {
+        "clip": "dive_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 24,
+        "active_start": 11,
+        "active_end": 17,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.0,
+        "source": "boss_attack_sequences.py"
+      },
+      "lich_breath": {
+        "clip": "necrotic_breath_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 4,
+        "active_end": 12,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "lich_soul": {
+        "clip": "soul_projectile_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      }
+    },
+    "2": {
+      "lich_p2_attack": {
+        "clip": "phase2_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 32,
+        "active_start": 12,
+        "active_end": 20,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.666667,
+        "source": "boss_attack_sequences.py"
+      }
+    }
+  },
+  "primordial_serpent": {
+    "1": {
+      "serpent_bite": {
+        "clip": "bite_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 10,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "serpent_double": {
+        "clip": "double_bite",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 24,
+        "active_start": 7,
+        "active_end": 19,
+        "hit_frames": [
+          7,
+          16
+        ],
+        "release_frames": [],
+        "duration_seconds": 2.0,
+        "source": "boss_attack_sequences.py"
+      },
+      "serpent_tail": {
+        "clip": "tail_whip",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 24,
+        "active_start": 10,
+        "active_end": 15,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.0,
+        "source": "boss_attack_sequences.py"
+      },
+      "serpent_coil": {
+        "clip": "coil_strike",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 24,
+        "active_start": 10,
+        "active_end": 16,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.0,
+        "source": "boss_attack_sequences.py"
+      },
+      "serpent_breath": {
+        "clip": "energy_breath_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 4,
+        "active_end": 12,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "serpent_bolt": {
+        "clip": "energy_projectile_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      }
+    },
+    "2": {
+      "serpent_p2_discharge": {
+        "clip": "phase2_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 32,
+        "active_start": 9,
+        "active_end": 23,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.666667,
+        "source": "boss_attack_sequences.py"
+      }
+    }
+  },
+  "shadow_weave": {
+    "1": {
+      "web_ambush": {
+        "clip": "ambush_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 24,
+        "active_start": 9,
+        "active_end": 15,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.0,
+        "source": "boss_attack_sequences.py"
+      },
+      "web_fang": {
+        "clip": "fang_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "web_leg": {
+        "clip": "leg_pierce_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "web_combo": {
+        "clip": "leg_combo",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 32,
+        "active_start": 7,
+        "active_end": 25,
+        "hit_frames": [
+          7,
+          15,
+          23
+        ],
+        "release_frames": [],
+        "duration_seconds": 2.666667,
+        "source": "boss_attack_sequences.py"
+      },
+      "web_shot": {
+        "clip": "web_shot_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "web_barrage": {
+        "clip": "web_barrage",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 24,
+        "active_start": 11,
+        "active_end": 16,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.0,
+        "source": "boss_attack_sequences.py"
+      }
+    },
+    "2": {
+      "web_p2_attack": {
+        "clip": "phase2_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 28,
+        "active_start": 10,
+        "active_end": 18,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.333333,
+        "source": "boss_attack_sequences.py"
+      }
+    }
+  },
+  "spire_walker": {
+    "1": {
+      "spire_melee": {
+        "clip": "heavy_melee_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 24,
+        "active_start": 10,
+        "active_end": 15,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.0,
+        "source": "boss_attack_sequences.py"
+      },
+      "spire_bolt": {
+        "clip": "energy_projectile_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "spire_barrage": {
+        "clip": "energy_barrage",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 32,
+        "active_start": 8,
+        "active_end": 26,
+        "hit_frames": [],
+        "release_frames": [
+          8,
+          16,
+          24
+        ],
+        "duration_seconds": 2.666667,
+        "source": "boss_attack_sequences.py"
+      },
+      "spire_beam": {
+        "clip": "beam_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 24,
+        "active_start": 5,
+        "active_end": 18,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.0,
+        "source": "boss_attack_sequences.py"
+      },
+      "spire_stomp": {
+        "clip": "heavy_stomp",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 24,
+        "active_start": 12,
+        "active_end": 15,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.0,
+        "source": "boss_attack_sequences.py"
+      }
+    },
+    "2": {
+      "spire_p2_beam": {
+        "clip": "phase2_beam_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 24,
+        "active_start": 5,
+        "active_end": 18,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.0,
+        "source": "boss_attack_sequences.py"
+      },
+      "spire_p2_discharge": {
+        "clip": "phase2_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 32,
+        "active_start": 10,
+        "active_end": 17,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.666667,
+        "source": "boss_attack_sequences.py"
+      }
+    }
+  }
+}

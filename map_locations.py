@@ -32,6 +32,7 @@ Kamera, Szenerie, Effekte, Panel und Hit-Testing.
 import math
 import os
 import random
+from collections import OrderedDict
 import pygame
 import ui_kit
 from ui_kit import (u, F, text, neon_text, radial_glow, glass_panel,
@@ -49,7 +50,7 @@ from ui_kit import (u, F, text, neon_text, radial_glow, glass_panel,
 LOCATIONS = {
     "sector_1": {
         "kind": "PLANET", "sector": 1, "name": "ERDE",
-        "scene": "loc_erde.jpg", "accent": CYAN,
+        "scene": "../bg/kriegs_gebiet_bg/1.jpg", "accent": CYAN,
         "fx": {"dust": (70, (170, 210, 255)), "fog": ((0, 150, 210), 3, 0.30),
                "lights": [(0.16, 0.82), (0.24, 0.88), (0.33, 0.80), (0.44, 0.86),
                           (0.55, 0.92), (0.63, 0.84), (0.74, 0.90), (0.85, 0.86)],
@@ -57,7 +58,7 @@ LOCATIONS = {
     },
     "sector_2": {
         "kind": "STATION", "sector": 2, "name": "RAUMSTATION",
-        "scene": "loc_raumstation.jpg", "accent": (255, 70, 160),
+        "scene": "../bg/verlassene_raumstation_bg/1.jpg", "accent": (255, 70, 160),
         "fx": {"dust": (55, (220, 180, 230)), "fog": ((190, 40, 140), 3, 0.26),
                "sweep": ((255, 90, 180), 0.5, 0.42),
                "lights": [(0.30, 0.38), (0.44, 0.30), (0.58, 0.36), (0.68, 0.46),
@@ -65,14 +66,14 @@ LOCATIONS = {
     },
     "sector_3": {
         "kind": "REGION", "sector": 3, "name": "ASTEROIDENGÜRTEL",
-        "scene": "loc_asteroiden.jpg", "accent": (70, 220, 150),
+        "scene": "../bg/kritsall_welt_bg/1.jpg", "accent": (70, 220, 150),
         "fx": {"dust": (80, (190, 230, 200)), "fog": ((40, 170, 110), 3, 0.24),
                "rocks": 5,
                "lights": [(0.46, 0.52), (0.52, 0.46), (0.58, 0.55), (0.50, 0.62)]},
     },
     "sector_4": {
         "kind": "PLANET", "sector": 4, "name": "MARS",
-        "scene": "loc_mars.jpg", "accent": (255, 140, 60),
+        "scene": "../bg/vulkanischer_planet_bg/1.jpg", "accent": (255, 140, 60),
         "fx": {"dust": (45, (255, 200, 150)), "fog": ((220, 90, 30), 3, 0.30),
                "embers": 42,
                "lights": [(0.22, 0.68), (0.36, 0.74), (0.52, 0.70), (0.66, 0.78),
@@ -80,71 +81,71 @@ LOCATIONS = {
     },
     "sector_5": {
         "kind": "REGION", "sector": 5, "name": "DUNKLER SEKTOR",
-        "scene": "loc_dunkler.jpg", "accent": VIOLET,
+        "scene": "../bg/feindliches_imperium_bg/1.jpg", "accent": VIOLET,
         "fx": {"dust": (34, (200, 180, 255)), "fog": ((120, 50, 220), 5, 0.42),
                "lightning": (2.6, 3), "movers": (2, (170, 120, 255))},
     },
     "sector_6": {
         "kind": "RISS", "sector": 6, "name": "DER RISS",
-        "scene": "loc_riss.jpg", "accent": (100, 190, 255),
+        "scene": "../bg/dimensions_riss_bg/1.jpg", "accent": (100, 190, 255),
         "fx": {"dust": (75, (150, 205, 255)), "fog": ((45, 100, 230), 4, 0.34),
                "lightning": (3.0, 2), "movers": (3, (120, 205, 255))},
     },
     "sector_7": {
         "kind": "NEBELKERN", "sector": 7, "name": "NEBELKERN",
-        "scene": "loc_nebelkern.jpg", "accent": (180, 125, 255),
+        "scene": "../bg/nebel_sektor_bg/1.jpg", "accent": (180, 125, 255),
         "fx": {"dust": (95, (205, 175, 255)), "fog": ((130, 60, 225), 5, 0.38),
                "sweep": ((175, 110, 255), 0.55, 0.38),
                "movers": (4, (190, 145, 255))},
     },
     "sector_8": {
         "kind": "PLANET", "sector": 8, "name": "KERNWELT",
-        "scene": "loc_kernwelt.jpg", "accent": (100, 225, 200),
+        "scene": "../bg/der_kern_bg/1.jpg", "accent": (100, 225, 200),
         "fx": {"dust": (85, (155, 245, 220)), "fog": ((30, 155, 130), 4, 0.32),
                "embers": 24, "lights": [(0.22, 0.65), (0.36, 0.72),
                                           (0.58, 0.62), (0.73, 0.75)]},
     },
     "sector_9": {
         "kind": "PLANET", "sector": 9, "name": "KARTHAX",
-        "scene": "", "accent": (235, 145, 92),
+        "scene": "../bg/nekropole_bg/1.jpg", "accent": (235, 145, 92),
         "fx": {"dust": (65, (250, 185, 130)), "fog": ((170, 75, 40), 4, 0.32),
                "embers": 18, "lights": [(0.24, 0.72), (0.48, 0.64), (0.72, 0.76)]},
     },
     "sector_10": {
         "kind": "MOND", "sector": 10, "name": "NYX-MOND",
-        "scene": "", "accent": (130, 175, 230),
+        "scene": "../bg/eis_planet_bg/1.jpg", "accent": (130, 175, 230),
         "fx": {"dust": (55, (175, 210, 255)), "fog": ((45, 90, 160), 3, 0.24),
                "sweep": ((90, 170, 255), 0.45, 0.40),
                "lights": [(0.25, 0.74), (0.50, 0.68), (0.76, 0.73)]},
     },
     "sector_11": {
         "kind": "STATION", "sector": 11, "name": "ASHEN ARRAY",
-        "scene": "", "accent": (255, 120, 76),
+        "scene": "../bg/maschinen_welt_bg/1.jpg", "accent": (255, 120, 76),
         "fx": {"dust": (48, (255, 155, 105)), "fog": ((190, 50, 25), 4, 0.34),
                "embers": 34, "lightning": (4.2, 2)},
     },
     "sector_12": {
         "kind": "PLANET", "sector": 12, "name": "VESPER",
-        "scene": "", "accent": (96, 220, 210),
+        "scene": "../bg/wüsten_planet_bg/1.jpg", "accent": (96, 220, 210),
         "fx": {"dust": (80, (125, 245, 225)), "fog": ((20, 150, 145), 4, 0.28),
                "sweep": ((90, 235, 220), 0.55, 0.36),
                "lights": [(0.22, 0.73), (0.42, 0.66), (0.64, 0.70), (0.78, 0.76)]},
     },
     "sector_13": {
         "kind": "REGION", "sector": 13, "name": "CINDER RING",
-        "scene": "", "accent": (245, 168, 88),
+        "scene": "../bg_world.jpg", "accent": (245, 168, 88),
         "fx": {"dust": (90, (255, 195, 120)), "fog": ((190, 100, 35), 3, 0.25),
                "embers": 24, "movers": (3, (255, 175, 95))},
     },
     "sector_14": {
         "kind": "FORSCHUNGSSTATION", "sector": 14, "name": "ORPHEUS LABOR",
-        "scene": "", "accent": (190, 125, 255),
+        "scene": "../bg/toxischer_planet_bg/1.jpg", "accent": (190, 125, 255),
         "fx": {"dust": (75, (210, 175, 255)), "fog": ((105, 45, 180), 4, 0.33),
                "sweep": ((190, 120, 255), 0.5, 0.4), "movers": (2, (210, 160, 255))},
     },
     "sector_15": {
         "kind": "MOND", "sector": 15, "name": "THRONMOND",
-        "scene": "", "accent": (255, 90, 112),
+        "scene": "../bg/alien_dschungel_welt_bg/1.jpg", "accent": (255, 90, 112),
         "fx": {"dust": (72, (255, 150, 170)), "fog": ((190, 30, 55), 5, 0.38),
                "embers": 28, "lightning": (3.7, 2)},
     },
@@ -210,11 +211,11 @@ class SceneView:
         self._info = None
         self._btn_rects = {}
         self._panel_rect = None
-        self._scene_imgs = {}              # oid -> Surface | None
+        self._scene_imgs = OrderedDict()   # oid -> Surface | None (bounded)
         self._zoom_base = None             # gecachte Zoom-Quelle (Weltkarte)
         self._zoom_key = None
-        self._fallbacks = {}               # oid -> prozedurale Szene
-        self._settled = {}                 # (oid, W, H) -> eingefahrenes Bild
+        self._fallbacks = OrderedDict()    # key -> prozedurale Szene (bounded)
+        self._settled = OrderedDict()     # key -> eingefahrenes Bild (bounded)
         self._dim = None                   # Lesbarkeits-Verlauf (gecacht)
         self._dim_key = None
         self._vign = None                  # Vignette (gecacht)
@@ -348,6 +349,7 @@ class SceneView:
         PAKET 7F: Bilder werden beim Laden leicht aufgehellt (+16 RGB),
         damit die Szenerie trotz dunkler Motive lesbar bleibt."""
         if oid in self._scene_imgs:
+            self._scene_imgs.move_to_end(oid)
             return self._scene_imgs[oid]
         img = None
         fn = LOCATIONS[oid].get("scene")
@@ -360,6 +362,8 @@ class SceneView:
             except Exception:
                 img = None
         self._scene_imgs[oid] = img
+        while len(self._scene_imgs) > 3:
+            self._scene_imgs.popitem(last=False)
         return img
 
     def _fallback_scene(self, oid):
@@ -367,6 +371,7 @@ class SceneView:
         W, H = ui_kit.W, ui_kit.H
         key = (oid, W, H)
         if key in self._fallbacks:
+            self._fallbacks.move_to_end(key)
             return self._fallbacks[key]
         acc = LOCATIONS[oid]["accent"]
         rnd = random.Random(hash(oid) & 0xffff)
@@ -384,6 +389,8 @@ class SceneView:
                                (rnd.randrange(W), rnd.randrange(H)),
                                rnd.choice((1, 1, 1, 2)))
         self._fallbacks[key] = surf
+        while len(self._fallbacks) > 3:
+            self._fallbacks.popitem(last=False)
         return surf
 
     def _dim_overlay(self):
@@ -726,6 +733,10 @@ class SceneView:
                     scaled = pygame.transform.smoothscale(
                         img, (int(iw * s) + 1, int(ih * s) + 1))
                     self._settled[key] = scaled
+                    while len(self._settled) > 3:
+                        self._settled.popitem(last=False)
+                else:
+                    self._settled.move_to_end(key)
             else:
                 iw, ih = img.get_size()
                 s = max(W / iw, H / ih) * (1.0 + 0.13 * (1.0 - settle))

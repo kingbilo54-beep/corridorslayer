@@ -1,0 +1,172 @@
+{
+  "description": "Current local legacy list prices only; not proof of historical payment.",
+  "source_sha256": {
+    "skill_tree.py": "a4fd1e18e92320d82d24092f87e6357c4a622070139adcefdf7a70338e20b61e",
+    "rpg_config.py": "f7bc283338053d8c569ee5f2912a0f8ace431d24158c973447dea0d0a4b2bec1"
+  },
+  "costs": {
+    "waffen_dmg": [
+      25,
+      50,
+      75,
+      150,
+      188
+    ],
+    "waffen_rate": [
+      25,
+      50,
+      75,
+      150,
+      188
+    ],
+    "waffen_krit": [
+      25,
+      50,
+      75,
+      150,
+      188
+    ],
+    "waffen_salve": [
+      87,
+      175
+    ],
+    "waffen_kritschaden": [
+      31,
+      62,
+      94,
+      188
+    ],
+    "off_durchschlag": [
+      63,
+      105,
+      157
+    ],
+    "vert_panzerung": [
+      25,
+      50,
+      75,
+      150,
+      188
+    ],
+    "vert_nano": [
+      25,
+      50,
+      75,
+      150,
+      188
+    ],
+    "vert_kondensator": [
+      38,
+      69,
+      106,
+      225
+    ],
+    "vert_schild": [
+      87,
+      175
+    ],
+    "vert_kuehlung": [
+      125
+    ],
+    "vert_puls": [
+      31,
+      62,
+      94,
+      188
+    ],
+    "vert_wille": [
+      210
+    ],
+    "ener_leitung": [
+      25,
+      50,
+      75,
+      150,
+      188
+    ],
+    "ener_taktik": [
+      87,
+      175
+    ],
+    "tec_kuehlung": [
+      48,
+      78,
+      125
+    ],
+    "tec_tempfeld": [
+      48,
+      78,
+      125
+    ],
+    "tec_notstrom": [
+      38,
+      62,
+      94
+    ],
+    "tec_synergie": [
+      70,
+      123,
+      175,
+      367
+    ],
+    "ener_idle": [
+      25,
+      50,
+      75,
+      150,
+      188
+    ],
+    "ener_bonus": [
+      25,
+      50,
+      75,
+      150,
+      188
+    ],
+    "ener_sep": [
+      31,
+      62,
+      94,
+      188
+    ],
+    "eko_bergung": [
+      38,
+      62,
+      94,
+      211
+    ],
+    "eko_kontrakte": [
+      31,
+      56,
+      88,
+      188,
+      258
+    ],
+    "spez_bully": [
+      31,
+      62,
+      94,
+      188
+    ],
+    "spez_adrenalin": [
+      48,
+      94,
+      140
+    ],
+    "spez_exekutor": [
+      87,
+      175
+    ],
+    "spez_spreng": [
+      157
+    ],
+    "spez_overdrive": [
+      210
+    ],
+    "spez_boss": [
+      62,
+      110,
+      156
+    ]
+  }
+}

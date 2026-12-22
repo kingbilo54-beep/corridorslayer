@@ -1,0 +1,899 @@
+{
+  "schema_version": 1,
+  "boss_id": "shadow_weave",
+  "facing": "left",
+  "phase2_proposed": false,
+  "clips": {
+    "phase1/idle": {
+      "sheet": "sheets/phase1/idle.png",
+      "preview": "previews/phase1/idle.gif",
+      "source": "phase1_idle.png",
+      "kind": "idle",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        768,
+        512
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.97852
+      ],
+      "anchor_px": [
+        384,
+        501
+      ],
+      "preview_frame_ms": 125,
+      "loop": true,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 1.0,
+      "anchor_method": "median_visible_lower_edge",
+      "source_flipped_horizontally": false
+    },
+    "phase2/idle": {
+      "sheet": "sheets/phase2/idle.png",
+      "preview": "previews/phase2/idle.gif",
+      "source": "phase2_idle.png",
+      "kind": "idle",
+      "phase": 2,
+      "frame_count": 4,
+      "frame_size": [
+        768,
+        512
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.98242
+      ],
+      "anchor_px": [
+        384,
+        503
+      ],
+      "preview_frame_ms": 125,
+      "loop": true,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 1.0,
+      "anchor_method": "median_visible_lower_edge",
+      "source_flipped_horizontally": false
+    },
+    "phase1/locomotion": {
+      "sheet": "sheets/phase1/locomotion.png",
+      "preview": "previews/phase1/locomotion.gif",
+      "source": "phase1_support_atlas.png#row=0",
+      "kind": "locomotion",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.95312
+      ],
+      "anchor_px": [
+        192,
+        244
+      ],
+      "preview_frame_ms": 100,
+      "loop": true,
+      "unique_frames": 4,
+      "edge_flags": [
+        {
+          "frame": 2,
+          "reason": "alpha near frame edge"
+        }
+      ],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0,
+      "anchor_method": "median_visible_lower_edge",
+      "source_flipped_horizontally": false
+    },
+    "phase1/hurt": {
+      "sheet": "sheets/phase1/hurt.png",
+      "preview": "previews/phase1/hurt.gif",
+      "source": "phase1_support_atlas.png#row=1",
+      "kind": "hurt",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.94531
+      ],
+      "anchor_px": [
+        192,
+        242
+      ],
+      "preview_frame_ms": 95,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0,
+      "anchor_method": "median_visible_lower_edge",
+      "source_flipped_horizontally": false
+    },
+    "phase1/attack_prepare": {
+      "sheet": "sheets/phase1/attack_prepare.png",
+      "preview": "previews/phase1/attack_prepare.gif",
+      "source": "phase1_support_atlas.png#row=2",
+      "kind": "attack_prepare",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.9375
+      ],
+      "anchor_px": [
+        192,
+        240
+      ],
+      "preview_frame_ms": 145,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0,
+      "anchor_method": "median_visible_lower_edge",
+      "source_flipped_horizontally": false
+    },
+    "phase1/recovery": {
+      "sheet": "sheets/phase1/recovery.png",
+      "preview": "previews/phase1/recovery.gif",
+      "source": "phase1_support_atlas.png#row=3",
+      "kind": "recovery",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.94531
+      ],
+      "anchor_px": [
+        192,
+        242
+      ],
+      "preview_frame_ms": 125,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0,
+      "anchor_method": "median_visible_lower_edge",
+      "source_flipped_horizontally": false
+    },
+    "phase1/web_shot": {
+      "sheet": "sheets/phase1/web_shot.png",
+      "preview": "previews/phase1/web_shot.gif",
+      "source": "phase1_actions_02_atlas.png#row=0",
+      "kind": "action",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        444,
+        444
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.88964
+      ],
+      "anchor_px": [
+        222,
+        395
+      ],
+      "preview_frame_ms": 333,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [
+        {
+          "frame": 2,
+          "reason": "alpha near frame edge"
+        }
+      ],
+      "source_timing": {
+        "clip": "web_shot_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "render_scale_to_idle": 1.7297,
+      "anchor_method": "median_visible_lower_edge",
+      "source_flipped_horizontally": false
+    },
+    "phase1/web_barrage": {
+      "sheet": "sheets/phase1/web_barrage.png",
+      "preview": "previews/phase1/web_barrage.gif",
+      "source": "phase1_actions_02_atlas.png#row=1",
+      "kind": "action",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        444,
+        443
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.89165
+      ],
+      "anchor_px": [
+        222,
+        395
+      ],
+      "preview_frame_ms": 500,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [
+        {
+          "frame": 2,
+          "reason": "alpha near frame edge"
+        }
+      ],
+      "source_timing": {
+        "clip": "web_barrage",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 24,
+        "active_start": 11,
+        "active_end": 16,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.0,
+        "source": "boss_attack_sequences.py"
+      },
+      "render_scale_to_idle": 1.7297,
+      "anchor_method": "median_visible_lower_edge",
+      "source_flipped_horizontally": false
+    },
+    "phase2/locomotion": {
+      "sheet": "sheets/phase2/locomotion.png",
+      "preview": "previews/phase2/locomotion.gif",
+      "source": "phase2_support_atlas.png#row=0",
+      "kind": "locomotion",
+      "phase": 2,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.85156
+      ],
+      "anchor_px": [
+        192,
+        218
+      ],
+      "preview_frame_ms": 100,
+      "loop": true,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0,
+      "anchor_method": "median_visible_lower_edge",
+      "source_flipped_horizontally": false
+    },
+    "phase2/hurt": {
+      "sheet": "sheets/phase2/hurt.png",
+      "preview": "previews/phase2/hurt.gif",
+      "source": "phase2_support_atlas.png#row=1",
+      "kind": "hurt",
+      "phase": 2,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.85156
+      ],
+      "anchor_px": [
+        192,
+        218
+      ],
+      "preview_frame_ms": 95,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0,
+      "anchor_method": "median_visible_lower_edge",
+      "source_flipped_horizontally": false
+    },
+    "phase2/attack_prepare": {
+      "sheet": "sheets/phase2/attack_prepare.png",
+      "preview": "previews/phase2/attack_prepare.gif",
+      "source": "phase2_support_atlas.png#row=2",
+      "kind": "attack_prepare",
+      "phase": 2,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.84375
+      ],
+      "anchor_px": [
+        192,
+        216
+      ],
+      "preview_frame_ms": 145,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0,
+      "anchor_method": "median_visible_lower_edge",
+      "source_flipped_horizontally": false
+    },
+    "phase2/recovery": {
+      "sheet": "sheets/phase2/recovery.png",
+      "preview": "previews/phase2/recovery.gif",
+      "source": "phase2_support_atlas.png#row=3",
+      "kind": "recovery",
+      "phase": 2,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.88281
+      ],
+      "anchor_px": [
+        192,
+        226
+      ],
+      "preview_frame_ms": 125,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0,
+      "anchor_method": "median_visible_lower_edge",
+      "source_flipped_horizontally": false
+    },
+    "phase2/web_p2_attack": {
+      "sheet": "sheets/phase2/web_p2_attack.png",
+      "preview": "previews/phase2/web_p2_attack.gif",
+      "source": "phase2_actions_01_atlas.png#row=0",
+      "kind": "action",
+      "phase": 2,
+      "frame_count": 4,
+      "frame_size": [
+        768,
+        512
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.94922
+      ],
+      "anchor_px": [
+        384,
+        486
+      ],
+      "preview_frame_ms": 583,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": {
+        "clip": "phase2_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 28,
+        "active_start": 10,
+        "active_end": 18,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "render_scale_to_idle": 1.0,
+      "anchor_method": "median_visible_lower_edge",
+      "source_flipped_horizontally": false
+    },
+    "transition/transformation": {
+      "sheet": "sheets/transition/transformation.png",
+      "preview": "previews/transition/transformation.gif",
+      "source": "lifecycle_atlas.png#rows=0,1",
+      "kind": "transformation",
+      "phase": null,
+      "frame_count": 8,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        8,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.94141
+      ],
+      "anchor_px": [
+        192,
+        241
+      ],
+      "preview_frame_ms": 145,
+      "loop": false,
+      "unique_frames": 8,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0,
+      "anchor_method": "median_visible_lower_edge",
+      "source_flipped_horizontally": false
+    },
+    "phase1/death": {
+      "sheet": "sheets/phase1/death.png",
+      "preview": "previews/phase1/death.gif",
+      "source": "lifecycle_atlas.png#row=2",
+      "kind": "death",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.91797
+      ],
+      "anchor_px": [
+        192,
+        235
+      ],
+      "preview_frame_ms": 175,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0,
+      "anchor_method": "median_visible_lower_edge",
+      "source_flipped_horizontally": false
+    },
+    "phase2/death": {
+      "sheet": "sheets/phase2/death.png",
+      "preview": "previews/phase2/death.gif",
+      "source": "lifecycle_atlas.png#row=3",
+      "kind": "death",
+      "phase": 2,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.92969
+      ],
+      "anchor_px": [
+        192,
+        238
+      ],
+      "preview_frame_ms": 175,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [
+        {
+          "frame": 3,
+          "reason": "alpha near frame edge"
+        }
+      ],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0,
+      "anchor_method": "median_visible_lower_edge",
+      "source_flipped_horizontally": false
+    },
+    "effects/web_projectile": {
+      "sheet": "sheets/effects/web_projectile.png",
+      "preview": "previews/effects/web_projectile.gif",
+      "source": "effects_01_atlas.png#row=0",
+      "kind": "effect",
+      "phase": null,
+      "frame_count": 4,
+      "frame_size": [
+        444,
+        444
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        222,
+        222
+      ],
+      "preview_frame_ms": 85,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": null,
+      "anchor_method": "suggested_effect_center",
+      "source_flipped_horizontally": false
+    },
+    "effects/web_impact": {
+      "sheet": "sheets/effects/web_impact.png",
+      "preview": "previews/effects/web_impact.gif",
+      "source": "effects_01_atlas.png#row=1",
+      "kind": "effect",
+      "phase": null,
+      "frame_count": 4,
+      "frame_size": [
+        444,
+        443
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.74944
+      ],
+      "anchor_px": [
+        222,
+        332
+      ],
+      "preview_frame_ms": 85,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": null,
+      "anchor_method": "suggested_effect_center",
+      "source_flipped_horizontally": false
+    },
+    "phase1/web_ambush": {
+      "sheet": "sheets/phase1/web_ambush.png",
+      "preview": "previews/phase1/web_ambush.gif",
+      "source": "phase1_web_ambush.png#row=0",
+      "kind": "action",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        768,
+        512
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.875
+      ],
+      "anchor_px": [
+        384,
+        448
+      ],
+      "preview_frame_ms": 500,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": {
+        "clip": "ambush_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 24,
+        "active_start": 9,
+        "active_end": 15,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.0,
+        "source": "boss_attack_sequences.py"
+      },
+      "render_scale_to_idle": 1.0,
+      "anchor_method": "median_visible_lower_edge",
+      "source_flipped_horizontally": false
+    },
+    "phase1/web_fang": {
+      "sheet": "sheets/phase1/web_fang.png",
+      "preview": "previews/phase1/web_fang.gif",
+      "source": "phase1_web_fang.png#row=0",
+      "kind": "action",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        768,
+        512
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.92188
+      ],
+      "anchor_px": [
+        384,
+        472
+      ],
+      "preview_frame_ms": 333,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [
+        {
+          "frame": 0,
+          "reason": "alpha near frame edge"
+        },
+        {
+          "frame": 1,
+          "reason": "alpha near frame edge"
+        }
+      ],
+      "source_timing": {
+        "clip": "fang_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "render_scale_to_idle": 1.0,
+      "anchor_method": "median_visible_lower_edge",
+      "source_flipped_horizontally": false
+    },
+    "phase1/web_leg": {
+      "sheet": "sheets/phase1/web_leg.png",
+      "preview": "previews/phase1/web_leg.gif",
+      "source": "phase1_web_leg.png#row=0",
+      "kind": "action",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        768,
+        512
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.92578
+      ],
+      "anchor_px": [
+        384,
+        474
+      ],
+      "preview_frame_ms": 333,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": {
+        "clip": "leg_pierce_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "render_scale_to_idle": 1.0,
+      "anchor_method": "median_visible_lower_edge",
+      "source_flipped_horizontally": false
+    },
+    "phase1/web_combo": {
+      "sheet": "sheets/phase1/web_combo.png",
+      "preview": "previews/phase1/web_combo.gif",
+      "source": "phase1_web_combo.png#row=0",
+      "kind": "action",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        768,
+        512
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.91797
+      ],
+      "anchor_px": [
+        384,
+        470
+      ],
+      "preview_frame_ms": 667,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": {
+        "clip": "leg_combo",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 32,
+        "active_start": 7,
+        "active_end": 25,
+        "hit_frames": [
+          7,
+          15,
+          23
+        ],
+        "release_frames": [],
+        "duration_seconds": 2.666667,
+        "source": "boss_attack_sequences.py"
+      },
+      "render_scale_to_idle": 1.0,
+      "anchor_method": "median_visible_lower_edge",
+      "source_flipped_horizontally": false
+    }
+  },
+  "planned_actions": {
+    "1": [
+      {
+        "key": "web_ambush",
+        "kind": "dive",
+        "effect": "",
+        "impact": "",
+        "origin": "existing"
+      },
+      {
+        "key": "web_fang",
+        "kind": "contact",
+        "effect": "",
+        "impact": "",
+        "origin": "existing"
+      },
+      {
+        "key": "web_leg",
+        "kind": "contact",
+        "effect": "",
+        "impact": "",
+        "origin": "existing"
+      },
+      {
+        "key": "web_combo",
+        "kind": "contact",
+        "effect": "",
+        "impact": "",
+        "origin": "existing"
+      },
+      {
+        "key": "web_shot",
+        "kind": "projectile",
+        "effect": "web_projectile",
+        "impact": "web_impact",
+        "origin": "existing"
+      },
+      {
+        "key": "web_barrage",
+        "kind": "projectile",
+        "effect": "web_projectile",
+        "impact": "web_impact",
+        "origin": "existing"
+      }
+    ],
+    "2": [
+      {
+        "key": "web_p2_attack",
+        "kind": "contact",
+        "effect": "",
+        "impact": "",
+        "origin": "existing"
+      }
+    ]
+  }
+}

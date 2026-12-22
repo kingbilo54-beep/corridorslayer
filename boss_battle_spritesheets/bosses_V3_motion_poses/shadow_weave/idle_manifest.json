@@ -1,0 +1,16 @@
+{
+  "phase2/idle": {
+    "sheet": "phase2_idle.png",
+    "frame_size": [
+      1152,
+      768
+    ],
+    "frame_count": 8,
+    "anchor_px": [
+      576,
+      631
+    ],
+    "scale_width": 768,
+    "preview_frame_ms": 150
+  }
+}

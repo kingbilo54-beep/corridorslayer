@@ -1,0 +1,23 @@
+{
+  "generation_method": "ChatGPT image generation tool, built-in mode",
+  "art_direction": "Original stylized 2D science-fantasy game illustration, clean ink contours, broad cel shading, luminous neon accents, strong silhouettes. No photorealism, 3D rendering, pixel art, lettering or scenery.",
+  "character_designs": {
+    "interceptor": "a hovering stealth interceptor, broad manta-shaped armored body, angular folded fins, single luminous slit eye, dark blue and acid-lime neon with warm gold accents",
+    "brute": "a colossal upright siege brute, enormous asymmetric shoulders, oversized articulated forearms, short grounded legs, dark plum industrial armor and bright amber-magenta reactor seams",
+    "dragon": "a long-necked winged ice dragon, dramatic swept-back crystalline crest, broad batlike membrane wings, elegant tapered tail, deep ultramarine and frosted cyan with violet neon",
+    "colossal_armadillo": "a low massive armadillo turtle, domed overlapping shell plates, thick four legs, rounded tail club, dark teal armor with neon orange seams and mint highlights",
+    "corrupted_gryphon": "a winged gryphon with hooked beak, feathered avian head and wings, powerful feline hindquarters and long tail, plum and electric turquoise feathers with coral highlights",
+    "dreadmaw_behemoth": "a hulking low-slung quadrupedal behemoth with wedge head, two forward horns, huge jaw, layered dorsal plates, heavy tail, olive and slate armor with toxic lime neon",
+    "obsidian_mantis": "a tall agile insectoid mantis, narrow faceted head, two oversized crescent forelimbs, digitigrade legs, glossy dark violet obsidian plates with hot pink and cyan accents",
+    "primordial_serpent": "a monumental serpentine alien, long coiled segmented body, broad triangular crested head, lateral fins and luminous throat, midnight indigo and electric coral with aqua details",
+    "shadow_weave": "an uncanny six-legged arachnid weaver, elongated curved legs, floating silk spools at the abdomen, masklike head, dark purple and luminous fuchsia with turquoise accents",
+    "spire_walker": "a towering six-legged alien walker, thin articulated legs and an immense floating crystalline spire crown, faceted indigo stone with bright cyan and orange energy veins",
+    "void_lurker": "a floating deep-space cephalopod, hooded angular head and ring of expressive tendrils, unmistakable negative-space silhouette, violet-black mantle with neon jade and magenta luminescence",
+    "astral_centaur": "an astral centaur, broad armored equine body with powerful four-legged gallop, towering celestial humanoid torso, luminous cyan and magenta star energy"
+  },
+  "shared_prompt_recipe": "Create a transparent RGBA sprite atlas for the named boss. Keep the same character design, palette, perspective, scale and left-facing direction across every cell. Each cell has one complete silhouette and generous clear margins. Use distinct hand-drawn poses, not translations, rotations or scaled copies. No labels or borders.",
+  "phase2_recipe": "Use the same original character identity and transform its anatomy and armor into a more formidable second form. Maintain a distinct, readable silhouette and leftward orientation.",
+  "motion_recipe": "For each row follow the clip order in atlas_layout.json. Read frames left to right. Draw the specified anticipation, action and settling poses with anatomically plausible changes. Match the body design to the corresponding form's idle reference.",
+  "effect_recipe": "Separate transparent FX, matching the boss palette. Draw successive growth, travel or impact and dissipation poses; no character, text or scenery.",
+  "note": "This brief records the shared prompt recipes and design descriptions. Individual clip names and source atlas layouts are recorded in production_plan.json and atlas_layout.json."
+}

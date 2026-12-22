@@ -1,0 +1,26 @@
+{
+  "sedgwickavedisplay/SedgwickAveDisplay-Regular.ttf": {
+    "source": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/sedgwickavedisplay/SedgwickAveDisplay-Regular.ttf",
+    "sha256": "3b9c295a146bafb93c8a12c1dde38a2fe47512777daf1458825e291752469a38"
+  },
+  "sedgwickavedisplay/OFL.txt": {
+    "source": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/sedgwickavedisplay/OFL.txt",
+    "sha256": "f323edc1e5a6d8fa16120aa15367cdfb15468474cc621f9bda1a2f73c5d08d73"
+  },
+  "permanentmarker/PermanentMarker-Regular.ttf": {
+    "source": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/apache/permanentmarker/PermanentMarker-Regular.ttf",
+    "sha256": "28f82c8a7943cb8e9d599f8554da1d4fc75dbcf69b9885ad6c0611d20c6946c5"
+  },
+  "permanentmarker/LICENSE.txt": {
+    "source": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/apache/permanentmarker/LICENSE.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "bangers/Bangers-Regular.ttf": {
+    "source": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/bangers/Bangers-Regular.ttf",
+    "sha256": "4160a7311de9342674cce9160cde9fcbb30f48190397d86ff1b70b455af65824"
+  },
+  "bangers/OFL.txt": {
+    "source": "https://raw.githubusercontent.com/google/fonts/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/bangers/OFL.txt",
+    "sha256": "630dd5a307c0657b094d324e069b390edf90182fe5003639e06c02a0e5769af7"
+  }
+}

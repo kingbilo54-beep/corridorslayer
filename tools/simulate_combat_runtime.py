@@ -17,6 +17,7 @@ sys.path.insert(0, BASE)
 
 import pve_system as pve
 import rpg_config
+from hull_progression import maximum_hp
 
 pve.SFX.enabled = False
 
@@ -45,7 +46,7 @@ def configure_player(combat, level, hull):
         "dr_pct": min(0.45, 0.03 * (level - 1)),
         "dmg_pct": 0.03 * (hull - 1),
     }
-    combat.max_player_hp = 700 + (level - 1) * 100 + (hull - 1) * 80
+    combat.max_player_hp = maximum_hp(hull, level)
     combat.player_hp = combat.max_player_hp
 
 

@@ -21,6 +21,8 @@ NEU IN PAKET 6:
     einen expandierenden Ring als Touch-Feedback.
 """
 import os
+from functools import lru_cache
+from pathlib import Path
 import pygame
 
 # ---------------- Palette (Sci-Fi Neon) ----------------
@@ -39,6 +41,19 @@ GREEN = (77, 255, 181)
 RED = (255, 77, 100)
 AMBER = (255, 190, 76)
 
+NEON_PINK = (255, 54, 203)
+HOT_PINK = (255, 99, 207)
+NEON_VIOLET = (168, 73, 255)
+ELECTRIC_PURPLE = (192, 132, 252)
+DARK_PURPLE = (37, 16, 52)
+DEEP_BLACK = (9, 6, 16)
+_FONT_DIR = Path(__file__).resolve().parent / "ui_fonts"
+_DISPLAY_FILES = {
+    "heading": _FONT_DIR / "sedgwickavedisplay" / "SedgwickAveDisplay-Regular.ttf",
+    "button": _FONT_DIR / "permanentmarker" / "PermanentMarker-Regular.ttf",
+    "damage": _FONT_DIR / "bangers" / "Bangers-Regular.ttf",
+}
+
 # ---------------- Skalierung ----------------
 U = 1.0
 W = 540
@@ -51,6 +66,7 @@ def set_screen(w, h):
     global W, H, U
     if (w, h) != (W, H):
         _MAX_FONT_CACHE.clear()   # Pixelgroessen ändern sich -> Fontcache leeren
+        fit_display_font.cache_clear()
     W, H = w, h
     U = max(0.62, min(w, h) / 540.0)
 
@@ -137,6 +153,8 @@ def map_pos(pos):
     """Reale Touch-/Maus-Koordinate -> virtuelle Zeichen-Koordinate."""
     if not ROTATED:
         return (int(pos[0]), int(pos[1]))
+    if _ROTATE == -90:
+        return (int(pos[1]), _vsurf.get_height() - 1 - int(pos[0]))
     # rotate(90, CCW): Quelle (x, y) -> Ziel (y, VW-1-x); rueckwaerts:
     lx = _vsurf.get_width() - 1 - int(pos[1])
     ly = int(pos[0])
@@ -207,6 +225,61 @@ def _F_px(px, bold=True):
     return f
 
 
+@lru_cache(maxsize=256)
+def display_font(role, px):
+    """Load the bundled display faces, with a readable fallback for missing files."""
+    try:
+        return pygame.font.Font(str(_DISPLAY_FILES[role]), max(7, int(px)))
+    except (OSError, pygame.error, KeyError):
+        return _F_px(px)
+
+
+@lru_cache(maxsize=1024)
+def fit_display_font(value, role, pt, max_w, max_h=None):
+    px = fs(pt)
+    while px > 7:
+        font = display_font(role, px)
+        w, h = font.size(str(value))
+        if w <= max(1, max_w) and (max_h is None or h <= max(1, max_h)):
+            return font
+        px -= 1
+    return display_font(role, 7)
+
+
+@lru_cache(maxsize=768)
+def _ink_image(font, value, color):
+    glyph = font.render(str(value), True, color)
+    outline = font.render(str(value), True, DEEP_BLACK)
+    image = pygame.Surface((glyph.get_width() + 6, glyph.get_height() + 6), pygame.SRCALPHA)
+    image.blit(outline, (5, 5))
+    for dx, dy in ((1, 2), (2, 1), (3, 1), (4, 2), (4, 3), (3, 4), (2, 4), (1, 3)):
+        image.blit(outline, (dx, dy))
+    image.blit(glyph, (2, 2))
+    return image
+
+
+def ink_text(surface, value, font, color, pos, anchor="topleft", alpha=255):
+    image = _ink_image(font, str(value), tuple(color))
+    if alpha < 255:
+        image = image.copy()
+        image.set_alpha(max(0, int(alpha)))
+    rect = image.get_rect()
+    setattr(rect, anchor, pos)
+    surface.blit(image, rect)
+    return rect
+
+
+def heading_text(surface, value, pt, color, pos, anchor="topleft", max_w=None):
+    font = (fit_display_font(value, "heading", pt, max_w) if max_w is not None
+            else display_font("heading", fs(pt)))
+    tone = _neon_accent(color)
+    return ink_text(surface, value, font, _mix_col(tone, WHITE, 0.32), pos, anchor)
+
+
+def damage_text(surface, value, pt, color, pos, alpha=255):
+    return ink_text(surface, value, display_font("damage", fs(pt)), color, pos, "center", alpha)
+
+
 def fit_font(value, base_pt, max_w, bold=True):
     """Groesste Font, deren Text in max_w passt (Start: base_pt, Untergrenze
     7 reale Pixel). Garantiert: Beschriftungen bleiben INNERHALB des Buttons
@@ -225,6 +298,52 @@ def fit_font(value, base_pt, max_w, bold=True):
         _FIT_CACHE.clear()
     _FIT_CACHE[key] = f
     return f
+
+
+def fit_font_box(value, base_pt, max_w, max_h, bold=True):
+    """Fit a single-line font to both its horizontal and vertical slot.
+
+    Normal-size labels keep their requested size; shrinking only happens when
+    the allocated button slot cannot contain the rendered glyph bounds.
+    """
+    value = str(value)
+    limit_w = max(1, int(max_w))
+    limit_h = max(1, int(max_h))
+    px = fs(base_pt)
+    while px > 7:
+        font = _F_px(px, bold)
+        width, height = font.size(value)
+        if width <= limit_w and height <= limit_h:
+            return font
+        px -= 1
+    return _F_px(7, bold)
+
+
+def _draw_stacked_button_labels(surface, rect, label, sub, max_w,
+                                label_pt, sub_pt, label_color, sub_color,
+                                center_x=None):
+    """Draw two centered button lines in non-overlapping measured slots."""
+    pad_y = min(u(2), max(0, (rect.h - 2) // 4))
+    inside_h = max(2, rect.h - 2 * pad_y)
+    gap = min(u(2), max(0, inside_h - 2))
+    text_h = max(2, inside_h - gap)
+    label_slot = max(1, int(text_h * 0.62))
+    sub_slot = max(1, text_h - label_slot)
+    label_font = fit_display_font(label, "button", label_pt, max_w, label_slot)
+    sub_font = fit_font_box(sub, sub_pt, max_w, sub_slot)
+    group_h = label_font.get_height() + gap + sub_font.get_height()
+    top = rect.centery - group_h // 2
+    label_img = label_font.render(str(label), True, label_color)
+    center_x = rect.centerx if center_x is None else int(center_x)
+    label_rect = label_img.get_rect(midtop=(center_x, top))
+    shadow = label_font.render(str(label), True, DEEP_BLACK)
+    surface.blit(shadow, label_rect.move(1, 1))
+    surface.blit(label_img, label_rect)
+    sub_img = sub_font.render(str(sub), True, sub_color)
+    sub_rect = sub_img.get_rect(midtop=(center_x,
+                                        label_rect.bottom + gap))
+    surface.blit(sub_img, sub_rect)
+    return label_rect, sub_rect
 
 
 # ---------------- Grund-Draw ----------------
@@ -358,57 +477,118 @@ def _mix_col(c, other, k):
             int(c[2] + (other[2] - c[2]) * k))
 
 
-def draw_btn(surface, b, pressed=False):
-    """PAKET 7B: Neon-Button mit Tiefe (Verlauf + Kantenlicht + Eckwinkel),
-    klar unterscheidbaren Zustaenden (idle / hover / pressed / disabled /
-    active) und Touch-Ripple. bleibt abwaertskompatibel."""
-    rect = b.rect
-    accent = b.accent if b.enabled else DIM
-    if getattr(b, "icon", ""):
-        icon_button(surface, rect, b.icon, accent if b.enabled else DIM, pressed, b.enabled)
-        _draw_ripple(surface, b, rect)
-        return
-    hovered = (not pressed) and b.enabled and rect.collidepoint(
-        map_pos(pygame.mouse.get_pos()))
-    state = ("disabled" if not b.enabled else
-             "pressed" if pressed else "hover" if hovered else "idle")
-    surface.blit(_btn_base(rect, b.accent, state), rect.topleft)
-    if state == "pressed":
-        glow = radial_glow_k(b.accent, int(max(rect.w, rect.h) * 0.75), 0.24)
-        surface.blit(glow, glow.get_rect(center=rect.center),
-                     special_flags=pygame.BLEND_ADD)
+def _neon_accent(color):
+    color = tuple(color[:3])
+    if color in (HOT_PINK, ELECTRIC_PURPLE):
+        return color
+    if color in (CYAN, CYAN_SOFT, ICE, WHITE):
+        return ELECTRIC_PURPLE
+    if color in (MAGENTA, NEON_PINK):
+        return NEON_PINK
+    if color in (VIOLET, NEON_VIOLET):
+        return NEON_VIOLET
+    if color == AMBER:
+        return HOT_PINK
+    if color == GREEN:
+        return ELECTRIC_PURPLE
+    return _mix_col(color, NEON_PINK, 0.62)
+
+
+@lru_cache(maxsize=224)
+def _neon_skin(w, h, color, state, radius, pad):
+    """Render a rounded glass button and its soft halo once per size and state."""
+    scale = 2
+    sw, sh, p = w * scale, h * scale, pad * scale
+    radius = min(radius * scale, sw // 2, sh // 2)
+    canvas = pygame.Surface((sw + 2 * p, sh + 2 * p), pygame.SRCALPHA)
+    body = pygame.Rect(p, p, sw, sh)
+    strength = {"disabled": 0, "idle": 0.78, "hover": 0.94,
+                "active": 1.0, "upgrade": 1.0, "pressed": 1.0}[state]
+    if strength:
+        for spread in range(p, 0, -1):
+            alpha = int(165 * strength * (1 - spread / (p + 1)) ** 1.7)
+            pygame.draw.rect(canvas, (*color, alpha), body.inflate(2 * spread, 2 * spread),
+                             border_radius=radius + spread)
+    glass = pygame.Surface((sw, sh), pygame.SRCALPHA)
     if state == "disabled":
-        border = DIM
-    elif state == "idle":
-        border = tuple(max(30, int(c * 0.80)) for c in b.accent)
+        top, bottom = (51, 34, 65), (24, 15, 36)
     else:
-        border = accent
-    pygame.draw.rect(surface, border, rect, 2 if pressed else 1, border_radius=u(10))
-    _corner_brackets(surface, rect.inflate(-u(8), -u(8)),
-                     DIM if state == "disabled" else accent, u(7))
-    if getattr(b, "active", False) and state != "disabled":
-        # PAKET 7C: Aktiv/Ausgewaehlt - gefuellte Flaeche + linke Akzentkante,
-        # plus pulsierende Aussenkontur (dezent, nicht mehr der einzige Hinweis)
-        _active_overlay(surface, rect, b.accent, u(10))
-        if state != "pressed":
-            k = pulse(pygame.time.get_ticks() * 0.001, 3.4)
-            pygame.draw.rect(surface, _mix_col(b.accent, WHITE, 0.25 + 0.35 * k),
-                             rect.inflate(2, 2), 1, border_radius=u(11))
-    # PAKET 7D: Schrift passt IMMER in den Button (kein Abschneiden)
-    lab_f = fit_font(b.label or " ", 15, rect.w - u(16))
-    sub_f = fit_font(b.sub or " ", 10, rect.w - u(12))
-    if b.sub:
-        if pressed or hovered:
-            neon_text(surface, b.label, lab_f, accent, (rect.centerx, rect.centery - u(9)), "center", 1)
-        else:
-            text(surface, b.label, lab_f, WHITE if b.enabled else DIM, (rect.centerx, rect.centery - u(9)), "center")
-        text(surface, b.sub, sub_f, accent if b.enabled else DIM, (rect.centerx, rect.centery + u(10)), "center")
+        top = _mix_col((65, 34, 87), color, 0.27 if state == "idle" else 0.42)
+        bottom = _mix_col(DEEP_BLACK, DARK_PURPLE, 0.78)
+    for y in range(sh):
+        t = y / max(1, sh - 1)
+        col = _mix_col(top, bottom, t)
+        pygame.draw.line(glass, (*col, 230), (0, y), (sw, y))
+    mask = pygame.Surface((sw, sh), pygame.SRCALPHA)
+    pygame.draw.rect(mask, (255, 255, 255, 255), mask.get_rect(), border_radius=radius)
+    glass.blit(mask, (0, 0), special_flags=pygame.BLEND_RGBA_MULT)
+    canvas.blit(glass, body.topleft)
+    edge = (87, 62, 109) if state == "disabled" else color
+    pygame.draw.rect(canvas, (*edge, 245), body, max(2, scale), border_radius=radius)
+    if state != "disabled":
+        shine = body.inflate(-4 * scale, -4 * scale)
+        if shine.w > 0 and shine.h > 0:
+            pygame.draw.rect(canvas, (*_mix_col(color, WHITE, 0.56), 125), shine,
+                             max(1, scale // 2), border_radius=max(1, radius - 3 * scale))
+        if state == "pressed":
+            pygame.draw.line(canvas, (255, 218, 247, 235),
+                             (body.left + radius, body.top + scale),
+                             (body.right - radius, body.top + scale), scale)
+    return pygame.transform.smoothscale(canvas, (w + 2 * pad, h + 2 * pad))
+
+
+def draw_neon_skin(surface, rect, accent, state="idle"):
+    if rect.w < 2 or rect.h < 2:
+        return
+    color = NEON_PINK if state == "upgrade" else _neon_accent(accent)
+    pad = u(9)
+    radius = min(u(16), rect.w // 2, rect.h // 2)
+    skin = _neon_skin(rect.w, rect.h, color, state, radius, pad)
+    surface.blit(skin, (rect.x - pad, rect.y - pad))
+    if state in ("active", "upgrade"):
+        k = pulse(pygame.time.get_ticks() * 0.001, 3.8)
+        pygame.draw.rect(surface, _mix_col(color, WHITE, 0.22 + 0.30 * k),
+                         rect, max(1, u(1)), border_radius=radius)
+
+
+def _button_state(button, pressed, hovered=False):
+    if not button.enabled:
+        return "disabled"
+    if pressed:
+        return "pressed"
+    if hovered:
+        return "hover"
+    if getattr(button, "active", False):
+        return "active"
+    if "upgrade" in button.id or button.id.startswith("upg_") or button.id in ("train", "nex_train"):
+        return "upgrade"
+    return "idle"
+
+
+def _button_label(surface, button, rect, *, center=None, max_w=None, pt=15):
+    if not button.label:
+        return
+    width = max(1, max_w if max_w is not None else rect.w - u(16))
+    font = fit_display_font(button.label, "button", pt, width, max(1, rect.h - u(4)))
+    ink_text(surface, button.label, font, WHITE if button.enabled else MUTED,
+             center or rect.center, "center")
+
+
+def draw_btn(surface, b, pressed=False):
+    if b.rect.w < 2 or b.rect.h < 2:
+        return
+    hovered = b.enabled and b.rect.collidepoint(map_pos(pygame.mouse.get_pos()))
+    draw_neon_skin(surface, b.rect, b.accent, _button_state(b, pressed, hovered))
+    if b.icon:
+        draw_icon(surface, b.icon, b.rect.centerx, b.rect.centery,
+                  min(u(16), max(2, b.rect.h // 2)), WHITE if b.enabled else MUTED)
+    elif b.sub:
+        _draw_stacked_button_labels(surface, b.rect.inflate(-u(8), -u(4)),
+                                    b.label, b.sub, b.rect.w - u(16), 15, 10,
+                                    WHITE if b.enabled else MUTED, ELECTRIC_PURPLE)
     else:
-        if pressed or hovered:
-            neon_text(surface, b.label, fit_font(b.label, 16, rect.w - u(16)), accent, rect.center, "center", 1)
-        else:
-            text(surface, b.label, lab_f, WHITE if b.enabled else DIM, rect.center, "center")
-    _draw_ripple(surface, b, rect)
+        _button_label(surface, b, b.rect, pt=17)
+    _draw_ripple(surface, b, b.rect)
 
 
 # ---------------- Touch-Ripple ----------------
@@ -431,13 +611,10 @@ def _draw_ripple(surface, b, rect):
     if t >= 1.0:
         del _PULSES[b.id]
         return
-    rr = int(max(rect.w, rect.h) * (0.35 + 0.65 * t))
-    a = int(150 * (1.0 - t))
-    c = tuple(min(255, int(ch * a / 255 + 8)) for ch in b.accent)
-    cx, cy = rect.center
-    pygame.draw.circle(surface, c, (cx, cy), rr, max(2, u(2)))
-    if rr < min(rect.w, rect.h) // 2:
-        pygame.draw.circle(surface, c, (cx, cy), rr + u(3), 1)
+    if b.enabled:
+        color = _mix_col(HOT_PINK, WHITE, max(0.0, 0.75 * (1.0 - t)))
+        pygame.draw.rect(surface, color, rect, max(1, u(2)),
+                         border_radius=min(u(16), rect.w // 2, rect.h // 2))
 
 
 def draw_btns(surface, btns, pressed_id=None):
@@ -463,40 +640,11 @@ def draw_toggle(surface, rect, on, accent=GREEN):
 
 
 def icon_button(surface, rect, kind, accent=CYAN, pressed=False, enabled=True):
-    """PAKET 7B: Icon-Flaeche im Button-Skin (Tiefe + klare Kontur)."""
-    state = "pressed" if pressed else ("idle" if enabled else "disabled")
-    surface.blit(_btn_base(rect, accent, state), rect.topleft)
-    border = DIM if not enabled else (accent if pressed else tuple(max(30, int(c * 0.80)) for c in accent))
-    pygame.draw.rect(surface, border, rect, 2 if pressed else 1, border_radius=u(10))
-    _corner_brackets(surface, rect.inflate(-u(8), -u(8)),
-                     DIM if not enabled else accent, u(6))
-    cx, cy = rect.center
-    col = WHITE if enabled else DIM
-    s = max(2, u(2))
-    if kind == "pause":
-        bw = u(5)
-        pygame.draw.rect(surface, col, (cx - bw * 2, cy - u(8), bw, u(16)), border_radius=s)
-        pygame.draw.rect(surface, col, (cx + bw, cy - u(8), bw, u(16)), border_radius=s)
-    elif kind in ("sound_on", "sound_off"):
-        pygame.draw.polygon(surface, col, [(cx - u(9), cy - u(4)), (cx - u(3), cy - u(4)),
-                                           (cx + u(3), cy - u(9)), (cx + u(3), cy + u(9)),
-                                           (cx - u(3), cy + u(4)), (cx - u(9), cy + u(4))])
-        if kind == "sound_on":
-            pygame.draw.arc(surface, col, (cx + u(2), cy - u(8), u(9), u(16)), -1.0, 1.0, s)
-            pygame.draw.arc(surface, col, (cx + u(4), cy - u(11), u(12), u(22)), -0.9, 0.9, s)
-        else:
-            pygame.draw.line(surface, RED, (cx + u(4), cy - u(6)), (cx + u(12), cy + u(6)), s + 1)
-            pygame.draw.line(surface, RED, (cx + u(12), cy - u(6)), (cx + u(4), cy + u(6)), s + 1)
-    elif kind == "close":
-        pygame.draw.line(surface, col, (cx - u(7), cy - u(7)), (cx + u(7), cy + u(7)), s + 1)
-        pygame.draw.line(surface, col, (cx + u(7), cy - u(7)), (cx - u(7), cy + u(7)), s + 1)
-    elif kind == "back":
-        pygame.draw.polygon(surface, col, [(cx + u(6), cy - u(9)), (cx + u(6), cy + u(9)),
-                                           (cx - u(8), cy)])
-        pygame.draw.line(surface, col, (cx - u(8), cy), (cx + u(9), cy), s)
-    elif kind == "play":
-        pygame.draw.polygon(surface, col, [(cx - u(6), cy - u(9)), (cx - u(6), cy + u(9)),
-                                           (cx + u(9), cy)])
+    hovered = enabled and rect.collidepoint(map_pos(pygame.mouse.get_pos()))
+    state = "disabled" if not enabled else "pressed" if pressed else "hover" if hovered else "idle"
+    draw_neon_skin(surface, rect, accent, state)
+    draw_icon(surface, kind, rect.centerx, rect.centery,
+              max(2, min(u(17), min(rect.w, rect.h) // 2)), WHITE if enabled else MUTED)
 
 
 # ======================================================================
@@ -613,47 +761,44 @@ def action_bar_rect(h=None):
     return pygame.Rect(0, H - (h or bar_h()), W, (h or bar_h()))
 
 
+@lru_cache(maxsize=32)
+def _bar_skin(w, h):
+    skin = pygame.Surface((w, h), pygame.SRCALPHA)
+    for y in range(h):
+        t = y / max(1, h - 1)
+        color = _mix_col((42, 19, 62), DEEP_BLACK, min(1.0, t * 1.5))
+        pygame.draw.line(skin, (*color, 244), (0, y), (w, y))
+    pygame.draw.line(skin, (*NEON_PINK, 135), (0, min(h - 1, 2)), (w, min(h - 1, 2)))
+    pygame.draw.line(skin, (*NEON_VIOLET, 65), (0, min(h - 1, 4)), (w, min(h - 1, 4)))
+    return skin
+
+
 def draw_action_bar(surface, rect, accent=CYAN, elapsed=0.0):
-    """Dunkles, transparentes Leisten-Panel mit duenner Neon-Oberkante
-    (Flaeche gecacht, Linie dezenter Puls)."""
-    key = (rect.w, rect.h)
-    s = _BAR_BG.get(key)
-    if s is None:
-        s = pygame.Surface((rect.w, rect.h), pygame.SRCALPHA)
-        s.fill((4, 9, 18, 200))
-        pygame.draw.line(s, (255, 255, 255, 10), (0, 1), (rect.w, 1), 1)
-        _BAR_BG[key] = s
-    surface.blit(s, rect.topleft)
-    a = 70 + int(50 * pulse(elapsed, 4.2))
-    line = pygame.Surface((rect.w, 2), pygame.SRCALPHA)
-    line.fill((accent[0], accent[1], accent[2], a))
-    surface.blit(line, (rect.x, rect.y))
+    if rect.w < 2 or rect.h < 2:
+        return
+    skin = _bar_skin(rect.w, rect.h)
+    surface.blit(skin, rect.topleft)
+    color = _neon_accent(accent)
+    k = pulse(elapsed, 4.5)
+    pygame.draw.line(surface, _mix_col(color, HOT_PINK, 0.25 + 0.15 * k),
+                     rect.topleft, (rect.right - 1, rect.top), max(1, u(2)))
 
 
 def glass_panel(surface, rect, accent=CYAN, radius=None, alpha=210, width=None):
-    """Dunkles, transparentes Panel mit duenner Neon-Kontur (gecacht).
-    PAKET 7B: Kontur etwas kraeftiger. PAKET 7C: zusaetzliche Akzent-
-    Oberkante (Konsole: 'Bedienpanel'), hebt Panels klarer vom Hintergrund ab."""
-    radius = u(radius) if radius else u(12)
-    width = width or max(1, u(1.5))
-    key = (rect.w, rect.h, accent, radius, alpha)
+    """Softes, getoentes Glas mit EINER ruhigen Kontur (gecacht)."""
+    radius = u(radius) if radius else u(16)
+    width = max(1, min(int(width or u(1)), u(2)))
+    key = (rect.w, rect.h, accent, radius, alpha, width)
     s = _GLASS.get(key)
     if s is None:
         s = pygame.Surface((rect.w, rect.h), pygame.SRCALPHA)
-        s.fill((4, 9, 18, alpha))
-        pygame.draw.rect(s, (accent[0], accent[1], accent[2], 130),
-                         (0, 0, rect.w, rect.h), 2, border_radius=radius)
-        pygame.draw.rect(s, (255, 255, 255, 20),
-                         (u(4), u(4), rect.w - u(8), rect.h - u(8)), 1,
-                         border_radius=max(2, radius - u(4)))
-        # PAKET 7C: Akzent-Oberkante (Konsolen-Look)
-        pygame.draw.line(s, (accent[0], accent[1], accent[2], 88),
-                         (u(10), 1), (rect.w - u(10), 1), 2)
+        s.fill((6, 13, 26, alpha))
+        pygame.draw.rect(s, (*accent, 92), (0, 0, rect.w, rect.h),
+                         width, border_radius=radius)
         if len(_GLASS) > 40:
             _GLASS.clear()
         _GLASS[key] = s
     surface.blit(s, rect.topleft)
-    pygame.draw.rect(surface, accent, rect, width, border_radius=radius)
 
 
 def draw_icon(surface, kind, cx, cy, s, color):
@@ -730,6 +875,17 @@ def draw_icon(surface, kind, cx, cy, s, color):
         pygame.draw.line(surface, color, (cx - U(7), cy - U(1)), (cx + U(7), cy - U(1)), lw)
         pygame.draw.line(surface, color, (cx - U(4), cy - U(8)), (cx - U(4), cy - U(4)), lw)
         pygame.draw.line(surface, color, (cx + U(4), cy - U(8)), (cx + U(4), cy - U(4)), lw)
+    elif kind == "target":                  # Forschungsscan
+        pygame.draw.circle(surface, color, (cx, cy), U(7), lw)
+        pygame.draw.circle(surface, color, (cx, cy), U(2), lw)
+        pygame.draw.line(surface, color, (cx - U(10), cy), (cx - U(6), cy), lw)
+        pygame.draw.line(surface, color, (cx + U(6), cy), (cx + U(10), cy), lw)
+        pygame.draw.line(surface, color, (cx, cy - U(10)), (cx, cy - U(6)), lw)
+        pygame.draw.line(surface, color, (cx, cy + U(6)), (cx, cy + U(10)), lw)
+    elif kind == "repair":                  # Feldreparaturzelle
+        pygame.draw.circle(surface, color, (cx, cy), U(8), lw)
+        pygame.draw.line(surface, color, (cx - U(4), cy), (cx + U(4), cy), lw + 1)
+        pygame.draw.line(surface, color, (cx, cy - U(4)), (cx, cy + U(4)), lw + 1)
     elif kind == "star":                    # PAKET 8: Beschwörung
         pts = []
         for i in range(10):
@@ -740,107 +896,50 @@ def draw_icon(surface, kind, cx, cy, s, color):
 
 
 def draw_compact_btn(surface, b, pressed=False, pulse_k=None, layout="h"):
-    """PAKET 7B: Kompakter Button im neuen Skin - sichtbares Element bewusst
-    klein, zentriert im (grossen) Touch-Rect; Zustaende klar unterscheidbar.
-      layout 'h': Icon + Label nebeneinander (Aktionsleiste HUD)
-      layout 'v': Icon ueber Label (Menue-Leiste)
-      b.icon    : nur Icon (Icon-Button)
-      b.active  : dauerhaft-aktiv -> sanft pulsierende Kontur
-    pulse_k: optionaler langsamer Glow 0..1 (nur fuer EINZELNE Elemente).
-    """
     r = b.rect
-    accent = b.accent if b.enabled else DIM
-    icon_only = bool(getattr(b, "icon", "")) and not b.label
-    # --- sichtbarer Innen-Rect ---
-    if icon_only:
-        vs = min(r.w, r.h) - u(10)              # quadratisch, mit Luft
-        vr = pygame.Rect(0, 0, max(u(22), vs), max(u(22), vs))
-        vr.center = r.center
+    if r.w < 3 or r.h < 3:
+        return
+    if b.icon and not b.label:
+        draw_compact_icon_btn(surface, b, pressed)
+        return
+    vr = r.inflate(-u(8), -u(4))
+    if vr.w < 2 or vr.h < 2:
+        return
+    hovered = b.enabled and r.collidepoint(map_pos(pygame.mouse.get_pos()))
+    draw_neon_skin(surface, vr, b.accent, _button_state(b, pressed, hovered))
+    center = vr.center
+    width = vr.w - u(12)
+    if b.icon:
+        if layout == "v":
+            draw_icon(surface, b.icon, vr.centerx, vr.y + vr.h // 3,
+                      min(u(12), max(2, vr.h // 3)), WHITE if b.enabled else MUTED)
+            center = (vr.centerx, vr.y + 3 * vr.h // 4)
+            width = vr.w - u(8)
+        else:
+            draw_icon(surface, b.icon, vr.x + u(14), vr.centery, u(12),
+                      WHITE if b.enabled else MUTED)
+            center = (vr.x + u(26) + (vr.w - u(26)) // 2, vr.centery)
+            width = vr.w - u(32)
+    if b.sub:
+        _draw_stacked_button_labels(surface, vr.inflate(-u(6), -u(2)),
+                                    b.label, b.sub, width, 13, 9,
+                                    WHITE if b.enabled else MUTED,
+                                    ELECTRIC_PURPLE if b.enabled else MUTED, center_x=center[0])
     else:
-        vh = min(r.h - u(8), compact_btn_h() + (u(8) if b.sub else 0))
-        vh = max(u(20), vh)
-        vr = pygame.Rect(r.x + u(6), r.centery - vh // 2, r.w - u(12), vh)
-    hovered = (not pressed) and b.enabled and r.collidepoint(map_pos(pygame.mouse.get_pos()))
-    state = ("disabled" if not b.enabled else
-             "pressed" if pressed else "hover" if hovered else "idle")
-    surface.blit(_btn_base(vr, b.accent, state), vr.topleft)
-    if pulse_k is not None and not pressed:
-        glow = radial_glow_k(accent, int(max(vr.w, vr.h) * 0.9), 0.10 + 0.12 * pulse_k)
-        surface.blit(glow, glow.get_rect(center=vr.center), special_flags=pygame.BLEND_ADD)
-    if pressed:
-        glow = radial_glow_k(accent, int(max(vr.w, vr.h) * 0.8), 0.28)
-        surface.blit(glow, glow.get_rect(center=vr.center), special_flags=pygame.BLEND_ADD)
-    if state == "disabled":
-        border = DIM
-    elif state == "idle":
-        border = tuple(max(30, int(c * 0.80)) for c in b.accent)
-    else:
-        border = accent
-    pygame.draw.rect(surface, border, vr, 2 if pressed else 1, border_radius=u(7))
-    _corner_brackets(surface, vr.inflate(-u(6), -u(6)),
-                     DIM if state == "disabled" else accent, max(3, u(4)))
-    if getattr(b, "active", False) and state != "disabled":
-        # PAKET 7C: Aktiv/Ausgewaehlt (z.B. Werft-Modulchips): gefuellte
-        # Flaeche + Akzentkante - klar von Hover/Kontur unterscheidbar
-        _active_overlay(surface, vr, b.accent, u(7))
-        if state != "pressed":
-            k = pulse(pygame.time.get_ticks() * 0.001, 3.4)
-            pygame.draw.rect(surface, _mix_col(b.accent, WHITE, 0.25 + 0.35 * k),
-                             vr.inflate(2, 2), 1, border_radius=u(8))
-    # --- Inhalt ---
-    if icon_only:
-        col = WHITE if b.enabled else DIM
-        draw_icon(surface, b.icon, vr.centerx, vr.centery, u(15), col)
-    elif layout == "v":
-        if b.icon:
-            draw_icon(surface, b.icon, vr.centerx, vr.top + u(9), u(13),
-                      accent if b.enabled else DIM)
-        # PAKET 7D: Label immer innerhalb des sichtbaren Buttons
-        f = fit_font(b.label, 9, vr.w - u(8))
-        img = f.render(b.label, True, WHITE if b.enabled else DIM)
-        surface.blit(img, img.get_rect(midtop=(vr.centerx, vr.top + u(17))))
-    else:
-        tx = vr.centerx
-        if b.icon:
-            draw_icon(surface, b.icon, vr.x + u(13), vr.centery, u(13),
-                      accent if b.enabled else DIM)
-            tx = vr.x + u(26) + (vr.w - u(26)) // 2
-        f = fit_font(b.label, 11, (vr.w - u(30)) if b.icon else (vr.w - u(10)))
-        img = f.render(b.label, True, WHITE if b.enabled else DIM)
-        surface.blit(img, img.get_rect(center=(tx, vr.centery - (u(6) if b.sub else 0))))
-        if b.sub:
-            f2 = fit_font(str(b.sub), 8, vr.w - u(10))
-            img2 = f2.render(str(b.sub), True, accent if b.enabled else DIM)
-            surface.blit(img2, img2.get_rect(midtop=(tx, vr.centery + u(4))))
+        _button_label(surface, b, vr, center=center, max_w=width, pt=14)
     _draw_ripple(surface, b, r)
 
 
 def draw_compact_icon_btn(surface, b, pressed=False):
-    """PAKET 7B: Icon-Button im neuen Skin (visuell ~28px im grossen Touch-Feld)."""
     r = b.rect
-    accent = b.accent if b.enabled else DIM
-    vs = max(u(22), min(r.w, r.h) - u(10))
-    vr = pygame.Rect(0, 0, vs, vs)
+    size = max(2, min(r.w, r.h) - u(6))
+    vr = pygame.Rect(0, 0, size, size)
     vr.center = r.center
-    hovered = (not pressed) and b.enabled and r.collidepoint(map_pos(pygame.mouse.get_pos()))
-    state = ("disabled" if not b.enabled else
-             "pressed" if pressed else "hover" if hovered else "idle")
-    surface.blit(_btn_base(vr, b.accent, state), vr.topleft)
-    if pressed:
-        glow = radial_glow_k(accent, int(vs * 0.9), 0.30)
-        surface.blit(glow, glow.get_rect(center=vr.center), special_flags=pygame.BLEND_ADD)
-    if state == "disabled":
-        border = DIM
-    elif state == "idle":
-        border = tuple(max(30, int(c * 0.80)) for c in b.accent)
-    else:
-        border = accent
-    pygame.draw.rect(surface, border, vr, 2 if pressed else 1, border_radius=u(7))
-    _corner_brackets(surface, vr.inflate(-u(6), -u(6)),
-                     DIM if state == "disabled" else accent, max(3, u(4)))
-    draw_icon(surface, b.icon, vr.centerx, vr.centery, u(15),
-              WHITE if b.enabled else DIM)
-    _draw_ripple(surface, b, r)
+    hovered = b.enabled and r.collidepoint(map_pos(pygame.mouse.get_pos()))
+    draw_neon_skin(surface, vr, b.accent, _button_state(b, pressed, hovered))
+    draw_icon(surface, b.icon, vr.centerx, vr.centery, min(u(15), size // 2),
+              WHITE if b.enabled else MUTED)
+    _draw_ripple(surface, b, vr)
 
 
 # ======================================================================
@@ -883,58 +982,19 @@ def _mini_base(rect, accent, state):
 
 
 def draw_mini_btn(surface, b, pressed=False, pulse_k=None):
-    """PAKET 8: kompakter Rechteck-Button (Icon links, kurze Beschriftung).
-    Fuer 10-12 Buttons in einer Leiste ausgelegt; kein grosser Glow."""
-    rect = b.rect
-    accent = b.accent if b.enabled else DIM
-    hovered = (not pressed) and b.enabled and rect.collidepoint(
-        map_pos(pygame.mouse.get_pos()))
-    active = getattr(b, "active", False) and not pressed
-    if pressed:
-        state = "pressed"
-    elif not b.enabled:
-        state = "disabled"
-    elif hovered:
-        state = "hover"
-    elif active:
-        state = "active"
-    else:
-        state = "idle"
-    surface.blit(_mini_base(rect, b.accent, state), rect.topleft)
-    if state == "pressed" or active:
-        g = radial_glow_k(b.accent, int(max(rect.w, rect.h) * 0.6),
-                          0.10 if pressed else 0.06)
-        surface.blit(g, g.get_rect(center=rect.center),
-                     special_flags=pygame.BLEND_ADD)
-    if state == "disabled":
-        border = DIM
-    elif state == "idle":
-        border = tuple(max(40, int(c * 0.72)) for c in b.accent)
-    else:
-        border = accent
-    pygame.draw.rect(surface, border, rect, 2 if pressed else 1,
-                     border_radius=u(MINI_RADIUS))
-    if active and pulse_k is not None:
-        pygame.draw.rect(surface, _mix_col(b.accent, WHITE, 0.2 + 0.3 * pulse_k),
-                         rect.inflate(2, 2), 1, border_radius=u(MINI_RADIUS))
-    # Beschriftung: passt IMMER in den Button (kein Abschneiden)
-    pad = u(6)
-    label = b.label or ""
-    icon_w = 0
-    if getattr(b, "icon", ""):
-        icon_w = u(13)
-        col = WHITE if b.enabled else DIM
-        draw_icon(surface, b.icon, rect.x + pad + icon_w // 2,
-                  rect.centery, u(11), col)
-    if label:
-        f = fit_font(label, MINI_PT, rect.w - 2 * pad - icon_w - (u(2) if icon_w else 0))
-        col = WHITE if b.enabled else DIM
-        tx = rect.x + pad + icon_w + (u(2) if icon_w else 0)
-        if icon_w:
-            text(surface, label, f, col, (tx, rect.centery), "midleft")
-        else:
-            text(surface, label, f, col, rect.center, "center")
-    _draw_ripple(surface, b, rect)
+    r = b.rect
+    if r.w < 2 or r.h < 2:
+        return
+    hovered = b.enabled and r.collidepoint(map_pos(pygame.mouse.get_pos()))
+    draw_neon_skin(surface, r, b.accent, _button_state(b, pressed, hovered))
+    center, width = r.center, r.w - u(12)
+    if b.icon:
+        draw_icon(surface, b.icon, r.x + u(12), r.centery, u(11),
+                  WHITE if b.enabled else MUTED)
+        center = (r.x + u(23) + (r.w - u(23)) // 2, r.centery)
+        width = r.w - u(28)
+    _button_label(surface, b, r, center=center, max_w=width, pt=13)
+    _draw_ripple(surface, b, r)
 
 
 def mini_bar_layout(items, y=None, bar_h=None, pad=None, gap=None):
@@ -982,7 +1042,7 @@ def mini_bar_layout(items, y=None, bar_h=None, pad=None, gap=None):
 
 NAV_BTN_W = 80         # PAKET 8.7 MOBILE: 65 -> 80 (groessere Touchflaeche)
 NAV_BTN_H = 44         # PAKET 8.7 MOBILE: 34 -> 44 (Daumen-freundlich)
-NAV_GAP = 4            # gleichmassiger Abstand zwischen den Buttons
+NAV_GAP = 9            # Abstand für die weichen Lichtkonturen
 NAV_RADIUS = 4         # maximal leicht gerundete Ecken
 NAV_PAD_X = 4          # horizontaler Innenrand je Seite
 NAV_ICON_W = 11        # Kante der kleinen Icons
@@ -1000,14 +1060,8 @@ def nav_bar_h():
 
 
 def nav_label_font(labels=("GALAXIE", "SUMMON", "WEEKLY", "SYSTEM")):
-    """EINE Font fuer alle Nav-Beschriftungen: die groesste Font, in der
-    jedes Label (gemessen am breitesten, z. B. "SUMMON") in den Button
-    passt. Vorhandene Schriftanpassung (fit_font/_F_px) wird weiterverwendet."""
-    max_w = u(NAV_BTN_W) - 2 * u(NAV_PAD_X) - u(NAV_ICON_W) - u(NAV_IGAP)
-    px = fs(MINI_PT)
-    while px > 7 and any(_F_px(px).size(s)[0] > max_w for s in labels):
-        px -= 1
-    return _F_px(px)
+    widest = max(labels, key=len, default="")
+    return fit_display_font(widest, "button", 13, u(NAV_BTN_W - 8), u(17))
 
 
 def _nav_base(rect, state):
@@ -1039,57 +1093,16 @@ def _nav_base(rect, state):
 
 
 def draw_nav_btn(surface, b, pressed=False, pulse_k=None, font=None):
-    """PAKET 8.1: Button der unteren Navigationsleiste.
-    Zustaende: idle / hover / pressed / active (aktueller Menuepunkt) /
-    disabled - klar unterscheidbar, ohne ueberdimensionierte Effekte.
-    font: geteilte Nav-Font (einheitliche Schriftgroesse); ohne Angabe
-    passt sich die Schrift wie bisher per fit_font an."""
-    rect = b.rect
-    hovered = (not pressed) and b.enabled and rect.collidepoint(
-        map_pos(pygame.mouse.get_pos()))
-    active = getattr(b, "active", False) and not pressed
-    if pressed:
-        state = "pressed"
-    elif not b.enabled:
-        state = "disabled"
-    elif hovered:
-        state = "hover"
+    r = b.rect
+    if r.w < 2 or r.h < 2:
+        return
+    hovered = b.enabled and r.collidepoint(map_pos(pygame.mouse.get_pos()))
+    draw_neon_skin(surface, r, b.accent, _button_state(b, pressed, hovered))
+    if b.icon:
+        draw_icon(surface, b.icon, r.centerx, r.y + r.h // 3, min(u(12), r.h // 3),
+                  HOT_PINK if getattr(b, "active", False) else WHITE if b.enabled else MUTED)
+        center = (r.centerx, r.y + 3 * r.h // 4)
     else:
-        state = "active" if active else "idle"
-    surface.blit(_nav_base(rect, state), rect.topleft)
-    if state == "disabled":
-        border = DIM
-    elif state == "idle":
-        border = NAV_BORDER_IDLE
-    else:
-        border = NAV_BORDER_ON
-    pygame.draw.rect(surface, border, rect, 2 if pressed else 1,
-                     border_radius=u(NAV_RADIUS))
-    if active and not pressed:
-        # Deutlicher Cyan-Akzent: Unterkante + sanfte Puls-Aussenkontur
-        pygame.draw.line(surface, CYAN, (rect.x + u(4), rect.bottom - u(3)),
-                         (rect.right - u(4), rect.bottom - u(3)), max(1, u(1)))
-        if pulse_k is not None:
-            pygame.draw.rect(surface, _mix_col(CYAN, WHITE, 0.2 + 0.3 * pulse_k),
-                             rect.inflate(2, 2), 1, border_radius=u(NAV_RADIUS))
-    # Inhalt: kleines Icon + Beschriftung als zentrierte Einheit
-    pad = u(NAV_PAD_X)
-    icon_w = u(NAV_ICON_W) if getattr(b, "icon", "") else 0
-    igap = u(NAV_IGAP) if icon_w else 0
-    label = b.label or ""
-    if font is not None:
-        f = font
-    elif label:
-        f = fit_font(label, MINI_PT, rect.w - 2 * pad - icon_w - igap)
-    else:
-        f = None
-    lw = f.size(label)[0] if (label and f) else 0
-    x0 = rect.centerx - (icon_w + igap + lw) // 2
-    col_txt = (CYAN if active else WHITE) if b.enabled else DIM
-    col_ico = (CYAN if active else (233, 244, 252)) if b.enabled else DIM
-    if icon_w:
-        draw_icon(surface, b.icon, x0 + icon_w // 2, rect.centery, u(12), col_ico)
-    if label and f:
-        text(surface, label, f, col_txt, (x0 + icon_w + igap, rect.centery),
-             "midleft")
-    _draw_ripple(surface, b, rect)
+        center = r.center
+    _button_label(surface, b, r, center=center, max_w=r.w - u(8), pt=13)
+    _draw_ripple(surface, b, r)

@@ -1,0 +1,1044 @@
+{
+  "schema_version": 1,
+  "boss_id": "dragon",
+  "facing": "left",
+  "phase2_proposed": true,
+  "clips": {
+    "phase1/idle": {
+      "sheet": "sheets/phase1/idle.png",
+      "preview": "previews/phase1/idle.gif",
+      "source": "phase1_idle.png",
+      "source_flipped_horizontally": false,
+      "kind": "idle",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        768,
+        512
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        384,
+        256
+      ],
+      "anchor_method": "cell_center_hover",
+      "preview_frame_ms": 125,
+      "loop": true,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 1.0
+    },
+    "phase2/idle": {
+      "sheet": "sheets/phase2/idle.png",
+      "preview": "previews/phase2/idle.gif",
+      "source": "phase2_idle.png",
+      "source_flipped_horizontally": false,
+      "kind": "idle",
+      "phase": 2,
+      "frame_count": 4,
+      "frame_size": [
+        768,
+        512
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        384,
+        256
+      ],
+      "anchor_method": "cell_center_hover",
+      "preview_frame_ms": 125,
+      "loop": true,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 1.0
+    },
+    "phase1/locomotion": {
+      "sheet": "sheets/phase1/locomotion.png",
+      "preview": "previews/phase1/locomotion.gif",
+      "source": "phase1_support_atlas.png#row=0",
+      "source_flipped_horizontally": false,
+      "kind": "locomotion",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "anchor_method": "cell_center_hover",
+      "preview_frame_ms": 100,
+      "loop": true,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0
+    },
+    "phase1/hurt": {
+      "sheet": "sheets/phase1/hurt.png",
+      "preview": "previews/phase1/hurt.gif",
+      "source": "phase1_support_atlas.png#row=1",
+      "source_flipped_horizontally": false,
+      "kind": "hurt",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "anchor_method": "cell_center_hover",
+      "preview_frame_ms": 95,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0
+    },
+    "phase1/attack_prepare": {
+      "sheet": "sheets/phase1/attack_prepare.png",
+      "preview": "previews/phase1/attack_prepare.gif",
+      "source": "phase1_support_atlas.png#row=2",
+      "source_flipped_horizontally": false,
+      "kind": "attack_prepare",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "anchor_method": "cell_center_hover",
+      "preview_frame_ms": 145,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0
+    },
+    "phase1/recovery": {
+      "sheet": "sheets/phase1/recovery.png",
+      "preview": "previews/phase1/recovery.gif",
+      "source": "phase1_support_atlas.png#row=3",
+      "source_flipped_horizontally": false,
+      "kind": "recovery",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "anchor_method": "cell_center_hover",
+      "preview_frame_ms": 125,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0
+    },
+    "phase1/ice_bite": {
+      "sheet": "sheets/phase1/ice_bite.png",
+      "preview": "previews/phase1/ice_bite.gif",
+      "source": "phase1_actions_01_atlas.png#row=0",
+      "source_flipped_horizontally": false,
+      "kind": "action",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "anchor_method": "cell_center_hover",
+      "preview_frame_ms": 333,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": {
+        "clip": "bite",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "render_scale_to_idle": 2.0
+    },
+    "phase1/ice_claw": {
+      "sheet": "sheets/phase1/ice_claw.png",
+      "preview": "previews/phase1/ice_claw.gif",
+      "source": "phase1_actions_01_atlas.png#row=1",
+      "source_flipped_horizontally": false,
+      "kind": "action",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "anchor_method": "cell_center_hover",
+      "preview_frame_ms": 333,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": {
+        "clip": "claw_attack",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 7,
+        "active_end": 11,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "render_scale_to_idle": 2.0
+    },
+    "phase1/ice_tail": {
+      "sheet": "sheets/phase1/ice_tail.png",
+      "preview": "previews/phase1/ice_tail.gif",
+      "source": "phase1_actions_01_atlas.png#row=2",
+      "source_flipped_horizontally": false,
+      "kind": "action",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "anchor_method": "cell_center_hover",
+      "preview_frame_ms": 500,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": {
+        "clip": "tail_whip",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 24,
+        "active_start": 10,
+        "active_end": 16,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 2.0,
+        "source": "boss_attack_sequences.py"
+      },
+      "render_scale_to_idle": 2.0
+    },
+    "phase1/ice_breath": {
+      "sheet": "sheets/phase1/ice_breath.png",
+      "preview": "previews/phase1/ice_breath.gif",
+      "source": "phase1_actions_01_atlas.png#row=3",
+      "source_flipped_horizontally": false,
+      "kind": "action",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "anchor_method": "cell_center_hover",
+      "preview_frame_ms": 333,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": {
+        "clip": "ice_breath",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 5,
+        "active_end": 12,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "render_scale_to_idle": 2.0
+    },
+    "phase1/ice_beam": {
+      "sheet": "sheets/phase1/ice_beam.png",
+      "preview": "previews/phase1/ice_beam.gif",
+      "source": "phase1_actions_02_atlas.png#row=0",
+      "source_flipped_horizontally": false,
+      "kind": "action",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        768,
+        512
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        384,
+        256
+      ],
+      "anchor_method": "cell_center_hover",
+      "preview_frame_ms": 333,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": {
+        "clip": "ice_beam",
+        "fps": 12.0,
+        "first": 0,
+        "last_exclusive": 16,
+        "active_start": 6,
+        "active_end": 12,
+        "hit_frames": [],
+        "release_frames": [],
+        "duration_seconds": 1.333333,
+        "source": "boss_attack_sequences.py"
+      },
+      "render_scale_to_idle": 1.0
+    },
+    "phase2/locomotion": {
+      "sheet": "sheets/phase2/locomotion.png",
+      "preview": "previews/phase2/locomotion.gif",
+      "source": "phase2_support_atlas.png#row=0",
+      "source_flipped_horizontally": false,
+      "kind": "locomotion",
+      "phase": 2,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "anchor_method": "cell_center_hover",
+      "preview_frame_ms": 100,
+      "loop": true,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0
+    },
+    "phase2/hurt": {
+      "sheet": "sheets/phase2/hurt.png",
+      "preview": "previews/phase2/hurt.gif",
+      "source": "phase2_support_atlas.png#row=1",
+      "source_flipped_horizontally": false,
+      "kind": "hurt",
+      "phase": 2,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "anchor_method": "cell_center_hover",
+      "preview_frame_ms": 95,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0
+    },
+    "phase2/attack_prepare": {
+      "sheet": "sheets/phase2/attack_prepare.png",
+      "preview": "previews/phase2/attack_prepare.gif",
+      "source": "phase2_support_atlas.png#row=2",
+      "source_flipped_horizontally": false,
+      "kind": "attack_prepare",
+      "phase": 2,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "anchor_method": "cell_center_hover",
+      "preview_frame_ms": 145,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0
+    },
+    "phase2/recovery": {
+      "sheet": "sheets/phase2/recovery.png",
+      "preview": "previews/phase2/recovery.gif",
+      "source": "phase2_support_atlas.png#row=3",
+      "source_flipped_horizontally": false,
+      "kind": "recovery",
+      "phase": 2,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "anchor_method": "cell_center_hover",
+      "preview_frame_ms": 125,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0
+    },
+    "phase2/ice_bite_phase2": {
+      "sheet": "sheets/phase2/ice_bite_phase2.png",
+      "preview": "previews/phase2/ice_bite_phase2.gif",
+      "source": "phase2_actions_01_atlas.png#row=0",
+      "source_flipped_horizontally": false,
+      "kind": "action",
+      "phase": 2,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "anchor_method": "cell_center_hover",
+      "preview_frame_ms": 120,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0
+    },
+    "phase2/ice_claw_phase2": {
+      "sheet": "sheets/phase2/ice_claw_phase2.png",
+      "preview": "previews/phase2/ice_claw_phase2.gif",
+      "source": "phase2_actions_01_atlas.png#row=1",
+      "source_flipped_horizontally": false,
+      "kind": "action",
+      "phase": 2,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "anchor_method": "cell_center_hover",
+      "preview_frame_ms": 120,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0
+    },
+    "phase2/ice_tail_phase2": {
+      "sheet": "sheets/phase2/ice_tail_phase2.png",
+      "preview": "previews/phase2/ice_tail_phase2.gif",
+      "source": "phase2_actions_01_atlas.png#row=2",
+      "source_flipped_horizontally": false,
+      "kind": "action",
+      "phase": 2,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "anchor_method": "cell_center_hover",
+      "preview_frame_ms": 120,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0
+    },
+    "phase2/ice_breath_phase2": {
+      "sheet": "sheets/phase2/ice_breath_phase2.png",
+      "preview": "previews/phase2/ice_breath_phase2.gif",
+      "source": "phase2_actions_01_atlas.png#row=3",
+      "source_flipped_horizontally": false,
+      "kind": "action",
+      "phase": 2,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "anchor_method": "cell_center_hover",
+      "preview_frame_ms": 120,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [
+        {
+          "frame": 2,
+          "reason": "alpha near frame edge"
+        }
+      ],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0
+    },
+    "phase2/ice_beam_phase2": {
+      "sheet": "sheets/phase2/ice_beam_phase2.png",
+      "preview": "previews/phase2/ice_beam_phase2.gif",
+      "source": "phase2_actions_02_atlas.png#row=0",
+      "source_flipped_horizontally": false,
+      "kind": "action",
+      "phase": 2,
+      "frame_count": 4,
+      "frame_size": [
+        768,
+        512
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        384,
+        256
+      ],
+      "anchor_method": "cell_center_hover",
+      "preview_frame_ms": 120,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 1.0
+    },
+    "transition/transformation": {
+      "sheet": "sheets/transition/transformation.png",
+      "preview": "previews/transition/transformation.gif",
+      "source": "lifecycle_atlas.png#rows=0,1",
+      "source_flipped_horizontally": false,
+      "kind": "transformation",
+      "phase": null,
+      "frame_count": 8,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        8,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "anchor_method": "cell_center_hover",
+      "preview_frame_ms": 145,
+      "loop": false,
+      "unique_frames": 8,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0
+    },
+    "phase1/death": {
+      "sheet": "sheets/phase1/death.png",
+      "preview": "previews/phase1/death.gif",
+      "source": "lifecycle_atlas.png#row=2",
+      "source_flipped_horizontally": false,
+      "kind": "death",
+      "phase": 1,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "anchor_method": "cell_center_hover",
+      "preview_frame_ms": 175,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0
+    },
+    "phase2/death": {
+      "sheet": "sheets/phase2/death.png",
+      "preview": "previews/phase2/death.gif",
+      "source": "lifecycle_atlas.png#row=3",
+      "source_flipped_horizontally": false,
+      "kind": "death",
+      "phase": 2,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.5
+      ],
+      "anchor_px": [
+        192,
+        128
+      ],
+      "anchor_method": "cell_center_hover",
+      "preview_frame_ms": 175,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": 2.0
+    },
+    "effects/ice_breath": {
+      "sheet": "sheets/effects/ice_breath.png",
+      "preview": "previews/effects/ice_breath.gif",
+      "source": "effects_01_atlas.png#row=0",
+      "source_flipped_horizontally": true,
+      "kind": "effect",
+      "phase": null,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.90104,
+        0.5
+      ],
+      "anchor_px": [
+        346,
+        128
+      ],
+      "anchor_method": "suggested_effect_emitter",
+      "preview_frame_ms": 85,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": null
+    },
+    "effects/ice_breath_impact": {
+      "sheet": "sheets/effects/ice_breath_impact.png",
+      "preview": "previews/effects/ice_breath_impact.gif",
+      "source": "effects_01_atlas.png#row=1",
+      "source_flipped_horizontally": true,
+      "kind": "effect",
+      "phase": null,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.75
+      ],
+      "anchor_px": [
+        192,
+        192
+      ],
+      "anchor_method": "suggested_effect_center",
+      "preview_frame_ms": 85,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": null
+    },
+    "effects/ice_beam": {
+      "sheet": "sheets/effects/ice_beam.png",
+      "preview": "previews/effects/ice_beam.gif",
+      "source": "effects_01_atlas.png#row=2",
+      "source_flipped_horizontally": true,
+      "kind": "effect",
+      "phase": null,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.90104,
+        0.5
+      ],
+      "anchor_px": [
+        346,
+        128
+      ],
+      "anchor_method": "suggested_effect_emitter",
+      "preview_frame_ms": 85,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [
+        {
+          "frame": 1,
+          "reason": "alpha near frame edge"
+        },
+        {
+          "frame": 2,
+          "reason": "alpha near frame edge"
+        }
+      ],
+      "source_timing": null,
+      "render_scale_to_idle": null
+    },
+    "effects/ice_beam_impact": {
+      "sheet": "sheets/effects/ice_beam_impact.png",
+      "preview": "previews/effects/ice_beam_impact.gif",
+      "source": "effects_01_atlas.png#row=3",
+      "source_flipped_horizontally": true,
+      "kind": "effect",
+      "phase": null,
+      "frame_count": 4,
+      "frame_size": [
+        384,
+        256
+      ],
+      "sheet_grid": [
+        4,
+        1
+      ],
+      "frame_order": "left_to_right",
+      "anchor_normalized": [
+        0.5,
+        0.75
+      ],
+      "anchor_px": [
+        192,
+        192
+      ],
+      "anchor_method": "suggested_effect_center",
+      "preview_frame_ms": 85,
+      "loop": false,
+      "unique_frames": 4,
+      "edge_flags": [],
+      "source_timing": null,
+      "render_scale_to_idle": null
+    }
+  },
+  "planned_actions": {
+    "1": [
+      {
+        "key": "ice_bite",
+        "kind": "contact",
+        "effect": "",
+        "impact": "",
+        "origin": "existing"
+      },
+      {
+        "key": "ice_claw",
+        "kind": "contact",
+        "effect": "",
+        "impact": "",
+        "origin": "existing"
+      },
+      {
+        "key": "ice_tail",
+        "kind": "contact",
+        "effect": "",
+        "impact": "",
+        "origin": "existing"
+      },
+      {
+        "key": "ice_breath",
+        "kind": "beam",
+        "effect": "ice_breath",
+        "impact": "ice_breath_impact",
+        "origin": "existing"
+      },
+      {
+        "key": "ice_beam",
+        "kind": "beam",
+        "effect": "ice_beam",
+        "impact": "ice_beam_impact",
+        "origin": "existing"
+      }
+    ],
+    "2": [
+      {
+        "key": "ice_bite_phase2",
+        "kind": "contact",
+        "effect": "",
+        "impact": "",
+        "origin": "proposed"
+      },
+      {
+        "key": "ice_claw_phase2",
+        "kind": "contact",
+        "effect": "",
+        "impact": "",
+        "origin": "proposed"
+      },
+      {
+        "key": "ice_tail_phase2",
+        "kind": "contact",
+        "effect": "",
+        "impact": "",
+        "origin": "proposed"
+      },
+      {
+        "key": "ice_breath_phase2",
+        "kind": "beam",
+        "effect": "ice_breath",
+        "impact": "ice_breath_impact",
+        "origin": "proposed"
+      },
+      {
+        "key": "ice_beam_phase2",
+        "kind": "beam",
+        "effect": "ice_beam",
+        "impact": "ice_beam_impact",
+        "origin": "proposed"
+      }
+    ]
+  }
+}

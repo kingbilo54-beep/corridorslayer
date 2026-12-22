@@ -1,0 +1,30 @@
+{
+  "phase1/idle": {
+    "sheet": "phase1_breathing.png",
+    "frame_size": [
+      1152,
+      768
+    ],
+    "frame_count": 8,
+    "anchor_px": [
+      576,
+      629
+    ],
+    "scale_width": 768,
+    "preview_frame_ms": 325.0
+  },
+  "phase2/idle": {
+    "sheet": "phase2_breathing.png",
+    "frame_size": [
+      1152,
+      768
+    ],
+    "frame_count": 8,
+    "anchor_px": [
+      576,
+      631
+    ],
+    "scale_width": 768,
+    "preview_frame_ms": 325.0
+  }
+}

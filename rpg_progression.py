@@ -36,6 +36,10 @@ class PlayerProgress:
             return 1.0
         return max(0.0, min(1.0, self.xp / float(need)))
 
+    def stat_bonuses(self):
+        """Permanent combat bonuses derived from the persisted player level."""
+        return rcfg.player_level_bonuses(self.level)
+
     def add_xp(self, amount):
         try:
             amount = int(amount)
@@ -110,21 +114,28 @@ class PlayerProgress:
 
 
 class RPGBundle:
-    def __init__(self, progress, quests, summon):
+    def __init__(self, progress, quests, summon, milestones=None):
         self.progress, self.quests, self.summon = progress, quests, summon
+        self.milestones = milestones
 
     def serialize(self):
-        return {"progress": self.progress.serialize(),
+        data = {"progress": self.progress.serialize(),
                 "quests": self.quests.serialize(),
                 "summon": self.summon.serialize()}
+        if self.milestones is not None:
+            data["milestones"] = self.milestones.serialize()
+        return data
 
     def restore(self, data):
         if not isinstance(data, dict):
             return
         # Ein fehlerhafter Unterblock darf andere gueltige RPG-Daten nicht
         # verhindern. Jede Implementierung verwirft nur eigene kaputte Felder.
-        for key, target in (("progress", self.progress), ("quests", self.quests),
-                            ("summon", self.summon)):
+        targets = [("progress", self.progress), ("quests", self.quests),
+                   ("summon", self.summon)]
+        if self.milestones is not None:
+            targets.append(("milestones", self.milestones))
+        for key, target in targets:
             raw = data.get(key)
             if not isinstance(raw, dict):
                 continue

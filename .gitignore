@@ -3,3 +3,39 @@ __pycache__/
 *.py[cod]
 .venv/
 check_orientation.png
+
+# Local player data and machine-specific settings
+/saves/
+/corridor_slayer_modules.json
+/corridor_slayer_skills.json
+/ui_prefs.json
+/corridor_slayer.log
+*_backup.json
+
+# Temporary files, backups and local credentials
+*.bak
+*.backup
+*.bossanim_backup
+*.tmp
+*.temp
+*.part
+*.log
+# Published audit evidence linked by the roadmap and reports
+!/artifacts/BAL0608_implementation_tests.log
+!/artifacts/BAL0608_tests.log
+!/artifacts/BAL03_tests_verified.log
+!/artifacts/boss_v3_quality/full_suite.log
+*.lnk
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Historical ZIPs are retained locally. Extracted source material is versioned.
+*.zip
+
+# Per-module test output is reproducible. Keep the suite summary.
+/artifacts/**/suite/test_*.py.json

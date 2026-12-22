@@ -1,0 +1,3 @@
+# Champion registration
+
+Add champions to `registry.json` under `champions`. The `id` is a permanent, unique lowercase ASCII key (`a-z`, digits, underscore); never rename IDs already used in saves. Required fields: `id`, `name`, `rarity` (`R`, `E`, `L`, or `M`), `description`, project-relative `sprite` and `portrait` paths, `stats` (`dmg_mult`, `rate_mult`, `hp`), and optional `ability` object. Rank/XP state remains in existing save data and is keyed by `id`. Recommended art names are `champions/<id>/figure.png` and `champions/<id>/portrait.jpg`; missing art falls back to the procedural champion sprite, while a missing portrait is omitted.

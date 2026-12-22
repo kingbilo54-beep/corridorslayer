@@ -1,0 +1,3024 @@
+{
+  "schema_version": 1,
+  "state": "retained_until_renderer_acceptance",
+  "archive_may_be_loaded": false,
+  "exclude_from_release": [
+    "asset_archive/**"
+  ],
+  "planned_categories": [
+    "hulls",
+    "weapons",
+    "engines",
+    "effects"
+  ],
+  "moved_files": [],
+  "retained": [
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/Montageuebersicht.png",
+      "category": "weapons",
+      "role": "production_reference",
+      "reason": "Catalog overview or production reference.",
+      "sha256": "1e4d3400d21acea7ef8c183c0c99954be4c5be9f863a89d808f8724e15c9c90e",
+      "bytes": 653309,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_01/spaet/cannon_fire_sheet.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "41c5a26661b08ab1e98724243103141fe3e078860fc388f04cc5a245b31650e3",
+      "bytes": 229386,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_01/spaet/cannon_idle.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "bfaaa6433244370ea6fc75e5ed255d1e780d052fd3864c647589477eb6035a40",
+      "bytes": 119435,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_01/spaet/impact_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "a83c6fe83c13400e5db8e50df2b8ed5e12fae9352e1c0b4dedb0564bdddb31e0",
+      "bytes": 119840,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_01/spaet/montage_rumpf_11.png",
+      "category": "weapons",
+      "role": "production_reference",
+      "reason": "Montage or source; retain for review.",
+      "sha256": "203a6c98323f3b15d6ea9ea74167b47a36f789744cc83ffd9069aa1d91b15236",
+      "bytes": 508723,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_01/spaet/muzzle_flash_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "3e522eefb45b9cd4dd4b3d5c55f73bfaf1693db1d7779debbcef952cd35e5a3d",
+      "bytes": 15353,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_01/spaet/projectile.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "ec6ea503a0f8ea73e587b881030256b62b44fc160702f4aa453638b9e260f426",
+      "bytes": 3415,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_01/standard/cannon_fire_sheet.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "e23ea90aa80294d7e8860ed7ae18ed5157afff5bbab9b62f37daa76285f474ad",
+      "bytes": 262873,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_01/standard/cannon_idle.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "3df404583eb1487868deaabca19a6a3ee8e2240a9613027e961e45424383f400",
+      "bytes": 137020,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_01/standard/impact_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "a83c6fe83c13400e5db8e50df2b8ed5e12fae9352e1c0b4dedb0564bdddb31e0",
+      "bytes": 119840,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_01/standard/montage_rumpf_01.png",
+      "category": "weapons",
+      "role": "production_reference",
+      "reason": "Montage or source; retain for review.",
+      "sha256": "fa07541b2d44f65bf7193f64ecf795921048206b0fbcebe6164dd9a33f386ce8",
+      "bytes": 513315,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_01/standard/muzzle_flash_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "a2a51b9719e240933707964a704857c37e6fa5109c4105768623cd999f9fdc79",
+      "bytes": 15585,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_01/standard/projectile.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "b52b0aed8490bd28bb79137111a1b7d87d3e9a1b6be3c4c84903827202e81ca2",
+      "bytes": 3468,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_01/waffe.json",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Player weapon catalog.",
+      "sha256": "fae36ec3f90d41870a957f65fcb695bb3938265cfc4447e84a3805afb1683a0a",
+      "bytes": 7476,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_02/spaet/cannon_fire_sheet.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "d95665cc32cf1bbb7e49070377013588cf67f9b5e53011e517b8f40c1b4cace7",
+      "bytes": 177296,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_02/spaet/cannon_idle.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "74c3cf6169a9442ed6b7a2276aff460b6c2b8be15827b63c72f0d10c234fde01",
+      "bytes": 104991,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_02/spaet/impact_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "0152665ce10e9ab9cbed071a515f052bca490c237948ce6bd3207619f84e9485",
+      "bytes": 81431,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_02/spaet/montage_rumpf_12.png",
+      "category": "weapons",
+      "role": "production_reference",
+      "reason": "Montage or source; retain for review.",
+      "sha256": "1739cd465a05c8e4c8b973c62fcfac45339e1d94a7b38d0c2bea14505f913774",
+      "bytes": 518180,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_02/spaet/muzzle_flash_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "bff90cf7d7906b1e29524714f690a154895fc331e96795416f5826b20bc9e836",
+      "bytes": 10165,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_02/spaet/projectile.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "a34482af18453a7f46e1ccb32231302c040ee1d52b0904138626228308006ccb",
+      "bytes": 3797,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_02/standard/cannon_fire_sheet.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "1c1e2d4a3dae4a430a635676113277dde792e46191c1acef92c8cb8d39aa49c6",
+      "bytes": 200228,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_02/standard/cannon_idle.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "f06bae5771a2d46d292ecc7a0685b0868b9e77dc1eda10c27bab182ac520cbbc",
+      "bytes": 118295,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_02/standard/impact_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "d2be3cf625b8819eec1129326d5caa2d8dc6da675d33080b1815af7e7eab0250",
+      "bytes": 81628,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_02/standard/montage_rumpf_02.png",
+      "category": "weapons",
+      "role": "production_reference",
+      "reason": "Montage or source; retain for review.",
+      "sha256": "5a919d371f7988638ff2bdd6e9680a53525c135ffb26168eeba48bc94ce77632",
+      "bytes": 527737,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_02/standard/muzzle_flash_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "d7a83b0e5c2be9e22d41ec5379f64fe9152c85be81e158681525d6e673290ff1",
+      "bytes": 10191,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_02/standard/projectile.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "2801a6ea9f03915c636bff5c73aadebad66acafcd1ad1c52fdb0bc2654e59e47",
+      "bytes": 3813,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_02/waffe.json",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Player weapon catalog.",
+      "sha256": "94289aee2070ddea8f8824b900543ad1fec88be92a0e0b77f133e2e13c349513",
+      "bytes": 7486,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_03/spaet/cannon_fire_sheet.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "1813ab54aae26c06251e1c64da6eb756678e90f618b3960baeee2547232519ad",
+      "bytes": 81773,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_03/spaet/cannon_idle.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "a01d17fd3bec2db64c965796dc97208b4be2cae12528283de8abbe7d329b9983",
+      "bytes": 46470,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_03/spaet/impact_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "4ffb86dea9adfd8cd7f03d222edccf03bd7f47dfc2774f23ea028818937ecae6",
+      "bytes": 59041,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_03/spaet/montage_rumpf_11.png",
+      "category": "weapons",
+      "role": "production_reference",
+      "reason": "Montage or source; retain for review.",
+      "sha256": "d95ae0b3e72333f08ed5f4ed78eeb558dde6536a0c1a9e13d8b24c7ae7ee770a",
+      "bytes": 506556,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_03/spaet/muzzle_flash_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "33652524517adc65fb8987b090822ec8c5fa5c52fa81adc9b6157d25a527b2bf",
+      "bytes": 7248,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_03/spaet/projectile.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "523367b56de273072c87d6429d6a28406fd09295d716a6a5e31199978aa4a84e",
+      "bytes": 1964,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_03/spaet/projectile_flight_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "9aaa4385af9c2cdae6eac23d993aecd4b305944d4f2cd8ceac44d220a63f0369",
+      "bytes": 13903,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_03/standard/cannon_fire_sheet.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "84ddc5ff12bc8ac91d9e42a72486c00fd630f25d1b1883225ea51a4a61a47d5e",
+      "bytes": 91287,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_03/standard/cannon_idle.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "1239ddf8c651adc9746194ff4703728638da3270aac5022a266fd54085510e4b",
+      "bytes": 52002,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_03/standard/impact_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "4ffb86dea9adfd8cd7f03d222edccf03bd7f47dfc2774f23ea028818937ecae6",
+      "bytes": 59041,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_03/standard/montage_rumpf_03.png",
+      "category": "weapons",
+      "role": "production_reference",
+      "reason": "Montage or source; retain for review.",
+      "sha256": "eb92fe0e018a73947e5aca371dd295f97f41dbf3970c70b5a46481d31cba05c2",
+      "bytes": 533964,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_03/standard/muzzle_flash_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "17c8a2bd8e6a9ee5f5bf0d9d51edf4e01e63b7eb8849c6790c898dd76acf7666",
+      "bytes": 7310,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_03/standard/projectile.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "ee5f0ac092e7d1f4bc74212ed35f60b96c83aeb30bfca5855d178df62227b6f8",
+      "bytes": 2018,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_03/standard/projectile_flight_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "cb4e20177857c8f35025d17ca19ba27213d054edcf4148d44ff6eb5188b0f658",
+      "bytes": 13973,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_03/waffe.json",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Player weapon catalog.",
+      "sha256": "1d908227beffd125156d39f999f4a8c19e19a3fc00999df21cda4834cee8ba6e",
+      "bytes": 8068,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_04/spaet/cannon_fire_sheet.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "27f6aff30698c64f5bb3c8e3b639af7a93c27c764f8531d71585447123415837",
+      "bytes": 195860,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_04/spaet/cannon_idle.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "5560e81349c5de984b4d20299c30caec20ff21187e34eedeb5220a75d3a53ea6",
+      "bytes": 59224,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_04/spaet/impact_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "098a90f720b6ae61ada6e8011ccdec0f0d9ae462f54b37c784ecee7c3ea3b06e",
+      "bytes": 40427,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_04/spaet/montage_rumpf_12.png",
+      "category": "weapons",
+      "role": "production_reference",
+      "reason": "Montage or source; retain for review.",
+      "sha256": "501bedbb5ede7d543ce879d5b857716f3cb2395c71e1f56e5a1ce9c237abe1b8",
+      "bytes": 536662,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_04/spaet/muzzle_flash_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "c851c60f2f04b88d4b25234ba2faf3a6b60e2a2fcdd0e3adef027b282e3f8197",
+      "bytes": 7182,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_04/spaet/projectile.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "7946e4b0ffd2b5abe45b901a91d10ce0fa04ea2cc927916d9dbc410c262051a3",
+      "bytes": 1746,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_04/standard/cannon_fire_sheet.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "8b71b3e0422c853ece44e441c2b2c0d6a014c5996a2be439970d0a4762c2dfe7",
+      "bytes": 222601,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_04/standard/cannon_idle.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "6db36c4fcf5bc75b3ca0d0a5027b4af3e1213576c56d7734357d2d52b924457a",
+      "bytes": 66806,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_04/standard/impact_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "098a90f720b6ae61ada6e8011ccdec0f0d9ae462f54b37c784ecee7c3ea3b06e",
+      "bytes": 40427,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_04/standard/montage_rumpf_04.png",
+      "category": "weapons",
+      "role": "production_reference",
+      "reason": "Montage or source; retain for review.",
+      "sha256": "17dc6a1e82a97fc1a52da850d43a923cccf54ac92f9f05396e9d6fb00942b714",
+      "bytes": 535098,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_04/standard/muzzle_flash_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "aff284f21edf10208bbf463b2dcc7563161ffaf383e351088cd7906cdb75d973",
+      "bytes": 7228,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_04/standard/projectile.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "81335d741af6b79535de2858d1fdd59ddc577b1fad588cf8b208b92c9154d74c",
+      "bytes": 1791,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_04/waffe.json",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Player weapon catalog.",
+      "sha256": "8434273f251d711e58972c48ef4be853b680d28e9fe626af9148d325e4621fa5",
+      "bytes": 8791,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_05/spaet/cannon_fire_sheet.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "010766034d7009176219bbce57697a5f8381292cb9e8fb3fcc60461a0679d3be",
+      "bytes": 228676,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_05/spaet/cannon_idle.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "a119f102a722e2edbe4f3871b5298d6bd9f139d44972baef0eb4f05b5cd4d574",
+      "bytes": 68026,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_05/spaet/impact_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "4a2a31a0a0b032f94181dd96bdeb26f7cc54cffbb5af17919fbe8dce7bd9d923",
+      "bytes": 173022,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_05/spaet/montage_rumpf_11.png",
+      "category": "weapons",
+      "role": "production_reference",
+      "reason": "Montage or source; retain for review.",
+      "sha256": "51918ebb4221800eaf77e0ec13e22ede17288883fcbbf34898534dd6437e524e",
+      "bytes": 547771,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_05/spaet/muzzle_flash_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "4e5f21d7855badaac258acb476f08851dbb799b4e4c7d7e0418e54ec7ae5ae6a",
+      "bytes": 14065,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_05/spaet/projectile.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "d7b356f3197b6e85e1399611512c6a8f5a9e84bd2314f28f3b6bca6e7716a1b5",
+      "bytes": 3320,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_05/standard/cannon_fire_sheet.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "e55e5ae42fd1381b6b501375c62856caec5ca8a281bf236ee4fb7f6aab9ff6db",
+      "bytes": 255181,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_05/standard/cannon_idle.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "00de2b3cb640906ff8659a06077cc870650a3bc5b98f684d4181c77fffe33e3e",
+      "bytes": 74957,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_05/standard/impact_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "4a2a31a0a0b032f94181dd96bdeb26f7cc54cffbb5af17919fbe8dce7bd9d923",
+      "bytes": 173022,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_05/standard/montage_rumpf_05.png",
+      "category": "weapons",
+      "role": "production_reference",
+      "reason": "Montage or source; retain for review.",
+      "sha256": "a40def029a1cc802209d83dd882e06b5fbddd0c532fb39f225f24767e5ed2efc",
+      "bytes": 535800,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_05/standard/muzzle_flash_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "c4c812fdbaa916c04fad13b22436febabd53dbb7b943f58c4e10e4f7d2119e3f",
+      "bytes": 14125,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_05/standard/projectile.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "82fee4fb1803fe382bdd0d4c25cb57b044e6d7ac0a34aaf44811beca675a33a9",
+      "bytes": 3366,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_05/waffe.json",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Player weapon catalog.",
+      "sha256": "792b89bdd13e2c72aa105d7700b5fb29c454aa7f4ca16e0d4b28edc3926e782d",
+      "bytes": 8804,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_06/spaet/cannon_fire_sheet.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "94039494911becf8e32968c881c75d7b6b1344c9c0848c7208d6c0a1c76c3838",
+      "bytes": 308091,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_06/spaet/cannon_idle.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "c296e951178e56e24e3c1dfb2fd504002d20fd3ca00eef7e814c12de15ea1a7f",
+      "bytes": 88914,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_06/spaet/impact_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "d4e55a83875e826be565d0a8c3d29047bbdffe5315de93c73dc980b18f95a9f4",
+      "bytes": 109281,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_06/spaet/montage_rumpf_12.png",
+      "category": "weapons",
+      "role": "production_reference",
+      "reason": "Montage or source; retain for review.",
+      "sha256": "ee79e59e26b033e91ce73d79e3ac985be175a1306d9dc083cf168d931af4e41d",
+      "bytes": 509417,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_06/spaet/muzzle_flash_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "53c235daaaeb069869f7cc32974013d5169b207873624ae536e0bc5636efe6dc",
+      "bytes": 14323,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_06/spaet/projectile.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "085625cd58d8394a32af80cf9f8443f32135a15abfe071ee467746708fc5bc82",
+      "bytes": 4160,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_06/standard/cannon_fire_sheet.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "88cfa4b6263579552691df02d4575231d8470707c5909553a575827d09e3c48f",
+      "bytes": 345398,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_06/standard/cannon_idle.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "8fb7c4cd12272f90b3445262f6b3360a9ad40e4277f45845813e419e4f3e0479",
+      "bytes": 98051,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_06/standard/impact_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "59c38f1e69bf1cad3f880cadd92d2b04d3275d66847dfe42b83920dd0c4f8c58",
+      "bytes": 110416,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_06/standard/montage_rumpf_06.png",
+      "category": "weapons",
+      "role": "production_reference",
+      "reason": "Montage or source; retain for review.",
+      "sha256": "c06d8f232cc3d893cd16da0644ab1fcde95eb908d412e7d3b134a6b81deafb41",
+      "bytes": 519448,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_06/standard/muzzle_flash_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "1f17eadae29ca9a4040f66450750c34b4c4ffd6f86b681369eca4466fbaa4720",
+      "bytes": 14593,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_06/standard/projectile.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "baf65aed78dc2779583afc79ac9f4d82529c8b13d14e9f5426bc6bb2613458b4",
+      "bytes": 4236,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_06/waffe.json",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Player weapon catalog.",
+      "sha256": "ed04ea7a1ff20d01201a0c294a5700887b3a3afcdb03cb58a29288f19eb73969",
+      "bytes": 8800,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_07/spaet/cannon_fire_sheet.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "30cd54470c674d39dd076940b2385f27780a621e8782d7c6a891c714fe2259dc",
+      "bytes": 99692,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_07/spaet/cannon_idle.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "9fb503b2ac96f59fd45ae568fc48dd69870efe6542c1746f13ffef0238a50b6a",
+      "bytes": 30176,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_07/spaet/impact_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "e42d5a21e37331bf2b9a35fe36aaf25a78fecde267b0eeb8bab0c8465b0d2c67",
+      "bytes": 45150,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_07/spaet/montage_rumpf_11.png",
+      "category": "weapons",
+      "role": "production_reference",
+      "reason": "Montage or source; retain for review.",
+      "sha256": "77cc820e48607f08238bb3979b1a5bf0966f73e43b93e0aac1f023f104b6163d",
+      "bytes": 531566,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_07/spaet/muzzle_flash_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "dd9588f123b6372d58e3c680bef9407bb93941076542e029d73e5b77cad60ec3",
+      "bytes": 5321,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_07/spaet/projectile.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "d21da19b2f9bd8e403eda7e051f22a0ccb21de6ec905cbd6f448b91c594e77a3",
+      "bytes": 1287,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_07/spaet/projectile_flight_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "29107da576b7ea8f6e5cf284f51436b528f93c1cc810d62ae21bf4de6b81d9c7",
+      "bytes": 8691,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_07/standard/cannon_fire_sheet.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "25697b991ea6dca955a87a1e65c98ca409f55718dee416fb39313995e1fa7b26",
+      "bytes": 112249,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_07/standard/cannon_idle.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "b7ab53d4ab88d0475182bf404d8d7a2647c9aa11dfa1a1a014a5db32fb82d5eb",
+      "bytes": 33504,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_07/standard/impact_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "e42d5a21e37331bf2b9a35fe36aaf25a78fecde267b0eeb8bab0c8465b0d2c67",
+      "bytes": 45150,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_07/standard/montage_rumpf_07.png",
+      "category": "weapons",
+      "role": "production_reference",
+      "reason": "Montage or source; retain for review.",
+      "sha256": "45f241b2dbc773a35756fc24751f1d0ced845dac8e6f3e2011d34779b3b0c62a",
+      "bytes": 466353,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_07/standard/muzzle_flash_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "0d5860c11a5421560fceddc4812427a5bfa195fd3da67d255b2fba13b9b59bb8",
+      "bytes": 5308,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_07/standard/projectile.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "7a9ff5d88dfd8e87e57b33e4102a81e39ec1d69517baf15e5d45150c5bf48b4f",
+      "bytes": 1280,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_07/standard/projectile_flight_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "367db0c870b7c1b4580108758d6a04b61e5e3d1ff6517a75c4e7785103246f47",
+      "bytes": 8599,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_07/waffe.json",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Player weapon catalog.",
+      "sha256": "ec5bf4dc6fe6193b0e6b14954ae4b885c188ed2a2227f6a44b80f54a57184517",
+      "bytes": 9359,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_08/spaet/cannon_fire_sheet.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "e5c0d685acc2b1df7efc91d02f2ec1307b9e33bd17c904adfe3c4d6a4298561a",
+      "bytes": 120333,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_08/spaet/cannon_idle.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "4e2168a58d9818b9f2bfe9848ed4879caa153fa64bafb19f5fa350efdb58c124",
+      "bytes": 36375,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_08/spaet/impact_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "aab792f9174a6344531d295864e54251c84f2cbd644ac46554550603d6baa2e3",
+      "bytes": 62377,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_08/spaet/montage_rumpf_12.png",
+      "category": "weapons",
+      "role": "production_reference",
+      "reason": "Montage or source; retain for review.",
+      "sha256": "983752bb2cbd83675245fbd4fda27d4117723efc43086a1392bba0192f54b34e",
+      "bytes": 536432,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_08/spaet/muzzle_flash_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "c75fc198eaf00afd68ecad053556df69ad6b78c7e398452d0696859b5bd9fdad",
+      "bytes": 6829,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_08/spaet/projectile.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "2a0eddf4f6ca132a73ac0fd2aadf5585c5b1c54f3dce52bf96e10005bdd6bb32",
+      "bytes": 1925,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_08/spaet/projectile_flight_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "82457f7b16c3420aecb6f9c4c75b792a3aa0d09da007ad4d24fb848e6b892dac",
+      "bytes": 13502,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_08/standard/cannon_fire_sheet.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "b058f9eb65507b75e89aa53d279eea7ae97d8357cb51074610519c16d022ba42",
+      "bytes": 135773,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_08/standard/cannon_idle.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "6397a65a807d09f4cde001f49c93b08b1736ef1fca4e82c9065a0ae4856d8397",
+      "bytes": 40255,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_08/standard/impact_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "aab792f9174a6344531d295864e54251c84f2cbd644ac46554550603d6baa2e3",
+      "bytes": 62377,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_08/standard/montage_rumpf_08.png",
+      "category": "weapons",
+      "role": "production_reference",
+      "reason": "Montage or source; retain for review.",
+      "sha256": "ac250a240fcb9cd69a8088d7ea55a75ce24a0073ae151d8ad85d00fccaeb62e1",
+      "bytes": 474050,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_08/standard/muzzle_flash_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "164f3df22b2e4730fbfc3e1d82b72643559a0fb9bc5867cd38be4bb7a44bae4b",
+      "bytes": 7116,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_08/standard/projectile.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "a045052d9bc872ca8efa462c94046b4d17222f3ef57d317e97eb90c95d769101",
+      "bytes": 1934,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_08/standard/projectile_flight_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "d13cd981175631c92e5cd76537ea40e11d75565f989980c588940cf52441b5e5",
+      "bytes": 13632,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_08/waffe.json",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Player weapon catalog.",
+      "sha256": "c38c0abd8b2317f3626baddeeb8a6b0878eca857ee93902e802c651c28fe4344",
+      "bytes": 9362,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_09/spaet/cannon_fire_sheet.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "b860bff6f8c4d0d640172c5b8ace0d645dfb5018abacc1447a591bfa19da3b13",
+      "bytes": 264842,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_09/spaet/cannon_idle.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "b22e794e275aafee76aa9ebad72d5ca02624c0818bc54d0b8d05d2d3192658af",
+      "bytes": 43414,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_09/spaet/impact_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "e5d90fb5cc3cb00d399d0a0027d8c9c3d060f5eeb9585972dc04d3cdc6ddf5bf",
+      "bytes": 28633,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_09/spaet/montage_rumpf_11.png",
+      "category": "weapons",
+      "role": "production_reference",
+      "reason": "Montage or source; retain for review.",
+      "sha256": "9f62374b024e255409172c5b93a65871ce8127ea38caca878f1b66ac4d958536",
+      "bytes": 441740,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_09/spaet/muzzle_flash_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "4357d014b03e12ddfbefc6b1754df9fe4e3b038686b082e076bccf5c336d8a64",
+      "bytes": 3126,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_09/spaet/projectile.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "8214cf769b6518107d6365cb8d1ac595980f45b77be688bc75521d496b85b190",
+      "bytes": 1096,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_09/standard/cannon_fire_sheet.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "9d5b00390151874a6e387822c95f18cc6f2aa9d3f938545901d865852945d215",
+      "bytes": 294120,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_09/standard/cannon_idle.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "bc5e3281f01021b4518945189b86a07b6f1dc6a69e0f949a997b82ee77197bbd",
+      "bytes": 47386,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_09/standard/impact_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "7f148838fc4fda47107c4edc4af5258e91cea8f03010dcd433bf118c48f7e382",
+      "bytes": 28769,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_09/standard/montage_rumpf_09.png",
+      "category": "weapons",
+      "role": "production_reference",
+      "reason": "Montage or source; retain for review.",
+      "sha256": "f09259894523c447938a361853f690cd1eea181ac925efe91cef0890a3f9d8b3",
+      "bytes": 376818,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_09/standard/muzzle_flash_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "3206b2b6f818b6d4840458ab64064da884c3c7f8d50e06152f0bf833be67e99d",
+      "bytes": 3106,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_09/standard/projectile.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "3a652278ac60e603211fbb93089293442c7506b252951544a1fcc7fa2d98dd5a",
+      "bytes": 1093,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_09/waffe.json",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Player weapon catalog.",
+      "sha256": "4ddc16ef7d6ff8de5f12c43dba46812fbee2173d610d348259cd31998f43dfc2",
+      "bytes": 11406,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_10/spaet/cannon_fire_sheet.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "597196c8a39b78838b56e523f5395eb3974567a666eca96a2ec66113dca9de5c",
+      "bytes": 318978,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_10/spaet/cannon_idle.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "fc7254b5e9a4268bea38bdbb4df128ca25071c0c77ac808a35e03a525ba820f0",
+      "bytes": 49809,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_10/spaet/impact_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "bc766fd1cf916171c5c737b778c9de010e0284bb3a1835b123f925f5aa0a4074",
+      "bytes": 83502,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_10/spaet/montage_rumpf_12.png",
+      "category": "weapons",
+      "role": "production_reference",
+      "reason": "Montage or source; retain for review.",
+      "sha256": "0929902080f6d73424db1eb7e859c7b88c50c2536e8aa80b8f686ad274ba1edd",
+      "bytes": 453520,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_10/spaet/muzzle_flash_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "ea694ee773304291068f7b16d4d4076f3dd452dbe0b34151028ec05fbc9e4c08",
+      "bytes": 6835,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_10/spaet/projectile.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "7862c1e4619185184ae63a2b89e3224e435763b2f8248727448a206bd07e7753",
+      "bytes": 2099,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_10/spaet/projectile_flight_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "9a5e6c406035319ef9dac73ea08700dcc82f5f79c18b4ae5a57c3978f6e2776a",
+      "bytes": 14501,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_10/standard/cannon_fire_sheet.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "7696a6b68302b92d807c426b42d38304c0a142f9ddaa3188ea46a306b3e696bc",
+      "bytes": 352022,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_10/standard/cannon_idle.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "e99ee3f2a2bfcb6a02f41a56c9a2fd38d01892bdb4af7fd83b873863f5db0b7d",
+      "bytes": 54133,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_10/standard/impact_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "bc766fd1cf916171c5c737b778c9de010e0284bb3a1835b123f925f5aa0a4074",
+      "bytes": 83502,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_10/standard/montage_rumpf_10.png",
+      "category": "weapons",
+      "role": "production_reference",
+      "reason": "Montage or source; retain for review.",
+      "sha256": "d7bdb3dcef8e27ce70e05cab5d01171640cb8a4978bee8f2bd224196a8355809",
+      "bytes": 351666,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_10/standard/muzzle_flash_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "b3d54f1219289761fbe66eef990528df9bac9332117fd5f9266eee93e933a0b1",
+      "bytes": 6948,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_10/standard/projectile.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "7659175734872c2fd4b9574af142945cb63a9a653c0c79d69a9541992c81937a",
+      "bytes": 2120,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_10/standard/projectile_flight_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "a6a4c0030c7f59997c8335c525bd63788d711f002ace5754f34241f519a49548",
+      "bytes": 14680,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_10/waffe.json",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Player weapon catalog.",
+      "sha256": "97a984fe8b6d8acfdeb7787c1b56e80905761db19d7562198e0d3da312c6f4d0",
+      "bytes": 12026,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_11/spaet/cannon_fire_sheet.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "7ce7da42b85309df2ac47cf5256079f9bb0b03dd4a3b9cd8e727460863aa33df",
+      "bytes": 281578,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_11/spaet/cannon_idle.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "0c750c5ca0d10bb018bd438139b49248807660ea632f1d30f461a0a6da7552ef",
+      "bytes": 78976,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_11/spaet/impact_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "8ec29e7d10e9733c3613f2bf12eff1cd5504e57cb5fcc548e01f264bee80e56a",
+      "bytes": 91061,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_11/spaet/montage_rumpf_11.png",
+      "category": "weapons",
+      "role": "production_reference",
+      "reason": "Montage or source; retain for review.",
+      "sha256": "275e8673d62018b2ec3df866634bad9edbd8f583aa8728531bda9bad943460dd",
+      "bytes": 510556,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_11/spaet/muzzle_flash_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "8a43c242c3c879a3c1dc595dbf698ad3e508bc0efc14a710279d3021721cdaf0",
+      "bytes": 14855,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_11/spaet/projectile.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "cf8ab7f89117124b086ba88c6ed166648e04ee63bb3d9fe2e700dacf225c2393",
+      "bytes": 7064,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_11/spaet/projectile_flight_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "14ee379ccb118d613c81b203c92262c16f2c6e8bd5a9a0913503cb359e5a9d5d",
+      "bytes": 52635,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_11/standard/cannon_fire_sheet.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "a0c4d4a6024a4df8b0730d5a89fa2890300bc520a3e743c113d05c468076b44d",
+      "bytes": 318453,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_11/standard/cannon_idle.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "0d63b154c6222e87c45961672bfa05af3a95e6312f32f7477b954b92c9cd7e3e",
+      "bytes": 85024,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_11/standard/impact_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "2794e54dbcde546fb3742c1c53b65f38ad44052f68e1754adf8e442ad31f9521",
+      "bytes": 91608,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_11/standard/montage_rumpf_09.png",
+      "category": "weapons",
+      "role": "production_reference",
+      "reason": "Montage or source; retain for review.",
+      "sha256": "707bbf25b7b214b7b4eb9169b577d3528ebad7bbd1ec42d17b0671702156f512",
+      "bytes": 451763,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_11/standard/muzzle_flash_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "7bc87098e6f23daa0a366602a0723394c5a647d5834292174fda028d3d578843",
+      "bytes": 14988,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_11/standard/projectile.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "8904e4474f08d12b7cac1403c452bd8d4b9bcf391d64de730bb902083848d6a8",
+      "bytes": 7148,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_11/standard/projectile_flight_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "f195d33df93093629d8e47c4958cfbf96da604e32310f0661af80ad76bbbb2f7",
+      "bytes": 53526,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_11/waffe.json",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Player weapon catalog.",
+      "sha256": "964fa636f4cb5fa3033bf328f594ad24b5590ec10fc1de47c5f83ed221a6882c",
+      "bytes": 9417,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_12/spaet/beam_strip.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "041cda8b50fe0dd350fdd1c0148af9cbc5211534853c02a28a40877da7136254",
+      "bytes": 7016,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_12/spaet/cannon_fire_sheet.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "e99010b36fa3265e8ab7dd94fe74180cc6e62e7f204ba4cfb56ed2a66bb2ff2d",
+      "bytes": 412194,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_12/spaet/cannon_idle.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "0587546c192a227ef872cbd85e20c0f34b9ec9b8447dbf378010afda6eb7ded7",
+      "bytes": 109472,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_12/spaet/impact_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "cb0902bd0f1e62284b3da7fbf6aeb950c3d01a37db1e01ac163c48a7285483e0",
+      "bytes": 410017,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_12/spaet/montage_rumpf_12.png",
+      "category": "weapons",
+      "role": "production_reference",
+      "reason": "Montage or source; retain for review.",
+      "sha256": "f2273d20d58e9a0c82119d5ca1db07fc33b6b4143ef0b6928e841d37ba493cfb",
+      "bytes": 502587,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_12/spaet/muzzle_flash_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "d6a19dc791b345b31cef5a16b5e709d48b11ca470beabc07cda385285bd9a7e9",
+      "bytes": 32289,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_12/spaet/projectile.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "8e3f13d7c7afc89c3e85977505fcfba1b8062d00949ee92563ab4bb35208bff4",
+      "bytes": 17790,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_12/spaet/projectile_flight_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "39567c9d3d45d7e911b4c4f8321fbd18dbe7995f748cae853abf3b7e0baec721",
+      "bytes": 124812,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_12/standard/beam_strip.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "041cda8b50fe0dd350fdd1c0148af9cbc5211534853c02a28a40877da7136254",
+      "bytes": 7016,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_12/standard/cannon_fire_sheet.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "6597b93ad918fab9df6ccd4148806da6e79372ad24999949ec9840c774a89046",
+      "bytes": 454996,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_12/standard/cannon_idle.png",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "9df702414fe0f294726e9c214c8d31d1e38710ac8b64fd19159ccabf5ac8cbcd",
+      "bytes": 116653,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_12/standard/impact_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "cb0902bd0f1e62284b3da7fbf6aeb950c3d01a37db1e01ac163c48a7285483e0",
+      "bytes": 410017,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_12/standard/montage_rumpf_10.png",
+      "category": "weapons",
+      "role": "production_reference",
+      "reason": "Montage or source; retain for review.",
+      "sha256": "c1c81ec24049ddc39a18b80141bff6d76818160df3e09bf6d1259a9be47b16be",
+      "bytes": 468727,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_12/standard/muzzle_flash_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "a924c61199fa547c9a72c2cecfcde71933c5d02f4930712d38e5860ad84d6984",
+      "bytes": 32602,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_12/standard/projectile.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "1772bfe0b4b1dcaa5b3cd4d24ab89a0d4940e91ca5f5c813cd0cfc64ebb0af69",
+      "bytes": 18062,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_12/standard/projectile_flight_sheet.png",
+      "category": "effects",
+      "role": "runtime_or_fallback",
+      "reason": "Referenced by the weapon catalog.",
+      "sha256": "858dbbb534b212ba8dcfaa1836633b3467c61163d815a831096e397afeea24d9",
+      "bytes": 126393,
+      "action": "retained"
+    },
+    {
+      "path": "Corridor_Slayer_Spielerwaffen/kanone_12/waffe.json",
+      "category": "weapons",
+      "role": "runtime_or_fallback",
+      "reason": "Player weapon catalog.",
+      "sha256": "c363078481f40fd6678253d4ef9122ec1da15b3aded1c3ea333d86aaf704dd6b",
+      "bytes": 10251,
+      "action": "retained"
+    },
+    {
+      "path": "antrieb/Gemini_Generated_Image_a0v0h6a0v0h6a0v0(1).png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Shipyard module folder is enumerated by filename.",
+      "sha256": "295e5afd5929ab82d00fe46af2e528ac15372e867a9cea8d4467d50d55eb6537",
+      "bytes": 163257,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_01/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antrieb/Gemini_Generated_Image_a0v0h6a0v0h6a0v0(10).png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Shipyard module folder is enumerated by filename.",
+      "sha256": "43c79f2022334f2a150c32df945f1522320bb39dbc5c152cff33b25470b0cc9d",
+      "bytes": 186116,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_04/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antrieb/Gemini_Generated_Image_a0v0h6a0v0h6a0v0(11).png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Shipyard module folder is enumerated by filename.",
+      "sha256": "cc9fccbddd990473eb2d1df3c580fb69d460d74cdf0802fd23570c9b0efcc5d4",
+      "bytes": 208468,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_04/",
+        "ship_assets/modular_engines_v1/engines/motif_05/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antrieb/Gemini_Generated_Image_a0v0h6a0v0h6a0v0(2).png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Shipyard module folder is enumerated by filename.",
+      "sha256": "1864a2817d1092563f8fe4719d8d20d20f44805e6e5a0ef6ac0d85e630b6c382",
+      "bytes": 176717,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_01/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antrieb/Gemini_Generated_Image_a0v0h6a0v0h6a0v0(3).png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Shipyard module folder is enumerated by filename.",
+      "sha256": "9fd238d23b9314af77928ce65a6c203e415728e1419c2bcbc69a3296f661ea3f",
+      "bytes": 190271,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_02/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antrieb/Gemini_Generated_Image_a0v0h6a0v0h6a0v0(4).png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Shipyard module folder is enumerated by filename.",
+      "sha256": "d71e7e1530522ecd9372e72265856b6a8804b1af81be7bfd1fa811657940257a",
+      "bytes": 192130,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_02/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antrieb/Gemini_Generated_Image_a0v0h6a0v0h6a0v0(5).png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Shipyard module folder is enumerated by filename.",
+      "sha256": "74ec899bf418900e81bf7888a8ae5cacfe6395a99380527fab6aaba107274bda",
+      "bytes": 148154,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_02/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antrieb/Gemini_Generated_Image_a0v0h6a0v0h6a0v0(6).png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Shipyard module folder is enumerated by filename.",
+      "sha256": "be53c61f5b3d9c7b683441b703331dc0b581e4fd2356fe9dab84f7aa9faf849a",
+      "bytes": 158145,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_03/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antrieb/Gemini_Generated_Image_a0v0h6a0v0h6a0v0(7).png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Shipyard module folder is enumerated by filename.",
+      "sha256": "9e069162d2e4f14f020fc3f79ace1d3cf298da96c83e7d8602ff3d067dd13b1b",
+      "bytes": 162941,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_03/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antrieb/Gemini_Generated_Image_a0v0h6a0v0h6a0v0(8).png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Shipyard module folder is enumerated by filename.",
+      "sha256": "e462c46c77279e47cbb410a1bf945bc24b870312977dd9e39fffd7321fc2ccf3",
+      "bytes": 167376,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_03/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antrieb/Gemini_Generated_Image_a0v0h6a0v0h6a0v0(9).png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Shipyard module folder is enumerated by filename.",
+      "sha256": "347c97b6e2b681640ca8e0c87d09b9e30ea4434d8474f514cfe1548ddebb942f",
+      "bytes": 178262,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_04/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antrieb/Gemini_Generated_Image_a0v0h6a0v0h6a0v0.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Shipyard module folder is enumerated by filename.",
+      "sha256": "021ce1b24e8bdadf7c1e17f8ec123ac685f774451d3b836010c613758d6fd212",
+      "bytes": 159580,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_01/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/atlas/engine_lvl01_anim_8frames_512x384.png",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "9bb680efeb6f4816e10146edda892141aa59ccf71f5162eec80a3bc6d16b05bc",
+      "bytes": 120279,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_01/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/atlas/engine_lvl02_anim_8frames_512x384.png",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "1ab0a6fa36dd04f0059695044f04a9c369c63f3dbdb0921b8dbc60872ebd2e60",
+      "bytes": 150151,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_01/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/atlas/engine_lvl03_anim_8frames_512x384.png",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "dffb0f903a41fb218e8e886103f0a4b81451d946dc29dc611281e40a3ab0280b",
+      "bytes": 168222,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_01/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/atlas/engine_lvl04_anim_8frames_512x384.png",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "f3191a9d9d720e58860495fc988d9c80ae6d8a1d2a9df194b24db0dbd3d26ec0",
+      "bytes": 219668,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_02/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/atlas/engine_lvl05_anim_8frames_512x384.png",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "834953e156a2396034a276f0f4e889c75d379c8403e05cec41156b9c9998720a",
+      "bytes": 224620,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_02/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/atlas/engine_lvl06_anim_8frames_512x384.png",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "3fec969e56d1e1f2c53b79ce751c38aac0efa4de96447c9a94c489af6713423b",
+      "bytes": 235611,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_02/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/atlas/engine_lvl07_anim_8frames_512x384.png",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "86845d59130b01c3d92b6f392459a6719c35e94a6f20f1a6fc0a400b83529f40",
+      "bytes": 278542,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_03/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/atlas/engine_lvl08_anim_8frames_512x384.png",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "476c09f8432119e379acfc0029cae08b543580f52aa973aaac1c8060040f7b47",
+      "bytes": 273041,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_03/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/atlas/engine_lvl09_anim_8frames_512x384.png",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "b754e2bf857114d268f6b4ab53f35fb8933a4d528f12e789588eaa27bf7c6268",
+      "bytes": 277618,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_03/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/atlas/engine_lvl10_anim_8frames_512x384.png",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "3bd7cde08d9cbdc1329cb1c9298e3922dd2d6c4bfdd0763e74b056f003f897fe",
+      "bytes": 795820,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_04/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/atlas/engine_lvl11_anim_8frames_512x384.png",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "971e9e5417a8420d6b6cb6d8d22b81cb636b850a1a0dd9a6527c5692bcbf3b8c",
+      "bytes": 914532,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_04/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/atlas/engine_lvl12_anim_8frames_512x384.png",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "f85b771a911f98ac55a0650d81ac0b04cdb26d16c5d8b60d08f2636c3ac218b7",
+      "bytes": 1162198,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_04/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/atlas/engine_lvl13_anim_8frames_512x384.png",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "a14ff3fcc97bf3cafec79d64859e63d15284e3ae39042c98071534bc1050a3c7",
+      "bytes": 1195774,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_05/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/atlas/engine_lvl14_anim_8frames_512x384.png",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "5f5d01a3b9a3d4886fbc5cc6884f6122ad518abcf4a9af74d64e64805be6b355",
+      "bytes": 1083608,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_05/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/atlas/engine_lvl15_anim_8frames_512x384.png",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "58a6fbed473d96f254e9d8417ad687a4b558819f0b298eb5dc5d40cf8411ebab",
+      "bytes": 1514617,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_05/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/designs/engine_lvl13_design_original.png",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "5c7b96ac9c8ca64086834988daa1cb34d82f9c0b0febc91e1883750bcf3aaf06",
+      "bytes": 1937393,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_05/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/designs/engine_lvl14_design_original.png",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "0cd226ee6a70a72e992b03855e597fa50e824485d7c0600d95bed01e2e388205",
+      "bytes": 2157356,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_05/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/designs/engine_lvl15_design_original.png",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "9ee9c4415ddba6f288b45559420867bf80013e5c3c3f6e29bc095fda747c0ba8",
+      "bytes": 1535860,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_05/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl01_body_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "53ca40d6c2fd9bb6cc8de324ff6f67d5793d6e3f8d969d7847937a10cb496af1",
+      "bytes": 13408,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_01/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl01_flame_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "7f9e34a50187cd0781dba917535c2811700581c7b7198dc70f6ec8c69037ebb1",
+      "bytes": 120050,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_01/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl01_glow_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "0adcc95e1a978525728d8437d1336f77d8b7034dc99898026da1f279a67e5474",
+      "bytes": 23169,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_01/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl02_body_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "32a62f82368afe0c7739f891f4cc84fe3ab6880d3e6135bc8d7e2b1bdffe3c9e",
+      "bytes": 16456,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_01/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl02_flame_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "5c82d9ecbd7972d2454df8d959bd04e113fd96e51a52d711ad83a4f048dd05e4",
+      "bytes": 148569,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_01/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl02_glow_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "55dbf84a280c8de7837da5353913e9879a604838c8c611d65f39d4dfe00e9d5b",
+      "bytes": 27528,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_01/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl03_body_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "8368abc215e37e3bc0c83b184566eab15276174f7b30bd170d824b4fae8bb8cf",
+      "bytes": 18574,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_01/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl03_flame_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "a07223eaf0b513c97a402e091de365d17279cffe44bfe173e7cf36deca1125e5",
+      "bytes": 166377,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_01/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl03_glow_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "bf103d3b40dd73a738f9ef3286e73a298ad3c786efce45c91ab36bf71deb62f2",
+      "bytes": 28527,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_01/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl04_body_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "be120ecc322cf8abc7901d9e238b8abab951aa03eff9a81d9fbbbca659079e58",
+      "bytes": 24528,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_02/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl04_flame_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "dd6a3c7ff45d1abbcb6224523c6ce81d24a1b06eaa12dad38f4b73d6143c3450",
+      "bytes": 216409,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_02/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl04_glow_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "260c8ddfacd5831508ce0d06c76d1426f8a3a6cbea7f8703855ef9c37a1e62ff",
+      "bytes": 29876,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_02/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl05_body_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "bfa1822af5555482f469257ffa9ccd59b421eb29393e118f2cb6472398993f3b",
+      "bytes": 25036,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_02/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl05_flame_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "5670773a685a84cf2894199972199a20ac8c8727f2abdfeaf0dd8ae8b3297313",
+      "bytes": 223709,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_02/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl05_glow_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "b28a6005dba32bc26ba892cc7c2e5fe6a3ebc330209e14bba90999ef894b3c23",
+      "bytes": 31544,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_02/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl06_body_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "2e6c7b5c13417e1e344a45328b33309e516a1c0751068148cd80c833e48b3940",
+      "bytes": 26224,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_02/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl06_flame_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "ee98c25507231cd7c623049159874ebe08879cac531f60804e0c1d9a35880494",
+      "bytes": 234806,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_02/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl06_glow_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "3c53778f54beddf14b0c45cc1ccc1d34f364cf3a26fddd90e69044ad198dd7a5",
+      "bytes": 31340,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_02/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl07_body_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "5f8439339557d60c870e8c142a30e8c5d7576d6b71c96f6f4532d4d92bfc80cb",
+      "bytes": 28222,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_03/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl07_flame_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "b372af10d9adf25dcaabb6441a46e7f9be5fb4f08352a87f7897eb34615ce66b",
+      "bytes": 251625,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_03/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl07_glow_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "795e40e0248f49a65b9402977f4d5b85ee5f5d0e0d9eb3785e1e3b6419a69de5",
+      "bytes": 49887,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_03/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl08_body_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "31e9a1622c33bb592da05aeb0354aa807e7d8355b5bc8719ced7d4412c474e23",
+      "bytes": 27532,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_03/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl08_flame_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "2ef8d3594311dc007886bf7ac1140f41a2f62dc39666dbd841b8fcc305dfb4d8",
+      "bytes": 245634,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_03/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl08_glow_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "b9705a590c0d624bc2dd09c9e15567663edc82ff29778766428977dcc0435146",
+      "bytes": 48643,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_03/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl09_body_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "3e13ababc4587e43e3e857fdabd720fbd8d7650be56af5e967c084e2f3273359",
+      "bytes": 28260,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_03/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl09_flame_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "1fefcd138fb2d347e5d365309ab44d9a45d08e92d02ddb17c8c4a64fd905541b",
+      "bytes": 250152,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_03/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl09_glow_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "d4a688d129e585f7621f328554b3ca949135bbb4dcb62a87232db31ea0f9e454",
+      "bytes": 48426,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_03/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl10_body_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "d75235885cfa07461f615cc828c1b76dc13f80899ec9a87e45dfcaf18aeb1a9b",
+      "bytes": 79414,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_04/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl10_flame_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "ca0398cd05354e33c330a2f4d1a2fc35c938465feeac25c6856d492e1d12c174",
+      "bytes": 241014,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_04/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl10_glow_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "1048d4be575c66ca32f72513cc1dc2630565d75a97edecef389064a000df8b0b",
+      "bytes": 261282,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_04/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl11_body_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "1768839edb53ee196baf32527b2cac2a6d69b75c08603f73b57bba8f28a357db",
+      "bytes": 97006,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_04/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl11_flame_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "dbe08932e3f8bbebca86f1a0473181669252ab14eb705ae4ca8d62724f6f65a1",
+      "bytes": 264360,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_04/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl11_glow_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "81b0025e3502aef02029186c7d1365f90c68e5a44fc468d922ee6ad05c0061e6",
+      "bytes": 279346,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_04/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl12_body_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "4d3b6329a0aad97e69164162079f7b4acadbde912416f8be0a560733f529bd67",
+      "bytes": 128841,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_04/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl12_flame_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "4d8a8750225378fa7d57cc53ac33d420a1b39ebece502a9258171de6bcd2f5fe",
+      "bytes": 278056,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_04/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl12_glow_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "d06121e394af739ad9fa8a994d1f14439346e935f60aaa688ef39804f9316eeb",
+      "bytes": 281162,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_04/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl13_body_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "b020aa9284ab8f6b919c4c17c5d994576e13ab335cd80993acc4a281179bdacd",
+      "bytes": 135867,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_05/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl13_flame_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "2538dc519e51baac4d10bd235ac7b4de80be29870cfc1b17255039b951523e7c",
+      "bytes": 306064,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_05/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl13_glow_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "96ed5ef26bfbc6131db4c6c2183119d42b65831fff187cc2eae3987b720ea921",
+      "bytes": 295695,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_05/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl14_body_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "a93ff72cebbf3ac7b3f1318f3c3978480b8d839e1bee5997841371dc8f7dd39d",
+      "bytes": 93854,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_05/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl14_flame_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "71f62a04bdef70e52f884e989133754f1cfb72489de5f64eb217996d4422af14",
+      "bytes": 378981,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_05/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl14_glow_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "1dd7f48ae272ef0b803433de62bd0431967f49719547a1402271ee6dd54329cd",
+      "bytes": 338440,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_05/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl15_body_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "e9501cdb3d9357251d3d71b94b9a6778d437351b7e75e59659a6815e97ef4e20",
+      "bytes": 167891,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_05/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl15_flame_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "d490c1588d43ab06cf5093fe4894cca6e4810c6a8b62d03fc8d77e02c1b76b98",
+      "bytes": 391489,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_05/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/ebenen/engine_lvl15_glow_8frames_512x384.png",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Level-based engine body, flame or glow loader.",
+      "sha256": "7cc01287328a1c40816b1bda3af42e85d577c22976531ecd1bddf2c034e51c51",
+      "bytes": 345787,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_05/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/graphics levels 13-15.jpg",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "7f5a278ccca1c58836faf7cad93c5dd1bf01e5e48ca032b34b213c653dce3fd2",
+      "bytes": 1882437,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/meta.json",
+      "category": "engines",
+      "role": "runtime_or_fallback",
+      "reason": "Engine animation metadata.",
+      "sha256": "c7f6c94712f77006e52cf1a977c8e08704d2756c0c2e806cae275b479cff098d",
+      "bytes": 8843,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/previews/alle_stufen_animiert.gif",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "cfbf0d092cbb826906fbac9a271ee5cf05a9e3a5e842b7ea4fe33380902574f9",
+      "bytes": 290355,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/previews/engine_lvl01_preview.gif",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "9fd03e066ada71b113ff6d48e371ce5b5be9c9c97f28a90ba43021a1a3aba016",
+      "bytes": 11135,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_01/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/previews/engine_lvl02_preview.gif",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "d31aa9d041398838bd7deae83225af091f82a5d186672869f4599dbc9c5e74d2",
+      "bytes": 13367,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_01/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/previews/engine_lvl03_preview.gif",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "edb769649b3858b3cfda28804768bf7ce82a440965626677c4d25ac0c7f38922",
+      "bytes": 14164,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_01/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/previews/engine_lvl04_preview.gif",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "fd1fbfde2d47cf04fc9381909ea21aa814735f4965b38c3871fdc4e07163408f",
+      "bytes": 16332,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_02/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/previews/engine_lvl05_preview.gif",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "2d2f9d9c7988c18593be1cb50429ad6f7028d555626a4aad700dcc7a38b37b39",
+      "bytes": 16735,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_02/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/previews/engine_lvl06_preview.gif",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "bb3fe30744a8fdc37b8239de0131cdc4bf270343e89c6dd5ead43f8b4160de75",
+      "bytes": 18296,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_02/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/previews/engine_lvl07_preview.gif",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "42aae638591e06753b45d3ffb0fc8973c7c5841fbf7272a6b51eaf837d4cb00d",
+      "bytes": 21732,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_03/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/previews/engine_lvl08_preview.gif",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "1831b8e19365209dcf256576532e2d6e1a941b6fa5110a2da509b6b0e8a075e6",
+      "bytes": 19837,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_03/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/previews/engine_lvl09_preview.gif",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "256ab5c69fc459192b72878c36375723a70a63dfaca18b7aa51ab465e1eb1f38",
+      "bytes": 21430,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_03/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/previews/engine_lvl10_preview.gif",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "f1544671b2534951fd97143e3eeebcc95e790638158061202e628fb670cec6d4",
+      "bytes": 131306,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_04/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/previews/engine_lvl11_preview.gif",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "a31a52ed017364f41e1e19d03a47c8facdab8cf5f874d12cacc262a14349f4f5",
+      "bytes": 149603,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_04/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/previews/engine_lvl12_preview.gif",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "5eec252ac18fc8ab3b883dc2c30da9000edba7b704134232f43fbf350b7448a5",
+      "bytes": 76293,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_04/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/previews/engine_lvl13_preview.gif",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "a350f4aadd3e82720218b405ca66b96e6b6323b0bb194b5cefe0885953657ee2",
+      "bytes": 78787,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_05/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/previews/engine_lvl14_preview.gif",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "ca1c424a88c7db89bfc94824d13d365347c2f3cf11e89d88c44249591e2fe402",
+      "bytes": 97680,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_05/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/previews/engine_lvl15_preview.gif",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "2458be15be0644bd5f09cbd133be78ac55b0f0e7f51b4898d5375eca0ae17444",
+      "bytes": 222973,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/engines/motif_05/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "antriebe/Antriebsgrafiken_LVL1-12/previews/kontaktbogen_12_stufen.jpg",
+      "category": "engines",
+      "role": "production_reference",
+      "reason": "Historical engine production material; retained at its original path.",
+      "sha256": "d4a07f8cc65e4862ec27bfd001a4e810fdcdac18c56267de419f86f6b5d1cd51",
+      "bytes": 118583,
+      "action": "retained",
+      "superseded_by_stage": "SHP-04",
+      "replacement": [
+        "ship_assets/modular_engines_v1/"
+      ],
+      "retained_until": "SHP-05/06 renderer acceptance; recheck all dependencies before moving"
+    },
+    {
+      "path": "fortress/ship_lvl_1.png",
+      "category": "hulls",
+      "role": "runtime_or_fallback",
+      "reason": "Fortress and shipyard load by level.",
+      "sha256": "1f0c4689124b3cb46378b5945d7bea9f10089ac147eaf5c822c343db6a0cd075",
+      "bytes": 1203963,
+      "action": "retained"
+    },
+    {
+      "path": "fortress/ship_lvl_10.png",
+      "category": "hulls",
+      "role": "runtime_or_fallback",
+      "reason": "Fortress and shipyard load by level.",
+      "sha256": "a2be47788cffb4800dfbe583c39c89910db2888dc5d56a5ec82b960eb62f9cb4",
+      "bytes": 677946,
+      "action": "retained"
+    },
+    {
+      "path": "fortress/ship_lvl_11.png",
+      "category": "hulls",
+      "role": "runtime_or_fallback",
+      "reason": "Fortress and shipyard load by level.",
+      "sha256": "5acf07dcb98c8c85c5262f9ec73df6a0da126ea53ea08a43b1bfe7eccdfe0722",
+      "bytes": 508594,
+      "action": "retained"
+    },
+    {
+      "path": "fortress/ship_lvl_12.png",
+      "category": "hulls",
+      "role": "runtime_or_fallback",
+      "reason": "Fortress and shipyard load by level.",
+      "sha256": "0cd31f105bccd164c5596b5eecc4d24aada2a9f49e06451753dc1aa26ad5524d",
+      "bytes": 529498,
+      "action": "retained"
+    },
+    {
+      "path": "fortress/ship_lvl_2.png",
+      "category": "hulls",
+      "role": "runtime_or_fallback",
+      "reason": "Fortress and shipyard load by level.",
+      "sha256": "1735656c663696c26290b241ce4b1db9f21d17d3d7c8a57a69bfee9b2ef971e5",
+      "bytes": 167490,
+      "action": "retained"
+    },
+    {
+      "path": "fortress/ship_lvl_3.png",
+      "category": "hulls",
+      "role": "runtime_or_fallback",
+      "reason": "Fortress and shipyard load by level.",
+      "sha256": "8d9ab167916d732deefefa45033957247264e33b05bb5f62140037ebe4c94ae7",
+      "bytes": 209333,
+      "action": "retained"
+    },
+    {
+      "path": "fortress/ship_lvl_4.png",
+      "category": "hulls",
+      "role": "runtime_or_fallback",
+      "reason": "Fortress and shipyard load by level.",
+      "sha256": "e3264abaa11146bf3c4ebd269a827285b3f7aaba2c3378b998c96728b446eb2a",
+      "bytes": 263754,
+      "action": "retained"
+    },
+    {
+      "path": "fortress/ship_lvl_5.png",
+      "category": "hulls",
+      "role": "runtime_or_fallback",
+      "reason": "Fortress and shipyard load by level.",
+      "sha256": "a829b0a50dcd62f86b9ab347daeb4d8a19dd2fdb600207a1272f0e73d7d8a46b",
+      "bytes": 317961,
+      "action": "retained"
+    },
+    {
+      "path": "fortress/ship_lvl_6.png",
+      "category": "hulls",
+      "role": "runtime_or_fallback",
+      "reason": "Fortress and shipyard load by level.",
+      "sha256": "c22e8c5deb130ebacd97564357ab86e2f2e2fc924e246120a9ba5f918fe73b63",
+      "bytes": 356490,
+      "action": "retained"
+    },
+    {
+      "path": "fortress/ship_lvl_7.png",
+      "category": "hulls",
+      "role": "runtime_or_fallback",
+      "reason": "Fortress and shipyard load by level.",
+      "sha256": "9a65d06850822b12287b2027aba9dad1187e84a50ad82b61e02a35c552dcd1c2",
+      "bytes": 408321,
+      "action": "retained"
+    },
+    {
+      "path": "fortress/ship_lvl_8.png",
+      "category": "hulls",
+      "role": "runtime_or_fallback",
+      "reason": "Fortress and shipyard load by level.",
+      "sha256": "ca103a89cd4e090f2f50817e69187426097ef550d12fe4f238f08831d3a99e51",
+      "bytes": 406708,
+      "action": "retained"
+    },
+    {
+      "path": "fortress/ship_lvl_9.png",
+      "category": "hulls",
+      "role": "runtime_or_fallback",
+      "reason": "Fortress and shipyard load by level.",
+      "sha256": "6a57021e265ba6094e9075cf4f597467880882b51b08cf615a4dd90f77be5371",
+      "bytes": 420674,
+      "action": "retained"
+    }
+  ],
+  "identical_content_groups": [
+    [
+      "Corridor_Slayer_Spielerwaffen/kanone_01/spaet/impact_sheet.png",
+      "Corridor_Slayer_Spielerwaffen/kanone_01/standard/impact_sheet.png"
+    ],
+    [
+      "Corridor_Slayer_Spielerwaffen/kanone_03/spaet/impact_sheet.png",
+      "Corridor_Slayer_Spielerwaffen/kanone_03/standard/impact_sheet.png"
+    ],
+    [
+      "Corridor_Slayer_Spielerwaffen/kanone_04/spaet/impact_sheet.png",
+      "Corridor_Slayer_Spielerwaffen/kanone_04/standard/impact_sheet.png"
+    ],
+    [
+      "Corridor_Slayer_Spielerwaffen/kanone_05/spaet/impact_sheet.png",
+      "Corridor_Slayer_Spielerwaffen/kanone_05/standard/impact_sheet.png"
+    ],
+    [
+      "Corridor_Slayer_Spielerwaffen/kanone_07/spaet/impact_sheet.png",
+      "Corridor_Slayer_Spielerwaffen/kanone_07/standard/impact_sheet.png"
+    ],
+    [
+      "Corridor_Slayer_Spielerwaffen/kanone_08/spaet/impact_sheet.png",
+      "Corridor_Slayer_Spielerwaffen/kanone_08/standard/impact_sheet.png"
+    ],
+    [
+      "Corridor_Slayer_Spielerwaffen/kanone_10/spaet/impact_sheet.png",
+      "Corridor_Slayer_Spielerwaffen/kanone_10/standard/impact_sheet.png"
+    ],
+    [
+      "Corridor_Slayer_Spielerwaffen/kanone_12/spaet/beam_strip.png",
+      "Corridor_Slayer_Spielerwaffen/kanone_12/standard/beam_strip.png"
+    ],
+    [
+      "Corridor_Slayer_Spielerwaffen/kanone_12/spaet/impact_sheet.png",
+      "Corridor_Slayer_Spielerwaffen/kanone_12/standard/impact_sheet.png"
+    ]
+  ],
+  "notes": [
+    "No original file was moved or deleted.",
+    "Runtime and fallback paths must be retired and tested in SHP-05/06 before archival.",
+    "Production references require a separate tool and dependency review."
+  ]
+}

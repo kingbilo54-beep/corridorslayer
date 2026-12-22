@@ -1,0 +1,17 @@
+# Large campaign source animations and runtime packs
+bg/**/*.gif filter=lfs diff=lfs merge=lfs -text
+bg/**/*.bgpack filter=lfs diff=lfs merge=lfs -text
+
+# Newly produced boss, enemy and modular ship artwork
+boss_battle_spritesheets/bosses_V2/**/*.png filter=lfs diff=lfs merge=lfs -text
+boss_battle_spritesheets/bosses_V3/**/*.png filter=lfs diff=lfs merge=lfs -text
+boss_battle_spritesheets/bosses_V3_motion_poses/**/*.png filter=lfs diff=lfs merge=lfs -text
+new_enemy_asstes/**/*.png filter=lfs diff=lfs merge=lfs -text
+new_enemy_asstes/**/*.gif filter=lfs diff=lfs merge=lfs -text
+new_normal_enemy_assets/**/*.png filter=lfs diff=lfs merge=lfs -text
+ship_assets/modular_v1/**/*.png filter=lfs diff=lfs merge=lfs -text
+ship_assets/modular_weapons_v1/**/*.png filter=lfs diff=lfs merge=lfs -text
+ship_assets/modular_engines_v2/**/*.png filter=lfs diff=lfs merge=lfs -text
+ship_assets/runtime_v1/**/*.png filter=lfs diff=lfs merge=lfs -text
+skilltree_2/**/*.gif filter=lfs diff=lfs merge=lfs -text
+skilltree_2/**/*.png filter=lfs diff=lfs merge=lfs -text

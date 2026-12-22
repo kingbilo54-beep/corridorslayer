@@ -31,9 +31,8 @@ Modell (transparent, nahe am echten Spiel):
     (1 + credit_pct) x BAL_CREDITS (+ SCHROTTBERGUNG flat je Kill).
   * Cores/min = Kill-Rate x 60 x Core-Wurf (Erstbeendung 30 %, Farm
     10 % / Elite 25 % / Boss 15 garantiert; + core_chance).
-  * Modul-Preise = exakte Spiel-Preisformel (BaseCost x CostMult^(Lvl-1)
-    x BAL_COST_MULT). QUELLE: game_data.xlsx falls vorhanden, sonst
-    eingebaute Defaults (wird im Kopf der Ausgabe angezeigt).
+  * Modul-Preise = zentrale Werftkurve aus module_system, einschliesslich
+    stufenabhaengiger Wachstumsfaktoren und BAL_COST_MULT.
 
 Aufruf:  python tools/simulate_economy.py
 """
@@ -88,15 +87,11 @@ def module_target(stage):
 
 def module_price_sum(key, target_level):
     """Kumulierte Credit-Kosten, um Modul `key` von Stufe 1 auf
-    `target_level` zu bringen (exakte Spiel-Preisformel inkl. BAL_COST_MULT)."""
+    `target_level` zu bringen (exakte Spiel-Preisformel)."""
     data = mods.MODULE_DATA.get(key, mods._DEFAULT_STATS.get(key, {}))
-    base = int(data.get("BaseCost", 150))
-    mult = float(data.get("CostMult", 1.8))
     max_l = int(data.get("MaxLevel", 15))
-    total = 0
-    for lvl in range(1, min(target_level, max_l)):
-        total += int(round(base * (mult ** (lvl - 1)) * rcfg.BAL_COST_MULT))
-    return total
+    return sum(mods.module_upgrade_cost(key, lvl)
+               for lvl in range(1, min(target_level, max_l)))
 
 
 def pool_for(stage, ship_level):

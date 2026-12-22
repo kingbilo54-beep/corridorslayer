@@ -1,0 +1,13 @@
+{
+  "counts": {
+    "combinations": 2700,
+    "rendered": 2700,
+    "engine_geometry": 972,
+    "muzzle_geometry": 324,
+    "legal": 973,
+    "legacy": 1727
+  },
+  "max_anchor_error_px": 6.355287432313019e-14,
+  "errors": [],
+  "scope": "All combinations drawn at 160 px; V2 geometry checked at three widths and angles."
+}

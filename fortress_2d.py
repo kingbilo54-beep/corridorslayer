@@ -9,6 +9,7 @@ PAKET 7E:
 """
 import pygame
 import os
+from modular_ship_renderer import AssetError, renderer as modular_ships
 
 class Fortress:
     def __init__(self, x, y, level=1):
@@ -54,6 +55,12 @@ class Fortress:
         return level
 
     def _load_image(self):
+        if modular_ships.ready(self.level, 1, 1):
+            try:
+                self._base_image = modular_ships.hull_thumbnail(self.level, self.target_width)
+                return
+            except (AssetError, pygame.error, KeyError, ValueError):
+                pass  # Keep the original hull available as a fallback.
         image_name = f"ship_lvl_{self.level}.png"
         image_path = os.path.join(self.image_folder, image_name)
 

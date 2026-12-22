@@ -1,0 +1,690 @@
+{
+  "scale": 0.5,
+  "description": "Runtime derivatives; original coordinates remain authoritative.",
+  "files": {
+    "hulls/hull_01/hull.png": {
+      "source": "ship_assets/modular_v1/hull_01/layers/hull.png",
+      "source_sha256": "00aa4ee421d315977fc785f835bba3ebca29c7c8393b9b468d2497ed0838a0e2",
+      "crop_px": [
+        64,
+        287,
+        1920,
+        961
+      ],
+      "size_px": [
+        960,
+        480
+      ]
+    },
+    "hulls/hull_01/sockets.png": {
+      "source": "ship_assets/modular_v1/hull_01/layers/sockets.png",
+      "source_sha256": "286f8fb2ca689ab8ed5966ed4cf102a1140986fc0287d21cd8118401054d4c17",
+      "crop_px": [
+        64,
+        287,
+        1920,
+        961
+      ],
+      "size_px": [
+        960,
+        480
+      ]
+    },
+    "hulls/hull_01/foreground_armor.png": {
+      "source": "ship_assets/modular_v1/hull_01/layers/foreground_armor.png",
+      "source_sha256": "9115a89bfd883fda2b82451475dc41076740e8d47d3f3b9f0a13a488783c497f",
+      "crop_px": [
+        64,
+        287,
+        1920,
+        961
+      ],
+      "size_px": [
+        960,
+        480
+      ]
+    },
+    "hulls/hull_02/hull.png": {
+      "source": "ship_assets/modular_v1/hull_02/layers/hull.png",
+      "source_sha256": "9750146ced540a4acb20bf0dea284c7f6312345b06fb2d17319fc3e39d4f1665",
+      "crop_px": [
+        64,
+        280,
+        1920,
+        976
+      ],
+      "size_px": [
+        960,
+        488
+      ]
+    },
+    "hulls/hull_02/sockets.png": {
+      "source": "ship_assets/modular_v1/hull_02/layers/sockets.png",
+      "source_sha256": "8014b8f84936f4fa741c8e811f30b1da63ce9f69aef35a178114c6be8675280d",
+      "crop_px": [
+        64,
+        280,
+        1920,
+        976
+      ],
+      "size_px": [
+        960,
+        488
+      ]
+    },
+    "hulls/hull_02/foreground_armor.png": {
+      "source": "ship_assets/modular_v1/hull_02/layers/foreground_armor.png",
+      "source_sha256": "605907cad209c6b48a36c7580836ed35b2d8382a2270a69de10695757278b635",
+      "crop_px": [
+        64,
+        280,
+        1920,
+        976
+      ],
+      "size_px": [
+        960,
+        488
+      ]
+    },
+    "hulls/hull_03/hull.png": {
+      "source": "ship_assets/modular_v1/hull_03/layers/hull.png",
+      "source_sha256": "7f2762ad4b795bf1b71e48c81f85cf9eac178d29e172a88e44c9bf9502b17692",
+      "crop_px": [
+        64,
+        135,
+        1920,
+        1265
+      ],
+      "size_px": [
+        960,
+        632
+      ]
+    },
+    "hulls/hull_03/sockets.png": {
+      "source": "ship_assets/modular_v1/hull_03/layers/sockets.png",
+      "source_sha256": "093509761c81aff7abca5b4db047f283b6caae2ce86148b760ffa49e6df55bbb",
+      "crop_px": [
+        64,
+        135,
+        1920,
+        1265
+      ],
+      "size_px": [
+        960,
+        632
+      ]
+    },
+    "hulls/hull_03/foreground_armor.png": {
+      "source": "ship_assets/modular_v1/hull_03/layers/foreground_armor.png",
+      "source_sha256": "6f24fad7d0b4c0ba3c53c63f88ae5910959534a71fbd51512993b6b1f7f9932f",
+      "crop_px": [
+        64,
+        135,
+        1920,
+        1265
+      ],
+      "size_px": [
+        960,
+        632
+      ]
+    },
+    "hulls/hull_04/hull.png": {
+      "source": "ship_assets/modular_v1/hull_04/layers/hull.png",
+      "source_sha256": "2e9ed18bdd28a16b725388ed2f0d5ae63ada3e860353a06ba132425d65a3b592",
+      "crop_px": [
+        64,
+        171,
+        1920,
+        1193
+      ],
+      "size_px": [
+        960,
+        596
+      ]
+    },
+    "hulls/hull_04/sockets.png": {
+      "source": "ship_assets/modular_v1/hull_04/layers/sockets.png",
+      "source_sha256": "d0b5fc99052a0a0a26515c3e8ce79e3afc7ea39d915a54dc5a8ce6f584218807",
+      "crop_px": [
+        64,
+        171,
+        1920,
+        1193
+      ],
+      "size_px": [
+        960,
+        596
+      ]
+    },
+    "hulls/hull_04/foreground_armor.png": {
+      "source": "ship_assets/modular_v1/hull_04/layers/foreground_armor.png",
+      "source_sha256": "d4d19936562c78bfcd419382e18602424921a06fb2cad76ec7055fc26b5f35de",
+      "crop_px": [
+        64,
+        171,
+        1920,
+        1193
+      ],
+      "size_px": [
+        960,
+        596
+      ]
+    },
+    "hulls/hull_05/hull.png": {
+      "source": "ship_assets/modular_v1/hull_05/layers/hull.png",
+      "source_sha256": "1ed2e885c8aac8197d19b33340f7c667f2a083b1b17445a264cd3db9b8af5280",
+      "crop_px": [
+        64,
+        270,
+        1920,
+        996
+      ],
+      "size_px": [
+        960,
+        498
+      ]
+    },
+    "hulls/hull_05/sockets.png": {
+      "source": "ship_assets/modular_v1/hull_05/layers/sockets.png",
+      "source_sha256": "77ecd61fd722fdda8810d2cf68f42fe391ff0abfa7485ae08a01adc36a6d8f86",
+      "crop_px": [
+        64,
+        270,
+        1920,
+        996
+      ],
+      "size_px": [
+        960,
+        498
+      ]
+    },
+    "hulls/hull_05/foreground_armor.png": {
+      "source": "ship_assets/modular_v1/hull_05/layers/foreground_armor.png",
+      "source_sha256": "38bb936e87b4dd903805ca0b706311f1b598753727844023d5fc2159a6dad7bc",
+      "crop_px": [
+        64,
+        270,
+        1920,
+        996
+      ],
+      "size_px": [
+        960,
+        498
+      ]
+    },
+    "hulls/hull_06/hull.png": {
+      "source": "ship_assets/modular_v1/hull_06/layers/hull.png",
+      "source_sha256": "2553645bf2450db1e59c766cf4d200eea0a214743927118f3f5a2fb93ef5bb17",
+      "crop_px": [
+        64,
+        141,
+        1920,
+        1254
+      ],
+      "size_px": [
+        960,
+        627
+      ]
+    },
+    "hulls/hull_06/sockets.png": {
+      "source": "ship_assets/modular_v1/hull_06/layers/sockets.png",
+      "source_sha256": "c69f4b8f990206972276928be2abfce5ace7cfc6283ac84d1fb4e4c333f9169c",
+      "crop_px": [
+        64,
+        141,
+        1920,
+        1254
+      ],
+      "size_px": [
+        960,
+        627
+      ]
+    },
+    "hulls/hull_06/foreground_armor.png": {
+      "source": "ship_assets/modular_v1/hull_06/layers/foreground_armor.png",
+      "source_sha256": "9d36094f8f9c822a720e004f558199d91d6e65e52ce0339252cadbf2371877de",
+      "crop_px": [
+        64,
+        141,
+        1920,
+        1254
+      ],
+      "size_px": [
+        960,
+        627
+      ]
+    },
+    "hulls/hull_07/hull.png": {
+      "source": "ship_assets/modular_v1/hull_07/layers/hull.png",
+      "source_sha256": "c20431749a04104f32b00499416cad4e2f9bb3b604228aec6bda0b7168baf641",
+      "crop_px": [
+        64,
+        123,
+        1920,
+        1290
+      ],
+      "size_px": [
+        960,
+        645
+      ]
+    },
+    "hulls/hull_07/sockets.png": {
+      "source": "ship_assets/modular_v1/hull_07/layers/sockets.png",
+      "source_sha256": "4f78dd6f7b0bec9aee4bf7798d21edcdf59b896d59652993a08c0f9f54f38a44",
+      "crop_px": [
+        64,
+        123,
+        1920,
+        1290
+      ],
+      "size_px": [
+        960,
+        645
+      ]
+    },
+    "hulls/hull_07/foreground_armor.png": {
+      "source": "ship_assets/modular_v1/hull_07/layers/foreground_armor.png",
+      "source_sha256": "c271b38e65b6d440513eabf7dc686fd510e83780a7f4b2d1c3aca18098ac4ebd",
+      "crop_px": [
+        64,
+        123,
+        1920,
+        1290
+      ],
+      "size_px": [
+        960,
+        645
+      ]
+    },
+    "hulls/hull_08/hull.png": {
+      "source": "ship_assets/modular_v1/hull_08/layers/hull.png",
+      "source_sha256": "23dc5683eeb9ed3d10da4d0b6968a478e82dd7f3685114704cd8871b23e9f1be",
+      "crop_px": [
+        64,
+        117,
+        1920,
+        1301
+      ],
+      "size_px": [
+        960,
+        650
+      ]
+    },
+    "hulls/hull_08/sockets.png": {
+      "source": "ship_assets/modular_v1/hull_08/layers/sockets.png",
+      "source_sha256": "9b74736948e485bae80e504caaaeebc70c72db01e088745316ba0ed3417cfcc7",
+      "crop_px": [
+        64,
+        117,
+        1920,
+        1301
+      ],
+      "size_px": [
+        960,
+        650
+      ]
+    },
+    "hulls/hull_08/foreground_armor.png": {
+      "source": "ship_assets/modular_v1/hull_08/layers/foreground_armor.png",
+      "source_sha256": "d0ac4ea445021de6ba7b35fa3a714624218f5806ab9390803cc175dcd1b0c9f0",
+      "crop_px": [
+        64,
+        117,
+        1920,
+        1301
+      ],
+      "size_px": [
+        960,
+        650
+      ]
+    },
+    "hulls/hull_09/hull.png": {
+      "source": "ship_assets/modular_v1/hull_09/layers/hull.png",
+      "source_sha256": "c041ee09819be47734214d2ae59f505330c6406648be29b007e5fb8bd621d10d",
+      "crop_px": [
+        64,
+        120,
+        1920,
+        1295
+      ],
+      "size_px": [
+        960,
+        648
+      ]
+    },
+    "hulls/hull_09/sockets.png": {
+      "source": "ship_assets/modular_v1/hull_09/layers/sockets.png",
+      "source_sha256": "dd461bb5bc28d1770a53708efec8d18e11bfc26dc8486f97d74b5ee5dc57fc9e",
+      "crop_px": [
+        64,
+        120,
+        1920,
+        1295
+      ],
+      "size_px": [
+        960,
+        648
+      ]
+    },
+    "hulls/hull_09/foreground_armor.png": {
+      "source": "ship_assets/modular_v1/hull_09/layers/foreground_armor.png",
+      "source_sha256": "435b5be208afcc946492ba48bc6f0656a488ab229ae3168c3cc1a209ee3c3e80",
+      "crop_px": [
+        64,
+        120,
+        1920,
+        1295
+      ],
+      "size_px": [
+        960,
+        648
+      ]
+    },
+    "hulls/hull_10/hull.png": {
+      "source": "ship_assets/modular_v1/hull_10/layers/hull.png",
+      "source_sha256": "f10f1cfd349d0ee2ecdc304cbb0540d8308c7c3e905cf2a670e995335879535a",
+      "crop_px": [
+        64,
+        232,
+        1920,
+        1072
+      ],
+      "size_px": [
+        960,
+        536
+      ]
+    },
+    "hulls/hull_10/sockets.png": {
+      "source": "ship_assets/modular_v1/hull_10/layers/sockets.png",
+      "source_sha256": "ad866f50d4d63968b9713b6ff15679881ca1ff00d4d43c7443729a8bb2dea0a4",
+      "crop_px": [
+        64,
+        232,
+        1920,
+        1072
+      ],
+      "size_px": [
+        960,
+        536
+      ]
+    },
+    "hulls/hull_10/foreground_armor.png": {
+      "source": "ship_assets/modular_v1/hull_10/layers/foreground_armor.png",
+      "source_sha256": "6039c257149818ce7cfa1252022c7c1acfedd3bd2b14977df2e173362f514176",
+      "crop_px": [
+        64,
+        232,
+        1920,
+        1072
+      ],
+      "size_px": [
+        960,
+        536
+      ]
+    },
+    "hulls/hull_11/hull.png": {
+      "source": "ship_assets/modular_v1/hull_11/layers/hull.png",
+      "source_sha256": "3ae3a255f9a42ec8b65c9864d510be61ad1e760099b576aa60bfa80c76029a6f",
+      "crop_px": [
+        64,
+        224,
+        1920,
+        1088
+      ],
+      "size_px": [
+        960,
+        544
+      ]
+    },
+    "hulls/hull_11/sockets.png": {
+      "source": "ship_assets/modular_v1/hull_11/layers/sockets.png",
+      "source_sha256": "2aeecb7ad2b8447ca7e7753fda60c9ef68333d4ba027e2c8ed4ec41ec0455abc",
+      "crop_px": [
+        64,
+        224,
+        1920,
+        1088
+      ],
+      "size_px": [
+        960,
+        544
+      ]
+    },
+    "hulls/hull_11/foreground_armor.png": {
+      "source": "ship_assets/modular_v1/hull_11/layers/foreground_armor.png",
+      "source_sha256": "a4943255d668637d6f8068a87ed2a7acd46609c45e763dfcc2fb7f610fbe66bd",
+      "crop_px": [
+        64,
+        224,
+        1920,
+        1088
+      ],
+      "size_px": [
+        960,
+        544
+      ]
+    },
+    "hulls/hull_12/hull.png": {
+      "source": "ship_assets/modular_v1/hull_12/layers/hull.png",
+      "source_sha256": "c3b691556c39a644f1fe5a42f2bb650af3d07b9de5637c07a25cff0a10640bd9",
+      "crop_px": [
+        64,
+        247,
+        1920,
+        1042
+      ],
+      "size_px": [
+        960,
+        521
+      ]
+    },
+    "hulls/hull_12/sockets.png": {
+      "source": "ship_assets/modular_v1/hull_12/layers/sockets.png",
+      "source_sha256": "789e4297f97ef27c1651892a71779ba8f9da233f1a7b664a9881499ecaa710ca",
+      "crop_px": [
+        64,
+        247,
+        1920,
+        1042
+      ],
+      "size_px": [
+        960,
+        521
+      ]
+    },
+    "hulls/hull_12/foreground_armor.png": {
+      "source": "ship_assets/modular_v1/hull_12/layers/foreground_armor.png",
+      "source_sha256": "6035cb4e8e6bf6d54d42bd56d233556d86036161d7f6633ccd80bbd75f97efa4",
+      "crop_px": [
+        64,
+        247,
+        1920,
+        1042
+      ],
+      "size_px": [
+        960,
+        521
+      ]
+    },
+    "weapons/motif_01/standard/cannon_idle.png": {
+      "source": "ship_assets/modular_weapons_v1/weapons/motif_01/standard/cannon_idle.png",
+      "source_sha256": "863856640894e8fa3ececc732a7e18184ff1889fdce8ff8f3298185010573ecb",
+      "crop_px": null,
+      "size_px": [
+        512,
+        384
+      ]
+    },
+    "weapons/motif_01/standard/cannon_fire_sheet.png": {
+      "source": "ship_assets/modular_weapons_v1/weapons/motif_01/standard/cannon_fire_sheet.png",
+      "source_sha256": "7f2434f4a96eda11bf1d43f175ba87b1e5a4bec309398cc918f038631536533f",
+      "crop_px": null,
+      "size_px": [
+        1536,
+        768
+      ]
+    },
+    "weapons/motif_01/late/cannon_idle.png": {
+      "source": "ship_assets/modular_weapons_v1/weapons/motif_01/late/cannon_idle.png",
+      "source_sha256": "85e3e0a0ef376064ed630fa54eb59be367c278ea87f96e611b425b614b58a475",
+      "crop_px": null,
+      "size_px": [
+        512,
+        384
+      ]
+    },
+    "weapons/motif_01/late/cannon_fire_sheet.png": {
+      "source": "ship_assets/modular_weapons_v1/weapons/motif_01/late/cannon_fire_sheet.png",
+      "source_sha256": "8db736a6a6c8f2d9a8b4c04e1e7ca7ff094829dcaf22bb769bc5e64d33137aaa",
+      "crop_px": null,
+      "size_px": [
+        1536,
+        768
+      ]
+    },
+    "weapons/motif_02/standard/cannon_idle.png": {
+      "source": "ship_assets/modular_weapons_v1/weapons/motif_02/standard/cannon_idle.png",
+      "source_sha256": "b9ca8eda106a7fb6549e0c8bd7cdeafca4f20ea7480b775c89e45d21ad31efb6",
+      "crop_px": null,
+      "size_px": [
+        512,
+        384
+      ]
+    },
+    "weapons/motif_02/standard/cannon_fire_sheet.png": {
+      "source": "ship_assets/modular_weapons_v1/weapons/motif_02/standard/cannon_fire_sheet.png",
+      "source_sha256": "3365a09ad63f9d05229e753848b1facb9e1402ff4587632c245ec698ed73af58",
+      "crop_px": null,
+      "size_px": [
+        1536,
+        768
+      ]
+    },
+    "weapons/motif_02/late/cannon_idle.png": {
+      "source": "ship_assets/modular_weapons_v1/weapons/motif_02/late/cannon_idle.png",
+      "source_sha256": "76514567e4bf4876a5ac99264e827f5123043db9ea0f9107860cc20dc988852f",
+      "crop_px": null,
+      "size_px": [
+        512,
+        384
+      ]
+    },
+    "weapons/motif_02/late/cannon_fire_sheet.png": {
+      "source": "ship_assets/modular_weapons_v1/weapons/motif_02/late/cannon_fire_sheet.png",
+      "source_sha256": "0e3cc5aa7a1410854077df06bbf8169eaab219009cfed5af3953e187c738d0f7",
+      "crop_px": null,
+      "size_px": [
+        1536,
+        768
+      ]
+    },
+    "weapons/motif_03/standard/cannon_idle.png": {
+      "source": "ship_assets/modular_weapons_v1/weapons/motif_03/standard/cannon_idle.png",
+      "source_sha256": "7844700d48b45e1868087a6ff48b59163fec159016250da9c6a3ac11ce799b14",
+      "crop_px": null,
+      "size_px": [
+        512,
+        384
+      ]
+    },
+    "weapons/motif_03/standard/cannon_fire_sheet.png": {
+      "source": "ship_assets/modular_weapons_v1/weapons/motif_03/standard/cannon_fire_sheet.png",
+      "source_sha256": "98c2d1c453a502b747a72912589be92bbef3c54f75adb6f530c6638ee09631d7",
+      "crop_px": null,
+      "size_px": [
+        1536,
+        768
+      ]
+    },
+    "weapons/motif_03/late/cannon_idle.png": {
+      "source": "ship_assets/modular_weapons_v1/weapons/motif_03/late/cannon_idle.png",
+      "source_sha256": "095d8323f7d2c2d43011015bf630e01637b3c285d9f7a868723795526bd99faa",
+      "crop_px": null,
+      "size_px": [
+        512,
+        384
+      ]
+    },
+    "weapons/motif_03/late/cannon_fire_sheet.png": {
+      "source": "ship_assets/modular_weapons_v1/weapons/motif_03/late/cannon_fire_sheet.png",
+      "source_sha256": "24a4da1c0bd5b0630fb2261dd924d58aa24e2f2f39549150a38894cf3424b132",
+      "crop_px": null,
+      "size_px": [
+        1536,
+        768
+      ]
+    },
+    "weapons/motif_04/standard/cannon_idle.png": {
+      "source": "ship_assets/modular_weapons_v1/weapons/motif_04/standard/cannon_idle.png",
+      "source_sha256": "2b1e0294aef55ed5cca031ca4ee821982879c00d07a73f4927e573032ef81b2e",
+      "crop_px": null,
+      "size_px": [
+        512,
+        384
+      ]
+    },
+    "weapons/motif_04/standard/cannon_fire_sheet.png": {
+      "source": "ship_assets/modular_weapons_v1/weapons/motif_04/standard/cannon_fire_sheet.png",
+      "source_sha256": "650830af39f9c718b29b01ba3831c64c78e0e0f1dc0dd2e98918753a78f07a84",
+      "crop_px": null,
+      "size_px": [
+        1536,
+        768
+      ]
+    },
+    "weapons/motif_04/late/cannon_idle.png": {
+      "source": "ship_assets/modular_weapons_v1/weapons/motif_04/late/cannon_idle.png",
+      "source_sha256": "e53381dfd08103a8baae910a2f2014ffa64e242d1d833ce380b5b5869ade1123",
+      "crop_px": null,
+      "size_px": [
+        512,
+        384
+      ]
+    },
+    "weapons/motif_04/late/cannon_fire_sheet.png": {
+      "source": "ship_assets/modular_weapons_v1/weapons/motif_04/late/cannon_fire_sheet.png",
+      "source_sha256": "5a8e4dbc54f5102c4a5a6428d764b8aa072396fbc3cbd029ba6eaab14c5bc96c",
+      "crop_px": null,
+      "size_px": [
+        1536,
+        768
+      ]
+    },
+    "weapons/motif_05/standard/cannon_idle.png": {
+      "source": "ship_assets/modular_weapons_v1/weapons/motif_05/standard/cannon_idle.png",
+      "source_sha256": "912806623d730d82ec573bc7c2a3ff6c5c78ffda173b1aad1c63726e9ae32f05",
+      "crop_px": null,
+      "size_px": [
+        512,
+        384
+      ]
+    },
+    "weapons/motif_05/standard/cannon_fire_sheet.png": {
+      "source": "ship_assets/modular_weapons_v1/weapons/motif_05/standard/cannon_fire_sheet.png",
+      "source_sha256": "bf7448f340c12c21b7de56da3edb20502cccc9b8f08a7a67da88f79183e6a620",
+      "crop_px": null,
+      "size_px": [
+        1536,
+        768
+      ]
+    },
+    "weapons/motif_05/late/cannon_idle.png": {
+      "source": "ship_assets/modular_weapons_v1/weapons/motif_05/late/cannon_idle.png",
+      "source_sha256": "5cd30136f3f8d94b24c8acdc4d112caca5c3d4029922a194e2a6f9aa3749d734",
+      "crop_px": null,
+      "size_px": [
+        512,
+        384
+      ]
+    },
+    "weapons/motif_05/late/cannon_fire_sheet.png": {
+      "source": "ship_assets/modular_weapons_v1/weapons/motif_05/late/cannon_fire_sheet.png",
+      "source_sha256": "fe8f44e44fc71a6bf9d33226fcf8b9b42968aa47cdb191be7b70e83776ced9d4",
+      "crop_px": null,
+      "size_px": [
+        1536,
+        768
+      ]
+    }
+  }
+}

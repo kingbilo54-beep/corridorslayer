@@ -11,35 +11,35 @@ PLANETS = {
         "story": "Heimatwelt der Flotte. Erste Verteidigungslinie gegen die Invasionsflotte.",
         "roster": ("skitter", "lancer", "interceptor", "shard"),
         "arcs": ((1, 4, "VERTEIDIGUNG"), (5, 10, "VORSTOSS"), (11, 14, "GEGENANGRIFF")),
-        "bosses": {5: "interceptor", 10: "brute", 15: "dragon"},
+        "bosses": {5: None, 10: None, 15: "dragon"},
         "final_boss": "dragon", "recommended_hull": 1,
         "reward_profile": 1.0},
     2: {"id": "orbital_station", "name": "RAUMSTATION", "kind": "station",
         "story": "Verlassene Orbitalstation. Feindliche Truppen haben die Ringe besetzt.",
         "roster": ("eye", "husk", "carrier", "interceptor"),
         "arcs": ((1, 4, "DOCKRINGE"), (5, 10, "REAKTOR"), (11, 14, "KOMMANDODECK")),
-        "bosses": {5: "dreadmaw_behemoth", 10: "spire_walker", 15: "astral_centaur"},
+        "bosses": {5: None, 10: "dragon", 15: "astral_centaur"},
         "final_boss": "astral_centaur", "recommended_hull": 2,
         "reward_profile": 1.03},
     3: {"id": "asteroid_belt", "name": "ASTEROIDENGÜRTEL", "kind": "region",
         "story": "Verdeckte Feindbasis zwischen den Felsen. Vorsicht: Hinterhalte.",
         "roster": ("stalker", "medusa", "eye", "crystal"),
         "arcs": ((1, 4, "FELSSCHATTEN"), (5, 10, "MINENFELD"), (11, 14, "FEINDBASIS")),
-        "bosses": {5: "shadow_weave", 10: "corrupted_gryphon", 15: "colossal_armadillo"},
+        "bosses": {5: "dragon", 10: "astral_centaur", 15: "colossal_armadillo"},
         "final_boss": "colossal_armadillo", "recommended_hull": 3,
         "reward_profile": 1.06},
     4: {"id": "mars", "name": "MARS", "kind": "planet",
         "story": "Kolonie-Kaime auf dem roten Planeten. Die Bergungswerke werden angegriffen.",
         "roster": ("husk", "hive", "wraith", "skitter"),
         "arcs": ((1, 4, "KOLONIE"), (5, 10, "BERGUNGSWERKE"), (11, 14, "POLKAPPE")),
-        "bosses": {5: "void_lurker", 10: "shadow_weave", 15: "corrupted_gryphon"},
+        "bosses": {5: "dragon", 10: "astral_centaur", 15: "corrupted_gryphon"},
         "final_boss": "corrupted_gryphon", "recommended_hull": 4,
         "reward_profile": 1.09},
     5: {"id": "dark_sector", "name": "DUNKLER SEKTOR", "kind": "region",
         "story": "Quelle der Invasion. Hier steht das Herz der Feindflotte.",
         "roster": ("shard", "wraith", "hive", "stalker"),
         "arcs": ((1, 4, "RANDZONE"), (5, 10, "SCHLACHTLINIE"), (11, 14, "FLAGGSCHIFF")),
-        "bosses": {5: "colossal_armadillo", 10: "obsidian_mantis", 15: "dreadmaw_behemoth"},
+        "bosses": {5: "colossal_armadillo", 10: "corrupted_gryphon", 15: "dreadmaw_behemoth"},
         "final_boss": "dreadmaw_behemoth", "recommended_hull": 5,
         "reward_profile": 1.12},
     6: {"id": "rift", "name": "DER RISS", "kind": "rift",
@@ -60,15 +60,15 @@ PLANETS = {
         "story": "Das Herz des Feindreichs. Zerschlage den Kern und bring die Flotte nach Hause.",
         "roster": ("eye", "wraith", "husk", "crystal"),
         "arcs": ((1, 4, "AUSSENRING"), (5, 10, "KERNMANTEL"), (11, 14, "KERN")),
-        "bosses": {5: "shadow_weave", 10: "spire_walker", 15: "void_lurker"},
+        "bosses": {5: "corrupted_gryphon", 10: "obsidian_mantis", 15: "void_lurker"},
         "final_boss": "void_lurker", "recommended_hull": 10,
         "reward_profile": 1.25},
     9: {"id": "karthax", "name": "KARTHAX", "kind": "planet",
         "story": "Im Trümmerring von Karthax formiert sich eine neue Invasionsflotte.",
         "roster": ("stalker", "medusa", "carrier", "shard"),
         "arcs": ((1, 4, "TRÜMMERRING"), (5, 10, "SINKENDER MOND"), (11, 14, "SCHIFFSGRÄBER")),
-        "bosses": {5: "obsidian_mantis", 10: "dreadmaw_behemoth", 15: "primordial_serpent"},
-        "final_boss": "primordial_serpent", "recommended_hull": 11,
+        "bosses": {5: "obsidian_mantis", 10: "dreadmaw_behemoth", 15: "shadow_weave"},
+        "final_boss": "shadow_weave", "recommended_hull": 11,
         "reward_profile": 1.28},
     10: {"id": "nyx", "name": "NYX-MOND", "kind": "moon",
          "story": "Unter der ewigen Nacht von Nyx liegt ein besetzter Militärkomplex.",
@@ -81,15 +81,15 @@ PLANETS = {
          "story": "Die ausgebrannte Werft sendet noch immer feindliche Signaturen.",
          "roster": ("crystal", "eye", "medusa", "carrier"),
          "arcs": ((1, 4, "WERFTSCHROTT"), (5, 10, "SCHMELZDOCKS"), (11, 14, "KONTROLLTURM")),
-         "bosses": {5: "colossal_armadillo", 10: "shadow_weave", 15: "dreadmaw_behemoth"},
-         "final_boss": "dreadmaw_behemoth", "recommended_hull": 12,
+        "bosses": {5: "colossal_armadillo", 10: "shadow_weave", 15: "brute"},
+         "final_boss": "brute", "recommended_hull": 12,
          "reward_profile": 1.34},
     12: {"id": "vesper", "name": "VESPER", "kind": "planet",
          "story": "Vespers Kolonien halten die letzte sichere Nachschublinie.",
          "roster": ("lancer", "skitter", "crystal", "hive"),
          "arcs": ((1, 4, "KOLONIEN"), (5, 10, "SANDMEER"), (11, 14, "ORBITALRING")),
-         "bosses": {5: "corrupted_gryphon", 10: "primordial_serpent", 15: "void_lurker"},
-         "final_boss": "void_lurker", "recommended_hull": 12,
+        "bosses": {5: "corrupted_gryphon", 10: "primordial_serpent", 15: "interceptor"},
+        "final_boss": "interceptor", "recommended_hull": 12,
          "reward_profile": 1.37},
     13: {"id": "cinder_ring", "name": "CINDER RING", "kind": "region",
          "story": "Zwischen den glühenden Brocken wird ein schwerer Kreuzer eskortiert.",
@@ -113,6 +113,81 @@ PLANETS = {
          "final_boss": "astral_centaur", "recommended_hull": 12,
          "reward_profile": 1.50},
 }
+
+# Early encounters use existing normal-enemy archetypes as elites until a boss
+# has been introduced. None in the boss schedule denotes one of these slots.
+ELITE_ENCOUNTERS = {(1, 5): "lancer", (1, 10): "interceptor", (2, 5): "husk"}
+
+
+def elite_type_for(planet_id, stage_id):
+    return ELITE_ENCOUNTERS.get((int(planet_id), int(stage_id)))
+
+
+# Area artwork is stored in the repository's existing bg/<set>_bg folders.
+# Chapter 1 covers stages 1–5, chapter 2 stages 6–10, chapter 3 stages 11–15.
+PLANET_BACKGROUND_SETS = {
+    1: "kriegs_gebiet", 2: "verlassene_raumstation", 3: "kritsall_welt",
+    4: "vulkanischer_planet", 5: "feindliches_imperium", 6: "dimensions_riss",
+    7: "nebel_sektor", 8: "der_kern", 9: "nekropole", 10: "eis_planet",
+    11: "maschinen_welt", 12: "wüsten_planet",
+    13: "ozean_welt", 14: "toxischer_planet", 15: "alien_dschungel_welt",
+}
+
+CAMPAIGN_GIF_NAMES = {
+    1: ("Aschefall_1", "Glutfront_2", "Sternenbruch_3"),
+    2: ("Orbitalbruch_1", "Plasmakammern_2", "Truemmerfeld_3"),
+    3: ("Prismental_1", "Kristallgrotte_2", "Resonanzwerk_3"),
+    4: ("Lavamine_1", "Kratersee_2", "Vulkanstrom_3"),
+    5: ("Abendstadt_1", "Orbitalwerft_2", "Schildstadt_Himmelslicht_3"),
+    6: ("Dimensionsbruch_1", "Weltenstrudel_2", "Risssturm_3"),
+    7: ("Sternenstrom_V3_1", "Plasmasturm_V3_2", "Obeliskenpass_V3_3"),
+    8: ("Sternenwirbel_1", "Reaktorkern_2", "Blitzportal_3"),
+    9: ("Nekropole_01_Totenpfad_1", "Nekropole_02_Grabkammern_2", "Nekropole_03_Seelentempel_3"),
+    10: ("Froststation_1", "Sturmpass_2", "Eisschlucht_3"),
+    11: ("Hochofenviertel_V2_1", "Nachtschicht_V2_2", "Ringreaktor_V2_3"),
+    12: ("Duenenmeer_1", "Sandruinen_2", "Sturmstation_3"),
+    13: ("Sturmplattform_V2_1", "Brechersee_V4_2", "Tiefenriff_3"),
+    14: ("Giftfabrik_1", "Saeurestrom_2", "Sporensumpf_3"),
+    15: ("Nebelwald_1", "Runenruinen_2", "Sporenwald_3"),
+}
+
+def background_chapter(stage_id):
+    stage = int(stage_id)
+    if not 1 <= stage <= 15:
+        return None
+    return (stage - 1) // 5 + 1
+
+
+def planet_background_path(planet_id, stage_id, root="bg"):
+    """Return the original animated background for a campaign stage."""
+    import os
+    sector = int(planet_id)
+    chapter = background_chapter(stage_id)
+    set_name = PLANET_BACKGROUND_SETS.get(sector)
+    if not set_name or chapter is None:
+        return None
+    # The Riss GIFs were delivered inside der_kern_bg/gifs/gifs.
+    folder = (os.path.join(root, "der_kern_bg", "gifs", "gifs") if sector == 6
+              else os.path.join(root, f"{set_name}_bg", "gifs"))
+    return os.path.join(folder, CAMPAIGN_GIF_NAMES[sector][chapter - 1] + ".gif")
+
+
+def planet_static_background_path(planet_id, stage_id, root="bg"):
+    import os
+    set_name = PLANET_BACKGROUND_SETS.get(int(planet_id))
+    chapter = background_chapter(stage_id)
+    if not set_name or chapter is None:
+        return None
+    return os.path.join(root, f"{set_name}_bg", f"{chapter}.jpg")
+
+
+def planet_background_pack_path(planet_id, stage_id, root="bg"):
+    import os
+    sector = int(planet_id)
+    chapter = background_chapter(stage_id)
+    if sector not in CAMPAIGN_GIF_NAMES or chapter is None:
+        return None
+    return os.path.join(root, "compiled", "v1", f"sector_{sector:02d}_{chapter}.bgpack")
 
 # A ship campaign is a challenge overlay on real planet missions. It records
 # its own completions without owning or rewriting planet-stage progress.

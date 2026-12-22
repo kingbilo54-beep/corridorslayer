@@ -1,0 +1,691 @@
+{
+  "astral_centaur": {
+    "phases": {
+      "1": [
+        {
+          "key": "astral_lances",
+          "kind": "projectile",
+          "effect": "astral_lance",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "centaur_charge",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "centaur_sweep",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        }
+      ],
+      "2": [
+        {
+          "key": "astral_lances",
+          "kind": "projectile",
+          "effect": "astral_lance",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "centaur_charge",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "centaur_sweep",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        }
+      ]
+    },
+    "phase2_proposed": false
+  },
+  "interceptor": {
+    "phases": {
+      "1": [
+        {
+          "key": "target_lances",
+          "kind": "projectile",
+          "effect": "laser",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "violet_fan",
+          "kind": "projectile",
+          "effect": "plasma",
+          "impact": "",
+          "origin": "existing"
+        }
+      ],
+      "2": [
+        {
+          "key": "target_lances_phase2",
+          "kind": "projectile",
+          "effect": "laser",
+          "impact": "",
+          "origin": "proposed"
+        },
+        {
+          "key": "violet_fan_phase2",
+          "kind": "projectile",
+          "effect": "plasma",
+          "impact": "",
+          "origin": "proposed"
+        }
+      ]
+    },
+    "phase2_proposed": true
+  },
+  "brute": {
+    "phases": {
+      "1": [
+        {
+          "key": "siege_rockets",
+          "kind": "projectile",
+          "effect": "rocket",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "heavy_ring",
+          "kind": "projectile",
+          "effect": "plasma_ring",
+          "impact": "",
+          "origin": "existing"
+        }
+      ],
+      "2": [
+        {
+          "key": "siege_rockets_phase2",
+          "kind": "projectile",
+          "effect": "rocket",
+          "impact": "",
+          "origin": "proposed"
+        },
+        {
+          "key": "heavy_ring_phase2",
+          "kind": "projectile",
+          "effect": "plasma_ring",
+          "impact": "",
+          "origin": "proposed"
+        }
+      ]
+    },
+    "phase2_proposed": true
+  },
+  "dragon": {
+    "phases": {
+      "1": [
+        {
+          "key": "ice_bite",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "ice_claw",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "ice_tail",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "ice_breath",
+          "kind": "beam",
+          "effect": "ice_breath",
+          "impact": "ice_breath_impact",
+          "origin": "existing"
+        },
+        {
+          "key": "ice_beam",
+          "kind": "beam",
+          "effect": "ice_beam",
+          "impact": "ice_beam_impact",
+          "origin": "existing"
+        }
+      ],
+      "2": [
+        {
+          "key": "ice_bite_phase2",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "proposed"
+        },
+        {
+          "key": "ice_claw_phase2",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "proposed"
+        },
+        {
+          "key": "ice_tail_phase2",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "proposed"
+        },
+        {
+          "key": "ice_breath_phase2",
+          "kind": "beam",
+          "effect": "ice_breath",
+          "impact": "ice_breath_impact",
+          "origin": "proposed"
+        },
+        {
+          "key": "ice_beam_phase2",
+          "kind": "beam",
+          "effect": "ice_beam",
+          "impact": "ice_beam_impact",
+          "origin": "proposed"
+        }
+      ]
+    },
+    "phase2_proposed": true
+  },
+  "colossal_armadillo": {
+    "phases": {
+      "1": [
+        {
+          "key": "armadillo_roll",
+          "kind": "dash",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "armor_close",
+          "kind": "defense",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        }
+      ],
+      "2": [
+        {
+          "key": "armadillo_shell_bash",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        }
+      ]
+    },
+    "phase2_proposed": false
+  },
+  "corrupted_gryphon": {
+    "phases": {
+      "1": [
+        {
+          "key": "talon_dive",
+          "kind": "dive",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "wing_sweep",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "talon_sweep",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        }
+      ],
+      "2": [
+        {
+          "key": "talon_dive",
+          "kind": "dive",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "wing_sweep",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "talon_sweep",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        }
+      ]
+    },
+    "phase2_proposed": false
+  },
+  "dreadmaw_behemoth": {
+    "phases": {
+      "1": [
+        {
+          "key": "dreadmaw_bite",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "dreadmaw_claw",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "dreadmaw_slam",
+          "kind": "ground",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "dreadmaw_discharge",
+          "kind": "projectile",
+          "effect": "dreadmaw_wave",
+          "impact": "dreadmaw_impact",
+          "origin": "existing"
+        },
+        {
+          "key": "absorption",
+          "kind": "defense",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        }
+      ],
+      "2": [
+        {
+          "key": "dreadmaw_p2_slam",
+          "kind": "ground",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "dreadmaw_p2_discharge",
+          "kind": "projectile",
+          "effect": "dreadmaw_wave",
+          "impact": "dreadmaw_impact",
+          "origin": "existing"
+        },
+        {
+          "key": "life_drain",
+          "kind": "beam",
+          "effect": "life_drain_beam_fx",
+          "impact": "",
+          "origin": "existing"
+        }
+      ]
+    },
+    "phase2_proposed": false
+  },
+  "obsidian_mantis": {
+    "phases": {
+      "1": [
+        {
+          "key": "blade_slash_1",
+          "kind": "contact",
+          "effect": "mantis_blade",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "blade_slash_2",
+          "kind": "contact",
+          "effect": "mantis_blade",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "piercing_attack",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "cross_slash",
+          "kind": "contact",
+          "effect": "mantis_cross",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "mantis_combo",
+          "kind": "contact",
+          "effect": "mantis_blade",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "mantis_dash",
+          "kind": "dash",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "mantis_counter",
+          "kind": "contact",
+          "effect": "mantis_blade",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "counter_hold",
+          "kind": "defense",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        }
+      ],
+      "2": [
+        {
+          "key": "mantis_p2_slash",
+          "kind": "contact",
+          "effect": "mantis_cross",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "mantis_p2_dash",
+          "kind": "dash",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        }
+      ]
+    },
+    "phase2_proposed": false
+  },
+  "primordial_serpent": {
+    "phases": {
+      "1": [
+        {
+          "key": "serpent_bite",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "serpent_double",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "serpent_tail",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "serpent_coil",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "serpent_breath",
+          "kind": "beam",
+          "effect": "serpent_beam",
+          "impact": "serpent_impact",
+          "origin": "existing"
+        },
+        {
+          "key": "serpent_bolt",
+          "kind": "projectile",
+          "effect": "serpent_projectile",
+          "impact": "serpent_impact",
+          "origin": "existing"
+        }
+      ],
+      "2": [
+        {
+          "key": "serpent_p2_discharge",
+          "kind": "beam",
+          "effect": "serpent_beam",
+          "impact": "serpent_impact",
+          "origin": "existing"
+        }
+      ]
+    },
+    "phase2_proposed": false
+  },
+  "shadow_weave": {
+    "phases": {
+      "1": [
+        {
+          "key": "web_ambush",
+          "kind": "dive",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "web_fang",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "web_leg",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "web_combo",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "web_shot",
+          "kind": "projectile",
+          "effect": "web_projectile",
+          "impact": "web_impact",
+          "origin": "existing"
+        },
+        {
+          "key": "web_barrage",
+          "kind": "projectile",
+          "effect": "web_projectile",
+          "impact": "web_impact",
+          "origin": "existing"
+        }
+      ],
+      "2": [
+        {
+          "key": "web_p2_attack",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        }
+      ]
+    },
+    "phase2_proposed": false
+  },
+  "spire_walker": {
+    "phases": {
+      "1": [
+        {
+          "key": "spire_melee",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "spire_bolt",
+          "kind": "projectile",
+          "effect": "spire_projectile",
+          "impact": "spire_impact",
+          "origin": "existing"
+        },
+        {
+          "key": "spire_barrage",
+          "kind": "projectile",
+          "effect": "spire_projectile",
+          "impact": "spire_impact",
+          "origin": "existing"
+        },
+        {
+          "key": "spire_beam",
+          "kind": "beam",
+          "effect": "spire_beam",
+          "impact": "spire_impact",
+          "origin": "existing"
+        },
+        {
+          "key": "spire_stomp",
+          "kind": "ground",
+          "effect": "spire_shockwave",
+          "impact": "",
+          "origin": "existing"
+        }
+      ],
+      "2": [
+        {
+          "key": "spire_p2_beam",
+          "kind": "beam",
+          "effect": "spire_p2_beam",
+          "impact": "spire_impact",
+          "origin": "existing"
+        },
+        {
+          "key": "spire_p2_discharge",
+          "kind": "projectile",
+          "effect": "spire_projectile",
+          "impact": "spire_impact",
+          "origin": "existing"
+        }
+      ]
+    },
+    "phase2_proposed": false
+  },
+  "void_lurker": {
+    "phases": {
+      "1": [
+        {
+          "key": "void_melee",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "void_combo",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "void_teleport",
+          "kind": "teleport",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "void_bolt",
+          "kind": "projectile",
+          "effect": "void_projectile",
+          "impact": "void_impact",
+          "origin": "existing"
+        },
+        {
+          "key": "void_beam",
+          "kind": "beam",
+          "effect": "void_beam",
+          "impact": "void_impact",
+          "origin": "existing"
+        },
+        {
+          "key": "void_rift",
+          "kind": "ground",
+          "effect": "void_rift",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "void_gravity",
+          "kind": "ground",
+          "effect": "void_gravity",
+          "impact": "",
+          "origin": "existing"
+        }
+      ],
+      "2": [
+        {
+          "key": "void_p2_combo",
+          "kind": "contact",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "void_p2_teleport",
+          "kind": "teleport",
+          "effect": "",
+          "impact": "",
+          "origin": "existing"
+        },
+        {
+          "key": "void_p2_beam",
+          "kind": "beam",
+          "effect": "void_p2_beam",
+          "impact": "void_impact",
+          "origin": "existing"
+        },
+        {
+          "key": "void_p2_rift",
+          "kind": "ground",
+          "effect": "void_p2_rift",
+          "impact": "",
+          "origin": "existing"
+        }
+      ]
+    },
+    "phase2_proposed": false
+  }
+}

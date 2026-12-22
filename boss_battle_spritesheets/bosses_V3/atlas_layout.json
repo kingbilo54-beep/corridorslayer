@@ -1,0 +1,998 @@
+{
+  "astral_centaur": {
+    "phase1_actions_01_atlas.png": {
+      "type": "actions",
+      "phase": 1,
+      "cols": 4,
+      "rows": 3,
+      "clips": [
+        "astral_lances",
+        "centaur_charge",
+        "centaur_sweep"
+      ]
+    },
+    "phase2_support_atlas.png": {
+      "type": "support",
+      "phase": 2,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "locomotion",
+        "hurt",
+        "attack_prepare",
+        "recovery"
+      ]
+    },
+    "phase2_actions_01_atlas.png": {
+      "type": "actions",
+      "phase": 2,
+      "cols": 4,
+      "rows": 3,
+      "clips": [
+        "astral_lances",
+        "centaur_charge"
+      ]
+    },
+    "lifecycle_atlas.png": {
+      "type": "lifecycle",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "transform_start",
+        "transform_finish",
+        "phase1_death",
+        "phase2_death"
+      ]
+    },
+    "effects_01_atlas.png": {
+      "type": "effects",
+      "phase": 1,
+      "cols": 2,
+      "rows": 2,
+      "clips": [
+        "astral_lance"
+      ]
+    },
+    "phase2_centaur_sweep.png": {
+      "type": "actions",
+      "phase": 2,
+      "cols": 2,
+      "rows": 2,
+      "clips": [
+        "centaur_sweep"
+      ]
+    },
+    "phase1_support_atlas.png": {
+      "type": "support",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "locomotion",
+        "attack_prepare",
+        "hurt",
+        "recovery"
+      ]
+    }
+  },
+  "interceptor": {
+    "phase1_support_atlas.png": {
+      "type": "support",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "locomotion",
+        "hurt",
+        "attack_prepare",
+        "recovery"
+      ]
+    },
+    "phase1_actions_01_atlas.png": {
+      "type": "actions",
+      "phase": 1,
+      "cols": 4,
+      "rows": 2,
+      "clips": [
+        "target_lances",
+        "violet_fan"
+      ]
+    },
+    "phase2_support_atlas.png": {
+      "type": "support",
+      "phase": 2,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "locomotion",
+        "hurt",
+        "attack_prepare",
+        "recovery"
+      ]
+    },
+    "phase2_actions_01_atlas.png": {
+      "type": "actions",
+      "phase": 2,
+      "cols": 4,
+      "rows": 2,
+      "clips": [
+        "target_lances_phase2",
+        "violet_fan_phase2"
+      ]
+    },
+    "lifecycle_atlas.png": {
+      "type": "lifecycle",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "transform_start",
+        "transform_finish",
+        "phase1_death",
+        "phase2_death"
+      ]
+    },
+    "effects_01_atlas.png": {
+      "type": "effects",
+      "phase": 1,
+      "cols": 4,
+      "rows": 2,
+      "clips": [
+        "laser",
+        "plasma"
+      ]
+    }
+  },
+  "brute": {
+    "phase1_support_atlas.png": {
+      "type": "support",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "locomotion",
+        "hurt",
+        "attack_prepare",
+        "recovery"
+      ]
+    },
+    "phase1_actions_01_atlas.png": {
+      "type": "actions",
+      "phase": 1,
+      "cols": 4,
+      "rows": 2,
+      "clips": [
+        "siege_rockets",
+        "heavy_ring"
+      ]
+    },
+    "phase2_support_atlas.png": {
+      "type": "support",
+      "phase": 2,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "locomotion",
+        "hurt",
+        "attack_prepare",
+        "recovery"
+      ]
+    },
+    "phase2_actions_01_atlas.png": {
+      "type": "actions",
+      "phase": 2,
+      "cols": 4,
+      "rows": 2,
+      "clips": [
+        "siege_rockets_phase2",
+        "heavy_ring_phase2"
+      ]
+    },
+    "lifecycle_atlas.png": {
+      "type": "lifecycle",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "transform_start",
+        "transform_finish",
+        "phase1_death",
+        "phase2_death"
+      ]
+    },
+    "effects_01_atlas.png": {
+      "type": "effects",
+      "phase": 1,
+      "cols": 4,
+      "rows": 2,
+      "clips": [
+        "rocket",
+        "plasma_ring"
+      ]
+    }
+  },
+  "dragon": {
+    "phase1_support_atlas.png": {
+      "type": "support",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "locomotion",
+        "hurt",
+        "attack_prepare",
+        "recovery"
+      ]
+    },
+    "phase1_actions_01_atlas.png": {
+      "type": "actions",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "ice_bite",
+        "ice_claw",
+        "ice_tail",
+        "ice_breath"
+      ]
+    },
+    "phase1_actions_02_atlas.png": {
+      "type": "actions",
+      "phase": 1,
+      "cols": 2,
+      "rows": 2,
+      "clips": [
+        "ice_beam"
+      ]
+    },
+    "phase2_support_atlas.png": {
+      "type": "support",
+      "phase": 2,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "locomotion",
+        "hurt",
+        "attack_prepare",
+        "recovery"
+      ]
+    },
+    "phase2_actions_01_atlas.png": {
+      "type": "actions",
+      "phase": 2,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "ice_bite_phase2",
+        "ice_claw_phase2",
+        "ice_tail_phase2",
+        "ice_breath_phase2"
+      ]
+    },
+    "phase2_actions_02_atlas.png": {
+      "type": "actions",
+      "phase": 2,
+      "cols": 2,
+      "rows": 2,
+      "clips": [
+        "ice_beam_phase2"
+      ]
+    },
+    "lifecycle_atlas.png": {
+      "type": "lifecycle",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "transform_start",
+        "transform_finish",
+        "phase1_death",
+        "phase2_death"
+      ]
+    },
+    "effects_01_atlas.png": {
+      "type": "effects",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "ice_breath",
+        "ice_breath_impact",
+        "ice_beam",
+        "ice_beam_impact"
+      ]
+    }
+  },
+  "colossal_armadillo": {
+    "phase1_support_atlas.png": {
+      "type": "support",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "locomotion",
+        "hurt",
+        "attack_prepare",
+        "recovery"
+      ]
+    },
+    "phase1_actions_01_atlas.png": {
+      "type": "actions",
+      "phase": 1,
+      "cols": 4,
+      "rows": 2,
+      "clips": [
+        "armadillo_roll",
+        "armor_close"
+      ]
+    },
+    "phase2_support_atlas.png": {
+      "type": "support",
+      "phase": 2,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "locomotion",
+        "hurt",
+        "attack_prepare",
+        "recovery"
+      ]
+    },
+    "phase2_actions_01_atlas.png": {
+      "type": "actions",
+      "phase": 2,
+      "cols": 2,
+      "rows": 2,
+      "clips": [
+        "armadillo_shell_bash"
+      ]
+    },
+    "lifecycle_atlas.png": {
+      "type": "lifecycle",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "transform_start",
+        "transform_finish",
+        "phase1_death",
+        "phase2_death"
+      ]
+    }
+  },
+  "corrupted_gryphon": {
+    "phase1_support_atlas.png": {
+      "type": "support",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "locomotion",
+        "hurt",
+        "attack_prepare",
+        "recovery"
+      ]
+    },
+    "phase1_actions_01_atlas.png": {
+      "type": "actions",
+      "phase": 1,
+      "cols": 4,
+      "rows": 3,
+      "clips": [
+        "talon_dive",
+        "wing_sweep",
+        "talon_sweep"
+      ]
+    },
+    "phase2_support_atlas.png": {
+      "type": "support",
+      "phase": 2,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "locomotion",
+        "hurt",
+        "attack_prepare",
+        "recovery"
+      ]
+    },
+    "phase2_actions_01_atlas.png": {
+      "type": "actions",
+      "phase": 2,
+      "cols": 4,
+      "rows": 3,
+      "clips": [
+        "talon_dive",
+        "wing_sweep",
+        "talon_sweep"
+      ]
+    },
+    "lifecycle_atlas.png": {
+      "type": "lifecycle",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "transform_start",
+        "transform_finish",
+        "phase1_death",
+        "phase2_death"
+      ]
+    }
+  },
+  "dreadmaw_behemoth": {
+    "phase1_support_atlas.png": {
+      "type": "support",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "locomotion",
+        "hurt",
+        "attack_prepare",
+        "recovery"
+      ]
+    },
+    "phase1_actions_01_atlas.png": {
+      "type": "actions",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "dreadmaw_bite",
+        "dreadmaw_claw",
+        "dreadmaw_slam",
+        "dreadmaw_discharge"
+      ]
+    },
+    "phase1_actions_02_atlas.png": {
+      "type": "actions",
+      "phase": 1,
+      "cols": 2,
+      "rows": 2,
+      "clips": [
+        "absorption"
+      ]
+    },
+    "phase2_support_atlas.png": {
+      "type": "support",
+      "phase": 2,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "locomotion",
+        "hurt",
+        "attack_prepare",
+        "recovery"
+      ]
+    },
+    "phase2_actions_01_atlas.png": {
+      "type": "actions",
+      "phase": 2,
+      "cols": 4,
+      "rows": 3,
+      "clips": [
+        "dreadmaw_p2_slam",
+        "dreadmaw_p2_discharge",
+        "life_drain"
+      ]
+    },
+    "lifecycle_atlas.png": {
+      "type": "lifecycle",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "transform_start",
+        "transform_finish",
+        "phase1_death",
+        "phase2_death"
+      ]
+    },
+    "effects_01_atlas.png": {
+      "type": "effects",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "dreadmaw_wave",
+        "dreadmaw_impact",
+        "life_drain_beam_fx",
+        "absorption_vortex"
+      ]
+    },
+    "effects_02_atlas.png": {
+      "type": "effects",
+      "phase": 1,
+      "cols": 2,
+      "rows": 2,
+      "clips": [
+        "life_drain_ship_fx"
+      ]
+    }
+  },
+  "obsidian_mantis": {
+    "phase1_support_atlas.png": {
+      "type": "support",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "locomotion",
+        "hurt",
+        "attack_prepare",
+        "recovery"
+      ]
+    },
+    "phase1_actions_01_atlas.png": {
+      "type": "actions",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "blade_slash_1",
+        "blade_slash_2",
+        "piercing_attack",
+        "cross_slash"
+      ]
+    },
+    "phase1_actions_02_atlas.png": {
+      "type": "actions",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "mantis_combo",
+        "mantis_dash",
+        "mantis_counter",
+        "counter_hold"
+      ]
+    },
+    "phase2_support_atlas.png": {
+      "type": "support",
+      "phase": 2,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "locomotion",
+        "hurt",
+        "attack_prepare",
+        "recovery"
+      ]
+    },
+    "lifecycle_atlas.png": {
+      "type": "lifecycle",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "transform_start",
+        "transform_finish",
+        "phase1_death",
+        "phase2_death"
+      ]
+    },
+    "effects_01_atlas.png": {
+      "type": "effects",
+      "phase": 1,
+      "cols": 4,
+      "rows": 2,
+      "clips": [
+        "mantis_blade",
+        "mantis_cross"
+      ]
+    },
+    "phase2_mantis_p2_slash.png": {
+      "type": "actions",
+      "phase": 2,
+      "cols": 2,
+      "rows": 2,
+      "clips": [
+        "mantis_p2_slash"
+      ]
+    },
+    "phase2_mantis_p2_dash.png": {
+      "type": "actions",
+      "phase": 2,
+      "cols": 2,
+      "rows": 2,
+      "clips": [
+        "mantis_p2_dash"
+      ]
+    }
+  },
+  "primordial_serpent": {
+    "phase1_support_atlas.png": {
+      "type": "support",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "locomotion",
+        "hurt",
+        "attack_prepare",
+        "recovery"
+      ]
+    },
+    "phase1_actions_01_atlas.png": {
+      "type": "actions",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "serpent_bite",
+        "serpent_double",
+        "serpent_tail",
+        "serpent_coil"
+      ]
+    },
+    "phase1_actions_02_atlas.png": {
+      "type": "actions",
+      "phase": 1,
+      "cols": 4,
+      "rows": 2,
+      "clips": [
+        "serpent_breath",
+        "serpent_bolt"
+      ]
+    },
+    "phase2_support_atlas.png": {
+      "type": "support",
+      "phase": 2,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "locomotion",
+        "hurt",
+        "attack_prepare",
+        "recovery"
+      ]
+    },
+    "phase2_actions_01_atlas.png": {
+      "type": "actions",
+      "phase": 2,
+      "cols": 2,
+      "rows": 2,
+      "clips": [
+        "serpent_p2_discharge"
+      ]
+    },
+    "lifecycle_atlas.png": {
+      "type": "lifecycle",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "transform_start",
+        "transform_finish",
+        "phase1_death",
+        "phase2_death"
+      ]
+    },
+    "effects_01_atlas.png": {
+      "type": "effects",
+      "phase": 1,
+      "cols": 4,
+      "rows": 3,
+      "clips": [
+        "serpent_beam",
+        "serpent_impact",
+        "serpent_projectile"
+      ]
+    }
+  },
+  "shadow_weave": {
+    "phase1_support_atlas.png": {
+      "type": "support",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "locomotion",
+        "hurt",
+        "attack_prepare",
+        "recovery"
+      ]
+    },
+    "phase1_actions_02_atlas.png": {
+      "type": "actions",
+      "phase": 1,
+      "cols": 4,
+      "rows": 2,
+      "clips": [
+        "web_shot",
+        "web_barrage"
+      ]
+    },
+    "phase2_support_atlas.png": {
+      "type": "support",
+      "phase": 2,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "locomotion",
+        "hurt",
+        "attack_prepare",
+        "recovery"
+      ]
+    },
+    "phase2_actions_01_atlas.png": {
+      "type": "actions",
+      "phase": 2,
+      "cols": 2,
+      "rows": 2,
+      "clips": [
+        "web_p2_attack"
+      ]
+    },
+    "lifecycle_atlas.png": {
+      "type": "lifecycle",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "transform_start",
+        "transform_finish",
+        "phase1_death",
+        "phase2_death"
+      ]
+    },
+    "effects_01_atlas.png": {
+      "type": "effects",
+      "phase": 1,
+      "cols": 4,
+      "rows": 2,
+      "clips": [
+        "web_projectile",
+        "web_impact"
+      ]
+    },
+    "phase1_web_ambush.png": {
+      "type": "actions",
+      "phase": 1,
+      "cols": 2,
+      "rows": 2,
+      "clips": [
+        "web_ambush"
+      ]
+    },
+    "phase1_web_fang.png": {
+      "type": "actions",
+      "phase": 1,
+      "cols": 2,
+      "rows": 2,
+      "clips": [
+        "web_fang"
+      ]
+    },
+    "phase1_web_leg.png": {
+      "type": "actions",
+      "phase": 1,
+      "cols": 2,
+      "rows": 2,
+      "clips": [
+        "web_leg"
+      ]
+    },
+    "phase1_web_combo.png": {
+      "type": "actions",
+      "phase": 1,
+      "cols": 2,
+      "rows": 2,
+      "clips": [
+        "web_combo"
+      ]
+    }
+  },
+  "spire_walker": {
+    "phase1_support_atlas.png": {
+      "type": "support",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "locomotion",
+        "hurt",
+        "attack_prepare",
+        "recovery"
+      ]
+    },
+    "phase1_actions_01_atlas.png": {
+      "type": "actions",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "spire_melee",
+        "spire_bolt",
+        "spire_barrage",
+        "spire_beam"
+      ]
+    },
+    "phase1_actions_02_atlas.png": {
+      "type": "actions",
+      "phase": 1,
+      "cols": 4,
+      "rows": 2,
+      "clips": [
+        "spire_stomp"
+      ]
+    },
+    "phase2_support_atlas.png": {
+      "type": "support",
+      "phase": 2,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "locomotion",
+        "hurt",
+        "attack_prepare",
+        "recovery"
+      ]
+    },
+    "phase2_actions_01_atlas.png": {
+      "type": "actions",
+      "phase": 2,
+      "cols": 4,
+      "rows": 2,
+      "clips": [
+        "spire_p2_beam",
+        "spire_p2_discharge"
+      ]
+    },
+    "lifecycle_atlas.png": {
+      "type": "lifecycle",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "transform_start",
+        "transform_finish",
+        "phase1_death",
+        "phase2_death"
+      ]
+    },
+    "effects_02_atlas.png": {
+      "type": "effects",
+      "phase": 1,
+      "cols": 2,
+      "rows": 2,
+      "clips": [
+        "spire_p2_beam"
+      ]
+    },
+    "fx_spire_projectile.png": {
+      "type": "effects",
+      "phase": 1,
+      "cols": 2,
+      "rows": 2,
+      "clips": [
+        "spire_projectile"
+      ]
+    },
+    "fx_spire_impact.png": {
+      "type": "effects",
+      "phase": 1,
+      "cols": 2,
+      "rows": 2,
+      "clips": [
+        "spire_impact"
+      ]
+    },
+    "fx_spire_beam.png": {
+      "type": "effects",
+      "phase": 1,
+      "cols": 2,
+      "rows": 2,
+      "clips": [
+        "spire_beam"
+      ]
+    },
+    "fx_spire_shockwave.png": {
+      "type": "effects",
+      "phase": 1,
+      "cols": 2,
+      "rows": 2,
+      "clips": [
+        "spire_shockwave"
+      ]
+    }
+  },
+  "void_lurker": {
+    "phase1_support_atlas.png": {
+      "type": "support",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "locomotion",
+        "hurt",
+        "attack_prepare",
+        "recovery"
+      ]
+    },
+    "phase1_actions_01_atlas.png": {
+      "type": "actions",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "void_melee",
+        "void_combo",
+        "void_teleport",
+        "void_bolt"
+      ]
+    },
+    "phase1_actions_02_atlas.png": {
+      "type": "actions",
+      "phase": 1,
+      "cols": 4,
+      "rows": 3,
+      "clips": [
+        "void_beam",
+        "void_rift",
+        "void_gravity"
+      ]
+    },
+    "phase2_support_atlas.png": {
+      "type": "support",
+      "phase": 2,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "locomotion",
+        "hurt",
+        "attack_prepare",
+        "recovery"
+      ]
+    },
+    "phase2_actions_01_atlas.png": {
+      "type": "actions",
+      "phase": 2,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "void_p2_combo",
+        "void_p2_teleport",
+        "void_p2_beam",
+        "void_p2_rift"
+      ]
+    },
+    "lifecycle_atlas.png": {
+      "type": "lifecycle",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "transform_start",
+        "transform_finish",
+        "phase1_death",
+        "phase2_death"
+      ]
+    },
+    "effects_01_atlas.png": {
+      "type": "effects",
+      "phase": 1,
+      "cols": 4,
+      "rows": 4,
+      "clips": [
+        "void_projectile",
+        "void_impact",
+        "void_beam",
+        "void_rift"
+      ]
+    },
+    "effects_02_atlas.png": {
+      "type": "effects",
+      "phase": 1,
+      "cols": 4,
+      "rows": 3,
+      "clips": [
+        "void_gravity",
+        "void_p2_beam",
+        "void_p2_rift"
+      ]
+    }
+  }
+}

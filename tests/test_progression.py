@@ -13,9 +13,69 @@ import quest_system
 import rpg_config as cfg
 import rpg_progression as progression
 import summon_system
+import milestone_system
 
 
 class ProgressionTests(unittest.TestCase):
+    def test_player_level_grants_bounded_permanent_combat_bonuses(self):
+        p = progression.PlayerProgress()
+        self.assertEqual(p.stat_bonuses(), {"dmg_pct": 0.0, "hp_pct": 0.0})
+        p.level = 60
+        bonuses = p.stat_bonuses()
+        self.assertAlmostEqual(bonuses["dmg_pct"], 0.354)
+        self.assertAlmostEqual(bonuses["hp_pct"], 0.472)
+
+    def test_summon_pity_guarantees_rarity_and_is_persisted(self):
+        s = summon_system.SummonSystem()
+        s.pity_legendary = cfg.SUMMON_LEGENDARY_PITY - 1
+        unit = s._roll(mock.Mock(random=lambda: 0.99, randrange=lambda n: 0))
+        self.assertEqual(unit["rarity"], "L")
+        self.assertEqual((s.pity_epic, s.pity_legendary), (0, 0))
+        s.pity_epic = 7
+        s.pity_legendary = 13
+        restored = summon_system.SummonSystem()
+        restored.restore(s.serialize())
+        self.assertEqual((restored.pity_epic, restored.pity_legendary), (7, 13))
+
+    def test_champion_duplicate_xp_levels_and_changes_equipped_stats(self):
+        s = summon_system.SummonSystem()
+        hero = next(unit for unit in cfg.ALL_PULLABLE if unit.get("hero"))
+        key = hero["key"]
+        s.owned[key] = 1
+        s.equipped[0] = key
+        baseline = s.equipped_heroes()[0][1]["stats"]
+        s.champion_levels[key] = 1
+        s.champion_xp[key] = cfg.champion_xp_for_level(1) - cfg.SUMMON_HERO_DUPLICATE_XP
+        rankups = s._grant_champion_duplicate_xp(key)
+        upgraded = s.equipped_heroes()[0][1]
+        self.assertEqual(rankups, 1)
+        self.assertEqual(upgraded["champion_level"], 2)
+        self.assertGreater(upgraded["stats"]["dmg_mult"], baseline["dmg_mult"])
+
+    def test_milestones_claim_once_and_restore_claim_state(self):
+        milestones = milestone_system.MilestoneSystem()
+        milestones.set_level(5)
+        self.assertTrue(milestones.claimable("level_5"))
+        self.assertIsNotNone(milestones.claim("level_5"))
+        self.assertIsNone(milestones.claim("level_5"))
+        restored = milestone_system.MilestoneSystem()
+        restored.restore(milestones.serialize())
+        self.assertTrue(restored.is_claimed("level_5"))
+        self.assertEqual(restored.claimable_count(), 0)
+
+    def test_bundle_serializes_optional_milestones_and_reads_legacy_shape(self):
+        p, q, s = progression.PlayerProgress(), quest_system.QuestSystem(), summon_system.SummonSystem()
+        milestones = milestone_system.MilestoneSystem()
+        milestones.record("summons", 12)
+        bundle = progression.RPGBundle(p, q, s, milestones)
+        data = bundle.serialize()
+        restored_milestones = milestone_system.MilestoneSystem()
+        progression.RPGBundle(progression.PlayerProgress(), quest_system.QuestSystem(),
+                              summon_system.SummonSystem(), restored_milestones).restore(data)
+        self.assertEqual(restored_milestones.progress["summons"], 12)
+        progression.RPGBundle(progression.PlayerProgress(), quest_system.QuestSystem(),
+                              summon_system.SummonSystem()).restore({})
+
     def test_level_boundaries_and_max_level_xp(self):
         p = progression.PlayerProgress()
         p.restore({"level": 1, "xp": 0})
@@ -131,7 +191,8 @@ class ProgressionTests(unittest.TestCase):
         self.assertEqual(p.quantum, 30)
         self.assertFalse(p.add_quantum(-3))
 
-    def test_quest_reward_claim_is_one_time_and_applies_quantum_and_xp(self):
+    @mock.patch("quest_system.day_key", return_value="2026-12-16")
+    def test_quest_reward_claim_is_one_time_and_applies_quantum_and_xp(self, _day_key):
         q = quest_system.QuestSystem()
         daily_quantum = next(item for item in q.active_defs("daily")
                              if item["rewards"].get("quantum"))

@@ -1,0 +1,28 @@
+﻿path;frames;columns;rows;width;height;frame_ms;duration_ms;loop;anchor_x;anchor_y;trigger_0;trigger_1;active_0;fx;impact;unique;mechanic
+p1/idle.png;16;4;4;480;416;80;1280;1;240;208;;;;;;16;Idle
+p1/heavy_walk.png;24;6;4;480;416;50;1200;1;240;208;;;;;;24;Bewegung
+p1/hurt.png;8;4;2;480;416;50;400;0;240;208;;;;;;7;Treffer
+p1/crush_bite.png;20;5;4;480;416;50;1000;0;240;208;9;10;9-11;fx/jaw_dust;fx/bite_impact;19;Angriff 1
+p1/forelimb_slam.png;20;5;4;480;416;50;1000;0;240;208;9;10;9-11;fx/ground_fissure;fx/bite_impact;19;Angriff 2
+p1/inhalation.png;24;6;4;480;416;50;1200;0;240;208;11;12;11-18;fx/suction;fx/bite_impact;23;Spezial
+p1/recover.png;8;4;2;480;416;50;400;0;240;208;;;;;;8;Erholung
+p1/death.png;20;5;4;480;416;70;1400;0;240;208;;;;;;20;Tod
+p1/prepare.png;12;4;3;480;416;50;600;0;240;208;;;;;;11;Vorbereitung
+p1/p1_to_p2.png;28;7;4;480;416;50;1400;0;240;208;;;;;;28;Verwandlung
+p1/jaw_lock.png;16;4;4;480;416;70;1120;1;240;208;;;;;;16;Sonderhaltung
+p2/idle.png;16;4;4;480;416;80;1280;1;240;208;;;;;;16;Idle
+p2/heavy_walk.png;24;6;4;480;416;50;1200;1;240;208;;;;;;24;Bewegung
+p2/hurt.png;8;4;2;480;416;50;400;0;240;208;;;;;;7;Treffer
+p2/double_bite.png;20;5;4;480;416;50;1000;0;240;208;9,14;10,15;9-11,14-16;fx/jaw_dust,fx/jaw_dust;fx/bite_impact;19;Angriff 1
+p2/rupture_slam.png;20;5;4;480;416;50;1000;0;240;208;9;10;9-11;fx/ground_fissure;fx/bite_impact;19;Angriff 2
+p2/devour.png;24;6;4;480;416;50;1200;0;240;208;11,16;12,17;11-18,16-16;fx/suction,fx/spit_fragment;fx/bite_impact;23;Spezial
+p2/recover.png;8;4;2;480;416;50;400;0;240;208;;;;;;8;Erholung
+p2/death.png;20;5;4;480;416;70;1400;0;240;208;;;;;;20;Tod
+p2/prepare.png;12;4;3;480;416;50;600;0;240;208;;;;;;11;Vorbereitung
+p2/p2_to_p1.png;28;7;4;480;416;50;1400;0;240;208;;;;;;28;Verwandlung
+p2/feed.png;16;4;4;480;416;70;1120;1;240;208;;;;;;16;Sonderhaltung
+fx/jaw_dust.png;12;4;3;256;256;50;600;0;128;128;;;;;;12;hit
+fx/ground_fissure.png;12;4;3;256;256;50;600;0;128;128;;;;;;12;hit
+fx/suction.png;16;4;4;256;256;50;800;1;128;128;;;;;;16;field
+fx/spit_fragment.png;12;4;3;152;104;50;600;1;76;52;;;;;;12;shot
+fx/bite_impact.png;12;4;3;256;256;50;600;0;128;128;;;;;;12;hit

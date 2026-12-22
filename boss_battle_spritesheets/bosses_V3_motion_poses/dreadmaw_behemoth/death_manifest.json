@@ -1,0 +1,28 @@
+{
+  "phase1/death": {
+    "sheet": "phase1_death.png",
+    "frame_size": [
+      776,
+      520
+    ],
+    "frame_count": 9,
+    "anchor_px": [
+      388,
+      452
+    ],
+    "scale_width": 768
+  },
+  "phase2/death": {
+    "sheet": "phase2_death.png",
+    "frame_size": [
+      792,
+      537
+    ],
+    "frame_count": 9,
+    "anchor_px": [
+      388,
+      489
+    ],
+    "scale_width": 768
+  }
+}

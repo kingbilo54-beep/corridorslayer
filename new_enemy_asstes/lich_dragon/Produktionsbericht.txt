@@ -1,0 +1,44 @@
+LICH DRAGON · Produktionsbericht
+
+24 separate RGBA-PNGs mit 472 belegten Zellen. Keine fehlenden Dateien.
+Reihenfolge zeilenweise von links nach rechts. Zellgrößen in Pixeln.
+Alle Raster und die Belegung jeder Zelle wurden nach dem Export geprüft.
+An den Schnittlinien lagen keine Pixel mit mehr als 50 % Deckkraft.
+
+Datei | Frames | Raster | Zellgröße | Sichtprüfung
+idle.png | 16 | 4 × 4 | 346 × 346 | OK
+fly.png | 32 | 8 × 4 | 254 × 254 | Prüfen
+glide.png | 16 | 4 × 4 | 346 × 346 | OK
+roar.png | 16 | 4 × 4 | 346 × 346 | OK
+bite_attack.png | 16 | 4 × 4 | 346 × 346 | OK
+claw_attack.png | 16 | 4 × 4 | 346 × 346 | OK
+tail_whip.png | 24 | 6 × 4 | 288 × 288 | Prüfen
+necrotic_breath_prepare.png | 16 | 4 × 4 | 346 × 346 | OK
+necrotic_breath_attack.png | 16 | 4 × 4 | 346 × 346 | Prüfen
+necrotic_breath_recovery.png | 16 | 4 × 4 | 346 × 346 | OK
+soul_projectile_attack.png | 16 | 4 × 4 | 346 × 346 | OK
+dive_prepare.png | 16 | 4 × 4 | 346 × 346 | OK
+dive_attack.png | 24 | 6 × 4 | 288 × 288 | Prüfen
+recovery.png | 16 | 4 × 4 | 346 × 346 | OK
+damage_taken.png | 8 | 4 × 2 | 476 × 476 | OK
+phase2_transform.png | 24 | 6 × 4 | 288 × 288 | OK
+phase2_idle.png | 16 | 4 × 4 | 348 × 348 | Prüfen
+phase2_fly.png | 32 | 8 × 4 | 254 × 254 | Prüfen
+phase2_attack.png | 32 | 8 × 4 | 254 × 254 | Prüfen
+death.png | 24 | 6 × 4 | 288 × 288 | OK
+effects/fx_necrotic_breath.png | 24 | 6 × 4 | 288 × 288 | Prüfen
+effects/fx_soul_projectile.png | 16 | 4 × 4 | 348 × 348 | Prüfen
+effects/fx_soul_impact.png | 16 | 4 × 4 | 348 × 348 | OK
+effects/fx_necrotic_eruption.png | 24 | 6 × 4 | 288 × 288 | OK
+
+Hinweise zur manuellen Prüfung
+
+fly und phase2_fly – Flügelhöhe und Körpergröße schwanken im Abschlag. Übergang zum ersten Frame im Spiel prüfen.
+tail_whip – Die Schweifspitze bewegt sich in der Mitte dicht an den linken Rand.
+necrotic_breath_attack und fx_necrotic_breath – Ansatzpunkt am Maul und Strahlhöhe im Spiel aufeinander abstimmen.
+dive_attack – Die Flügel öffnen sich beim Abbremsen und legen sich am Ende nochmals an.
+phase2_idle und phase2_attack – Leuchtintensität und Detailzeichnung weichen stellenweise vom Transformationsende ab. Die erste Entladung verteilt sich über mehrere Frames.
+fx_soul_projectile – Die Länge des Schweifs schwankt. Den Leuchtkern als Bezugspunkt nehmen.
+
+Die Vorlagen waren der hochgeladene Skelettdrache und das frühere Idle. Phase 2 basiert auf Frame 24 der Transformation.
+OK bedeutet visuell plausibel und technisch geprüft. Keine Laufzeitprüfung im Spiel. Pixelgenaue Identität, konstante Anker und nahtlose Übergänge sind nicht für alle Sequenzen belegt. Die Zellgrößen variieren zwischen den Sheets.

@@ -34,6 +34,20 @@ from ui_kit import (u, F, text, neon_text, panel, draw_btn, Btn, wrap_text,
                     radial_glow, VOID, LINE, DIM, MUTED, WHITE, GREEN, RED,
                     AMBER, CYAN, CYAN_SOFT)
 
+
+def _draw_nexus_labels(surface, labels, obstacles, bounds):
+    """Keep labels clear of nodes and each other while preserving node positions."""
+    used = list(obstacles)
+    for _priority, value, font, color, centers in sorted(labels, key=lambda item: item[0]):
+        w, h = font.size(value)
+        for center in centers:
+            rect = pygame.Rect(0, 0, w + 6, h + 6)
+            rect.center = center
+            if bounds.contains(rect) and not any(rect.colliderect(other) for other in used):
+                ui_kit.ink_text(surface, value, font, color, rect.center, "center")
+                used.append(rect.inflate(u(3), u(2)))
+                break
+
 # ---------------- Topologie (PAKET 7B: datengetrieben) ----------------
 # Die Layout-Positionen werden nicht mehr handgesetz vorgegeben, sondern aus
 # dem Skill-Baum in skill_tree.py abgeleitet: Jede Sparte strahlt als Ader-
@@ -638,6 +652,12 @@ class NexusUI:
                         pygame.draw.line(surface, _scaled_c(DIM, 0.85), p1, p2, 1)
 
         # ---- Knoten ----
+        labels = []
+        obstacles = [pygame.Rect(x - r - u(3), y - r - u(3),
+                                 2 * r + u(6), 2 * r + u(15))
+                     for x, y, r in self.nodes.values()]
+        cx, cy = self.core
+        obstacles.append(pygame.Rect(cx - u(36), cy - u(36), u(72), u(90)))
         for branch in branches:
             color = branch["color"]
             for ni, node in enumerate(branch["nodes"]):
@@ -722,8 +742,16 @@ class NexusUI:
                     below = (y - r) >= top or (y >= (top + bottom) / 2)
                     ly = y + int(r * 1.30) + u(20) if below else y - int(r * 1.30) - u(8)
                     col = WHITE if sel else (WHITE if lvl > 0 else _mix(color, WHITE, 0.25))
-                    text(surface, _short(node["name"], 13), F(9), col, (x, ly),
-                         "midtop" if below else "midbottom")
+                    font = F(9)
+                    value = _short(node["name"], 13)
+                    tw, th = font.size(value)
+                    low = (x, y + int(r * 1.30) + u(20) + (th + 6) // 2)
+                    high = (x, y - int(r * 1.30) - u(8) - (th + 6) // 2)
+                    side = ((x + r + u(6) + (tw + 6) // 2, y),
+                            (x - r - u(6) - (tw + 6) // 2, y))
+                    centers = (low, high, *side) if below else (high, low, *side)
+                    labels.append((0 if sel else 1 if lvl > 0 else 3,
+                                   value, font, col, centers))
 
             # Pfad-Label am aeussersten Knoten der Sparte
             far = max(branch["nodes"], key=lambda n: self._tiers.get(branch["id"], {}).get(n["id"], 0))
@@ -732,8 +760,11 @@ class NexusUI:
             d = math.hypot(vx, vy) or 1
             lx = int(min(W - m - u(58), max(m + u(58), lx + vx / d * u(30))))
             ly = int(min(bottom - u(8), max(top + u(8), ly + vy / d * u(26))))
-            neon_text(surface, _short(branch["name"], 16), F(10), branch["color"],
-                      (lx, ly), "center", 1)
+            labels.append((2, _short(branch["name"], 16), F(10), branch["color"],
+                           ((lx, ly), (lx, ly + u(18)), (lx, ly - u(18)))))
+
+        _draw_nexus_labels(surface, labels, obstacles,
+                           pygame.Rect(m, top, max(1, W - 2 * m), max(1, bottom - top)))
 
         # ---- NEXUS-KERN ----
         cx, cy = self.core

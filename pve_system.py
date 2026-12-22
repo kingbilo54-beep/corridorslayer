@@ -4,20 +4,151 @@ import random
 import openpyxl
 import os
 from pathlib import Path   # SCHRITT 1c: Excel-Pfad unabhaengig vom Arbeitsordner
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from sound_system import SFX
 import campaign_system
-from boss_animation import advance_boss_animation
+from boss_animation import advance_boss_animation, request_boss_hurt
+import combat_hit_geometry as hit_geometry
+import boss_attack_sequences as authored_bosses
+import enemy_damage_balance as damage_balance
+import dreadmaw_mechanics as dreadmaw
+import mantis_mechanics as mantis
+import normal_enemy_combat as normal_enemies
+import normal_enemy_shapes as normal_shapes
+from main_cannon import cannon_type
+from skilltree_v2 import arsenal
+from skilltree_v2.drones import FleetRuntime
+from skilltree_v2.bastion import BastionRuntime
+
+BREATH_CORE_RADIUS = 8.0
+NORMAL_ATTACK_DURATION = .55
+def normal_release_remaining(enemy_type):
+    """Midpoint for legacy non-campaign projectile enemies."""
+    return NORMAL_ATTACK_DURATION * .5
+
+
+def dragon_beam_points(enemy):
+    """World-space centerline shared by the breath effect and collision."""
+    direction = -1.0 if math.cos(enemy.breath_ang) < 0 else 1.0
+    return ((enemy.x + direction * 110.4, enemy.y),
+            (enemy.x + direction * 230.0, enemy.y - 9.5),
+            (enemy.x + math.cos(enemy.breath_ang) * BREATH_RANGE,
+             enemy.y + math.sin(enemy.breath_ang) * BREATH_RANGE))
+
+
+def projectile_core(p):
+    """Offsets and radius of the visible projectile core in world pixels."""
+    size = max(1., float(p.size))
+    if p.projectile_type in ("energy_wave", "soul_orb"):
+        return -12., 12., 8.
+    if p.projectile_type == "astral_lance":
+        return -3.5 * size, 28. + 2. * size, max(1., size // 2) * .5
+    if p.projectile_type == "laser":
+        return -3.5 * size, 28. + 2. * size, max(1., size // 2) * .5
+    if p.projectile_type == "lightning":
+        length = 20. + 1.5 * size
+        return -length * .5, length, max(1., size // 2) * .5
+    if p.projectile_type in ("shard", "ice"):
+        return 0., 2.2 * size, size * .5
+    if p.projectile_type in ("rocket", "explosive"):
+        return -1.4 * size, 1.8 * size, size * .8
+    return 0., 0., size
+
+
+def spike_polygon(spike_x, elapsed):
+    progress = max(0., min(1., elapsed / SPIKE_RISE_S))
+    ease = 1. - (1. - progress) ** 3
+    tip = 545. - 600. * ease
+    half = 26. * (.55 + .45 * min(1., ease * 2.))
+    mid = 545. + (tip - 545.) * .45
+    return [(spike_x-half, 545.), (spike_x-half*.55, mid), (spike_x, tip),
+            (spike_x+half*.55, mid), (spike_x+half, 545.)]
+
+
+def enemy_body_shape(enemy, player_x):
+    if not enemy.is_boss and enemy.enemy_type in normal_enemies.PROFILES:
+        action = enemy.normal_action
+        right = action.facing_right if action else player_x > enemy.x
+        if enemy.anim_state == "attack":
+            duration = normal_enemies.PROFILES[enemy.enemy_type].duration
+            frame = min(15, max(0, int(enemy.anim_elapsed / duration * 16)))
+            return normal_shapes.shape(enemy.enemy_type, "attack", frame, right)
+        return normal_shapes.shape(enemy.enemy_type, "idle", 0, right)
+    kind = (enemy.visual_type if enemy.is_boss and enemy.visual_type in hit_geometry.SHAPES
+            else enemy.enemy_type)
+    if (enemy.is_boss and enemy.enemy_type == "colossal_armadillo"
+            and enemy.boss_phase == 1 and enemy.armadillo_state == "rolling"):
+        distance = enemy.armadillo_roll_target_x - enemy.armadillo_roll_start_x
+        progress = ((enemy.x - enemy.armadillo_roll_start_x) / distance
+                    if abs(distance) > 1e-6 else 0.)
+        frame = max(0, min(31, int(progress * 32)))
+        key = f"colossal_armadillo_roll_{frame}"
+        if key in hit_geometry.SHAPES:
+            kind = key
+    facing_right = getattr(enemy, "boss_sequence_facing_right", None)
+    return hit_geometry.strips(kind, player_x > enemy.x if facing_right is None
+                               else facing_right)
+
+
+def authored_strike_shape(enemy, player_x, zone, hit_frame=None):
+    """Clip the visible body strips to the part used by this strike."""
+    if enemy.enemy_type == "obsidian_mantis":
+        right = getattr(enemy, "boss_sequence_facing_right", None)
+        return mantis.blade_shape(enemy.boss_sequence_key,
+                                  player_x > enemy.x if right is None else right, hit_frame)
+    shape = enemy_body_shape(enemy, player_x)
+    l, t, r, b = hit_geometry._bounds(shape)
+    w, h = r - l, b - t
+    right = getattr(enemy, "boss_sequence_facing_right", None)
+    if right is None:
+        right = player_x > enemy.x
+    if zone == "tail":
+        bounds = (l, t, l + w * .36, b) if right else (r - w * .36, t, r, b)
+    elif zone == "wing":
+        bounds = (l, t, r, t + h * .55)
+    else:
+        bounds = ((r - w * .38, t + h * .22, r, t + h * .78) if right else
+                  (l, t + h * .22, l + w * .38, t + h * .78))
+    clipped = []
+    for x0, y0, x1, y1 in shape:
+        rect = (max(x0, bounds[0]), max(y0, bounds[1]),
+                min(x1, bounds[2]), min(y1, bounds[3]))
+        if rect[0] < rect[2] and rect[1] < rect[3]:
+            clipped.append(rect)
+    return tuple(clipped)
+
+
+def enemy_muzzle(enemy, target_x):
+    """Front edge of the visible body at its centerline."""
+    right = target_x > enemy.x
+    strips = enemy_body_shape(enemy, target_x)
+    middle = [rect for rect in strips if rect[1] <= 0 <= rect[3]]
+    if not middle:
+        return enemy.x, enemy.y
+    edge = max(r[2] for r in middle) if right else min(r[0] for r in middle)
+    return enemy.x + edge, enemy.y
+from boss_phases import BOSS_PHASES, phase_config, phase_locked, begin_depletion, advance_phase
+from enemy_animation_system import (NEW_ENEMY_ANIMATIONS, begin_attack_occurrence,
+                                    emit_combat_event,
+                                    phase_transition_duration)
+from enemy_movement import MOVEMENT_PROFILES, approach_velocity
+from combat_tactics import (BossDefenseState, BossModule, InterruptibleAttack,
+                            segment_circle_time)
+from hull_progression import BASE_HP
+import boss_progression
 # SCHRITT 3: Globale BAL_*-Koeffizienten liegen zentral im BALANCE-Block
 # von rpg_config.py und werden nur noch importiert (Werte identisch).
-from rpg_config import (BAL_PLAYER_DMG, BAL_PLAYER_RATE, BAL_PLAYER_HP,
+from rpg_config import (BAL_PLAYER_DMG, BAL_PLAYER_RATE,
+                        drive_fire_rate_multiplier, cannon_base_damage, support_cannon_base_damage,
+                        hangar_drone_count, hangar_damage_multiplier,
+                        repair_regeneration, EMERGENCY_COOLING_INTERVAL_FACTOR,
                         BAL_ENEMY_HP, BAL_ENEMY_DMG, BAL_BOSS_HP,
                         BAL_CREDITS, BAL_IDLE_CREDITS,
                         BAL_LATE_STAGE_HP, BAL_LATE_STAGE_DMG,
                         ng_hp_mult, ng_dmg_mult, ng_reward_mult,   # AUFTRAG 6: NG+
                         CAMPAIGN_HP_MULT, CAMPAIGN_DMG_MULT,       # AUFTRAG 16b
                         CAMPAIGN_REWARD_MULT, CAMPAIGN_SPAWN_SPD,
-                        IDLE_LIVE_CORE_CAP)                        # AUFTRAG 22
+                        IDLE_LIVE_CORE_CAP, TACTICAL_ABILITY_UNLOCKS) # AUFTRAG 22
 
 ENEMY_DATA = {}
 PLAYER_DATA = {}
@@ -244,76 +375,46 @@ PVE88_ROSTER = {
 ENEMY_DATA.update(PVE88_ROSTER)
 
 # ----------------------------------------------------------------------
-# AUFTRAG 21: TYP-EIGENE VERHALTENS- & FX-TABELLEN (reine Code-Daten,
-# keine neuen Grafik-Assets). Jeder Normal-Gegnertyp bekommt:
-#   * eigene BEWEGUNG (Logik, nicht nur Zeichnung): bob (Auf/Ab),
-#     sway (leichtes seitliches Schlingern) - Kollisionen/Targeting
-#     folgen e.x/e.y, also bewusst in der Logik.
-#   * eigene SCHUSS-CHARAKTERISTIK (Feuerrate, Projektil-Tempo/Groesse).
+# AUFTRAG 21: Angriffstuning und Spezialmuster der Normalgegner.
+# Bewegungsarten und Bewegungsparameter sind getrennt und zentral in
+# enemy_movement.py abgelegt; diese Tabelle enthält nur Feuerwerte/Muster.
 #   * die vier neu freigeschalteten Typen je ein EIGENES Angriffs-
 #     muster: shard = Zickzack + Doppelschuss, wraith = Phasen-DASH,
 #     husk = KAMIKAZE-Rammstoss (fliegt bis zur Festung durch),
 #     hive = Faecher-Salve (3 Projektile).
-# Bestandstypen bleiben bewusst NAH am bisherigen Charakter (kleine
-# Amplituden, Feuerraten um den alten 1.5-3.0 s-Band), damit die
+# Bestandstypen bleiben bewusst NAH am bisherigen Charakter (Feuerraten
+# um den alten 1.5-3.0 s-Band), damit die
 # Sektor 1-5-Balance nicht kippt (Simulation beweist es).
 ENEMY_BEHAVIOR = {
-    #            bob_amp bob_f  sway_amp sway_f   cd_lo cd_hi proj_speed proj_size
-    "skitter":     dict(bob_amp=9.0, bob_f=2.3, sway_amp=6.0, sway_f=2.0,
-                        cd=(1.1, 2.0), proj_speed=270.0, proj_size=4),
-    "lancer":      dict(bob_amp=5.0, bob_f=1.1, sway_amp=4.0, sway_f=1.0,
-                        cd=(1.6, 3.0), proj_speed=240.0, proj_size=5),
-    "interceptor": dict(bob_amp=7.0, bob_f=2.0, sway_amp=10.0, sway_f=2.6,
-                        cd=(1.3, 2.4), proj_speed=300.0, proj_size=4),
-    "bomber":      dict(bob_amp=4.0, bob_f=0.9, sway_amp=3.0, sway_f=0.8,
-                        cd=(1.8, 3.2), proj_speed=210.0, proj_size=7),
-    "frigate":     dict(bob_amp=5.0, bob_f=1.0, sway_amp=5.0, sway_f=1.1,
-                        cd=(1.7, 3.1), proj_speed=250.0, proj_size=5),
-    "destroyer":   dict(bob_amp=3.0, bob_f=0.7, sway_amp=2.0, sway_f=0.5,
-                        cd=(2.0, 3.4), proj_speed=230.0, proj_size=7),
-    "stalker":     dict(bob_amp=8.0, bob_f=2.6, sway_amp=8.0, sway_f=2.4,
-                        cd=(1.2, 2.3), proj_speed=280.0, proj_size=4),
-    "medusa":      dict(bob_amp=6.0, bob_f=1.3, sway_amp=4.0, sway_f=0.9,
-                        cd=(1.5, 2.9), proj_speed=220.0, proj_size=5),
-    "carrier":     dict(bob_amp=3.0, bob_f=0.8, sway_amp=2.0, sway_f=0.6,
-                        cd=(1.9, 3.3), proj_speed=240.0, proj_size=6),
-    "eye":         dict(bob_amp=5.0, bob_f=1.5, sway_amp=6.0, sway_f=1.4,
-                        cd=(1.4, 2.7), proj_speed=290.0, proj_size=5),
-    "crystal":     dict(bob_amp=3.0, bob_f=0.8, sway_amp=2.0, sway_f=0.6,
-                        cd=(1.8, 3.2), proj_speed=230.0, proj_size=6),
+    #            cooldown range    projectile speed/size
+    "skitter":     dict(cd=(1.1, 2.0), proj_speed=270.0, proj_size=4),
+    "lancer":      dict(cd=(1.6, 3.0), proj_speed=240.0, proj_size=5),
+    "interceptor": dict(cd=(1.3, 2.4), proj_speed=300.0, proj_size=4),
+    "bomber":      dict(cd=(1.8, 3.2), proj_speed=210.0, proj_size=7),
+    "frigate":     dict(cd=(1.7, 3.1), proj_speed=250.0, proj_size=5),
+    "destroyer":   dict(cd=(2.0, 3.4), proj_speed=230.0, proj_size=7),
+    "stalker":     dict(cd=(1.2, 2.3), proj_speed=280.0, proj_size=4),
+    "medusa":      dict(cd=(1.5, 2.9), proj_speed=220.0, proj_size=5),
+    "carrier":     dict(cd=(1.9, 3.3), proj_speed=240.0, proj_size=6),
+    "eye":         dict(cd=(1.4, 2.7), proj_speed=290.0, proj_size=5),
+    "crystal":     dict(cd=(1.8, 3.2), proj_speed=230.0, proj_size=6),
     # --- AUFTRAG 21: die vier freigeschalteten Typen mit EIGENEM Muster ---
-    "shard":       dict(bob_amp=14.0, bob_f=3.4, sway_amp=10.0, sway_f=3.0,
-                        cd=(1.0, 1.8), proj_speed=330.0, proj_size=4,
+    "shard":       dict(cd=(1.0, 1.8), proj_speed=330.0, proj_size=4,
                         pattern="zigzag"),     # Zickzack + Doppelschuss
-    "wraith":      dict(bob_amp=6.0, bob_f=1.8, sway_amp=6.0, sway_f=1.6,
-                        cd=(1.3, 2.5), proj_speed=310.0, proj_size=4,
+    "wraith":      dict(cd=(1.3, 2.5), proj_speed=310.0, proj_size=4,
                         pattern="dash"),       # Phasen-DASH Richtung Festung
-    "husk":        dict(bob_amp=4.0, bob_f=1.0, sway_amp=3.0, sway_f=0.7,
-                        cd=(1.7, 3.0), proj_speed=250.0, proj_size=6,
+    "husk":        dict(cd=(1.7, 3.0), proj_speed=250.0, proj_size=6,
                         pattern="kamikaze"),   # Rammt bis zur Festung
-    "hive":        dict(bob_amp=5.0, bob_f=0.9, sway_amp=3.0, sway_f=0.8,
-                        cd=(2.2, 3.6), proj_speed=230.0, proj_size=5,
+    "hive":        dict(cd=(2.2, 3.6), proj_speed=230.0, proj_size=5,
                         pattern="fan"),        # 3er-Faecher-Salve
 }
 
-# Every roster type has a distinct attack mechanic in addition to its
-# movement/cooldown tuning. Shapes and trajectories are also consumed by FX.
+# Legacy non-campaign projectile types. Active normal enemies are owned by
+# normal_enemy_combat and never run this volley path.
 ENEMY_ATTACKS = {
-    "skitter": dict(projectile="needle", count=1, spread=0, motion="straight"),
-    "lancer": dict(projectile="laser", count=1, spread=0, motion="straight"),
-    "interceptor": dict(projectile="needle", count=2, spread=8, motion="straight"),
     "bomber": dict(projectile="rocket", count=1, spread=0, motion="straight", impact=34),
     "frigate": dict(projectile="plasma", count=3, spread=16, motion="straight"),
     "destroyer": dict(projectile="rocket", count=2, spread=12, motion="straight", impact=42),
-    "stalker": dict(projectile="pulse", count=3, spread=24, motion="straight"),
-    "medusa": dict(projectile="laser", count=3, spread=32, motion="straight"),
-    "carrier": dict(projectile="orb", count=4, spread=38, motion="homing"),
-    "eye": dict(projectile="orb", count=1, spread=0, motion="homing"),
-    "crystal": dict(projectile="ice", count=5, spread=52, motion="straight"),
-    "shard": dict(projectile="shard", count=2, spread=10, motion="sine", split=.85),
-    "wraith": dict(projectile="phase", count=1, spread=0, motion="sine"),
-    "husk": dict(projectile="rocket", count=1, spread=0, motion="straight", impact=28),
-    "hive": dict(projectile="plasma", count=3, spread=28, motion="straight"),
 }
 
 # FX-Palette je Typ (Treffer-Glitzer + Explosionsfarbe) - passend zur
@@ -395,7 +496,7 @@ BOSS_TYPE_CFG = {
         "heavy": False, "extra_attacks": (), "attack_range": 700.0},
     "colossal_armadillo": {"pattern": "aimed", "fan": 1, "spread": 12.0,
         "cadence": (2.5, 3.2), "b_speed": 205.0, "size": 11,
-        "heavy": True, "extra_attacks": (3,), "attack_range": 620.0},
+        "heavy": True, "extra_attacks": (), "attack_range": 620.0},
     "corrupted_gryphon": {"pattern": "fan", "fan": 3, "spread": 22.0,
         "cadence": (1.05, 1.45), "b_speed": 330.0, "size": 5,
         "heavy": True, "extra_attacks": (), "attack_range": 720.0},
@@ -411,9 +512,11 @@ BOSS_TYPE_CFG = {
     "shadow_weave": {"pattern": "spiral", "fan": 6, "spread": 360.0,
         "cadence": (1.65, 2.1), "b_speed": 275.0, "size": 5,
         "heavy": False, "extra_attacks": (3,), "attack_range": 680.0},
+    # Spire Walker is driven by its dedicated charged-weapon state machine.
+    # Generic salvos and legacy ice spikes are intentionally disabled here.
     "spire_walker": {"pattern": "aimed", "fan": 1, "spread": 8.0,
         "cadence": (2.8, 3.5), "b_speed": 185.0, "size": 12,
-        "heavy": True, "extra_attacks": (3,), "attack_range": 640.0},
+        "heavy": False, "extra_attacks": (), "attack_range": 640.0},
     "void_lurker": {"pattern": "radial", "fan": 8, "spread": 360.0,
         "cadence": (2.25, 2.8), "b_speed": 235.0, "size": 6,
         "heavy": False, "extra_attacks": (2,), "attack_range": 720.0},
@@ -447,10 +550,9 @@ BOSS_ATTACKS = {
         _boss_attack("astral_lances", "aimed", "laser", 1, 0, .52, 3, .26, .55, (1.25, 1.6), .74, 1.25),
         _boss_attack("starfall_fan", "fan", "ice", 7, 80, .78, 1, .1, .72, (1.8, 2.2), .82, .92),
     ),
-    "colossal_armadillo": (
-        _boss_attack("rolling_shells", "aimed", "rocket", 2, 14, .95, 2, .55, .95, (2.0, 2.5), 1.15, .72, 3),
-        _boss_attack("shell_burst", "radial", "shard", 10, 360, .72, 1, .1, .9, (2.3, 2.7), .82, .9),
-    ),
+    # This archetype has a body-driven, telegraphed roll instead of the
+    # generic projectile salvos used by the other bosses.
+    "colossal_armadillo": (),
     "corrupted_gryphon": (
         _boss_attack("talon_dive", "aimed", "needle", 3, 12, .34, 2, .2, .45, (1.05, 1.35), .68, 1.25),
         _boss_attack("wing_sweep", "fan", "plasma", 9, 104, .6, 1, .1, .55, (1.45, 1.8), .62, 1.08),
@@ -471,10 +573,7 @@ BOSS_ATTACKS = {
         _boss_attack("web_spiral", "spiral", "shard", 9, 360, .55, 2, .34, .68, (1.45, 1.8), .65, .95),
         _boss_attack("void_mines", "fan", "orb", 5, 62, .8, 1, .1, .8, (1.9, 2.3), .96, .7, 2, "sine"),
     ),
-    "spire_walker": (
-        _boss_attack("pillar_laser", "aimed", "laser", 1, 0, 1.0, 2, .7, .95, (2.0, 2.5), 1.55, .88, 4),
-        _boss_attack("spire_shards", "radial", "ice", 12, 360, .72, 1, .1, .85, (2.2, 2.6), .84, .92),
-    ),
+    "spire_walker": (),
     "void_lurker": (
         _boss_attack("seeking_void", "aimed", "orb", 4, 22, .72, 2, .4, .8, (1.75, 2.1), .76, .72, 2, "homing"),
         _boss_attack("eclipse_burst", "radial", "ice", 10, 360, .58, 2, .42, .75, (1.95, 2.35), .72, .95),
@@ -486,10 +585,8 @@ BOSS_ATTACKS = {
 # Drei-Bosse-Struktur (Stufe 5/10/15) mit den VORHANDENEN drei Boss-Typen
 # (interceptor/brute/dragon, gleiche Grafiken und Feuer-Muster) in neuer
 # Reihenfolge und mit eigenen Namen/Werten gefuert - keine neuen Assets.
-# Die Basen sind bewusst KLEINER gewaehlt als bei Sektor 1, weil
-# boss_stats_for_stage mit CAMPAIGN_HP_MULT (6.25 in Sektor 8) und
-# hp_mult^Stufe (1.18^15) multipliziert - Simulationstest:
-# tools/simulate_boss.py (Sektor-Uebersicht) / tools/simulate_campaign.py.
+# Die HP stehen in boss_progression_data.json. Die alten Basiswerte bleiben
+# als Referenz fuer den Vergleich mit der vorherigen Kurve erhalten.
 #   Sektor 6 "DER RISS":     St5 SPLITTERJAEGER / St10 RINGKREUZER /
 #                            St15 ABYSSDRACHE
 #   Sektor 7 "NEBELKERN":    St5 NEBELBOLLWERK / St10 NEBELDRACHE /
@@ -526,12 +623,29 @@ BOSS_SECTOR_DATA = {
         10: {"type": "spire_walker", "name": "TURMWANDLER",
              "base_hp": 750, "hp_mult": 1.18, "dr": 0.24, "speed": 20,
              "damage": 40, "reward": 900, "col": (255, 185, 85)},
-        15: {"type": "void_lurker", "phase_type": "lich_dragon",
+        15: {"type": "void_lurker",
              "name": "LEERENHERRSCHER",
              "base_hp": 950, "hp_mult": 1.18, "dr": 0.30, "speed": 28,
              "damage": 42, "reward": 1700, "col": (140, 185, 255)},
     },
 }
+
+# Sectors 9–15 reuse the earlier encounter slots. Blend the slot value with
+# the assigned boss's established damage reference.
+BOSS_ARCHETYPE_DAMAGE = {
+    cfg["type"]: cfg["damage"]
+    for sector in (6, 7, 8) for cfg in BOSS_SECTOR_DATA[sector].values()
+}
+
+
+def _with_boss_damage_reference(cfg, campaign, reference_type=None):
+    # Keep the frozen slot's original damage reference when its archetype changes.
+    reference_type = reference_type or cfg["type"]
+    if campaign >= 9 and reference_type in BOSS_ARCHETYPE_DAMAGE:
+        damage = damage_balance.late_boss_base_damage(
+            BOSS_DATA[15]["damage"], BOSS_ARCHETYPE_DAMAGE[reference_type])
+        return dict(cfg, damage=damage)
+    return cfg
 
 
 def boss_cfg_for(campaign_id, stage_id):
@@ -543,8 +657,12 @@ def boss_cfg_for(campaign_id, stage_id):
     if not base:
         return base
     assigned_type = campaign_system.boss_type_for(campaign, st)
-    if not assigned_type or assigned_type == base["type"]:
-        return base
+    if not assigned_type:
+        return None
+    row = boss_progression.ENCOUNTERS.get(f"{campaign}/{st}", {})
+    reference_type = row.get("balance_reference_type", assigned_type)
+    if assigned_type == base["type"]:
+        return _with_boss_damage_reference(base, campaign, reference_type)
     labels = {
         "astral_centaur": "ASTRALKENTAUR", "colossal_armadillo": "KOLLOSS-PANZER",
         "corrupted_gryphon": "KORRUPTER GREIF", "dreadmaw_behemoth": "DREADMAW",
@@ -565,7 +683,7 @@ def boss_cfg_for(campaign_id, stage_id):
                       "obsidian_mantis": 37, "primordial_serpent": 29,
                       "shadow_weave": 35, "spire_walker": 21,
                       "void_lurker": 29, "dragon": 30}.get(assigned_type, base["speed"])
-    return tuned
+    return _with_boss_damage_reference(tuned, campaign, reference_type)
 
 # PAKET 8.8a: TREFFERRADIUS der Bosse. Die Bosse sind fuer die Praesenz
 # deutlich groesser gezeichnet (ENEMY_IMG_W in main.py: 150/195/235) -
@@ -585,6 +703,184 @@ BOSS_HIT_R = {"interceptor": 46, "brute": 54, "dragon": 110,
               "shadow_weave": 84, "spire_walker": 84,
               "void_lurker": 94, "lich_dragon": 105}
 
+# Colossal Armadillo's attack cycle is authored independently of the generic
+# projectile boss tables.  Damage multipliers are applied after its existing
+# archetype DR and other boss defenses in _apply_enemy_damage.
+ARMADILLO_COMBAT = {
+    "closed_damage_multiplier": 0.35,
+    "rolling_damage_multiplier": 0.65,
+    "recovery_damage_multiplier": 1.5,
+    "closed_duration": 2.2,
+    "windup_duration": 1.5,
+    "roll_duration": 0.9,
+    "recovery_duration": 3.0,
+    "return_speed": 300.0,
+    "target_offset": 110.0,
+    "contact_radius_x": BOSS_HIT_R["colossal_armadillo"] + 30.0,
+    "contact_radius_y": 92.0,
+}
+
+# Spire Walker's fixed encounter HP is used only when these components are
+# configured at spawn.  They are independent hit pools; they never consume
+# body HP and their destruction permanently changes this encounter's weapon.
+SPIRE_WALKER_COMBAT = {
+    "module_hp_fraction": 0.10,
+    # Idle frame 313x389: the two visible ball-joints center at about
+    # (-67,+14), y=-83 from the canvas center. Runtime art width is 135 px.
+    "generator_left_offset_x": -29.0,
+    "generator_right_offset_x": 6.0,
+    "generator_offset_y": -36.0,
+    "module_radius": 15.0,
+    "single_generator_weapon_multiplier": 0.60,
+    "depowered_body_damage_multiplier": 1.25,
+    "charge_seconds": 2.0,
+    "emp_window_start": 0.45,
+    "emp_window_end": 1.55,
+    "weapon_damage_multiplier": 1.55,
+    "weapon_length": 760.0,
+    "weapon_width": 22.0,
+    "weapon_active_seconds": 0.32,
+    "weapon_recovery_seconds": 1.25,
+    "weapon_cooldown_seconds": 3.0,
+    "first_weapon_delay": 0.65,
+    "stomp_telegraph_seconds": 0.85,
+    "stomp_radius": 62.0,
+    "stomp_damage_multiplier": 0.55,
+    "stomp_recovery_seconds": 1.35,
+    "stomp_cooldown_seconds": 3.8,
+    "player_collision_radius": 24.0,
+}
+
+
+def spire_generator_count(enemy):
+    return sum(1 for module in getattr(enemy, "boss_modules", ())
+               if module.component_id.startswith("spire_generator_")
+               and not module.destroyed and module.attackable)
+
+
+def spire_weapon_damage_multiplier(enemy):
+    count = spire_generator_count(enemy)
+    return (1.0 if count >= 2 else
+            SPIRE_WALKER_COMBAT["single_generator_weapon_multiplier"] if count == 1
+            else 0.0)
+
+
+def configure_spire_generators(enemy, encounter_hp=None):
+    """Install the same two movable, targetable relays in campaign and arena."""
+    if enemy.enemy_type != "spire_walker":
+        return ()
+    existing = {m.component_id: m for m in getattr(enemy, "boss_modules", [])}
+    fixed_hp = float(enemy.max_hp if encounter_hp is None else encounter_hp)
+    hp = max(1.0, fixed_hp * SPIRE_WALKER_COMBAT["module_hp_fraction"])
+    modules = []
+    for component_id, offset_x in (("spire_generator_left",
+                                    SPIRE_WALKER_COMBAT["generator_left_offset_x"]),
+                                   ("spire_generator_right",
+                                    SPIRE_WALKER_COMBAT["generator_right_offset_x"])):
+        module = existing.get(component_id)
+        if module is None:
+            module = BossModule(
+                component_id=component_id, boss_id="spire_walker",
+                offset_x=offset_x,
+                offset_y=SPIRE_WALKER_COMBAT["generator_offset_y"],
+                radius=SPIRE_WALKER_COMBAT["module_radius"],
+                hp=hp, max_hp=hp, dr=None, destroy_behavior="disable",
+                mirror_with_facing=False)
+        modules.append(module)
+    enemy.boss_modules = [m for m in getattr(enemy, "boss_modules", [])
+                          if not m.component_id.startswith("spire_generator_")]
+    enemy.boss_modules.extend(modules)
+    return tuple(modules)
+
+
+def _distance_to_segment(px, py, x1, y1, x2, y2):
+    dx, dy = x2 - x1, y2 - y1
+    denom = dx * dx + dy * dy
+    if denom <= 1e-12:
+        return math.hypot(px - x1, py - y1)
+    t = max(0.0, min(1.0, ((px - x1) * dx + (py - y1) * dy) / denom))
+    return math.hypot(px - (x1 + t * dx), py - (y1 + t * dy))
+
+
+def armadillo_incoming_damage_multiplier(state):
+    state = str(state)
+    if state in ("approach", "guarded", "windup"):
+        return ARMADILLO_COMBAT["closed_damage_multiplier"]
+    if state == "rolling":
+        return ARMADILLO_COMBAT["rolling_damage_multiplier"]
+    if state == "recovery":
+        return ARMADILLO_COMBAT["recovery_damage_multiplier"]
+    return 1.0
+
+
+def armadillo_roll_intersects(start_x, end_x, player_x, player_y, lane_y):
+    """Test the rolled shell's swept horizontal corridor against the ship."""
+    radius_x = ARMADILLO_COMBAT["contact_radius_x"]
+    radius_y = ARMADILLO_COMBAT["contact_radius_y"]
+    return (min(float(start_x), float(end_x)) - radius_x
+            <= float(player_x) <= max(float(start_x), float(end_x)) + radius_x
+            and abs(float(player_y) - float(lane_y)) <= radius_y)
+
+# Large idle populations need a broad phase before exact projectile collision
+# checks. Keep separate normal/boss grids because their collision radii differ.
+PLAYER_COLLISION_GRID_THRESHOLD = 32
+PLAYER_COLLISION_GRID_CELL = 16.0
+PLAYER_BOSS_COLLISION_GRID_CELL = 64.0
+PLAYER_COLLISION_RADIUS = max(30., hit_geometry.extent(ENEMY_DATA))
+PLAYER_BOSS_COLLISION_RADIUS = max(max(BOSS_HIT_R.values(), default=30),
+                                   hit_geometry.extent(BOSS_HIT_R))
+
+
+def _enemy_collision_candidates(normal_grid, boss_grid, x, y,
+                                end_x=None, end_y=None,
+                                projectile_radius=0.0):
+    """Return indexed enemies near a projectile segment, in list order.
+
+    The grid only excludes enemies that cannot possibly intersect the
+    projectile's swept segment. The caller performs the exact relative-motion
+    segment test.
+    """
+    if end_x is None:
+        end_x = x
+    if end_y is None:
+        end_y = y
+    candidate_indexes = {}
+    for grid, radius, cell_size in (
+            (normal_grid, PLAYER_COLLISION_RADIUS,
+             PLAYER_COLLISION_GRID_CELL),
+            (boss_grid, PLAYER_BOSS_COLLISION_RADIUS,
+             PLAYER_BOSS_COLLISION_GRID_CELL)):
+        if not grid:
+            continue
+        padding = radius + max(0.0, float(projectile_radius))
+        min_x = math.floor((min(x, end_x) - padding) / cell_size)
+        max_x = math.floor((max(x, end_x) + padding) / cell_size)
+        min_y = math.floor((min(y, end_y) - padding) / cell_size)
+        max_y = math.floor((max(y, end_y) + padding) / cell_size)
+        for cell_x in range(min_x, max_x + 1):
+            for cell_y in range(min_y, max_y + 1):
+                for enemy_index, enemy in grid.get((cell_x, cell_y), ()):
+                    candidate_indexes[enemy_index] = enemy
+    return tuple((index, candidate_indexes[index])
+                 for index in sorted(candidate_indexes))
+
+
+def _moving_circle_segment_time(projectile_start, projectile_end,
+                                target_start, target_end, radius):
+    """Earliest impact fraction for two bodies moving during the same tick.
+
+    Transforming to relative motion reduces the continuous collision query to
+    the existing segment/circle routine. This avoids endpoint-only misses when
+    an enemy crosses a fast projectile between rendered frames.
+    """
+    px0, py0 = projectile_start
+    px1, py1 = projectile_end
+    tx0, ty0 = target_start
+    tx1, ty1 = target_end
+    return segment_circle_time(px0 - tx0, py0 - ty0,
+                               px1 - tx1, py1 - ty1,
+                               0.0, 0.0, radius)
+
 # AUFTRAG RANGE-FIX (Nutzer: "die Range der Gegner sollte erhoeht
 # werden", "der Drache kommt nicht einmal zum angreifen", "der Strahl
 # muss bis zum Schiff reichen"):
@@ -601,9 +897,10 @@ BOSS_HIT_R = {"interceptor": 46, "brute": 54, "dragon": 110,
 #     range sitzt das Maul ~200 px naeher am Schiff als die Drachen-
 #     Mitte (Maul->Schiff ~470-520 < 720).
 ENEMY_ATTACK_RANGE = 720.0
+# Idle is visual AFK farming: regular enemies only play their attack when
+# they have approached the Fortress, while kill/reward rules stay separate.
+IDLE_ENEMY_ATTACK_RANGE = 340.0
 BREATH_START_RANGE = 760.0
-BOSS_RUNTIME_DPS_FACTOR = 0.65
-
 # PAKET 8.8b: FLAMMENDER ATEM des EISDRACHEN. Der Drache benutzt KEINE
 # Kugel-Projektile mehr (Nutzerwunsch: "Ein Strahl waere richtig hammer.
 # Oder ein flammender Atem. aber nicht diese Kugeln."). Ablauf:
@@ -655,10 +952,6 @@ BOSS_HOLD_X = {"interceptor": 440.0, "brute": 445.0, "dragon": 640.0,
                "obsidian_mantis": 600.0, "primordial_serpent": 650.0,
                "shadow_weave": 610.0, "spire_walker": 620.0,
                "void_lurker": 630.0, "lich_dragon": 630.0}
-BOSS_MOVE_AMP = 55.0         # Haupt-Amplitude (px)
-BOSS_MOVE_AMP2 = 18.0        # Neben-Amplitude (Unregelmaessigkeit)
-BOSS_MOVE_SPD = 0.42         # rad/s -> ~15 s pro Haupt-Schwingung
-BOSS_MOVE_SPD2 = 0.83        # zweite Welle
 BOSS_Y_MIN, BOSS_Y_MAX = 150.0, 390.0
 
 # Player targetability is locked to the configured encounter position.
@@ -669,6 +962,13 @@ BOSS_APPROACH_SLOWDOWN = 90.0
 # Desired actual fight duration before the campaign progression factor.
 BOSS_TARGET_FIGHT_SECONDS = {5: 42.0, 10: 65.0, 15: 90.0}
 BOSS_SECTOR_TTK_STEP = 0.045
+
+# Fixed first-sector wave adjustments measured with reachable early-game builds.
+CAMPAIGN_WAVE_HP_SCALES = {
+    (1, 7): 0.50, (1, 9): 0.40, (1, 12): 0.50,
+    (1, 13): 0.40, (1, 14): 0.40, (2, 14): 0.82,
+}
+CAMPAIGN_WAVE_DAMAGE_SCALES = {(1, 13): 0.45}
 
 BOMB_TELEGRAPH_S = 0.55      # Mund gloht, Zielmarken pulsieren (s)
 BOMB_COUNT = 3               # +2 in der Wut-Phase
@@ -720,6 +1020,10 @@ def campaign_dmg_mult(campaign_id):
     return float(CAMPAIGN_DMG_MULT.get(max(1, int(campaign_id)), 1.0))
 
 
+def boss_campaign_dmg_mult(campaign_id):
+    return damage_balance.boss_campaign_mult(campaign_id, campaign_dmg_mult(campaign_id))
+
+
 def campaign_reward_mult(campaign_id):
     campaign = max(1, int(campaign_id))
     profile = campaign_system.planet_profile(campaign)
@@ -732,19 +1036,49 @@ def campaign_spawn_mult(campaign_id):
     return float(CAMPAIGN_SPAWN_SPD.get(max(1, int(campaign_id)), 1.0))
 
 
-def boss_stats_for_stage(stage_id, campaign_id=1):
-    """AUFTRAG 16b: Boss-Grundwerte (HP, Schaden, Beute) einer Stufe,
-    inkl. Kampagnen-Skalierung - die EINE Quelle fuer Spiel UND
-    Simulatoren (kein Formel-Doppel mehr). liefert None, wenn die Stufe
-    kein Bossgefecht ist."""
+# Manual-test tuning for the first campaign finale only.
+ASTRAL_CENTAUR_FINALE_NG0_PHASE_HP = 383_126.0
+ASTRAL_CENTAUR_FINALE_NG0_BASE_DAMAGE = 1_919.0
+ASTRAL_CENTAUR_FINALE_NG0_CHARGE_MULT = 1.85
+
+
+def is_astral_centaur_finale(campaign_id, stage_id, ng_plus, boss_type):
+    return (campaign_id, stage_id, ng_plus, boss_type) == (15, 15, 0, "astral_centaur")
+
+
+def encounter_stats_for_stage(stage_id, campaign_id=1, ng_plus=0):
+    """Fixed slot values for a boss or an early elite, independent of the build."""
     cfg = boss_cfg_for(campaign_id, stage_id)
-    if cfg is None:
+    if cfg is None and not campaign_system.elite_type_for(campaign_id, stage_id):
         return None
-    hp = float(cfg["base_hp"]) * (float(cfg["hp_mult"]) ** int(stage_id)) \
-        * BAL_BOSS_HP * campaign_hp_mult(campaign_id)
-    dmg = float(cfg["damage"]) * BAL_ENEMY_DMG * campaign_dmg_mult(campaign_id)
-    reward = int(round(float(cfg["reward"]) * campaign_reward_mult(campaign_id)))
+    values = boss_progression.stats(campaign_id, stage_id, ng_plus)
+    if values is None:
+        raise ValueError(f"Missing boss progression for {campaign_id}/{stage_id}")
+    hp, dmg = values
+    # A reassigned encounter retains its original total health budget even if
+    # the new archetype has a different number of forms.
+    row = boss_progression.ENCOUNTERS[f"{int(campaign_id)}/{int(stage_id)}"]
+    original = row.get("balance_reference_type", row["type"])
+    current = cfg["type"] if cfg else ""
+    old_form = BOSS_PHASES.get(original)
+    new_form = BOSS_PHASES.get(current)
+    hp *= ((1 + old_form.phase2_hp_multiplier) if old_form else 1) / (
+        (1 + new_form.phase2_hp_multiplier) if new_form else 1)
+    if cfg and is_astral_centaur_finale(campaign_id, stage_id, ng_plus, cfg["type"]):
+        hp = ASTRAL_CENTAUR_FINALE_NG0_PHASE_HP
+        dmg = ASTRAL_CENTAUR_FINALE_NG0_BASE_DAMAGE
+    reward_cfg = cfg or BOSS_DATA[int(stage_id)]
+    reward = int(round(float(reward_cfg["reward"]) * campaign_reward_mult(campaign_id)))
+    if ng_plus > 0:
+        reward = int(round(reward * ng_reward_mult(ng_plus)))
     return hp, dmg, reward
+
+
+def boss_stats_for_stage(stage_id, campaign_id=1, ng_plus=0):
+    """Return boss values only for actual boss encounters."""
+    if boss_cfg_for(campaign_id, stage_id) is None:
+        return None
+    return encounter_stats_for_stage(stage_id, campaign_id, ng_plus)
 
 
 def boss_target_fight_seconds(stage_id, campaign_id=1):
@@ -761,16 +1095,47 @@ def stage_late_dmg_factor(stage_id):
     return BAL_LATE_STAGE_DMG ** max(0, int(stage_id) - 8)
 
 
+def idle_nominal_reward(stage_id, ship_level=1, campaign_id=1):
+    """Mean reward of eligible normal enemies in the sector's actual spawn pool."""
+    profile = campaign_system.planet_profile(campaign_id)
+    if not profile:
+        return 0
+    roster = set(profile.get("roster", ()))
+    # A normal Excel row can share an archetype name with a boss. The
+    # sector roster selects normal rows; the generic boss row is never eligible.
+    pool = [(key, data) for key, data in ENEMY_DATA.items()
+            if key in roster and key != "boss"
+            and ship_level >= int(data.get("Min_Ship_Level", 1))
+            and float(data.get("Spawn_Weight", 10)) > 0
+            and os.path.exists(os.path.join(ENEMY_FOLDER, f"enemy_{key}.png"))]
+    if not pool:
+        fallback = ENEMY_DATA.get("skitter")
+        if (not fallback or float(fallback.get("Spawn_Weight", 10)) <= 0
+                or not os.path.exists(os.path.join(ENEMY_FOLDER, "enemy_skitter.png"))):
+            return 0
+        pool = [("skitter", fallback)]
+    # Match the deterministic two-type selection used by _spawn_single_enemy.
+    if len(pool) > 2:
+        indices = list(range(len(pool)))
+        random.Random(f"pool::{campaign_id}::{max(1, int(stage_id))}").shuffle(indices)
+        pool = [pool[i] for i in sorted(indices[:2])]
+    weight = sum(float(data.get("Spawn_Weight", 10)) for _, data in pool)
+    mean = sum(float(data.get("Spawn_Weight", 10)) *
+               int((float(data.get("Base_Reward", 10)) + 2 * max(1, int(stage_id)))
+                   * float(data.get("Idle_Reward_Mult", 1)))
+               for _, data in pool) / weight
+    return int(mean * campaign_reward_mult(campaign_id))
+
+
 def stage_nominal_reward(stage_id, ship_level=12, campaign_id=1):
     """SCHRITT 3b: Nominaler Kill-Ertrag einer Stufe (VOR allen
     Multiplikatoren wie BAL_CREDITS/idle_pct). Gewichtetes Mittel des
     Spawn-Pools (Min_Ship_Level-Gate + Spawn_Weight, ohne PNG-Pruefung
     - deterministisch), mit derselben Reward-Formel wie
     _spawn_single_enemy: (Base_Reward + Stufe*2) * Idle_Reward_Mult,
-    AUFTRAG 16b: x Kampagnen-Beute-Faktor (Idle ruft mit Sektor 1 ->
-    dort unveraendert x1.0). Genutzt vom Offline-Idle-Bericht
-    (main._compute_idle_report) und vom Oekonomie-Simulator
-    (tools/simulate_economy.py)."""
+    AUFTRAG 16b: x Kampagnen-Beute-Faktor. Das neue Idle-Einkommen nutzt
+    idle_nominal_reward() fuer den gefilterten Sektorpool. Diese allgemeine
+    Variante bleibt fuer alte Simulatoren und Preis-/HUD-Vergleiche erhalten."""
     stage_id = max(1, int(stage_id))
     ship_level = max(1, int(ship_level))
     pool = [d for d in ENEMY_DATA.values()
@@ -807,8 +1172,13 @@ class Enemy:
     # enemys/enemy_<typ>/hurt/ oder enemys/enemy_<typ>_hurt.png).
     # 0.72 s passt zu ~8-Frame-Sheets bei snappy ~11 fps Effektiv-Tempo.
     hurt_t: float = 0.0
+    anim_state: str = "idle"
+    anim_elapsed: float = 0.0
+    anim_attack_t: float = 0.0
+    pending_enemy_shot: bool = False
     # PAKET 8.8: Boss-Felder (nur bei Bossen gesetzt)
     is_boss: bool = False
+    is_elite: bool = False
     dr: float = 0.0            # Panzerung: 0..0.5 Schadensreduktion
     boss_cd: float = 0.0       # Salven-Timer
     volley: int = 0            # Salven-Zaehler (Schwerer Schuss je 3.)
@@ -819,6 +1189,7 @@ class Enemy:
     breath_t: float = 0.0      # Restzeit der aktuellen Phase
     breath_ang: float = 0.0    # Strahl-Richtung (bei Zuendung FEST)
     breath_tick: float = 0.0   # Schadens-Tick-Timer im Strahl
+    breath_dodge_avoid_recorded: bool = False
     # PAKET 8.8c: Angriffs-Bandbreite + Bewegung (nur Bosse gesetzt)
     atk_cd: float = 3.5        # Timer der ZUSATZ-Angriffe (Bomben/Spiesse)
     atk_kind: int = 0          # laufender Zusatz-Angriff: 2 = Bomben, 3 = Spiesse
@@ -837,17 +1208,80 @@ class Enemy:
     boss_attack_timer: float = 0.0
     boss_attack_waves_left: int = 0
     boss_attack_waves_fired: int = 0
+    boss_sequence_key: str = ""
+    boss_sequence_elapsed: float = 0.0
+    boss_sequence_wait: float = 0.35
+    boss_sequence_cursor: int = 0
+    boss_sequence_origin: tuple = (0.0, 0.0)
+    boss_sequence_target: tuple = (0.0, 0.0)
+    boss_sequence_destination: tuple = (0.0, 0.0)
+    boss_sequence_hit: bool = False
+    boss_sequence_released: bool = False
+    boss_sequence_hits: set = field(default_factory=set)
+    boss_sequence_beam_pending: float = 0.0
+    boss_sequence_beam_feedback_time: float = 0.0
     # Render state is derived from combat state and advances only with combat dt.
     boss_anim_state: str = "idle"
     boss_anim_elapsed: float = 0.0
     boss_anim_attack_t: float = 0.0
     boss_anim_impact_t: float = 0.0
+    boss_hurt_quiet_t: float = 0.0
+    boss_phase: int = 1
+    boss_phase_damage_multiplier: float | None = None
+    boss_phase_state: str = "combat"
+    boss_phase_timer: float = 0.0
+    boss_phase_duration: float = 0.0
+    boss_phase1_max_hp: float = 0.0
+    boss_phase_transition_t: float = 0.0
+    # Colossal Armadillo's dedicated grounded-roller attack cycle.
+    armadillo_state: str = "approach"
+    armadillo_timer: float = 0.0
+    armadillo_roll_start_x: float = 0.0
+    armadillo_roll_target_x: float = 0.0
+    armadillo_roll_start_y: float = 270.0
+    armadillo_roll_lane_y: float = 270.0
+    armadillo_contact_done: bool = False
+    armadillo_dodge_recorded: bool = False
+    # Spire Walker: generator-powered, locked-line charge attack and one
+    # anatomical leg-stomp fallback after both relays are destroyed.
+    spire_state: str = "rest"
+    spire_timer: float = 0.0
+    spire_attack_cooldown: float = 0.0
+    spire_secondary_cooldown: float = 2.0
+    spire_aim_angle: float = 0.0
+    spire_aim_x: float = 0.0
+    spire_aim_y: float = 270.0
+    spire_beam_hit: bool = False
+    spire_attack_damage: float = 0.0
+    spire_stomp_x: float = 0.0
+    spire_stomp_y: float = 270.0
+    spire_stomp_flash_t: float = 0.0
+    spire_emp_cancelled: bool = False
+    spire_extra_due: bool = False
+    spire_forced_sequence: bool = False
+    spire_power_failure_t: float = 0.
+    spire_module_reaction_t: float = 0.
     # AUFTRAG 21: Typ-eigene Bewegung & Angriffsmuster (Normal-Gegner)
     mv_phase: float = 0.0      # Phasenversatz Bob/Sway (Random je Spawn)
     pattern: str = "shot"      # "shot" (klassisch) | "zigzag" | "dash" | "kamikaze" | "fan"
     dash_t: float = 0.0        # wraith: Rest-Dauer des laufenden Dash
     dash_cd: float = 0.0       # wraith: Cooldown bis zum naechsten Dash
     kamikaze_hit: bool = False # husk: Kontakt-Schaden bereits ausgeloesst
+    move_velocity: float = 0.0
+    vx: float = 0.0
+    vy: float = 0.0
+    defense_state: BossDefenseState | None = None
+    boss_modules: list = field(default_factory=list)
+    active_attack: InterruptibleAttack | None = None
+    dreadmaw_state: dreadmaw.DreadmawState | None = None
+    mantis_state: mantis.MantisState | None = None
+    normal_action: normal_enemies.Action | None = None
+
+    def __post_init__(self):
+        if self.is_boss and self.enemy_type == "dreadmaw_behemoth" and self.dreadmaw_state is None:
+            self.dreadmaw_state = dreadmaw.DreadmawState()
+        if self.is_boss and self.enemy_type == "obsidian_mantis" and self.mantis_state is None:
+            self.mantis_state = mantis.MantisState()
 
 @dataclass
 class Projectile:
@@ -867,8 +1301,41 @@ class Projectile:
     origin_y: float = 0.0
     amplitude: float = 0.0
     impact_radius: float = 0.0
+    impact_distance: float = 0.0
+    travel_distance: float = 0.0
     split_after: float = 0.0
     has_split: bool = False
+    # Player cannon rounds can pierce when DURCHSCHLAG is unlocked.
+    # Retain impacted entities by identity so a piercing round cannot hit
+    # the same target repeatedly on later frames.
+    piercing: bool = False
+    hit_targets: list = field(default_factory=list)
+    target_module_id: str | None = None
+    target_module_owner: int | None = None
+    target_owner_id: int | None = None
+    debug_segment: tuple | None = None
+    dodge_avoid_checked: bool = False
+    commander_dodge_id: int = 0
+    tactical_pause: float = 0.
+    boss_fx: str = ""
+    impact_fx: str = ""
+    cancelled: bool = False
+    boss_owner_id: int | None = None
+    normal_fx_kind: str = ""
+    birth_delay: float = 0.
+    arsenal_salvo: object | None = None
+    arsenal_lane: int = 0
+    arsenal_max_x: float | None = None
+    fleet_wedge: bool = False
+    fleet_packet: bool = False
+    interceptable: bool = False
+    hostile_owner_id: int | None = None
+    hostile_occurrence: int | None = None
+    weapon_level: int = 0
+    weapon_view: str = "standard"
+    weapon_art_scale: float = 0.0
+    weapon_modular_fx: bool = field(default=False, compare=False)
+    damage_event_key: object = field(default_factory=object, repr=False, compare=False)
 
 @dataclass
 class Particle:
@@ -880,6 +1347,7 @@ class Particle:
     size: float
     life: float
     max_life: float
+    shape: str = "orb"  # orb | spark | shard | spore | ring
 
 @dataclass
 class DamageNumber:
@@ -907,6 +1375,9 @@ class BossBomb:
     t: float = 0.0
     damage: float = 34.0
     col: tuple = (255, 120, 40)
+    hostile_owner_id: int | None = None
+    hostile_occurrence: int | None = None
+    damage_event_key: object = field(default_factory=object, repr=False, compare=False)
 
 @dataclass
 class BossSpike:
@@ -919,6 +1390,9 @@ class BossSpike:
     damage: float = 30.0
     col: tuple = (130, 225, 255)
     hit_done: bool = False
+    hostile_owner_id: int | None = None
+    hostile_occurrence: int | None = None
+    damage_event_key: object = field(default_factory=object, repr=False, compare=False)
 
 @dataclass
 class DroneUnit:
@@ -954,23 +1428,40 @@ class PvECombat:
         
         self.enemies: list[Enemy] = []
         self.projectiles: list[Projectile] = []
+        self.normal_deaths = []
+        self.normal_impacts = []
+        self.collision_debug_enabled = False
+        self.collision_debug_events = []
+        self._last_combat_center = None
+        self.ship_collision_level = 1
+        self.ship_collision_angle = 0.0
         self.particles: list[Particle] = []
         self.damage_numbers: list[DamageNumber] = []   # NEU PAKET 4
         self.muzzle_flashes = []
+        self.player_weapon_impacts = []
+        self.weapon_art_scale = 0.0
+        self.weapon_art_view = "standard"
+        self.weapon_modular_fx = False
         # PAKET 8.3: Treffer-AUF-DAS-SCHIFF als Ereignisliste (Welt-Koordinaten
         # + Schaden). main.py uebergibt sie an effects/damage_fx.py, das die
         # Einschlags-Explosion am Schiff zeichnet. Hauptgame bleibt unberuehrt.
         self.hit_events = []
         
-        self.max_player_hp = float(PLAYER_DATA.get("base_max_hp", 500.0)) * BAL_PLAYER_HP   # NEU PAKET 4: Balancing
+        self.max_player_hp = float(BASE_HP)
         self.player_hp = self.max_player_hp
         
         self.dmg_level = 1
         self.speed_level = 1
-        self.cannon_count_level = 1
+        self.cannon_count_level = 1  # Legacy runtime field, no longer a gun count.
         self.hangar_level = 1
         self.repair_level = 1
         
+        self.arsenal_runtime = None  # Explicit arena opt-in.
+        self.drone_runtime = None
+        self.bastion_runtime = None
+        self.survival_runtime = None
+        self.commander_runtime = None
+        self.logistics_runtime = None
         self.skill_mods = {}          # NEU PAKET 4: Modifikatoren aus dem Skill-Tree
         self.gear_mods = {}           # NEU PAKET 7B: Modifikatoren der Schiffs-Module
         self._last_stand_used = False # NEU PAKET 7B: LETZTER WILLE (1x pro Gefecht)
@@ -978,8 +1469,32 @@ class PvECombat:
         self.retaliate_tick = 0.0     # NEU PAKET 4
         self.overdrive_timer = 0.0    # NEU PAKET 4: UEBERTAKTUNG
         self.overdrive_cd = 0.0       # NEU PAKET 4
+        self.shield_guard_timer = 0.0 # Aktiver Defensivimpuls, nur fuer dieses Gefecht
+        self.shield_guard_cd = 0.0
+        self.shield_guard_feedback_timer = 0.0  # Kurzes Feedback nach abgewehrtem Schaden
+        self.shield_guard_feedback_amount = 0
+        self.emp_cd = 0.0
+        self.tactical_abilities_enabled = bool(
+            TACTICAL_ABILITY_UNLOCKS.get("emp") or TACTICAL_ABILITY_UNLOCKS.get("dodge"))
+        self.emp_feedback_timer = 0.0
+        self.emp_feedback_pos = None
+        self.emp_last_result = "none"
+        self.manual_target = None
+        self.manual_module = None
+        self.dodge_cd = 0.0
+        self.dodge_timer = 0.0
+        self.dodge_duration = 0.6
+        self.dodge_distance = 132.0
+        self.dodge_direction = 0
+        self.dodge_elapsed = 0.0
+        self.dodge_offset_y = 0.0
+        self.dodge_avoided_hits = 0
+        self._dodge_base_center = None
+        self.module_damage_dealt = 0.0
+        self.modules_destroyed = 0
+        self.defense_damage_reduced = 0.0
         # AUFTRAG 8: CHAMPIONS - aktive Faehigkeiten. main.py befuellt
-        # champ_skills beim Sync (ausgeruestete Helden, max. 2 HUD-Buttons):
+        # champ_skills beim Sync (HUD-Limit kommt aus rpg_config):
         # Eintraege {"key","hero","name","cd","desc",...Effektfelder}.
         # champ_cd[i] = Rest-Abklingzeit von Slot i (Sekunden).
         self.champ_skills: list = []
@@ -999,6 +1514,11 @@ class PvECombat:
         # PAKET 8.8c: Zusatz-Angriffe der Bosse (Bandbreite gegen Monotonie)
         self.boss_bombs: list = []   # fliegende GLUTBOMBEN
         self.boss_spikes: list = []  # aktive EISSPIESS-Eruptionen
+        self.area_impacts = []
+        self.boss_sequence_fx = []
+        self.boss_active_beams = []
+        self.boss_live_fx = []
+        self.main_fire_enabled = True
         # PAKET 8: Kill-Statistik fuer Quests (echte Gameplay-Ereignisse).
         # 'normal' zaehlt ALLE Abschuesse, 'elite'/'boss' zusaetzlich die
         # Spezialkaempfe - main.py leitet Deltas ans Quest-System weiter.
@@ -1016,13 +1536,91 @@ class PvECombat:
         # PAKET 7C: sichtbare Hangar-Drohnen (Einheiten, keine Zahlen mehr)
         self.drones: list[DroneUnit] = []
         self.combat_time = 0.0
+        # Room-unlocked tactical abilities are initialized by Game at mission start.
+        self.room_scan_charges = 0
+        self.room_scan_timer = 0.0
+        self.repair_uses_left = 0
         self.spawn_stage()
+
+    def enable_arsenal(self, ranks, loadout, *, drone_ranks=None, bastion_ranks=None, survival_ranks=None,
+                       commander_ranks=None, logistics_ranks=None, preserve_runtime=False):
+        """Opt in with clean equipment values, without legacy skill modifiers."""
+        stats = arsenal.resolve(ranks, loadout,
+            base_damage=float(PLAYER_DATA.get("base_cannon_damage", 12.0)),
+            cannon_mult=float(PLAYER_DATA.get("cannon_dmg_mult", 1.2)),
+            base_interval=float(PLAYER_DATA.get("base_fire_rate", 0.8)) * BAL_PLAYER_RATE,
+            drone_ranks=drone_ranks, bastion_ranks=bastion_ranks, survival_ranks=survival_ranks,
+            commander_ranks=commander_ranks, logistics_ranks=logistics_ranks)
+        self.skill_mods = {}
+        self.gear_mods = {"dr_pct": min(0.45, 0.03 * (loadout.shield - 1)),
+            "drone_dmg_pct": 0.06 * (loadout.reactor - 1) + loadout.collection}
+        self.dmg_level, self.speed_level = loadout.cannon, loadout.drive
+        self.ship_level, self.hangar_level, self.repair_level = loadout.hull, loadout.hangar, loadout.repair
+        self.ship_collision_level = loadout.hull
+        from rpg_config import player_level_bonuses
+        from hull_progression import maximum_hp
+        hull_rank = stats.bastion.rank(1) if stats.bastion else 0
+        champion_hp = loadout.champion_hp
+        if stats.commander and champion_hp > 0:
+            champion_hp *= stats.commander.champion_factor
+        hp = maximum_hp(loadout.hull, loadout.hull_module,
+                        player_level_bonuses(loadout.player)["hp_pct"] + .06 * hull_rank,
+                        champion_hp=champion_hp)
+        from skilltree_v2.commander import CommanderRuntime
+        from skilltree_v2.logistics import LogisticsRuntime
+        from skilltree_v2.survival import SurvivalRuntime
+        if preserve_runtime and self.arsenal_runtime is not None:
+            self.max_player_hp = hp
+            self.player_hp = min(self.player_hp, hp)
+            self.arsenal_runtime.stats = stats
+            for name, value, factory in (
+                    ("commander_runtime", stats.commander, CommanderRuntime),
+                    ("logistics_runtime", stats.logistics, LogisticsRuntime),
+                    ("drone_runtime", stats.drone, FleetRuntime),
+                    ("bastion_runtime", stats.bastion, BastionRuntime),
+                    ("survival_runtime", stats.survival, SurvivalRuntime)):
+                current = getattr(self, name)
+                if value is None:
+                    setattr(self, name, None)
+                elif current is None:
+                    setattr(self, name, factory(value))
+                else:
+                    current.stats = value
+            return
+        self.max_player_hp = self.player_hp = hp
+        self.cannon_mode_override = None
+        self.arsenal_runtime = arsenal.ArsenalRuntime(stats)
+        self.commander_runtime = CommanderRuntime(stats.commander) if stats.commander else None
+        self.logistics_runtime = LogisticsRuntime(stats.logistics) if stats.logistics else None
+        self.drone_runtime = FleetRuntime(stats.drone) if stats.drone is not None else None
+        self.bastion_runtime = BastionRuntime(stats.bastion) if stats.bastion is not None else None
+        self.survival_runtime = SurvivalRuntime(stats.survival) if stats.survival is not None else None
+        self.drones.clear()
+        self.overdrive_timer = self.overdrive_cd = 0.0
+        self.retaliate_timer = self.retaliate_tick = 0.0
+        self.shield_guard_timer = self.shield_guard_cd = 0.0
+        self.shield_guard_feedback_timer = 0.0
+        self.crit_buff_t = self.crit_buff_pct = 0.0
+        self.main_fire_enabled = True
+        self.auto_fire_timer = 0.0
+
+    @property
+    def support_cannon_damage(self):
+        runtime = self.arsenal_runtime
+        if runtime:
+            return runtime.stats.support_damage
+        base = float(PLAYER_DATA.get("base_cannon_damage", 12.0))
+        mult = float(PLAYER_DATA.get("cannon_dmg_mult", 1.2))
+        raw = support_cannon_base_damage(self.dmg_level, base, mult)
+        return raw * (1.0 + self.mod("dmg_pct", 0.0)) * self._missing_hp_factor()
 
     @property
     def cannon_damage(self):
+        if self.arsenal_runtime:
+            return self.arsenal_runtime.stats.main_damage
         base = float(PLAYER_DATA.get("base_cannon_damage", 12.0))
         mult = float(PLAYER_DATA.get("cannon_dmg_mult", 1.2))
-        raw = base * (mult ** (self.dmg_level - 1)) * BAL_PLAYER_DMG
+        raw = cannon_base_damage(self.dmg_level, base, mult)
         raw *= 1.0 + self.mod("dmg_pct", 0.0)          # NEU PAKET 4: GEWEHRVERSTÄRKER
         return raw * self._missing_hp_factor()
 
@@ -1060,6 +1658,12 @@ class PvECombat:
 
     def activate_overdrive(self):
         """NEU PAKET 4: UEBERTAKTUNG (Spezialsparte) - 8s doppelte Feuerrate, 45s CD."""
+        if self.arsenal_runtime:
+            if self.is_idle or not self.arsenal_runtime.activate():
+                return False
+            x, y = self._last_combat_center or (100.0, 270.0)
+            self.arsenal_runtime.effect("overdrive", x, y, 0.7, 45.0)
+            return True
         if self.is_idle or self.mod("overdrive", 0) < 1:
             return False
         if self.overdrive_cd > 0 or self.overdrive_timer > 0:
@@ -1067,6 +1671,626 @@ class PvECombat:
         self.overdrive_timer = 8.0
         self.overdrive_cd = 45.0
         return True
+
+    def activate_shield_guard(self, *, manual=True):
+        """Briefly reduce incoming combat damage; never persists to a save."""
+        if self.is_idle or self.shield_guard_cd > 0.0:
+            return False
+        bastion = self.bastion_runtime
+        self.shield_guard_timer = bastion.stats.shield_duration if bastion else 1.15
+        self.shield_guard_cd = bastion.stats.shield_ready if bastion else 5.0
+        if self.commander_runtime:
+            self.commander_runtime.metrics['manual_inputs' if manual else 'assist_inputs'] += 1
+            self._shield_manual = manual
+        if bastion:
+            bastion.shield_started()
+        boss = self.boss_ref
+        if (boss is not None and boss.enemy_type == "dreadmaw_behemoth"
+                and boss.dreadmaw_state and boss.dreadmaw_state.action == "drain"
+                and boss.dreadmaw_state.stage in ("prepare", "active")):
+            self._interrupt_dreadmaw(boss)
+        return True
+
+    def set_manual_target(self, enemy):
+        if enemy is None:
+            self.manual_target = self.manual_module = None
+            return True
+        if enemy not in self.enemies or enemy.hp <= 0:
+            return False
+        if self.manual_target is enemy:
+            self.manual_target = self.manual_module = None
+        else:
+            self.manual_target, self.manual_module = enemy, None
+        return True
+
+    def toggle_main_fire(self):
+        if self.is_idle:
+            return self.main_fire_enabled
+        self.main_fire_enabled = not self.main_fire_enabled
+        # Preserve the remaining cooldown across rapid toggles. Paused time
+        # drains it to zero in update(), without accumulating future shots.
+        return self.main_fire_enabled
+
+    def _main_fire_salvos_due(self, dt):
+        """Consume elapsed firing time while retaining fractional intervals."""
+        self.auto_fire_timer -= max(0.0, dt)
+        if self.auto_fire_timer > 0.0:
+            return 0
+        interval = self.attack_rate
+        if not math.isfinite(interval) or interval <= 0.0:
+            raise ValueError("Das Feuerintervall muss positiv und endlich sein.")
+        count = 1 + math.floor(-self.auto_fire_timer / interval)
+        self.auto_fire_timer += count * interval
+        return count
+
+    def set_manual_module(self, enemy, module):
+        if enemy not in self.enemies or module not in getattr(enemy, "boss_modules", []):
+            return False
+        if module.destroyed or not module.attackable:
+            return False
+        if self.manual_module is module:
+            self.manual_target = self.manual_module = None
+        else:
+            self.manual_target, self.manual_module = enemy, module
+        return True
+
+    def _dodge_offset(self, dt):
+        self.dodge_cd = max(0.0, self.dodge_cd - dt)
+        self.emp_cd = max(0.0, self.emp_cd - dt)
+        self.emp_feedback_timer = max(0.0, self.emp_feedback_timer - dt)
+        if self.dodge_timer <= 0.0:
+            return 0.0
+        self.dodge_elapsed = min(self.dodge_duration, self.dodge_elapsed + max(0.0, dt))
+        phase = self.dodge_elapsed / max(.001, self.dodge_duration)
+        self.dodge_offset_y = self.dodge_direction * self.dodge_distance * math.sin(math.pi * phase)
+        self.dodge_timer = max(0.0, self.dodge_duration - self.dodge_elapsed)
+        if self.dodge_timer <= 0.0:
+            self.dodge_offset_y = 0.0
+        return self.dodge_offset_y
+
+    def activate_dodge(self, direction):
+        if (self.is_idle or not (TACTICAL_ABILITY_UNLOCKS.get("dodge", False)
+                or getattr(self, "arena_tactical_enabled", False)
+                or (self.commander_runtime and self.commander_runtime.stats.rank(3)))
+                or self.dodge_cd > 0.0 or self.dodge_timer > 0.0):
+            return False
+        self.dodge_direction = -1 if int(direction) < 0 else 1
+        commander = getattr(self, "commander_runtime", None)
+        if commander and not commander.stats.rank(3):
+            return False
+        from skilltree_v2.commander import DODGE_CD
+        duration = .6  # Keep the existing lateral movement and return trajectory.
+        self.dodge_duration, self.dodge_timer, self.dodge_elapsed = duration, duration, 0.0
+        self.dodge_cd = DODGE_CD if commander else 8.0
+        if commander:
+            commander.begin_dodge(not getattr(self, "_assisted_action", False))
+            commander.fx("dodge", self._last_combat_center or (100., 270.), duration=.45)
+        return True
+
+    def _record_dodge_avoid(self, source=None, raw=0., *, eligible=None):
+        self.dodge_avoided_hits += 1
+        recorder = getattr(self, "record_dodge_avoided", None)
+        if callable(recorder): recorder()
+        c = getattr(self, "commander_runtime", None)
+        if eligible is None:
+            eligible = c and self.dodge_elapsed <= c.stats.dodge_window + 1e-9
+        if c and eligible and c.dodge_success():
+            c.metrics['dodge_prevented'] += max(0., raw * (1. - self.mod('dr_pct', 0.))
+                                                * (.25 if self.shield_guard_timer > 0 else 1.))
+            if c.stats.rank(9):
+                targets = self._commander_targets()
+                target = next((e for e in (source, c.mark, self.manual_target) if any(t is e for t in targets)), None)
+                if target is None and targets:
+                    target = min(targets, key=lambda e: e.x)
+                if target:
+                    self._commander_strike(target, .75 * c.stats.reference_dps, 'counter')
+            self._commander_defense(c.dodge_manual)
+
+    def activate_emp(self, target=None, *, manual=True):
+        if self.commander_runtime:
+            return self._commander_emp(target, manual)
+        if (self.is_idle or not (TACTICAL_ABILITY_UNLOCKS.get("emp", False)
+                or getattr(self, "arena_tactical_enabled", False)) or self.emp_cd > 0.0):
+            return False
+        target = target or self.manual_target or self.boss_ref
+        if target not in self.enemies:
+            self.emp_last_result = "no_target"
+            return False
+        attack = getattr(target, "active_attack", None)
+        success = isinstance(attack, InterruptibleAttack) and attack.interrupt()
+        if success:
+            if target.enemy_type == "dreadmaw_behemoth" and target.dreadmaw_state:
+                self._interrupt_dreadmaw(target)
+            emit_combat_event(target, "interrupted",
+                              attack=getattr(attack, "attack_id", ""))
+            target.boss_anim_interrupted_t = .35
+        self.emp_cd = 20.0
+        self.emp_last_result = "interrupted" if success else "failed"
+        self.emp_feedback_timer = .65
+        self.emp_feedback_pos = (float(target.x), float(target.y))
+        recorder = getattr(self, "record_emp_result", None)
+        if callable(recorder): recorder(success)
+        return success
+
+    @staticmethod
+    def _logistics_salvage_window(target):
+        attack = getattr(target, "active_attack", None)
+        return (target.is_boss and target.hp > 0 and not phase_locked(target)
+                and target.boss_attack_phase == "telegraph"
+                and (attack is None or attack.result not in ("interrupted", "released")))
+
+    def _commander_targets(self):
+        return self._arsenal_targets((self.arsenal_runtime.muzzle or (100., 270.))[0])
+
+    def activate_logistics(self):
+        l = self.logistics_runtime
+        if not l or self.is_idle:
+            return False
+        targets = self._commander_targets()
+        if not targets:
+            return False
+        target = next((e for e in targets if e is self.manual_target), None)
+        target = target or min(targets, key=lambda e: (e.x, e.y))
+        telegraph = self._logistics_salvage_window(target)
+        prior_supply = l.metrics["supply_activations"]
+        result = l.spend(valid=True, telegraph=telegraph)
+        if result is None:
+            return False
+        damage, heal, charges = result
+        before = target.hp
+        applied = self._apply_enemy_damage(target, damage, "logistics")
+        l.metrics["damage"] += min(before, applied)
+        l.effect("spend", self._last_combat_center or (100., 270.), (target.x, target.y))
+        if telegraph and l.stats.rank(8):
+            l.effect("salvage", (target.x, target.y))
+        if heal:
+            actual_heal = self._heal_player(heal * self.max_player_hp, "logistics")
+            l.metrics["healing"] += actual_heal
+            if actual_heal > 0:
+                l.effect("repair", self._last_combat_center or (100., 270.))
+        if l.metrics["supply_activations"] > prior_supply:
+            l.effect("supply", self._last_combat_center or (100., 270.))
+        if target.hp <= 0 and not phase_locked(target):
+            removed = set()
+            self._arsenal_finish_target(target, removed, None)
+            if id(target) in removed:
+                self.enemies[:] = [e for e in self.enemies if e is not target]
+        return True
+
+    def _commander_strike(self, target, amount, kind, module=None, finalize=True):
+        c = self.commander_runtime
+        if (not c or target is None or target.hp <= 0 or phase_locked(target)
+                or not any(e is target for e in self.enemies)):
+            return 0.
+        applied = self._apply_enemy_damage(target, amount, "commander", module=module)
+        if applied:
+            c.metrics[kind + "_damage"] += applied
+            c.fx(kind, self._last_combat_center or (100., 270.), (target.x, target.y))
+        if finalize and target.hp <= 0 and not phase_locked(target):
+            removed = set()
+            self._arsenal_finish_target(target, removed, None)
+            if id(target) in removed:
+                self.enemies[:] = [e for e in self.enemies if e is not target]
+        return applied
+
+    def _commander_defense(self, manual):
+        c = self.commander_runtime
+        if (c and c.valid_mark(self._commander_targets())):
+            target, module = c.mark, c.module
+            amount = c.defense(manual)
+            if amount:
+                self._commander_strike(target, amount, "superiority", module)
+
+    def _commander_assist(self, center, targets):
+        c = self.commander_runtime
+        if not c:
+            return
+        if c.stats.rank(6) and self.emp_cd <= 0:
+            interruptible = next((e for e in targets if self._commander_can_interrupt(e)
+                                  and id(e) not in c.immune), None)
+            nearby = False
+            for p in self.projectiles:
+                if (p.kind != 'enemy' or not p.interceptable or p.cancelled or
+                        math.hypot(p.x-center[0], p.y-center[1]) > 120.):
+                    continue
+                rear, front, radius = projectile_core(p)
+                end = (p.x + p.vx*p.speed*.6, p.y + p.vy*p.speed*.6)
+                if hit_geometry.moving_capsule_time((p.x,p.y), end, center, center,
+                        self.ship_shape(), (p.vx,p.vy), rear, front, radius, self.ship_collision_angle) is not None:
+                    nearby = True
+                    break
+            if (interruptible and c.stats.rank(7)) or nearby:
+                self.activate_emp(interruptible, manual=False)
+                return
+        if (self.shield_guard_timer > 0 or not c.stats.rank(3)
+                or self.dodge_cd > 0 or self.dodge_timer > 0):
+            return
+        horizon = c.stats.dodge_window
+        threats = []
+        for p in self.projectiles:
+            if p.kind != 'enemy' or p.cancelled or p.tactical_pause > 0 or self.room_scan_timer > 0:
+                continue
+            rear, front, radius = projectile_core(p)
+            end = (p.x + p.vx*p.speed*horizon, p.y + p.vy*p.speed*horizon)
+            t = hit_geometry.moving_capsule_time((p.x, p.y), end, center, center,
+                self.ship_shape(), (p.vx, p.vy), rear, front, radius, self.ship_collision_angle)
+            if t is not None:
+                threats.append(p)
+        if threats:
+            direction = -1 if center[1] > 420 else 1 if center[1] < 120 else (
+                1 if sum(p.y for p in threats)/len(threats) < center[1] else -1)
+            self._assisted_action = True
+            try:
+                self.activate_dodge(direction)
+            finally:
+                self._assisted_action = False
+
+    @staticmethod
+    def _commander_can_interrupt(target):
+        attack = getattr(target, 'active_attack', None)
+        telegraph = (target.boss_attack_phase == 'telegraph'
+                     or getattr(target, 'spire_state', '') == 'charging')
+        return telegraph and isinstance(attack, InterruptibleAttack) and attack.can_interrupt_now
+
+    @staticmethod
+    def _commander_protected_telegraph(target):
+        attack = getattr(target, 'active_attack', None)
+        if isinstance(attack, InterruptibleAttack):
+            return (not attack.interruptible and attack.state == 'windup'
+                    and (target.boss_attack_phase == 'telegraph'
+                         or getattr(target, 'spire_state', '') == 'charging'))
+        if target.is_boss:
+            return (target.boss_attack_phase == 'telegraph'
+                    and authored_bosses.current_sequence(target) is not None)
+        action = target.normal_action
+        spec = normal_enemies.PROFILES.get(target.enemy_type)
+        return bool(action and spec and action.stage == 'attack'
+                    and action.elapsed < spec.duration * spec.release_frame / normal_enemies.FRAME_COUNT)
+
+    def _commander_emp(self, target, manual):
+        from skilltree_v2.commander import EMP_CD, EMP_RADIUS, INTERRUPT_IMMUNITY
+        c = self.commander_runtime
+        if self.is_idle or not c.stats.rank(6) or self.emp_cd > 0:
+            return False
+        c.metrics['manual_inputs' if manual else 'assist_inputs'] += 1
+        c.emp_id += 1
+        c.emp_ready = self.emp_cd = EMP_CD
+        pos = self._last_combat_center or (100., 270.)
+        c.fx('emp', pos, duration=.7)
+        paused = 0
+        for p in self.projectiles:
+            if (p.kind == 'enemy' and p.interceptable and not p.cancelled
+                    and math.hypot(p.x-pos[0], p.y-pos[1]) <= EMP_RADIUS):
+                p.tactical_pause = max(p.tactical_pause, .30 * c.stats.rank(6), self.room_scan_timer)
+                paused += 1
+        c.metrics['paused_projectiles'] += paused
+        targets = self._commander_targets()
+        target = next((e for e in (target, self.manual_target, c.mark, self.boss_ref)
+                       if any(t is e for t in targets)), None)
+        success = False
+        if target and c.stats.rank(7):
+            attack = getattr(target, 'active_attack', None)
+            if (id(target) not in c.immune and self._commander_can_interrupt(target)
+                    and attack.interrupt()):
+                success = True
+                c.immune[id(target)] = (target, INTERRUPT_IMMUNITY)
+                if target.enemy_type == 'dreadmaw_behemoth' and target.dreadmaw_state:
+                    self._interrupt_dreadmaw(target)
+                emit_combat_event(target, 'interrupted', attack=attack.attack_id)
+                target.boss_anim_interrupted_t = .35
+                c.metrics['interruptions'] += 1
+                c.fx('interrupt', (target.x, target.y))
+                self._commander_strike(target, .8 * c.stats.reference_dps, 'signal')
+            elif self._commander_protected_telegraph(target):
+                self._commander_strike(target, .4 * c.stats.reference_dps, 'signal')
+                success = True
+        contact = success or paused > 0
+        c.metrics['tactical_success' if contact else 'tactical_failure'] += 1
+        self.emp_last_result = 'interrupted' if success and id(target) in c.immune else 'contact' if contact else 'failed'
+        self.emp_feedback_timer, self.emp_feedback_pos = .65, pos
+        if contact:
+            self._commander_defense(manual)
+        recorder = getattr(self, 'record_emp_result', None)
+        if callable(recorder): recorder(contact)
+        return contact
+
+    def activate_room_scan(self):
+        import fortress_room_system
+        if self.is_idle or self.room_scan_charges <= 0 or self.room_scan_timer > 0:
+            return False
+        self.room_scan_charges -= 1
+        self.room_scan_timer = fortress_room_system.SCAN_SECONDS
+        c = self.commander_runtime
+        if c:
+            for p in self.projectiles:
+                if p.kind == 'enemy':
+                    p.tactical_pause = max(p.tactical_pause, self.room_scan_timer)
+            c.scan()
+        return True
+
+    def _resolve_boss_depletion(self, enemy):
+        state = begin_depletion(enemy)
+        if state:
+            if enemy.enemy_type == "obsidian_mantis" and enemy.mantis_state:
+                enemy.mantis_state.reset()
+                enemy.boss_sequence_key = ""
+                enemy.boss_sequence_facing_right = None
+                self.boss_sequence_fx[:] = [fx for fx in self.boss_sequence_fx
+                    if fx.get("mantis_owner") != id(enemy)]
+            if enemy.enemy_type == "dreadmaw_behemoth" and enemy.dreadmaw_state:
+                enemy.dreadmaw_state.reset()
+                self.boss_active_beams[:] = [b for b in self.boss_active_beams
+                    if b.get("owner") is not enemy]
+                self.boss_live_fx[:] = [fx for fx in self.boss_live_fx
+                                        if fx.get("owner") is not enemy]
+                self.boss_sequence_fx[:] = [fx for fx in self.boss_sequence_fx
+                    if fx.get("boss_owner_id") != id(enemy)]
+                for p in self.projectiles:
+                    if p.kind == "enemy" and p.boss_owner_id == id(enemy):
+                        p.cancelled = True
+            emit_combat_event(enemy, "phase_start" if state == "transforming" else "death",
+                              payload={"phase": 2} if state == "transforming" else None)
+            if state == "dying" and enemy.enemy_type == "void_lurker":
+                self.boss_sequence_fx.append({"key": "void_collapse", "x": enemy.x,
+                    "y": enemy.y, "age": 0., "duration": enemy.boss_phase_duration,
+                    "width": 180., "height": 180., "right": False})
+        return state
+
+    def _advance_boss_phases(self, dt):
+        finished = []
+        for enemy in self.enemies:
+            if not phase_locked(enemy):
+                continue
+            event = advance_phase(enemy, dt)
+            if event == "phase_complete":
+                emit_combat_event(enemy, event, payload={"phase": 2})
+            elif event == "death_complete":
+                self._grant_kill_rewards(enemy)
+                self._spawn_explosion(enemy.x, enemy.y, enemy.enemy_type, is_boss=True)
+                self._quest_kill_book()
+                finished.append(enemy)
+                if self.boss_ref is enemy:
+                    self.boss_ref = None
+        for enemy in finished:
+            self.enemies.remove(enemy)
+
+    def _queue_normal_death(self, enemy):
+        if not enemy.is_boss and enemy.enemy_type in normal_enemies.PROFILES:
+            self.normal_deaths.append({
+                "kind": enemy.enemy_type, "x": enemy.x, "y": enemy.y, "age": 0.,
+                "duration": normal_enemies.DEATH_SECONDS,
+                "right": bool(enemy.normal_action and enemy.normal_action.facing_right)})
+
+    def _arsenal_targets(self, muzzle_x):
+        runtime = self.arsenal_runtime
+        targets = []
+        for enemy in self.enemies:
+            if enemy.hp <= 0 or phase_locked(enemy):
+                continue
+            defense = getattr(enemy, "defense_state", None)
+            if defense and defense.invulnerable:
+                continue
+            if enemy.is_boss and not self._in_player_range(enemy):
+                continue
+            limit = BOSS_HOLD_X.get(enemy.enemy_type, 400.0) if enemy.is_boss else 450.0
+            if muzzle_x <= enemy.x <= runtime.range_limit(muzzle_x, limit):
+                targets.append(enemy)
+        return targets
+
+    def _fire_arsenal_salvo(self, muzzle, targets, cx):
+        runtime = self.arsenal_runtime
+        c = self.commander_runtime
+        primary = next((e for e in (self.manual_target, c.mark if c else None)
+                        if any(t is e for t in targets)), None) or min(targets, key=lambda e: e.x)
+        others = sorted((e for e in targets if e is not primary), key=lambda e: (e.x, e.y))
+        kx, ky = muzzle
+        runtime.muzzle = (kx, ky)
+        runtime.target_id = id(primary)
+        salvo = runtime.new_salvo(random.random(),
+            self.crit_buff_pct if self.crit_buff_t > 0 else 0.0)
+        for lane in range(1 + runtime.stats.side_count):
+            target = primary if lane == 0 or lane > len(others) else others[lane - 1]
+            module = (self.manual_module if target is primary and primary is self.manual_target
+                      else None)
+            if module is not None and (module.destroyed or not module.attackable):
+                module = None
+            tx, ty = module.world_position(target, cx) if module else (target.x, target.y)
+            angle = math.atan2(ty - ky, tx - kx)
+            if lane and target is primary:
+                spread = 2.0 if runtime.stats.side_count == 1 else 4.0
+                angle += math.radians(-spread if lane == 1 else spread)
+            limit = BOSS_HOLD_X.get(target.enemy_type, 400.0) if target.is_boss else 450.0
+            projectile = Projectile(kx, ky, math.cos(angle), math.sin(angle),
+                runtime.stats.main_damage * (1.0 if lane == 0 else arsenal.SIDE_FACTOR),
+                (0, 255, 255) if lane == 0 else (110, 215, 255), 4,
+                speed=runtime.stats.projectile_speed, kind="player",
+                piercing=runtime.stats.pierce_rank > 0, arsenal_salvo=salvo,
+                arsenal_lane=lane, arsenal_max_x=runtime.range_limit(kx, limit))
+            projectile.target_module_id = module.component_id if module else None
+            projectile.target_module_owner = id(target) if module else None
+            projectile.target_owner_id = id(target)
+            projectile.weapon_level = self.dmg_level
+            projectile.weapon_view = self.weapon_art_view
+            projectile.weapon_art_scale = self.weapon_art_scale
+            projectile.weapon_modular_fx = self.weapon_modular_fx
+            self.projectiles.append(projectile)
+            self._record_arena_projectile("player", False)
+        aim = math.atan2(primary.y - ky, primary.x - kx)
+        self.muzzle_flashes.append([kx, ky, aim, 0.08])
+        muzzle_strength = max(0.0, runtime.stats.main_damage / runtime.stats.support_damage - 1.0)
+        runtime.effect("cadence" if salvo.cadence_bonus else "muzzle",
+                       kx, ky, 0.16, 8.0 + runtime.stats.side_count * 2 + 16 * muzzle_strength)
+        SFX.play("shoot", 0.3)
+
+    def _arsenal_finish_target(self, enemy, removed, active_ids):
+        if (enemy.hp > 0 or phase_locked(enemy) or id(enemy) in removed
+                or (active_ids is not None and id(enemy) not in active_ids)):
+            return
+        self._grant_kill_rewards(enemy)
+        self._spawn_explosion(enemy.x, enemy.y, enemy.enemy_type, is_boss=enemy.is_boss)
+        self._quest_kill_book()
+        removed.add(id(enemy))
+        if active_ids is not None:
+            active_ids.discard(id(enemy))
+
+    def _arsenal_secondary(self, enemy, raw, kind, removed, active_ids):
+        if enemy.hp <= 0 or phase_locked(enemy) or id(enemy) in removed:
+            return
+        before = enemy.hp
+        applied = self._apply_enemy_damage(enemy, raw, kind)
+        self.arsenal_runtime.metrics[kind + "_damage"] += min(before, applied)
+        self._arsenal_finish_target(enemy, removed, active_ids)
+
+    def _arsenal_hit(self, p, enemy, module, x, y, removed, active_ids):
+        """Resolve one physical contact. Return whether this projectile may continue."""
+        runtime, salvo = self.arsenal_runtime, p.arsenal_salvo
+        follow = len(p.hit_targets)
+        p.hit_targets.append(enemy)
+        if follow:
+            if follow > runtime.stats.pierce_rank:
+                return False
+            raw = runtime.reserve_secondary(salvo, p.damage * salvo.crit_factor *
+                                             arsenal.PIERCE_FACTORS[follow - 1])
+            if raw > 0:
+                self._arsenal_secondary(enemy, raw, "arsenal_pierce", removed, active_ids)
+                runtime.effect("pierce", x, y, 0.24, 12.0)
+        else:
+            c = self.commander_runtime
+            mark_bonus = c.bonus(enemy, module) if c else 0.
+            raw = p.damage * salvo.crit_factor * runtime.primary_bonus(salvo, enemy.is_boss, mark_bonus)
+            before = module.hp if module is not None else enemy.hp
+            applied = self._apply_enemy_damage(enemy, raw, "cannon", module=module)
+            if applied <= 0:
+                return False
+            if applied > 0:
+                if self.survival_runtime and self.survival_runtime.stats.rank(7) and p.arsenal_lane == 0:
+                    u = self.survival_runtime
+                    event = ("leech", salvo.id)
+                    if event not in u.events:
+                        healing = u.leech(min(before, applied), self.max_player_hp,
+                                          self.max_player_hp - self.player_hp)
+                        restored = self._heal_player(healing, "leech", event)
+                        if restored > 0:
+                            u.effect("leech", (x, y), self._last_combat_center or (100., 270.))
+                runtime.confirm_primary(salvo)
+                lane = "main" if p.arsenal_lane == 0 else "side"
+                runtime.metrics[lane + "_hits"] += 1
+                runtime.metrics[lane + "_damage"] += min(before, applied)
+                runtime.metrics["critical_hits"] += int(salvo.critical)
+                if c and enemy.hp > 0 and not phase_locked(enemy) and (module is None or not module.destroyed):
+                    extra = c.chain_hit(enemy, module)
+                    if extra and enemy.hp > 0 and not phase_locked(enemy):
+                        self._commander_strike(enemy, extra, 'chain', module, finalize=False)
+                if salvo.critical:
+                    runtime.effect("critical", x, y, 0.25, 16.0)
+                if runtime.stats.splash and not salvo.splash_checked:
+                    salvo.splash_checked = True
+                    candidates = sorted((math.hypot(o.x-x, o.y-y), i, o)
+                        for i, o in enumerate(self.enemies) if o is not enemy and o.hp > 0
+                        and id(o) not in removed and not phase_locked(o)
+                        and not (o.defense_state and o.defense_state.invulnerable)
+                        and math.hypot(o.x-x, o.y-y) <= arsenal.SPLASH_RADIUS)
+                    candidates = candidates[:2]
+                    if candidates:
+                        total = runtime.reserve_secondary(salvo, arsenal.SPLASH_FACTOR * salvo.main_value)
+                        runtime.effect("splash", x, y, 0.45, arsenal.SPLASH_RADIUS)
+                        for _, _, other in candidates:
+                            self._arsenal_secondary(other, total / len(candidates), "arsenal_splash",
+                                                   removed, active_ids)
+                self._spawn_damage(x, y - 15, applied, (255, 190, 76) if salvo.critical
+                                   else (0, 255, 255), big=salvo.critical)
+            self._arsenal_finish_target(enemy, removed, active_ids)
+        return follow < runtime.stats.pierce_rank and salvo.secondary_used < arsenal.SECONDARY_CAP * salvo.main_value
+
+    def _apply_enemy_damage(self, enemy, raw, source="cannon", module=None):
+        raw = max(0.0, float(raw))
+        if not enemy.is_boss and enemy.enemy_type in normal_enemies.PROFILES and enemy.hp <= 0:
+            return 0
+        if phase_locked(enemy):
+            return 0
+        if enemy.is_boss and enemy.defense_state and enemy.defense_state.invulnerable:
+            return 0
+        if module is not None:
+            if module.destroyed or not module.attackable:
+                return 0
+            dr = module.dr if module.dr is not None else (enemy.dr if enemy.is_boss else 0.0)
+            applied = min(module.hp,
+                          max(1, int(raw * (1.0 - max(0.0, min(.95, dr)))))
+                          if raw > 0 else 0)
+            module.hp = max(0.0, module.hp - applied)
+            if enemy.enemy_type == "spire_walker" and applied:
+                enemy.spire_module_reaction_t = .35
+            self.module_damage_dealt += applied
+            recorder = getattr(self, "record_module_damage", None)
+            if callable(recorder): recorder(applied)
+            if module.hp <= 0:
+                module.destroyed = True
+                self.modules_destroyed += 1
+                if enemy.enemy_type == "spire_walker":
+                    self.boss_sequence_fx.append({"key": "spire_generator",
+                        "x": enemy.x + module.offset_x, "y": enemy.y + module.offset_y,
+                        "age": 0., "duration": .6, "width": 55., "height": 55.,
+                        "right": False})
+                    if spire_generator_count(enemy) <= 0:
+                        enemy.spire_power_failure_t = 2.
+                if module.destroy_behavior == "open_armor":
+                    enemy.defense_state = enemy.defense_state or BossDefenseState()
+                    enemy.defense_state.armor_state = "open"
+                elif module.destroy_behavior == "disable_shield":
+                    enemy.defense_state = enemy.defense_state or BossDefenseState()
+                    enemy.defense_state.shield_active = False
+                elif module.destroy_behavior == "vulnerable":
+                    enemy.defense_state = enemy.defense_state or BossDefenseState()
+                    enemy.defense_state.vulnerable = True
+                recorder = getattr(self, "record_module_destroyed", None)
+                if callable(recorder): recorder()
+            return applied
+        state = enemy.defense_state if enemy.is_boss else None
+        if state and state.invulnerable:
+            applied = 0
+        else:
+            multiplier = 1.0
+            if enemy.is_boss:
+                multiplier *= 1.0 - enemy.dr
+                multiplier *= 1.0 + self.mod("boss_dmg_pct", 0.0)
+            if state:
+                if state.armor_state == "closed":
+                    multiplier *= 1.0 - max(0.0, min(.95, state.closed_armor_dr))
+                if state.shield_active:
+                    multiplier *= 1.0 - max(0.0, min(.95, state.shield_dr))
+                if state.vulnerable:
+                    multiplier *= max(0.0, state.vulnerability_multiplier)
+                multiplier *= max(0.0, state.damage_multiplier)
+            if enemy.is_boss and enemy.enemy_type == "colossal_armadillo":
+                multiplier *= armadillo_incoming_damage_multiplier(
+                    enemy.armadillo_state)
+            if enemy.is_boss and enemy.enemy_type == "spire_walker":
+                if spire_generator_count(enemy) <= 0:
+                    multiplier *= SPIRE_WALKER_COMBAT[
+                        "depowered_body_damage_multiplier"]
+            if self.mod("bully", 0.0) > 0 and enemy.hp < enemy.max_hp * .5:
+                multiplier *= 1.0 + self.mod("bully", 0.0)
+            applied = (max(0., raw * multiplier) if source in ("bastion", "survival", "commander", "logistics")
+                       else max(1, int(raw * multiplier)))
+            enemy.hp = max(0.0, enemy.hp - applied)
+            if self.logistics_runtime and enemy.hp <= 0 and applied > 0:
+                enemy._logistics_recursive = source == "logistics"
+            if state:
+                self.defense_damage_reduced += max(0.0, raw - applied)
+        recorder = getattr(self, "record_arena_damage", None)
+        if callable(recorder): recorder(source, raw, applied)
+        enemy.hit_flash = .15
+        if enemy.is_boss:
+            if applied > 0:
+                request_boss_hurt(enemy, HURT_T_S)
+        elif enemy.enemy_type not in normal_enemies.PROFILES or enemy.hurt_t <= 0:
+            enemy.hurt_t = HURT_T_S
+        if applied > 0:
+            emit_combat_event(enemy, "damage_taken", payload={"source": source})
+        if enemy.hp <= 0 and not self._resolve_boss_depletion(enemy):
+            self._queue_normal_death(enemy)
+            emit_combat_event(enemy, "death")
+        return applied
 
     def activate_champ_skill(self, idx: int) -> bool:
         """AUFTRAG 8: Aktive Faehigkeit eines ausgeruesteten Champions.
@@ -1088,33 +2312,40 @@ class PvECombat:
             # Ziel (das dem Schiff am naechsten steht). Boss-Panzerung und
             # BOSS-JAEGER wirken wie bei normalen Projektil-Treffern; Krit
             # ist bewusst ausgenommen (Spezialfaehigkeit, kein Schuss).
-            ziel = None
-            for e in self.enemies:
-                if (e.hp > 0 and self._in_player_range(e)
-                        and (ziel is None or e.x < ziel.x)):
-                    ziel = e
+            ziel = (self.manual_target if self.manual_target in self.enemies
+                    and self.manual_target.is_boss
+                    and self.manual_target.enemy_type == "spire_walker"
+                    and self._in_player_range(self.manual_target) else None)
+            if ziel is None:
+                for e in self.enemies:
+                    if (e.hp > 0 and self._in_player_range(e)
+                            and (ziel is None or e.x < ziel.x)):
+                        ziel = e
             if ziel is None:
                 return False
-            dmg = self.cannon_damage * float(sk.get("mult", 4.0))
-            if ziel.is_boss:                     # PAKET 8.8: wie Projektil-Treffer
-                dmg *= 1.0 - ziel.dr
-                dmg *= 1.0 + self.mod("boss_dmg_pct", 0.0)
-            dmg = max(1, int(dmg))
-            ziel.hp -= dmg
+            dmg = self.support_cannon_damage * float(sk.get("mult", 4.0))
+            pre_defense_dmg = dmg
+            module = (self.manual_module if self.manual_target is ziel
+                      and self.manual_module is not None
+                      and not self.manual_module.destroyed else None)
+            dmg = self._apply_enemy_damage(ziel, pre_defense_dmg, "champion",
+                                           module=module)
             ziel.hit_flash = 0.15
-            ziel.hurt_t = HURT_T_S      # DRACHEN-HURT: Schaden sichtbar machen
-            self._spawn_damage(ziel.x, ziel.y - 34, dmg, (255, 190, 76), big=True)
+            hit_x, hit_y = module.world_position(ziel, self._dodge_base_center[0]) \
+                if module and self._dodge_base_center else (ziel.x, ziel.y)
+            self._spawn_damage(hit_x, hit_y - 34, dmg, (255, 190, 76), big=True)
             for _a in range(16):                 # Einschlags-Partikel
                 self.particles.append(Particle(
-                    ziel.x + random.uniform(-14, 14),
-                    ziel.y + random.uniform(-14, 14),
+                    hit_x + random.uniform(-14, 14),
+                    hit_y + random.uniform(-14, 14),
                     random.uniform(-140, 140), random.uniform(-140, 60),
                     (176, 120, 255), random.uniform(2.0, 5.5), 0.4, 0.4))
-            if ziel.hp <= 0 and ziel in self.enemies:
+            if ziel.hp <= 0 and not phase_locked(ziel) and ziel in self.enemies:
                 # gleiche Abwicklung wie ein Projektil-Kill (SCHRITT 1a):
                 # Belohnungen + Explosion + Quest-Buchung.
                 self._grant_kill_rewards(ziel)
-                self._spawn_explosion(ziel.x, ziel.y, ziel.enemy_type)
+                self._spawn_explosion(ziel.x, ziel.y, ziel.enemy_type,
+                                      is_boss=getattr(ziel, "is_boss", False))
                 self._quest_kill_book()
                 self.enemies.remove(ziel)
             SFX.play("explosion", 0.35)
@@ -1130,7 +2361,7 @@ class PvECombat:
             # FELD-REPARATUR: sofortige Heilung (% der max. Huille).
             heal = self.max_player_hp * float(sk.get("heal_pct", 0.12))
             vor = self.player_hp
-            self.player_hp = min(self.max_player_hp, self.player_hp + heal)
+            self._heal_player(heal, "engineer")
             geheilt = int(self.player_hp - vor)
             if geheilt > 0:
                 self._spawn_damage(100, 210, f"+{geheilt}", (0, 255, 130),
@@ -1140,7 +2371,14 @@ class PvECombat:
         else:
             return False
 
-        self.champ_cd[i] = float(sk.get("cd", 10.0))
+        base_cd = float(sk.get("cd", 10.0))
+        c = self.commander_runtime
+        self.champ_cd[i] = c.stats.champion_cd(base_cd) if c else base_cd
+        if c:
+            c.metrics['champion_activations'] += 1
+            c.metrics['champion_cooldown_total'] += self.champ_cd[i]
+            if c.stats.rank(2):
+                c.fx('champion', self._last_combat_center or (100., 270.), key)
         return True
 
     def _spawn_damage(self, x, y, value, color, big=False):
@@ -1152,20 +2390,34 @@ class PvECombat:
     
     @property
     def attack_rate(self):
+        if self.arsenal_runtime:
+            return self.arsenal_runtime.stats.interval(self.arsenal_runtime.active_left > 0,
+                bool(self.logistics_runtime and self.logistics_runtime.supply_active))
         base = float(PLAYER_DATA.get("base_fire_rate", 0.8))
-        mult = float(PLAYER_DATA.get("fire_rate_mult", 0.85))
-        rate = base * (mult ** (self.speed_level - 1)) * BAL_PLAYER_RATE
+        drive_rate = drive_fire_rate_multiplier(self.speed_level)
+        rate = base * BAL_PLAYER_RATE / drive_rate
         rate *= self.mod("rate_mult", 1.0)          # NEU PAKET 4: SCHNELLFEUER
         if self.overdrive_timer > 0:                # NEU PAKET 4: UEBERTAKTUNG (x2)
             rate *= 0.5
         # AUFTRAG 4: Modifikator "adrenaline" -> "adrenaline_cool"
         # (kein Namenskonflikt mehr mit "adrenaline_dmg")
         if self.mod("adrenaline_cool", 0) >= 1 and self.player_hp < self.max_player_hp * 0.3:
-            rate *= 0.75                            # NEU PAKET 4: NOTKUEHLUNG
+            rate *= EMERGENCY_COOLING_INTERVAL_FACTOR
         return rate
     
     @property
-    def cannon_count(self): return min(8, self.cannon_count_level + int(self.mod("extra_cannons", 0)))   # NEU PAKET 4: MEHRFACHLAUF
+    def cannon_count(self):
+        return 1
+
+    @property
+    def main_cannon_type(self):
+        override = getattr(self, "cannon_mode_override", None)
+        if override is not None:
+            return cannon_type(override)
+        # Older runtime builds may still supply extra_cannons. Skill levels
+        # remain stored under waffen_salve and require no save migration.
+        level = self.mod("cannon_multilauf", self.mod("extra_cannons", 0))
+        return cannon_type(level)
 
     # ------------------------------------------------------------------
     # PUNKT 3 (AUFTRAG): EINE Berechnungsgrundlage fuer Spiel + Simulatoren.
@@ -1179,6 +2431,11 @@ class PvECombat:
     def expected_crit_mult(self, include_lyra=True):
         """Erwartungswert-Multiplikator kritischer Treffer.
         include_lyra=False: Basis ohne zeitweises Lyra-Ziel-Overlay."""
+        if self.arsenal_runtime:
+            stats = self.arsenal_runtime.stats
+            ch = min(arsenal.CRIT_CAP, stats.crit_chance +
+                     (self.crit_buff_pct if include_lyra and self.crit_buff_t > 0 else 0))
+            return 1.0 + ch * (stats.crit_multiplier - 1.0)
         ch = self.mod("crit_chance", 0.0)
         if include_lyra and self.crit_buff_t > 0.0:
             ch += self.crit_buff_pct          # LYRA ZIEL-OVERLAY (AUFTRAG 8)
@@ -1186,36 +2443,160 @@ class PvECombat:
         return 1.0 + ch * (self.mod("crit_mult", 2.0) - 1.0)
 
     def salvo_damage(self):
-        """Erwarteter Schaden EINER Salve: alle Kanonen auf ein Ziel."""
-        return self.cannon_count * self.cannon_damage * self.expected_crit_mult()
+        """Expected damage of one main-cannon attack."""
+        if self.arsenal_runtime:
+            return self.cannon_damage * (1 + arsenal.SIDE_FACTOR *
+                self.arsenal_runtime.stats.side_count) * self.expected_crit_mult()
+        return (len(self.main_cannon_type.projectile_angles) * self.cannon_damage
+                * self.expected_crit_mult())
 
-    def cannon_dps(self):
-        return self.salvo_damage() / max(0.05, self.attack_rate)
+    def cannon_dps(self, boss=False):
+        result = self.salvo_damage() / max(0.05, self.attack_rate)
+        if self.arsenal_runtime:
+            stats = self.arsenal_runtime.stats
+            z = stats.boss_bonus if boss else 0.0
+            normal = 1.0 + min(arsenal.SITUATION_CAP, z)
+            charged = 1.0 + min(arsenal.SITUATION_CAP, z + 0.20)
+            result *= (0.75 * normal + 0.25 * charged) if stats.cadence else normal
+        return result
+
+    def hangar_drone_damage_mult(self):
+        """Hangarstufen 8-15 geben kumulativ jeweils +4% Schaden."""
+        return hangar_damage_multiplier(self.hangar_level)
+
+    def _update_fleet(self, dt, cx, cy, visible):
+        """Opt-in fleet movement, targeting and scheduled shots on the PvE path."""
+        fleet = self.drone_runtime
+        fleet.reconcile()
+        count = fleet.stats.count
+        del self.drones[count:]
+        while len(self.drones) < count:
+            i = len(self.drones)
+            self.drones.append(DroneUnit(i, cx + 20, cy, 0.0, 0.0))
+        valid = [e for e in visible if not phase_locked(e)
+                 and not (e.defense_state and e.defense_state.invulnerable)]
+        valid.sort(key=lambda e: (math.hypot(e.x - cx, e.y - cy), e.x, e.y))
+        marked = getattr(self, "drone_marked_target", None)
+        c = self.commander_runtime
+        requested = (next((e for e in (self.manual_target, marked, c.mark)
+                           if any(t is e for t in valid)), None) if c else
+                     marked if any(e is marked for e in valid) else self.manual_target)
+        fleet.advance_targets(dt, requested, valid)
+        events = fleet.schedule(dt, bool(valid) and getattr(self, "auto_fire_enabled", True),
+                                logistics=bool(self.logistics_runtime and self.logistics_runtime.supply_active))
+        leader = fleet.leader
+        others = [e for e in valid if e is not leader]
+        targets = ([leader] + others) if leader is not None else valid
+        wedge = fleet.formation == "wedge"
+        target_by_index = {}
+        for d in self.drones:
+            launch = fleet.launches[d.idx]
+            d.spawn_t = min(1.0, max(0.0, (fleet.clock - launch) * 1.7))
+            if d.spawn_t <= 0:
+                continue
+            target = (leader if wedge else targets[d.idx % len(targets)]) if targets else None
+            target_by_index[d.idx] = target
+            if wedge:
+                row = (d.idx + 1) // 2
+                side = 0 if d.idx == 0 else (-1 if d.idx % 2 else 1)
+                tx, ty = cx + 40 - 18 * row, cy + side * row * 22
+            else:
+                side = 0 if d.idx == 0 else (-1 if d.idx % 2 else 1)
+                row = (d.idx + 1) // 2
+                tx, ty = cx - 28 - 8 * row, cy + side * (28 + 22 * row)
+            k = -math.expm1(-5.0 * max(0.0, dt))
+            d.x += (tx - d.x) * k
+            d.y += (ty - d.y) * k
+            angle = math.atan2(target.y - d.y, target.x - d.x) if target else 0.0
+            delta = (angle - d.angle + math.pi) % math.tau - math.pi
+            d.angle += delta * k
+        for offset, index, sync, strike in events:
+            if index >= len(self.drones):
+                continue
+            d = self.drones[index]
+            target = target_by_index.get(index)
+            if target is None:
+                continue
+            module = (self.manual_module if target is self.manual_target else None)
+            if module and (module.destroyed or not module.attackable):
+                module = None
+            tx, ty = module.world_position(target, cx) if module else (target.x, target.y)
+            dx, dy = tx - d.x, ty - d.y
+            dist = math.hypot(dx, dy) or 1.0
+            shot = Projectile(d.x, d.y, dx / dist, dy / dist, fleet.stats.damage,
+                              (255, 62, 177), 3, speed=700., kind="player", is_drone=True,
+                              target_owner_id=id(target), fleet_wedge=wedge and fleet.active_count > 1,
+                              birth_delay=offset)
+            if module:
+                shot.target_module_id, shot.target_module_owner = module.component_id, id(target)
+            self.projectiles.append(shot)
+            fleet.metrics["shots"] += 1
+            fleet.metrics[f"shots_{index}"] += 1
+            self._record_arena_projectile("player", True)
+            if fleet.stats.rank(1) or fleet.stats.rank(2) or fleet.stats.rank(8):
+                fleet.effect("muzzle", (d.x, d.y), duration=.16)
+            if sync:
+                fleet.effect("sync", (d.x, d.y), (tx, ty), .30)
+            if strike and leader is not None:
+                sm = (self.manual_module if leader is self.manual_target else None)
+                if sm and (sm.destroyed or not sm.attackable):
+                    sm = None
+                sx, sy = sm.world_position(leader, cx) if sm else (leader.x, leader.y)
+                vx, vy = sx - cx, sy - cy
+                length = math.hypot(vx, vy) or 1.0
+                packet = Projectile(cx, cy, vx / length, vy / length,
+                                    .70 * fleet.stats.reference_dps, (120, 236, 255), 5,
+                                    speed=700., kind="player", is_drone=True, fleet_packet=True,
+                                    target_owner_id=id(leader), birth_delay=offset)
+                if sm:
+                    packet.target_module_id, packet.target_module_owner = sm.component_id, id(leader)
+                self.projectiles.append(packet)
+                fleet.effect("strike", (cx, cy), (sx, sy), .55)
+    def toggle_fleet_formation(self):
+        return bool(self.drone_runtime and self.drone_runtime.toggle_formation())
 
     def drone_dps(self):
         """Hangar-Drohnen (PAKET 7C): Anzahl + Feuerraten wie update()."""
-        n = max(0, min(6, (self.hangar_level - 1)
-                       + int(self.mod("extra_drones", 0))))
+        if self.drone_runtime:
+            fleet = self.drone_runtime
+            stats = fleet.stats
+            z = stats.situation(fleet.formation == "wedge" and stats.count > 1,
+                                fleet.focus is not None)
+            crit = min(arsenal.CRIT_CAP, stats.crit_chance +
+                       (self.crit_buff_pct if self.crit_buff_t > 0 else 0.0))
+            return sum(stats.damage * (1 + crit) * (1 + z) / stats.interval(i)
+                       for i in range(stats.count))
+        n = hangar_drone_count(self.hangar_level, self.mod("extra_drones", 0))
         if n <= 0:
             return 0.0
-        drone_dmg = self.cannon_damage * float(PLAYER_DATA.get("drone_damage_mult", 0.5)) \
-            * (1.0 + self.mod("drone_dmg_pct", 0.0))
+        drone_dmg = self.support_cannon_damage * float(PLAYER_DATA.get("drone_damage_mult", 0.5)) \
+            * (1.0 + self.mod("drone_dmg_pct", 0.0)) \
+            * self.hangar_drone_damage_mult()
         rate_mult = max(0.4, self.mod("drone_rate_mult", 1.0))
-        ivg = sum((1.15 + 0.18 * (i % 3)) for i in range(n)) / n * rate_mult
-        return n * drone_dmg / max(0.05, ivg)
+        # Each drone fires on its own interval in update(). Sum its rate;
+        # dividing by the mean interval underestimates the combined DPS.
+        shots_per_second = sum(1.0 / max(0.05, (1.15 + 0.18 * (i % 3)) * rate_mult)
+                               for i in range(n))
+        return drone_dmg * self.expected_crit_mult() * shots_per_second
 
     def total_dps(self, boss_dr=0.0):
         """Gesamt-DPS auf ein Ziel mit Panzerung boss_dr
         (Kanonen + Drohnen, inkl. Boss-JAEGER-Bonus)."""
+        if self.arsenal_runtime:
+            return (self.cannon_dps(boss=True) + self.drone_dps()) * (1.0 - boss_dr)
         return (self.cannon_dps() + self.drone_dps()) \
             * (1.0 - boss_dr) * (1.0 + self.mod("boss_dmg_pct", 0.0))
 
     def spawn_stage(self):
         self.enemies.clear()
         self.projectiles.clear()
+        self.normal_deaths.clear()
+        self.normal_impacts.clear()
         self.particles.clear()
         self.muzzle_flashes.clear()
+        self.player_weapon_impacts.clear()
         self.hit_events.clear()   # PAKET 8.3: keine alten Einschlaege uebernehmen
+        self.area_impacts.clear()
         self.stage_cleared = False
         
         # PAKET 8.8: Boss-Logik - Stufe 5/10/15 sind Bossgefechte
@@ -1247,27 +2628,26 @@ class PvECombat:
         # historische Tabelle, 6-8 eigene Tabellen - siehe boss_cfg_for).
         boss_cfg = boss_cfg_for(self.campaign_id, self.stage_id) \
             if not self.is_idle else None
-        if boss_cfg:
-            e_type = boss_cfg["type"]
+        elite_type = (campaign_system.elite_type_for(self.campaign_id, self.stage_id)
+                      if not self.is_idle else None)
+        if boss_cfg or elite_type:
+            if elite_type:
+                e_type = elite_type
+            else:
+                e_type = boss_cfg["type"]
             # AUFTRAG 16b: Boss-Werte ueber die EINE Quelle (inkl.
             # Kampagnen-Skalierung - Sektor 2-5 Bosse sind jetzt spuerbar
             # staerker als Sektor 1).
-            b_hp, b_dmg, b_reward = boss_stats_for_stage(self.stage_id,
-                                                         self.campaign_id)
-            hp = b_hp
-            live_dps = self.total_dps(float(boss_cfg["dr"]))
-            target_ttk = boss_target_fight_seconds(
-                self.stage_id, self.campaign_id)
-            hp = max(hp, live_dps * target_ttk * BOSS_RUNTIME_DPS_FACTOR)
-            speed = float(boss_cfg["speed"])
-            damage = int(b_dmg)
-            reward = b_reward
-            # AUFTRAG 6: NG+-Skalierung gilt auch fuer Bosse (HP/Schaden/Beute)
             _ng = max(0, int(getattr(self, "ng_plus", 0)))
-            if _ng > 0:
-                hp *= ng_hp_mult(_ng)
-                damage = int(round(damage * ng_dmg_mult(_ng)))
-                reward = int(round(reward * ng_reward_mult(_ng)))
+            b_hp, b_dmg, b_reward = encounter_stats_for_stage(self.stage_id, self.campaign_id, _ng)
+            hp = b_hp
+            if elite_type:
+                data = ENEMY_DATA[e_type]
+                speed = float(data.get("Base_Speed", 50) + self.stage_id * data.get("Speed_Add_Per_Stage", 0))
+            else:
+                speed = float(boss_cfg["speed"])
+            damage = round(b_dmg)
+            reward = b_reward
             lane_y = 270
         else:
             available_enemies = []
@@ -1278,7 +2658,7 @@ class PvECombat:
                 min_lvl = int(data.get("Min_Ship_Level", 1))
                 if (not planet_roster or k in planet_roster) and self.ship_level >= min_lvl:
                     img_path = os.path.join(ENEMY_FOLDER, f"enemy_{k}.png")
-                    if os.path.exists(img_path):
+                    if k in normal_enemies.PROFILES or os.path.exists(img_path):
                         available_enemies.append(k)
                         weights.append(data.get("Spawn_Weight", 10))
                     
@@ -1316,6 +2696,7 @@ class PvECombat:
             # spuerbar staerker/begehrenswerter als Sektor 1 (Sektor 1 = x1.0,
             # Schiff L4-5 muessen dort bestehen koennen).
             hp *= campaign_hp_mult(self.campaign_id)
+            hp *= CAMPAIGN_WAVE_HP_SCALES.get((self.campaign_id, self.stage_id), 1.0)
             damage *= campaign_dmg_mult(self.campaign_id)
             reward = int(round(reward * campaign_reward_mult(self.campaign_id)))
             # AUFTRAG 6: NG+-Skalierung (VOR dem Idle-One-Shot, damit das
@@ -1332,14 +2713,25 @@ class PvECombat:
                 
         is_b = bool(boss_cfg)
         e = Enemy(
-            name=e_type.upper(), hp=hp, max_hp=hp,
-            damage=int(damage), speed=speed, reward=reward,
+            name=("ELITE · " if elite_type else "") + e_type.upper(), hp=hp, max_hp=hp,
+            damage=(damage_balance.normal_hit_damage(e_type, int(damage))
+                    if not is_b and not elite_type and e_type in normal_enemies.PROFILES else int(damage)),
+            speed=speed, reward=reward,
             x=1000.0, y=lane_y,
             attack_cooldown=random.uniform(1.0, 3.0),
-            enemy_type=e_type
+            enemy_type=e_type, is_elite=bool(elite_type)
         )
+        if not is_b and not elite_type:
+            scale = CAMPAIGN_WAVE_DAMAGE_SCALES.get((self.campaign_id, self.stage_id), 1.0)
+            if scale != 1.0:
+                e.damage = max(1, round(e.damage * scale))
         if is_b:                          # PAKET 8.8: Boss-Metadaten
             e.is_boss = True
+            e.boss_phase_damage_multiplier = damage_balance.phase_damage_multiplier(e_type)
+            if e_type == "obsidian_mantis":
+                e.mantis_state = mantis.MantisState()
+            if e_type == "dreadmaw_behemoth":
+                e.dreadmaw_state = dreadmaw.DreadmawState()
             e.dr = float(boss_cfg["dr"])
             e.boss_cd = 0.25              # erster Angriff kurz nach Einzug
             e.boss_attack_phase = "rest"
@@ -1352,6 +2744,9 @@ class PvECombat:
             e.base_y = float(lane_y)
             e.move_phase = random.uniform(0.0, math.tau)
             e.atk_cd = 3.5
+            if e_type == "spire_walker":
+                configure_spire_generators(e)
+                e.spire_attack_cooldown = SPIRE_WALKER_COMBAT["first_weapon_delay"]
             self.boss_ref = e
             self.boss_name = boss_cfg["name"]
             self.boss_banner_t = 3.0
@@ -1367,12 +2762,789 @@ class PvECombat:
                 e.dash_cd = random.uniform(2.0, 4.0)
         self.enemies.append(e)
 
+    def _record_arena_projectile(self, kind, is_drone=False):
+        recorder = getattr(self, "record_arena_projectile", None)
+        if callable(recorder):
+            recorder(kind, is_drone)
+
+    def _record_collision_debug(self, event, **details):
+        if not self.collision_debug_enabled:
+            return
+        self.collision_debug_events.append({"event": event, "time": self.combat_time, **details})
+        if len(self.collision_debug_events) > 64:
+            del self.collision_debug_events[:-64]
+
+    def _record_arena_attack(self):
+        recorder = getattr(self, "record_arena_attack", None)
+        if callable(recorder):
+            recorder()
+
+    def _interrupt_dreadmaw(self, enemy):
+        state = enemy.dreadmaw_state
+        if not state or state.stage not in ("prepare", "active"):
+            return
+        state.interrupt()
+        enemy.active_attack = None
+        enemy.boss_attack_phase = "recovery"
+        self.boss_active_beams[:] = [b for b in self.boss_active_beams
+                                     if b.get("owner") is not enemy]
+        self.boss_live_fx[:] = [fx for fx in self.boss_live_fx
+                                if fx.get("owner") is not enemy]
+
+    def _start_dreadmaw_special(self, enemy, cx, cy):
+        state = enemy.dreadmaw_state
+        if state.rotation < dreadmaw.CONFIG.attacks_between_specials:
+            return False
+        available = []
+        if enemy.boss_phase == 1 and state.absorb_cd <= 0:
+            available.append("absorb")
+        if enemy.boss_phase == 2 and state.drain_cd <= 0:
+            available.append("drain")
+        if not available:
+            return False
+        action = next((a for a in available if a != state.last_special), available[0])
+        state.clear_action()
+        state.action = state.last_special = action
+        state.stage = "prepare"
+        state.rotation = 0
+        state.target = (cx, cy)
+        state.origin = enemy_muzzle(enemy, cx)
+        if action == "absorb":
+            state.absorb_cd = dreadmaw.CONFIG.absorb_cooldown
+            prepare, active = dreadmaw.CONFIG.absorb_prepare, dreadmaw.CONFIG.absorb_active
+        else:
+            state.drain_cd = dreadmaw.CONFIG.drain_cooldown
+            prepare, active = dreadmaw.CONFIG.drain_prepare, dreadmaw.CONFIG.drain_active
+        # EMP may interrupt throughout preparation and the active channel.
+        attack = InterruptibleAttack("dreadmaw_" + action, interruptible=True,
+            windup=prepare + active, window_start=0., window_end=prepare + active,
+            release_at=prepare + active, recovery=dreadmaw.CONFIG.recovery)
+        attack.start()
+        enemy.active_attack = attack
+        enemy.boss_attack_key = "dreadmaw_" + action
+        enemy.boss_attack_phase = "telegraph"
+        begin_attack_occurrence(enemy, enemy.boss_attack_key)
+        self._record_arena_attack()
+        return True
+
+    def _update_dreadmaw_special(self, enemy, cx, cy, dt):
+        state = enemy.dreadmaw_state
+        if (enemy.active_attack and enemy.active_attack.result == "interrupted"):
+            self._interrupt_dreadmaw(enemy)
+        if (state.action == "drain" and state.stage in ("prepare", "active")
+                and self.shield_guard_timer > 0):
+            self._interrupt_dreadmaw(enemy)
+        remaining = max(0., dt)
+        while state.action and remaining > 1e-9:
+            duration = max(.001, dreadmaw.stage_duration(state, enemy.boss_phase))
+            step = min(remaining, max(0., duration - state.elapsed))
+            if state.draining and step > 0 and self.player_hp > 0:
+                origin, target = state.origin, state.target
+                if self.ship_hits_segment((cx, cy), origin, target, dreadmaw.CONFIG.drain_radius):
+                    before = self.player_hp
+                    applied = self._apply_player_damage(enemy.damage * damage_balance.boss_hit_scale("beam") *
+                        dreadmaw.CONFIG.drain_damage_per_second_multiplier * step,
+                        cx, cy, continuous=True, duration=step, source=enemy)
+                    actual = min(before, applied)
+                    heal = (min(max(0., enemy.max_hp - enemy.hp),
+                                state.heal_from_damage(actual, enemy.max_hp))
+                            if enemy.hp > 0 and not phase_locked(enemy) else 0.)
+                    enemy.hp += heal
+                    state.healed += heal
+            state.elapsed += step
+            remaining -= step
+            if state.stage == "discharge" and not state.released:
+                seq = dreadmaw.discharge_sequence(enemy.boss_phase)
+                if state.elapsed >= (seq.active_start - seq.first) / seq.fps:
+                    state.released = True
+                    mx, my = enemy_muzzle(enemy, cx)
+                    dx, dy = cx - mx, cy - my
+                    length = math.hypot(dx, dy) or 1.
+                    self.projectiles.append(Projectile(mx, my, dx / length, dy / length,
+                        enemy.damage * damage_balance.boss_hit_scale("projectile", "dreadmaw_discharge")
+                        * state.discharge_multiplier(enemy.max_hp), enemy.boss_col, 6,
+                        speed=BOSS_TYPE_CFG[enemy.enemy_type]["b_speed"], kind="enemy",
+                        projectile_type="energy_wave", boss_fx="dreadmaw_wave",
+                        impact_fx="dreadmaw_impact", boss_owner_id=id(enemy), **self._hostile_stamp(enemy)))
+                    self._record_arena_projectile("enemy")
+            if state.elapsed < duration - 1e-9:
+                break
+            if state.stage == "prepare":
+                state.stage = "active"
+                if state.action == "absorb":
+                    state.target = (cx, cy)
+                enemy.boss_attack_phase = "fire"
+            elif state.stage == "active":
+                enemy.active_attack = None
+                state.stage = "discharge" if state.action == "absorb" else "recovery"
+                enemy.boss_attack_phase = "fire" if state.stage == "discharge" else "recovery"
+            elif state.stage == "discharge":
+                state.stage = "recovery"
+                enemy.boss_attack_phase = "recovery"
+            else:
+                state.clear_action()
+                enemy.active_attack = None
+                enemy.boss_attack_phase = "rest"
+                enemy.boss_sequence_wait = random.uniform(*BOSS_TYPE_CFG[enemy.enemy_type]["cadence"])
+                break
+            state.elapsed = 0.
+        if state.draining:
+            progress = (state.elapsed / dreadmaw.CONFIG.drain_active) % 1.
+            self.boss_active_beams.append({"key": "dreadmaw_drain_beam", "owner": enemy,
+                "start": state.origin, "end": state.target, "radius": dreadmaw.CONFIG.drain_radius,
+                "progress": progress})
+            if self.ship_hits_segment((cx, cy), state.origin, state.target, dreadmaw.CONFIG.drain_radius):
+                self.boss_live_fx.append({"key": "dreadmaw_drain_ship", "owner": enemy,
+                    "x": cx, "y": cy, "width": 70., "height": 65., "progress": progress})
+
+    def _update_mantis_guard(self, e, dt):
+        state = e.mantis_state
+        if not state or state.stage not in ("prepare", "hold", "recovery", "retreat"):
+            return False
+        if state.stage == "retreat":
+            home = state.home
+            if home is None:
+                state.stage = ""
+                e.boss_sequence_facing_right = None
+                return False
+            dx, dy = home[0] - e.x, home[1] - e.y
+            distance = math.hypot(dx, dy)
+            step = mantis.CONFIG.retreat_speed * max(0., dt)
+            if distance <= step:
+                e.x, e.y = home
+                state.home = None
+                state.stage = ""
+                e.boss_sequence_facing_right = None
+                e.vx = e.vy = 0.
+                e.boss_sequence_wait = random.uniform(*BOSS_TYPE_CFG[e.enemy_type]["cadence"])
+            else:
+                e.x += dx / distance * step
+                e.y += dy / distance * step
+                e.vx, e.vy = dx / distance * mantis.CONFIG.retreat_speed, dy / distance * mantis.CONFIG.retreat_speed
+                e.boss_sequence_facing_right = dx > 0
+            return True
+        duration = {"prepare": mantis.CONFIG.counter_prepare,
+                    "hold": mantis.CONFIG.counter_hold,
+                    "recovery": mantis.CONFIG.counter_recovery}
+        remaining = max(0., dt)
+        while state.stage in duration:
+            step = min(remaining, max(0., duration[state.stage] - state.elapsed))
+            state.elapsed += step
+            remaining -= step
+            if state.elapsed < duration[state.stage] - 1e-9:
+                break
+            state.elapsed = 0.
+            if state.stage == "prepare":
+                state.stage = "hold"
+                e.boss_attack_phase = "fire"
+            elif state.stage == "hold":
+                state.stage = "recovery"
+                e.boss_attack_phase = "recovery"
+            else:
+                state.stage = ""
+                e.boss_attack_phase = "rest"
+                e.boss_sequence_wait = random.uniform(*BOSS_TYPE_CFG[e.enemy_type]["cadence"])
+                break
+            if remaining <= 1e-9:
+                break
+        return True
+
+    def _update_authored_boss(self, e, cx, cy, dt):
+        """Advance the body clip and its one associated combat action."""
+        if phase_locked(e) or e.hp <= 0 or not getattr(self, "enemy_attacks_enabled", True):
+            return
+        ms = e.mantis_state if e.enemy_type == "obsidian_mantis" else None
+        if ms:
+            ms.cooldown = max(0., ms.cooldown - dt)
+            if self._update_mantis_guard(e, dt):
+                return
+        special = e.dreadmaw_state if e.enemy_type == "dreadmaw_behemoth" else None
+        if special:
+            special.absorb_cd = max(0., special.absorb_cd - dt)
+            special.drain_cd = max(0., special.drain_cd - dt)
+            if special.action:
+                self._update_dreadmaw_special(e, cx, cy, dt)
+                return
+        if e.enemy_type == "dragon" and not e.enraged and e.hp < e.max_hp * .5:
+            # Preserve the dragon's existing rage bonus.
+            e.enraged = True
+            e.damage = int(e.damage * damage_balance.phase_damage_multiplier(e.enemy_type))
+            e.speed += 8.
+            emit_combat_event(e, "phase_start", payload={"phase": 2})
+        profiles = authored_bosses.sequences_for(e)
+        if not profiles:
+            return
+        action = authored_bosses.current_sequence(e)
+        if action is None:
+            e.boss_sequence_wait = max(0., e.boss_sequence_wait - dt)
+            if ((e.boss_sequence_wait > 0 and not (ms and (ms.stage == "triggered" or ms.follow_up)))
+                    or not self._in_player_range(e)):
+                return
+            if (ms and e.boss_phase == 1 and not ms.follow_up and ms.stage != "triggered"
+                    and ms.cooldown <= 0 and ms.attacks >= mantis.CONFIG.attacks_before_counter):
+                ms.begin_guard()
+                e.boss_attack_phase = "telegraph"
+                return
+            if special and self._start_dreadmaw_special(e, cx, cy):
+                return
+            if ms and ms.stage == "triggered":
+                action = authored_bosses.MANTIS_COUNTER
+                ms.stage = "attack"
+            elif ms and ms.follow_up:
+                action = next(a for a in profiles if a.key == (
+                    "mantis_p2_slash" if e.boss_phase == 2 else "mantis_combo"))
+                ms.follow_up = False
+            else:
+                action = profiles[e.boss_sequence_cursor % len(profiles)]
+                e.boss_sequence_cursor += 1
+                if ms and action.kind == "dash" and e.x - cx < mantis.CONFIG.dash_distance * .65:
+                    action = next(a for a in profiles if a.key == (
+                        "mantis_p2_slash" if e.boss_phase == 2 else "mantis_combo"))
+            if ms and action.kind != "dash" and action.key != "mantis_counter":
+                ms.attacks += 1
+            if special:
+                special.rotation += 1
+            e.boss_sequence_key = e.boss_attack_key = action.key
+            e.boss_sequence_elapsed = 0.
+            e.boss_sequence_origin = (e.x, e.y)
+            e.boss_sequence_target = (cx, cy)
+            e.boss_sequence_facing_right = (False if ms else
+                cx > e.x if action.strike == "tail" else None)
+            e.boss_sequence_hit = e.boss_sequence_released = False
+            e.boss_sequence_hits.clear()
+            e.boss_sequence_beam_pending = 0.
+            e.boss_sequence_beam_feedback_time = (action.active_start - action.first) / action.fps
+            l, t, r, b = hit_geometry._bounds(enemy_body_shape(e, cx))
+            # Move the striking end of the body toward the locked target.
+            if action.kind == "dash" and ms:
+                ms.home = (e.x, e.y)
+                e.boss_sequence_destination = (max(cx + (r-l)*.28 + self.ship_shape_extent_x()*.65,
+                                                   e.x - mantis.CONFIG.dash_distance), e.y)
+            elif action.kind in ("contact", "dive", "ground", "teleport"):
+                reach = (r - l) * .28 + self.ship_shape_extent_x() * .65
+                dest_x = min(e.x, cx + reach) if cx < e.x else max(e.x, cx - reach)
+                dest_y = cy - (b * .65 if action.kind == "ground" else 0.)
+                if action.strike == "tail":
+                    sl, st, sr, sb = hit_geometry._bounds(authored_strike_shape(e, cx, "tail"))
+                    # The tail follows the body past the target. Keep the
+                    # original facing throughout the pass and return.
+                    dest_x = max(0., cx - (sl + sr) / 2)
+                    dest_y = cy - (st + sb) / 2
+                e.boss_sequence_destination = (dest_x, dest_y)
+            else:
+                e.boss_sequence_destination = (e.x, e.y)
+            e.boss_attack_phase = "telegraph"
+            self._record_arena_attack()
+            begin_attack_occurrence(e, action.key)
+        strike_damage = e.damage * damage_balance.boss_hit_scale(
+            action.kind, action.key, bool(action.hits or action.releases))
+        if (action.key == "centaur_charge" and is_astral_centaur_finale(
+                self.campaign_id, self.stage_id, self.ng_plus, e.enemy_type)):
+            strike_damage *= ASTRAL_CENTAUR_FINALE_NG0_CHARGE_MULT
+        old = e.boss_sequence_elapsed
+        new = min(action.duration, old + max(0., dt))
+        old_frame = action.first + old * action.fps
+        new_frame = action.first + new * action.fps
+        e.boss_sequence_elapsed = new
+        origin, dest = e.boss_sequence_origin, e.boss_sequence_destination
+
+        def position(frame):
+            if action.kind == "dash" and ms:
+                q = max(0., min(1., (frame - action.active_start) /
+                                   max(1., action.active_end - action.active_start)))
+                q = q*q*(3.-2.*q)
+                return (origin[0] + (dest[0]-origin[0])*q, origin[1] + (dest[1]-origin[1])*q)
+            if action.key in ("void_rift", "void_gravity", "void_p2_rift", "spire_stomp"):
+                return origin
+            if action.kind == "teleport":
+                return dest if 3 <= frame < action.last - 3 else origin
+            if action.kind not in ("contact", "dive", "ground"):
+                return origin
+            launch = max(action.first, action.active_start - 3)
+            if frame < launch:
+                q = 0.
+            elif frame < action.active_start + 1:
+                q = (frame - launch) / max(1., action.active_start + 1 - launch)
+            elif frame < action.active_end:
+                q = 1.
+            else:
+                q = max(0., (action.last - frame) / max(1., action.last - action.active_end))
+            q = max(0., min(1., q))
+            q = q * q * (3. - 2. * q)
+            return (origin[0] + (dest[0] - origin[0]) * q,
+                    origin[1] + (dest[1] - origin[1]) * q)
+
+        def player_at(frame):
+            previous = getattr(self, "_previous_combat_center", (cx, cy))
+            span = max(0., dt) * action.fps
+            t = max(0., min(1., (frame - old_frame) / span)) if span else 1.
+            return (previous[0] + (cx - previous[0]) * t,
+                    previous[1] + (cy - previous[1]) * t)
+
+        e.x, e.y = position(new_frame)
+        e.move_velocity = 0.
+        stage = action.stage(new)
+        e.boss_attack_phase = {"prepare": "telegraph", "active": "fire",
+                               "recovery": "recovery", "complete": "rest"}[stage]
+        e.boss_anim_elapsed = new
+        e.boss_attack_timer = max(0., action.duration - new)
+        releases = action.releases or (action.active_start,)
+        if action.kind == "teleport":
+            for frame, point in ((3, dest), (action.last - 3, origin)):
+                if old_frame < frame <= new_frame:
+                    self.boss_sequence_fx.append({"key": "void_portal", "x": point[0],
+                        "y": point[1], "age": 0., "duration": 3 / action.fps,
+                        "width": 90., "height": 110., "right": False})
+        void_field = action.key in ("void_rift", "void_gravity", "void_p2_rift")
+        if void_field and old_frame < 7 <= new_frame:
+            self.boss_sequence_fx.append({"key": action.fx,
+                "x": e.boss_sequence_target[0], "y": e.boss_sequence_target[1],
+                "age": 0., "duration": (action.last - 7) / action.fps,
+                "width": 100., "height": 100., "right": False})
+        for release_frame in releases:
+            if not old_frame < release_frame <= new_frame:
+                continue
+            if not e.boss_sequence_released:
+                e.boss_sequence_released = True
+                emit_combat_event(e, "attack_active", attack=action.key)
+            if action.kind == "beam":
+                emit_combat_event(e, "beam_activate", attack=action.key)
+            px, py = position(release_frame)
+            if action.kind == "projectile":
+                mx, my = enemy_muzzle(e, e.boss_sequence_target[0])
+                dx, dy = e.boss_sequence_target[0] - mx, e.boss_sequence_target[1] - my
+                length = math.hypot(dx, dy) or 1.
+                self.projectiles.append(Projectile(
+                    mx, my, dx / length, dy / length, strike_damage, e.boss_col, 6,
+                    speed=BOSS_TYPE_CFG.get(e.enemy_type, {}).get("b_speed", 250.),
+                    kind="enemy", projectile_type=action.projectile,
+                    boss_fx=action.fx, impact_fx=action.impact_fx,
+                    boss_owner_id=id(e) if e.enemy_type == "dreadmaw_behemoth" else None,
+                    **self._hostile_stamp(e)))
+                self._record_arena_projectile("enemy")
+                emit_combat_event(e, "projectile_release", attack=action.key,
+                                  repeatable=len(releases) > 1)
+            elif action.kind == "ground":
+                l, t, r, b = hit_geometry._bounds(enemy_body_shape(e, cx))
+                direction = -1. if cx < px else 1.
+                if action.key in ("void_rift", "void_gravity", "void_p2_rift", "spire_stomp"):
+                    gx, gy = e.boss_sequence_target
+                else:
+                    gx, gy = px + direction * (r - l) * .30, py + b * .65
+                radius = (r - l) * .55
+                self.area_impacts.append((gx, gy, radius, .3))
+                if action.fx and not void_field:
+                    self.boss_sequence_fx.append({"key": action.fx, "x": gx, "y": gy,
+                        "age": 0., "duration": .55, "width": radius * 2,
+                        "height": radius * 2, "right": direction > 0})
+                if self.ship_hits_area(player_at(release_frame), (gx, gy), radius):
+                    e.boss_sequence_hit = True
+                    applied = self._apply_player_damage(strike_damage, gx, gy, source=e)
+                    self._spawn_damage(cx, cy - 20, applied, (210, 235, 130))
+                    emit_combat_event(e, "hitbox_contact", attack=action.key)
+            elif action.fx and not (ms and action.hits) and action.kind in ("contact", "dive", "teleport"):
+                l, t, r, b = hit_geometry._bounds(enemy_body_shape(e, cx))
+                direction = -1. if cx < px else 1.
+                self.boss_sequence_fx.append({
+                    "key": action.fx, "x": px + direction * (r-l) * .38,
+                    "mantis_owner": id(e) if ms else None,
+                    "y": py, "age": 0., "duration": (action.active_end-action.active_start)/action.fps,
+                    "width": (r-l)*.8, "height": (b-t)*.8, "right": direction > 0})
+
+        # Sweep only the active portion, including when a long tick skips it.
+        a = max(old_frame, action.active_start)
+        z = min(new_frame, action.active_end)
+        if action.hits and action.kind == "contact":
+            l, t, r, b = hit_geometry._bounds(enemy_body_shape(e, cx))
+            # Each authored strike gets its own collision window, even on a long tick.
+            for frame in action.hits:
+                if (ms and action.fx and old_frame < frame <= new_frame):
+                    self.boss_sequence_fx.append({"key": mantis.swing_fx(action.key, frame, action.fx),
+                        "mantis_owner": id(e),
+                        "x": position(frame)[0] - (r-l)*.38, "y": position(frame)[1],
+                        "age": 0., "duration": 2/action.fps, "width": (r-l)*.8,
+                        "height": (b-t)*.8, "right": False})
+                if (frame in e.boss_sequence_hits or new_frame < frame
+                        or old_frame >= frame + 2):
+                    continue
+                start_frame = max(old_frame, frame)
+                end_frame = min(new_frame, frame + 2)
+                start, finish = position(start_frame), position(end_frame)
+                if hit_geometry.bodies_touch(start, finish, player_at(start_frame), player_at(end_frame),
+                        authored_strike_shape(e, cx, action.strike, frame),
+                        self.ship_shape(), self.ship_collision_angle):
+                    e.boss_sequence_hits.add(frame)
+                    applied = self._apply_player_damage(strike_damage, cx, cy, source=e)
+                    self._spawn_damage(cx, cy - 20, applied, (255, 170, 90))
+                    self.hit_events.append((float(cx), float(cy), float(applied)))
+                    emit_combat_event(e, "hitbox_contact", attack=action.key,
+                                      payload={"frame": frame}, repeatable=True)
+                    if ms:
+                        self.boss_sequence_fx.append({"key": "mantis_impact", "mantis_owner": id(e),
+                            "x": cx, "y": cy, "age": 0., "duration": mantis.CONFIG.impact_seconds,
+                            "width": 55., "height": 40., "right": False})
+            if len(self.hit_events) > 32:
+                del self.hit_events[:-16]
+        if (not action.hits and action.kind in ("contact", "dive", "teleport") and not e.boss_sequence_hit and z >= a
+                and new_frame >= action.active_start and old_frame < action.active_end):
+            p0, p1 = position(a), position(z)
+            strike = authored_strike_shape(e, cx, action.strike)
+            if hit_geometry.bodies_touch(p0, p1, player_at(a), player_at(z), strike,
+                                         self.ship_shape(), self.ship_collision_angle):
+                e.boss_sequence_hit = True
+                applied = self._apply_player_damage(strike_damage, cx, cy, source=e)
+                self._spawn_damage(cx, cy - 20, applied, (255, 170, 90))
+                self.hit_events.append((float(cx), float(cy), float(applied)))
+                if e.enemy_type == "obsidian_mantis":
+                    self.boss_sequence_fx.append({
+                        "key": "mantis_impact", "mantis_owner": id(e), "x": cx, "y": cy, "age": 0.,
+                        "duration": mantis.CONFIG.impact_seconds, "width": 55., "height": 40., "right": cx > e.x})
+                if len(self.hit_events) > 32:
+                    del self.hit_events[:-16]
+                emit_combat_event(e, "hitbox_contact", attack=action.key)
+        if (action.kind == "beam" and z > a and new_frame >= action.active_start
+                and old_frame < action.active_end):
+            mx, my = enemy_muzzle(e, e.boss_sequence_target[0])
+            dx, dy = e.boss_sequence_target[0] - mx, e.boss_sequence_target[1] - my
+            length = math.hypot(dx, dy) or 1.
+            end = (mx + dx / length * BREATH_RANGE, my + dy / length * BREATH_RANGE)
+            radius = 10.
+            if action.stage(new) == "active":
+                self.boss_active_beams.append({
+                    "key": action.fx, "start": (mx, my), "end": end, "radius": radius,
+                    "progress": (new_frame-action.active_start)
+                                / (action.active_end-action.active_start)})
+            if self.ship_hits_segment((cx, cy), (mx, my), end, radius):
+                # The authored damage is the total for a full beam exposure.
+                # Integrate only the active frames covered by this update.
+                fraction = (z - a) / (action.active_end - action.active_start)
+                applied = self._apply_player_damage(strike_damage * fraction, cx, cy, continuous=True,
+                    duration=(z-a) / action.fps, source=e)
+                e.boss_sequence_beam_pending += applied
+                if not e.boss_sequence_hit:
+                    e.boss_sequence_hit = True
+                    if action.impact_fx:
+                        self.boss_sequence_fx.append({
+                            "key": action.impact_fx, "x": cx, "y": cy, "age": 0.,
+                            "duration": .3, "width": 64., "height": 40., "right": cx > e.x})
+                    emit_combat_event(e, "hitbox_contact", attack=action.key)
+            elapsed = (z - action.first) / action.fps
+            if (elapsed - e.boss_sequence_beam_feedback_time >= BREATH_TICK_S
+                    or new_frame >= action.active_end):
+                if e.boss_sequence_beam_pending > 0:
+                    self._spawn_damage(cx, cy - 20, round(e.boss_sequence_beam_pending, 1),
+                                       (255, 170, 90))
+                e.boss_sequence_beam_pending = 0.
+                e.boss_sequence_beam_feedback_time = elapsed
+        if action.kind == "beam" and old_frame < action.active_end <= new_frame:
+            emit_combat_event(e, "beam_deactivate", attack=action.key)
+        if stage == "complete":
+            if ms and action.kind == "dash":
+                e.x, e.y = dest
+                ms.follow_up = True
+            else:
+                e.x, e.y = origin
+            if ms and ms.home and action.kind != "dash":
+                ms.stage = "retreat"
+                e.boss_sequence_facing_right = True
+            elif ms and ms.stage == "attack":
+                ms.stage = ""
+            e.boss_sequence_key = ""
+            if not (ms and ms.stage == "retreat"):
+                e.boss_sequence_facing_right = None
+            e.boss_attack_phase = "rest"
+            e.boss_sequence_wait = (0. if ms and (ms.follow_up or ms.stage == "retreat") else
+                random.uniform(*BOSS_TYPE_CFG.get(e.enemy_type, {}).get("cadence", (1.5, 2.0))))
+            if ms and e.boss_phase == 2:
+                e.boss_sequence_wait *= mantis.CONFIG.phase2_cadence_multiplier
+            emit_combat_event(e, "attack_complete", attack=action.key)
+
+    def ship_shape_extent_x(self):
+        l, _, r, _ = hit_geometry._bounds(self.ship_shape())
+        return max(abs(l), abs(r))
+
+    def ship_shape(self):
+        return hit_geometry.strips(f"ship_{self.ship_collision_level}")
+
+    def ship_hits_area(self, center, point, radius):
+        return hit_geometry.segment_hits_shape(point, point, center, self.ship_shape(),
+                                              radius, self.ship_collision_angle)
+
+    def ship_hits_segment(self, center, start, end, radius):
+        return hit_geometry.segment_hits_shape(start, end, center, self.ship_shape(),
+                                              radius, self.ship_collision_angle)
+
+    def _normal_cooldown(self, kind):
+        bounds = ENEMY_BEHAVIOR.get(kind, {}).get("cd", (1.5, 3.0))
+        return random.uniform(*bounds)
+
+    def _begin_normal_attack(self, enemy):
+        begin_attack_occurrence(enemy, normal_enemies.PROFILES[enemy.enemy_type].attack)
+        self._record_arena_attack()
+
+    def _normal_attack_event(self, enemy, attack):
+        emit_combat_event(enemy, "attack_active", attack=attack)
+
+    def _fire_normal_projectile(self, enemy, kind, origin, target, delay=0.):
+        self._normal_attack_event(enemy, normal_enemies.PROFILES[enemy.enemy_type].attack)
+        emit_combat_event(enemy, "projectile_release", attack=enemy.enemy_type)
+        right = target[0] > origin[0]
+        # Use the visible muzzle on the release frame, including its offset.
+        frame = normal_enemies.PROFILES[enemy.enemy_type].release_frame
+        body = normal_shapes.shape(enemy.enemy_type, "attack", frame, right)
+        edge = max(r[2] for r in body) if right else min(r[0] for r in body)
+        tips = [r for r in body if abs((r[2] if right else r[0]) - edge) <= 3.]
+        tip = min(tips, key=lambda r: abs((r[1] + r[3]) * .5))
+        mx, my = origin[0] + edge, origin[1] + (tip[1] + tip[3]) * .5
+        dx, dy = target[0] - mx, target[1] - my
+        distance = math.hypot(dx, dy) or 1.
+        vx, vy = dx / distance, dy / distance
+        behavior = ENEMY_BEHAVIOR.get(enemy.enemy_type, {})
+        self.projectiles.append(Projectile(
+            x=mx, y=my, vx=vx, vy=vy, damage=enemy.damage,
+            color=ENEMY_FX_COL.get(enemy.enemy_type, (170, 255, 120)),
+            size=behavior.get("proj_size", 5), speed=behavior.get("proj_speed", 250.),
+            kind="enemy", projectile_type=kind, normal_fx_kind=enemy.enemy_type,
+            impact_distance=distance, birth_delay=delay, interceptable=True, **self._hostile_stamp(enemy)))
+        self._record_arena_projectile("enemy")
+
+    def _fire_normal_attack(self, e, cx, cy):
+        """Release the existing volley at the attack strip's emission frame."""
+        emit_combat_event(e, "projectile_release", attack=e.enemy_type)
+        self._record_arena_attack()
+        bh = ENEMY_BEHAVIOR.get(e.enemy_type)
+        p_speed = bh["proj_speed"] if bh else 250.0
+        p_size = bh["proj_size"] if bh else 5
+        p_col = ENEMY_FX_COL.get(e.enemy_type, (255, 0, 0))
+        dx, dy = cx - e.x, cy - e.y
+        dist = math.hypot(dx, dy) or 1
+        bx, by = dx / dist, dy / dist
+        attack = ENEMY_ATTACKS.get(e.enemy_type,
+                                  dict(projectile="plasma", count=1, spread=0, motion="straight"))
+        mx, my = enemy_muzzle(e, cx)
+        for i in range(attack["count"]):
+            off = math.radians(attack["spread"]) * (i / max(1, attack["count"] - 1) - .5)
+            ca, sa = math.cos(off), math.sin(off)
+            self.projectiles.append(Projectile(
+                x=mx, y=my, vx=bx * ca - by * sa, vy=bx * sa + by * ca,
+                damage=e.damage, color=p_col, size=p_size, speed=p_speed,
+                kind="enemy", projectile_type=attack["projectile"],
+                motion=attack.get("motion", "straight"), impact_radius=attack.get("impact", 0),
+                impact_distance=math.hypot(cx - mx, cy - my) if attack.get("impact", 0) else 0.,
+                split_after=attack.get("split", 0), **self._hostile_stamp(e)))
+            self._record_arena_projectile("enemy")
+
+    def _record_armadillo_event(self, event):
+        recorder = getattr(self, "record_armadillo_event", None)
+        if callable(recorder):
+            recorder(event)
+
+    def _begin_spire_weapon(self, enemy, cx, cy):
+        if phase_locked(enemy):
+            return False
+        power = spire_weapon_damage_multiplier(enemy)
+        if power <= 0.0 or enemy.hp <= 0:
+            return False
+        cfg = SPIRE_WALKER_COMBAT
+        muzzle_x = enemy.x + (-1.0 if cx < enemy.x else 1.0) * 28.0
+        muzzle_y = enemy.y - 12.0
+        enemy.spire_aim_x, enemy.spire_aim_y = float(cx), float(cy)
+        enemy.spire_aim_angle = math.atan2(cy - muzzle_y, cx - muzzle_x)
+        enemy.spire_attack_damage = max(1.0, enemy.damage * damage_balance.boss_hit_scale("beam")
+            * cfg["weapon_damage_multiplier"] * power)
+        enemy.spire_beam_hit = False
+        enemy.spire_beam_avoided = False
+        attack = InterruptibleAttack(
+            "spire_main_weapon", interruptible=True,
+            windup=cfg["charge_seconds"],
+            window_start=cfg["emp_window_start"],
+            window_end=cfg["emp_window_end"],
+            release_at=cfg["charge_seconds"],
+            recovery=cfg["weapon_recovery_seconds"],
+            damage=enemy.spire_attack_damage)
+        attack.start()
+        begin_attack_occurrence(enemy, attack.attack_id)
+        enemy.active_attack = attack
+        enemy.spire_state = "charging"
+        enemy.spire_timer = cfg["charge_seconds"]
+        enemy.move_velocity = 0.0
+        self._record_arena_attack()
+        recorder = getattr(self, "record_spire_main_attack", None)
+        if callable(recorder): recorder()
+        return True
+
+    def _resolve_spire_beam(self, enemy, cx, cy):
+        if (enemy.spire_state != "firing" or enemy.spire_beam_hit
+                or phase_locked(enemy)):
+            return 0
+        cfg = SPIRE_WALKER_COMBAT
+        direction = -1.0 if enemy.spire_aim_x < enemy.x else 1.0
+        muzzle_x, muzzle_y = enemy.x + direction * 28.0, enemy.y - 12.0
+        end_x = muzzle_x + math.cos(enemy.spire_aim_angle) * cfg["weapon_length"]
+        end_y = muzzle_y + math.sin(enemy.spire_aim_angle) * cfg["weapon_length"]
+        radius = cfg["weapon_width"] * 0.5
+        start, end = (muzzle_x, muzzle_y), (end_x, end_y)
+        if not self.ship_hits_segment((cx, cy), start, end, radius):
+            base = self._dodge_base_center
+            if (self.dodge_offset_y and base
+                    and self.ship_hits_segment(base, start, end, radius)
+                    and not getattr(enemy, "spire_beam_avoided", False)):
+                enemy.spire_beam_avoided = True
+                self._record_dodge_avoid(enemy, enemy.spire_attack_damage)
+                self._record_spire_event("dodge_avoids")
+            return 0
+        applied = self._apply_player_damage(enemy.spire_attack_damage, cx, cy, source=enemy)
+        self._spawn_damage(cx, cy - 36, applied, (102, 226, 255), big=True)
+        self.hit_events.append((float(cx), float(cy), float(applied)))
+        if len(self.hit_events) > 32:
+            del self.hit_events[:-16]
+        enemy.spire_beam_hit = True
+        emit_combat_event(enemy, "hitbox_contact",
+                          attack="spire_main_weapon")
+        self._record_spire_event("beam_hits", applied)
+        return applied
+
+    def _update_spire_walker(self, enemy, cx, cy, dt):
+        if phase_locked(enemy) or enemy.hp <= 0 or not getattr(self, "enemy_attacks_enabled", True):
+            return
+        enemy.spire_module_reaction_t = max(0., enemy.spire_module_reaction_t - dt)
+        enemy.spire_power_failure_t = max(0., enemy.spire_power_failure_t - dt)
+        if enemy.boss_sequence_key:
+            action = authored_bosses.current_sequence(enemy)
+            if (action and action.kind in ("beam", "projectile")
+                    and spire_generator_count(enemy) <= 0):
+                enemy.boss_sequence_key = ""
+                enemy.boss_sequence_wait = .35
+                enemy.boss_attack_phase = "rest"
+                enemy.spire_extra_due = False
+                return
+            self._update_authored_boss(enemy, cx, cy, dt)
+            return
+        if enemy.spire_forced_sequence:
+            enemy.spire_forced_sequence = False
+            self._update_authored_boss(enemy, cx, cy, dt)
+            return
+        if (enemy.spire_state == "rest" and enemy.spire_extra_due
+                and spire_generator_count(enemy) > 0 and enemy.boss_phase == 1):
+            enemy.spire_attack_cooldown = max(0., enemy.spire_attack_cooldown - dt)
+            if enemy.spire_attack_cooldown > 0:
+                return
+        if (enemy.spire_state == "rest" and spire_generator_count(enemy) > 0
+                and (enemy.boss_phase == 2 or enemy.spire_extra_due)
+                and enemy.spire_attack_cooldown <= 0 and self._in_player_range(enemy)):
+            profiles = authored_bosses.sequences_for(enemy)
+            choices = [i for i, a in enumerate(profiles)
+                       if a.key not in ("spire_beam", "spire_stomp")]
+            if choices:
+                enemy.boss_sequence_cursor = choices[enemy.boss_sequence_cursor % len(choices)]
+                enemy.boss_sequence_wait = 0.
+                self._update_authored_boss(enemy, cx, cy, dt)
+                enemy.spire_extra_due = False
+                enemy.spire_attack_cooldown = SPIRE_WALKER_COMBAT["weapon_cooldown_seconds"]
+                return
+        if enemy.boss_phase == 2 and spire_generator_count(enemy) > 0:
+            enemy.spire_attack_cooldown = max(0., enemy.spire_attack_cooldown - dt)
+            return
+        enemy.spire_stomp_flash_t = max(0., enemy.spire_stomp_flash_t - dt)
+        cfg = SPIRE_WALKER_COMBAT
+        active = getattr(enemy, "active_attack", None)
+        if (isinstance(active, InterruptibleAttack)
+                and active.state not in ("idle", "complete")
+                and active.attack_id != "spire_main_weapon"):
+            return
+        if enemy.spire_state == "charging":
+            if spire_generator_count(enemy) <= 0:
+                if isinstance(active, InterruptibleAttack):
+                    active.effect_emitted = True
+                    active.result = "power_lost"
+                    active.state = "recovery"
+                    active.recovery_left = cfg["weapon_recovery_seconds"]
+                enemy.spire_state = "recovery"
+                enemy.spire_timer = cfg["weapon_recovery_seconds"]
+                enemy.spire_attack_cooldown = cfg["weapon_cooldown_seconds"]
+                return
+            if isinstance(active, InterruptibleAttack) and active.result == "interrupted":
+                enemy.spire_state = "recovery"
+                enemy.spire_timer = cfg["weapon_recovery_seconds"]
+                enemy.spire_attack_cooldown = cfg["weapon_cooldown_seconds"]
+                enemy.spire_emp_cancelled = True
+                return
+            if isinstance(active, InterruptibleAttack) and active.result == "released":
+                enemy.spire_state = "firing"
+                enemy.spire_timer = cfg["weapon_active_seconds"]
+                emit_combat_event(enemy, "beam_activate",
+                                  attack=active.attack_id)
+                self._resolve_spire_beam(enemy, cx, cy)
+                return
+        elif enemy.spire_state in ("firing", "stomp_telegraph", "recovery"):
+            if enemy.spire_state == "firing" and not enemy.spire_beam_hit:
+                self._resolve_spire_beam(enemy, cx, cy)
+            enemy.spire_timer = max(0.0, enemy.spire_timer - dt)
+            if enemy.spire_state == "stomp_telegraph" and enemy.spire_timer <= 0.0:
+                enemy.spire_stomp_flash_t = .18
+                point = (enemy.spire_stomp_x, enemy.spire_stomp_y)
+                self.boss_sequence_fx.append({"key": "spire_shockwave",
+                    "x": point[0], "y": point[1], "age": 0., "duration": .5,
+                    "width": cfg["stomp_radius"] * 2, "height": cfg["stomp_radius"] * 2,
+                    "right": False})
+                player_in_zone = self.ship_hits_area((cx, cy), point, cfg["stomp_radius"])
+                base = self._dodge_base_center
+                if (not player_in_zone and self.dodge_offset_y and base
+                        and self.ship_hits_area(base, point, cfg["stomp_radius"])):
+                    self._record_dodge_avoid(enemy, enemy.damage * cfg["stomp_multiplier"] if "stomp_multiplier" in cfg else enemy.damage)
+                    self._record_spire_event("dodge_avoids")
+                if player_in_zone:
+                    emit_combat_event(enemy, "hitbox_contact",
+                                      attack="spire_leg_stomp")
+                    raw = enemy.damage * damage_balance.boss_hit_scale("ground") * cfg["stomp_damage_multiplier"]
+                    applied = self._apply_player_damage(raw, cx, cy, source=enemy)
+                    self._spawn_damage(cx, cy - 24, applied,
+                                       (255, 174, 102), big=True)
+                    self.hit_events.append((float(cx), float(cy), float(applied)))
+                    if len(self.hit_events) > 32:
+                        del self.hit_events[:-16]
+                enemy.spire_state = "recovery"
+                enemy.spire_timer = cfg["stomp_recovery_seconds"]
+                enemy.spire_attack_cooldown = cfg["weapon_cooldown_seconds"]
+            elif enemy.spire_timer <= 0.0:
+                if enemy.spire_state == "recovery":
+                    enemy.spire_state = "rest"
+                    enemy.active_attack = None
+                    enemy.spire_extra_due = spire_generator_count(enemy) > 0
+                else:
+                    enemy.spire_state = "recovery"
+                    enemy.spire_timer = cfg["weapon_recovery_seconds"]
+                    enemy.spire_attack_cooldown = cfg["weapon_cooldown_seconds"]
+        elif enemy.spire_state == "rest":
+            enemy.spire_attack_cooldown = max(0.0, enemy.spire_attack_cooldown - dt)
+            enemy.spire_secondary_cooldown = max(0.0, enemy.spire_secondary_cooldown - dt)
+            generators = spire_generator_count(enemy)
+            if generators and enemy.spire_attack_cooldown <= 0.0 \
+                    and self._in_player_range(enemy):
+                self._begin_spire_weapon(enemy, cx, cy)
+            elif not generators and enemy.spire_secondary_cooldown <= 0.0 \
+                    and self._in_player_range(enemy):
+                enemy.spire_state = "stomp_telegraph"
+                begin_attack_occurrence(enemy, "spire_leg_stomp")
+                enemy.spire_timer = cfg["stomp_telegraph_seconds"]
+                enemy.spire_stomp_x, enemy.spire_stomp_y = float(cx), float(cy)
+                enemy.spire_secondary_cooldown = cfg["stomp_cooldown_seconds"]
+                self._record_arena_attack()
+
+    def _record_spire_event(self, event, amount=0.0):
+        recorder = getattr(self, "record_spire_event", None)
+        if callable(recorder):
+            recorder(event, amount)
+
     def _boss_shoot(self, e, cx, cy):
+        if authored_bosses.owns_sequences(e) or e.enemy_type == "spire_walker":
+            return
         """PAKET 8.8: Boss-Salve - Winkel-Faecher um das Schiff, jeder 3.
         Salve zusaetzlich ein SCHWERER gezielter Schuss.
         PAKET 8.8b: Der EISDRACHE wird hier NICHT mehr bedient - er hat
         jetzt den Flammen-Atem (_dragon_breath, kein Kugel-Projektil mehr).
         Die Wut-Phase des Drachen wanderte dorthin."""
+        self._record_arena_attack()
         cfg = BOSS_TYPE_CFG.get(e.enemy_type)
         if cfg is None or e.enemy_type == "dragon":   # 8.8b: Drache ausgenommen
             e.boss_cd = random.uniform(1.5, 3.0)
@@ -1399,24 +3571,37 @@ class PvECombat:
             self.projectiles.append(Projectile(
                 x=e.x, y=e.y, vx=math.cos(ang), vy=math.sin(ang),
                 damage=e.damage, color=e.boss_col, size=cfg["size"],
-                speed=cfg["b_speed"], kind="enemy"))
+                speed=cfg["b_speed"], kind="enemy", **self._hostile_stamp(e)))
+            self._record_arena_projectile("enemy")
         e.volley += 1
         if cfg["heavy"] and e.volley % 3 == 0:
             self.projectiles.append(Projectile(
                 x=e.x, y=e.y, vx=math.cos(base), vy=math.sin(base),
                 damage=int(e.damage * 1.5), color=(255, 240, 160),
                 size=cfg["size"] + 2, speed=cfg["b_speed"] * 1.12,
-                kind="enemy"))
+                kind="enemy", **self._hostile_stamp(e)))
+            self._record_arena_projectile("enemy")
         e.boss_cd = random.uniform(*cfg["cadence"]) * (0.72 if e.enraged else 1.0)
 
     def _fire_boss_attack(self, e, attack, cx, cy):
+        if phase_locked(e) or authored_bosses.owns_sequences(e) or e.enemy_type == "spire_walker":
+            return
         """Emit one authored wave for the boss attack currently in `fire`."""
         e.boss_anim_attack_t = 0.18
+        # Each wave starts its own visual action, even when the previous
+        # wave left the animation state unchanged. Combat timing is unchanged.
+        if e.enemy_type in NEW_ENEMY_ANIMATIONS:
+            e.boss_anim_elapsed = 0.0
+        emit_combat_event(e, "projectile_release", attack=attack["name"],
+                          repeatable=True)
+        self._record_arena_attack()
         e.boss_anim_impact_t = 0.0
         dx, dy = cx - e.x, cy - e.y
         aim = math.atan2(dy, dx)
         count = int(attack["count"] + (2 if e.enraged and attack["pattern"] in ("fan", "radial") else 0))
         pattern = attack["pattern"]
+        mx, my = ((e.x, e.y) if pattern in ("radial", "spiral", "cross")
+                  else enemy_muzzle(e, cx))
         for i in range(count):
             if pattern == "radial":
                 angle = math.tau * i / count + e.boss_attack_waves_fired * 0.12
@@ -1433,16 +3618,20 @@ class PvECombat:
             else:
                 angle = aim + math.radians(attack["spread"]) * (i / max(1, count - 1) - .5)
             self.projectiles.append(Projectile(
-                x=e.x, y=e.y, vx=math.cos(angle), vy=math.sin(angle),
-                damage=max(1, int(e.damage * attack["damage_mult"]
+                x=mx, y=my, vx=math.cos(angle), vy=math.sin(angle),
+                damage=max(1, int(e.damage * damage_balance.boss_hit_scale(
+                    "ground" if attack["damage_mult"] >= 1.1 else "projectile") * attack["damage_mult"]
                                   * (1.12 if e.enraged else 1.0))),
                 color=e.boss_col, size=max(3, BOSS_TYPE_CFG.get(e.enemy_type, {}).get("size", 6)
                                            + attack["size_add"]),
                 speed=BOSS_TYPE_CFG.get(e.enemy_type, {}).get("b_speed", 250.0)
                       * attack["speed_mult"] * (1.12 if e.enraged else 1.0),
-                kind="enemy", projectile_type=attack["projectile"],
+                kind="enemy", projectile_type=attack["projectile"], **self._hostile_stamp(e),
                 motion=attack["motion"], impact_radius=18.0 if attack["projectile"] == "rocket" else 0.0,
+                impact_distance=(math.hypot(cx - mx, cy - my)
+                                 if attack["projectile"] == "rocket" else 0.),
                 split_after=.9 if attack["projectile"] == "shard" else 0.0))
+            self._record_arena_projectile("enemy")
         e.volley += 1
         e.boss_attack_waves_fired += 1
         e.boss_attack_waves_left -= 1
@@ -1451,6 +3640,8 @@ class PvECombat:
                                else attack["recovery"])
 
     def _update_boss_attack(self, e, cx, cy, dt):
+        if phase_locked(e) or authored_bosses.owns_sequences(e) or e.enemy_type == "spire_walker":
+            return
         """Telegraphed, multi-wave boss attack state machine."""
         attacks = BOSS_ATTACKS.get(e.enemy_type)
         if not attacks:
@@ -1464,6 +3655,7 @@ class PvECombat:
                 e.boss_attack_index = (e.boss_attack_index + (1 if e.boss_attack_key else 0)) % len(attacks)
                 attack = attacks[e.boss_attack_index]
                 e.boss_attack_key = attack["name"]
+                begin_attack_occurrence(e, attack["name"])
                 e.boss_attack_phase = "telegraph"
                 e.boss_attack_timer = max(.18, attack["windup"] * (.78 if e.enraged else 1.0))
                 e.boss_attack_waves_left = attack["waves"] + (1 if e.enraged and attack["waves"] > 1 else 0)
@@ -1488,9 +3680,13 @@ class PvECombat:
         Die Wut-Phase (< 50 % HP) ist hierher umgezogen: laengerer Strahl,
         mehr Schaden, kuerzere Pause."""
         # Wut-Phase (ehemals in _boss_shoot)
-        if not e.enraged and e.hp < e.max_hp * 0.5:
+        if phase_locked(e):
+            return
+        if not phase_config(e) and not e.enraged and e.hp < e.max_hp * 0.5:
             e.enraged = True
-            e.damage = int(e.damage * 1.15)
+            e.boss_phase_transition_t = phase_transition_duration(e.enemy_type)
+            emit_combat_event(e, "phase_start", payload={"phase": 2})
+            e.damage = int(e.damage * damage_balance.phase_damage_multiplier(e.enemy_type))
             e.speed += 8.0
             self._spawn_damage(e.x, e.y - 46, "WUT!", (130, 225, 255), big=True)
 
@@ -1498,6 +3694,8 @@ class PvECombat:
             e.boss_cd -= dt
             if e.boss_cd <= 0 and dist_to_ship < BREATH_START_RANGE:
                 e.breath_phase = 1                      # Telegraf startet
+                begin_attack_occurrence(e, "dragon_breath")
+                self._record_arena_attack()
                 e.breath_t = BREATH_TELEGRAPH_S
                 e.breath_ang = math.atan2(cy - e.y, cx - e.x)
                 if not self.is_idle:
@@ -1508,24 +3706,26 @@ class PvECombat:
             e.breath_t -= dt
             if e.breath_t <= 0:
                 e.breath_phase = 2                      # ZUENDUNG: Richtung fix
+                emit_combat_event(e, "beam_activate", attack="dragon_breath")
+                e.breath_dodge_avoid_recorded = False
                 e.breath_t = BREATH_ACTIVE_RAGE_S if e.enraged else BREATH_ACTIVE_S
                 e.breath_tick = 0.0
         else:
             e.breath_t -= dt
-            ang = math.atan2(cy - e.y, cx - e.x)
-            dist = math.hypot(cx - e.x, cy - e.y)
-            diff = abs((ang - e.breath_ang + math.pi) % math.tau - math.pi)
-            if dist < BREATH_RANGE and diff < BREATH_HALF_ANGLE:
-                e.breath_tick -= dt
+            points = dragon_beam_points(e)
+            touches = any(self.ship_hits_segment((cx, cy), a, b, BREATH_CORE_RADIUS)
+                          for a, b in zip(points, points[1:]))
+            e.breath_tick -= dt
+            if touches:
                 if e.breath_tick <= 0:
                     e.breath_tick = BREATH_TICK_S
-                    dps = BREATH_DPS * (BREATH_DPS_RAGE_MULT if e.enraged else 1.0) \
+                    dps = BREATH_DPS * (BREATH_DPS_RAGE_MULT * damage_balance.BOSS_PHASE_ESCALATION if e.enraged else 1.0) \
                         * self._boss_fx_dmg()   # AUFTRAG 16b: globale Koeffizienten
                     # PUNKT-4-AUFTRAG: Schadensrechnung (dr_pct, Idle-Schutz,
                     # LETZTER WILLE) zentral - vorher ging der Atem am
                     # Last-Stand-Skill vorbei.
                     applied = self._apply_player_damage(
-                        dps * BREATH_TICK_S, cx, cy)
+                        dps * BREATH_TICK_S, cx, cy, continuous=bool(self.bastion_runtime), source=e)
                     # EIS-Strahl -> Eis-blaue Schadenszahlen (vorher orange)
                     self._spawn_damage(cx + random.uniform(-34, 34), cy - 62,
                                        applied, (140, 215, 255))
@@ -1535,6 +3735,13 @@ class PvECombat:
                         del self.hit_events[:-16]
                     if not self.is_idle:
                         SFX.play("hit", 0.3)
+            elif self.dodge_offset_y and self._dodge_base_center:
+                bx, by = self._dodge_base_center
+                if (any(self.ship_hits_segment((bx, by), a, b, BREATH_CORE_RADIUS)
+                        for a, b in zip(points, points[1:]))
+                        and not e.breath_dodge_avoid_recorded):
+                    self._record_dodge_avoid(e, e.damage)
+                    e.breath_dodge_avoid_recorded = True
             # EIS-Partikel entlang des Strahls (Welt-Koordinaten).
             # AUFTRAG STRAHL-FIX: vorher glut-orange Funken (255,x,30)
             # in einem EIS-Strahl - jetzt Eisglitzer in den PNG-Farben.
@@ -1548,11 +3755,167 @@ class PvECombat:
                     random.uniform(2.5, 6.0), 0.45, 0.45))
             if e.breath_t <= 0:
                 e.breath_phase = 0
+                emit_combat_event(e, "beam_deactivate",
+                                  attack="dragon_breath")
+                emit_combat_event(e, "attack_complete",
+                                  attack="dragon_breath")
+                emit_combat_event(e, "attack_complete", attack="dragon_breath")
                 lo, hi = BREATH_CD_RAGE if e.enraged else BREATH_CD
                 e.boss_cd = random.uniform(lo, hi)
 
     # ---------------- PAKET 8.8c: GLUTBOMBEN & EISSPIESSE ----------------
-    def _apply_player_damage(self, raw_amount, x, y):
+    def _hostile_source(self, owner_id):
+        if not self.bastion_runtime or owner_id is None:
+            return None
+        return next((e for e in self.enemies if id(e) == owner_id and e.hp > 0), None)
+
+    @staticmethod
+    def _hostile_stamp(enemy):
+        return {"hostile_owner_id": id(enemy),
+                "hostile_occurrence": int(getattr(enemy, "animation_attack_occurrence", 0))}
+
+    def _hostile_context(self, obj):
+        owner = getattr(obj, "hostile_owner_id", None)
+        occurrence = getattr(obj, "hostile_occurrence", None)
+        return {"source": self._hostile_source(owner),
+                "attack_id": (owner if owner is not None else id(obj), occurrence),
+                "event_id": getattr(obj, "damage_event_key", None)}
+
+    def _terminal_skill_hit(self, enemy, raw, source):
+        """Terminal damage. It never enters projectile, crit or incoming-hit paths."""
+        if (enemy is None or raw <= 0 or enemy.hp <= 0 or phase_locked(enemy)
+                or (enemy.defense_state and enemy.defense_state.invulnerable)):
+            return 0.
+        before = enemy.hp
+        applied = min(before, self._apply_enemy_damage(enemy, raw, source))
+        if enemy.hp <= 0 and not phase_locked(enemy):
+            removed = set()
+            self._arsenal_finish_target(enemy, removed, None)
+            if id(enemy) in removed:
+                self.enemies[:] = [e for e in self.enemies if e is not enemy]
+        return applied
+
+    def _bastion_hit(self, enemy, raw):
+        return self._terminal_skill_hit(enemy, raw, "bastion")
+
+    def _heal_player(self, amount, source, event_id=None):
+        """Only explicit healing sources enter the overflow ledger."""
+        if self.player_hp <= 0:
+            return 0.
+        u = self.survival_runtime
+        if u:
+            previous_energy = u.energy
+            if event_id is None:
+                event_id = u.new_event(source)
+            actual = u.heal(amount, self.player_hp, self.max_player_hp, source, event_id)
+        else:
+            actual = min(max(0., amount), max(0., self.max_player_hp - self.player_hp))
+        self.player_hp += actual
+        if u and (actual > 0 or source == "regen") and (
+                source != "regen" or u.clock - u.last_regen_fx >= .8):
+            pos = self._last_combat_center or (100., 270.)
+            if actual > 0 and ((source == "regen" and u.stats.rank(1))
+                               or (source == "cell" and u.stats.rank(4))
+                               or (source == "drone" and u.stats.rank(2))):
+                u.effect("heal", pos)
+            if source == "regen":
+                u.last_regen_fx = u.clock
+        if u and u.energy > previous_energy and u.clock - u.last_overflow_fx >= .8:
+            u.effect("overflow", self._last_combat_center or (100., 270.))
+            u.last_overflow_fx = u.clock
+        return actual
+
+    def activate_repair_cell(self):
+        if self.is_idle or self.repair_uses_left <= 0 or self.player_hp >= self.max_player_hp:
+            return False
+        import fortress_room_system
+        fraction = fortress_room_system.REPAIR_CELL_HULL_FRACTION
+        u = self.survival_runtime
+        amount = u.stats.cell_heal(self.max_player_hp, fraction) if u else fraction * self.max_player_hp
+        self.repair_uses_left -= 1
+        self._heal_player(amount, "cell")
+        return True
+
+    def _survival_update(self, dt):
+        u = self.survival_runtime
+        if not u or self.is_idle or self.player_hp <= 0:
+            return
+        while u.next_tick <= u.clock + 1e-9:
+            tick = u.next_tick
+            u.next_tick += 4.
+            if u.stats.rank(2):
+                triage = u.stats.rank(5) and self.player_hp < .35 * self.max_player_hp
+                amount = u.stats.drone_heal(self.max_player_hp, self.player_hp)
+                self._heal_player(amount, "drone", ("drone", tick))
+                u.effect("drone", self._last_combat_center or (100., 270.))
+                if triage:
+                    u.effect("triage", self._last_combat_center or (100., 270.))
+            targets = self._arsenal_targets((self.arsenal_runtime.muzzle or (100., 270.))[0])
+            target = min(targets, key=lambda e: e.x) if targets else None
+            if target and u.stats.rank(8):
+                amount = .32 * u.stats.reference_dps
+                dealt = self._survival_strike(target, amount, "bridge", tick)
+                u.metrics["bridge_damage"] += dealt
+                if dealt:
+                    u.effect("bridge", self._last_combat_center or (100., 270.), (target.x, target.y))
+            if u.stats.rank(3):
+                targets = self._arsenal_targets((self.arsenal_runtime.muzzle or (100., 270.))[0])
+                target = min(targets, key=lambda e: e.x) if targets else None
+                if target:
+                    amount = u.payout(self.player_hp, self.max_player_hp)
+                    if amount > 0:
+                        dealt = self._survival_strike(target, amount, "pulse", tick)
+                        u.metrics["pulse_damage"] += dealt
+                        if dealt:
+                            u.effect("pulse" if u.stats.rank(10) else "bridge",
+                                     self._last_combat_center or (100., 270.), (target.x, target.y))
+
+    def _survival_strike(self, target, amount, kind, tick):
+        """Independent terminal packets, identified by source and service tick."""
+        u = self.survival_runtime
+        if not u or not u.claim(("offense", kind, tick)):
+            return 0.
+        return self._terminal_skill_hit(target, amount, "survival")
+
+    def activate_bastion_discharge(self, target=None):
+        runtime = self.bastion_runtime
+        if not runtime or self.is_idle:
+            return False
+        valid = self._arsenal_targets((self.arsenal_runtime.muzzle or (100., 270.))[0])
+        target = target or self.manual_target or (min(valid, key=lambda e: e.x) if valid else None)
+        if not any(e is target for e in valid):
+            return False
+        amount = runtime.discharge()
+        if amount <= 0:
+            return False
+        neighbors = sorted((e for e in valid if e is not target and
+                            math.hypot(e.x-target.x, e.y-target.y) <= 100.),
+                           key=lambda e: math.hypot(e.x-target.x, e.y-target.y))[:2]
+        nova = bool(runtime.stats.rank(10))
+        primary = amount * (.70 if nova and neighbors else 1.)
+        dealt = self._bastion_hit(target, primary)
+        runtime.metrics['discharge_damage'] += dealt
+        runtime.effect('nova' if nova else 'discharge', self._last_combat_center or (100., 270.),
+                       (target.x, target.y), 100. if nova else 0., .65)
+        if nova and neighbors:
+            for other in neighbors:
+                runtime.metrics['discharge_damage'] += self._bastion_hit(other, amount * .30 / len(neighbors))
+        return True
+
+    def _survival_rescue(self, hostile):
+        u = self.survival_runtime
+        if not u or not hostile or self.is_idle or self.player_hp > 0:
+            return False
+        restored = u.rescue(self.max_player_hp)
+        if not restored:
+            return False
+        self.player_hp = restored
+        u.effect("rescue", self._last_combat_center or (100., 270.), duration=.9)
+        return True
+
+    def _apply_player_damage(self, raw_amount, x, y, *, continuous=False, source=None,
+                             attack_id=None, event_id=None, hostile=True, duration=None,
+                             _shield_at=None, _interval=None):
         """PUNKT-4-AUFTRAG: EIN zentraler Schadenspfad am Schiff, den jetzt
         ALLE Schadensquellen benutzen (Gegner-/Boss-Projektile, Drachen-
         Atem, GLUTBOMBEN/EISSPIESSE). Reihenfolge wie im bisherigen
@@ -1566,12 +3929,88 @@ class PvECombat:
         Die schwebenden Schadenszahlen/Impact-Events bleiben beim Aufrufer
         (unterschiedliche Anzeige-Positionen/Farben). Liefert den
         angewendeten Schaden zurueck."""
+        bastion = self.bastion_runtime
+        u = self.survival_runtime
+        # A continuous packet can straddle the precision or shield expiry boundary.
+        # Integrate each part using its own time instead of the frame-end state.
+        if bastion and continuous and duration and duration > 0 and _shield_at is None:
+            end = bastion.shield_elapsed
+            start = end - duration
+            cuts = [start] + [v for v in (.25, bastion.stats.shield_duration) if start < v < end] + [end]
+            applied = 0.
+            for a, b in zip(cuts, cuts[1:]):
+                applied += PvECombat._apply_player_damage(self, raw_amount * (b-a) / duration, x, y,
+                    continuous=True, source=source, attack_id=attack_id,
+                    event_id=(event_id, a) if event_id is not None else None,
+                    hostile=hostile, _shield_at=(a+b)*.5,
+                    _interval=(bastion.clock - (end-a), bastion.clock - (end-b)))
+            return applied
+        if u and not bastion and not u.claim(("damage", event_id) if event_id is not None else None):
+            return 0.
+        if bastion:
+            if attack_id is None and source is not None:
+                attack_id = (id(source), int(getattr(source, "animation_attack_occurrence", 0)))
+            before = self.player_hp
+            saved_elapsed = bastion.shield_elapsed
+            if _shield_at is not None:
+                bastion.shield_elapsed = _shield_at
+            shield_active = (not self.is_idle and self.shield_guard_timer > 0.)
+            if _shield_at is not None:
+                shield_active = (not self.is_idle and bastion.metrics['shield_activations'] > 0
+                                 and 0 <= _shield_at < bastion.stats.shield_duration)
+            hit = bastion.resolve_hit(raw_amount, self.mod("dr_pct", 0.),
+                shield_active, before, self.max_player_hp,
+                hostile=hostile and not self.is_idle, attack_id=attack_id, event_id=event_id,
+                reflectable=source is not None and hostile, continuous=continuous, interval=_interval)
+            bastion.shield_elapsed = saved_elapsed
+            self.player_hp = max(1. if self.is_idle else 0., before - hit.hp_loss)
+            after_damage = self.player_hp
+            rescued = self._survival_rescue(hostile) if before > 0 and hit.hp_loss > 0 else False
+            if u:
+                u.metrics["incoming_raw"] += hit.raw
+                u.metrics["hp_lost"] += max(0., before - after_damage)
+            if hit.absorbed:
+                self.shield_guard_feedback_timer = .42
+                self.shield_guard_feedback_amount = int(hit.absorbed)
+                if self.commander_runtime and hostile:
+                    self._commander_defense(getattr(self, '_shield_manual', True))
+            if hostile and raw_amount > 0 and (shield_active or bastion.stats.capacity
+                                               or bastion.stats.rank(3)):
+                bastion.effect('precision' if hit.precision else 'hit', (x, y),
+                               value=1000. * (hit.absorbed or hit.hp_loss) / max(1., self.max_player_hp), duration=.35)
+            if hit.reflected:
+                reflected = self._bastion_hit(source, hit.reflected)
+                bastion.metrics['reflection_damage'] += reflected
+                if reflected:
+                    bastion.effect('reflect', (x, y), (source.x, source.y), reflected, .4)
+            if hostile and not rescued and bastion.after_hit(before, self.player_hp, self.max_player_hp):
+                bastion.effect('barrier', (x, y), value=bastion.barrier_hp, duration=.6)
+            bastion.metrics['hp_lost'] += max(0., before - after_damage)
+            recorder = getattr(self, "record_player_damage_taken", None)
+            if callable(recorder): recorder(raw_amount, hit.hp_loss)
+            self._record_collision_debug("player_damage", x=float(x), y=float(y), damage=hit.hp_loss)
+            return hit.hp_loss
         applied = raw_amount * (1.0 - self.mod("dr_pct", 0.0))
-        applied = max(1, int(applied))
+        if not self.is_idle and self.shield_guard_timer > 0.0:
+            reduced = applied * 0.75
+            applied *= 0.25
+            if raw_amount > 0:
+                self.shield_guard_feedback_timer = 0.42
+                self.shield_guard_feedback_amount = max(1, int(reduced))
+                if self.commander_runtime and hostile and reduced > 0:
+                    self._commander_defense(getattr(self, '_shield_manual', True))
+        applied = max(0., applied) if continuous else max(1, int(applied))
+        before = self.player_hp
         if self.is_idle:
             self.player_hp = max(1.0, self.player_hp - applied)
         else:
             self.player_hp = max(0.0, self.player_hp - applied)
+            after_damage = self.player_hp
+            if before > 0 and applied > 0:
+                self._survival_rescue(hostile)
+            if u:
+                u.metrics["incoming_raw"] += max(0., raw_amount)
+                u.metrics["hp_lost"] += max(0., before - after_damage)
             # NEU PAKET 7B / PUNKT-4: LETZTER WILLE - einmal pro Gefecht
             # 30 % HP zurueck, jetzt in ALLEN Schadenspfaden.
             if (self.player_hp <= 0 and self.mod("last_stand", 0) >= 1
@@ -1580,28 +4019,31 @@ class PvECombat:
                 self.player_hp = max(1.0, self.max_player_hp * 0.30)
                 self._spawn_damage(x, y - 80, "LETZTER WILLE!", (77, 255, 181), big=True)
                 SFX.play("upgrade", 0.6)
+        recorder = getattr(self, "record_player_damage_taken", None)
+        if callable(recorder):
+            recorder(raw_amount, applied)
+        self._record_collision_debug("player_damage", x=float(x), y=float(y),
+                                     damage=float(applied))
         return applied
 
-    def _ship_damage(self, amount, x, y):
+    def _ship_damage(self, amount, x, y, **damage_context):
         """PAKET 8.8c: Schaden am Schiff buchen (AoE der Boss-Zusatz-
         angriffe): schwebende Schadenszahl, Impact-FX am Schiff. Die
         Schadensrechnung (dr_pct, Idle-Schutz, LETZTER WILLE) laeuft
         PUNKT-4-AUFTRAG zentral ueber _apply_player_damage - der LETZTE
         WILLE greift damit auch bei Bomben/Spiessen."""
-        applied = self._apply_player_damage(amount, x, y)
+        applied = self._apply_player_damage(amount, x, y, **damage_context)
         self._spawn_damage(x, y - 15, applied, (255, 77, 100))
         self.hit_events.append((float(x), float(y), float(applied)))
         if len(self.hit_events) > 32:
             del self.hit_events[:-16]
 
     def _boss_fx_dmg(self):
-        """AUFTRAG 16b: Globaler Schadenskoeffizient fuer die Boss-
-        ZUSATZANGRIFFE (Atem/Bomben/Spiesse). Vorher umgingen diese den
-        globalen BAL_ENEMY_DMG-Faktor - der Drachen-Atem war damit
-        relativ zur uebrigen Gegnergefahr zu hart. Jetzt gilt dieselbe
-        Regel wie fuer jeden anderen Gegnerschaden: x BAL_ENEMY_DMG und
-        x Kampagnen-Faktor (Sektor 2-5 skalieren mit)."""
-        return BAL_ENEMY_DMG * campaign_dmg_mult(self.campaign_id)
+        """Apply the fixed encounter curve to legacy beam and area constants."""
+        values = boss_stats_for_stage(self.stage_id, self.campaign_id, self.ng_plus)
+        config = boss_cfg_for(self.campaign_id, self.stage_id)
+        return (values[1] / float(config["damage"]) * damage_balance.BOSS_KIND_SCALE["ground"]
+                if values and config else 1.0)
 
     def _bombs_target(self, e, cx, cy):
         """Ziele des GLUTBOMBEN-Telegrafen: die Haelfte zielt aufs Schiff
@@ -1629,9 +4071,11 @@ class PvECombat:
             self.boss_bombs.append(BossBomb(
                 sx=mx, sy=my, tx=tx, ty=ty,
                 T=random.uniform(*BOMB_ARC_T),
-                damage=BOMB_DMG * (1.2 if rage else 1.0) * self._boss_fx_dmg(),   # AUFTRAG 16b
-                col=e.boss_col))
+                damage=BOMB_DMG * (1.2 * damage_balance.BOSS_PHASE_ESCALATION if rage else 1.0) * self._boss_fx_dmg(),   # AUFTRAG 16b
+                col=e.boss_col, **self._hostile_stamp(e)))
         e.bomb_marks = None
+        emit_combat_event(e, "projectile_release", attack="fire_bombs",
+                          repeatable=True)
         e.boss_anim_attack_t = 0.18
         e.boss_anim_impact_t = 0.0
         e.atk_kind = 0
@@ -1659,10 +4103,11 @@ class PvECombat:
     def _spikes_launch(self, e):
         for x in (e.spike_marks or []):
             self.boss_spikes.append(BossSpike(
-                x=x, damage=SPIKE_DMG * (1.2 if e.enraged else 1.0)
+                x=x, damage=SPIKE_DMG * (1.2 * damage_balance.BOSS_PHASE_ESCALATION if e.enraged else 1.0)
                    * self._boss_fx_dmg(),   # AUFTRAG 16b: globale Koeffizienten
-                col=e.boss_col))
+                col=e.boss_col, **self._hostile_stamp(e)))
         e.spike_marks = None
+        emit_combat_event(e, "hitbox_activate", attack="ice_spikes")
         e.boss_anim_attack_t = 0.18
         e.boss_anim_impact_t = 0.0
         e.atk_kind = 0
@@ -1670,6 +4115,8 @@ class PvECombat:
         e.atk_cd = random.uniform(lo, hi)
 
     def _boss_extra_attack(self, e, cx, cy, dt, dist):
+        if authored_bosses.owns_sequences(e) or e.enemy_type == "spire_walker":
+            return
         """PAKET 8.8c: die ZUSATZ-ANGRIFFE der Bosse im EIGENEN Rhythmus -
         sie laufen NEBEN dem bisherigen Muster (Faecher/Atem) und brechen
         die Monotonie. Alles telegrafiert, damit es lesbar bleibt:
@@ -1709,45 +4156,268 @@ class PvECombat:
         e.last_atk = kind
         if kind == 2:
             e.atk_kind = 2
+            begin_attack_occurrence(e, "fire_bombs")
             e.atk_t = BOMB_TELEGRAPH_S
             self._bombs_target(e, cx, cy)
         else:
             e.atk_kind = 3
+            begin_attack_occurrence(e, "ice_spikes")
             e.atk_t = SPIKE_TELEGRAPH_S
             self._spikes_target(e, cx, cy)
+        self._record_arena_attack()
         if not self.is_idle:
             SFX.play("explosion", 0.18)      # kurzes Aufheulen vor dem Angriff
 
-    def _spawn_explosion(self, x, y, enemy_type):
-        """AUFTRAG 21: Zerstoerung mit TYP-EIGENER Farbpalette (ENEMY_FX_COL,
-        passend zur vorhandenen Sprite-Farbwelt) und Groesse nach HP-Klasse:
-        Tanky-Typen brechen langsamer/grosser auseinander, flinke Typen
-        kleiner/schneller. 3-4 groessere Truemmer-Stuecke dazu. Reine
-        Partikel-Effekte, keine neuen Grafik-Assets."""
-        col = ENEMY_FX_COL.get(enemy_type, (255, 170, 0))
-        count = 25 if (not self.is_idle and self.stage_id in BOSS_DATA) else 15
-        big = enemy_type in ("crystal", "carrier", "hive", "destroyer", "husk")
-        speed = 120.0 if big else 150.0
-        life = 0.75 if big else 0.6
-        
-        for _ in range(count):
-            angle = random.uniform(0, math.tau)
-            vx = math.cos(angle) * random.uniform(0.2, 1.5) * speed
-            vy = math.sin(angle) * random.uniform(0.2, 1.5) * speed
-            size = random.uniform(2, 8)
-            self.particles.append(Particle(x, y, vx, vy, col, size, life, life))
-        # Truemmer-Stuecke: groesser, langsamer, lange sichtbar
-        for _ in range(4 if big else 2):
-            angle = random.uniform(0, math.tau)
-            vx = math.cos(angle) * random.uniform(0.4, 0.9) * speed * 0.6
-            vy = math.sin(angle) * random.uniform(0.4, 0.9) * speed * 0.6
-            size = random.uniform(7, 12)
-            self.particles.append(Particle(x, y, vx, vy, col, size,
-                                           life * 1.6, life * 1.6))
+    def _spawn_explosion(self, x, y, enemy_type, is_boss=False):
+        """Make a bounded burst whose motion and silhouette match the enemy."""
+        primary = ENEMY_FX_COL.get(enemy_type, (255, 170, 0))
+        organic = enemy_type in ("eye", "medusa", "hive")
+        crystalline = enemy_type in ("crystal", "shard")
+        phase = enemy_type in ("wraith", "void_lurker", "shadow_weave")
+        heavy = enemy_type in ("carrier", "destroyer", "brute", "husk")
+        boss = bool(is_boss)
+        hot = (255, 235, 190) if boss or heavy else (255, 194, 119)
+        ice = (170, 235, 255)
+        violet = (204, 139, 255)
+
+        def burst(count, shape, speed, size_range, life_range, palette,
+                  spread=None):
+            for i in range(count):
+                if spread is None:
+                    angle = math.tau * ((i + random.random() * 0.55) / count)
+                else:
+                    center, half_width = spread[i % len(spread)]
+                    angle = random.uniform(center - half_width, center + half_width)
+                velocity = random.uniform(0.55, 1.3) * speed
+                vx, vy = math.cos(angle) * velocity, math.sin(angle) * velocity
+                size = random.uniform(*size_range)
+                life = random.uniform(*life_range)
+                color = palette[i % len(palette)]
+                self.particles.append(Particle(
+                    x, y, vx, vy, color, size, life, life, shape=shape))
+
+        if boss:
+            # Three-stage read: broad pulse, heavy fragments, then hot sparks.
+            for radius, color, life in ((24, primary, 0.92), (13, hot, 0.62)):
+                self.particles.append(Particle(
+                    x, y, 0.0, 0.0, color, radius, life, life, shape="ring"))
+            burst(12, "shard", 142, (7, 13), (0.62, 0.92),
+                  (primary, hot, ice))
+            burst(6, "spark", 205, (2, 5), (0.28, 0.48), (hot, primary))
+        elif organic:
+            # Lobed spores leave the body in short clustered tendrils.
+            burst(9, "spore", 108, (3, 7), (0.48, 0.78),
+                  (primary, hot), spread=((0.0, 0.72), (2.1, 0.72), (4.2, 0.72)))
+            burst(3, "spark", 175, (2, 4), (0.25, 0.42), (hot, primary))
+            self.particles.append(Particle(
+                x, y, 0.0, 0.0, primary, 12, 0.46, 0.46, shape="ring"))
+        elif crystalline:
+            # Fast angular shards fan out in six principal directions.
+            burst(10, "shard", 210, (4, 9), (0.42, 0.68),
+                  (primary, ice, (235, 250, 255)))
+            burst(4, "spark", 245, (2, 4), (0.22, 0.38), (ice, primary))
+        elif phase:
+            # A dark implosion cue followed by offset, expanding void rings.
+            for radius, offset, life in ((16, 0.0, 0.72), (8, 0.32, 0.48)):
+                angle = random.uniform(0.0, math.tau)
+                px, py = x + math.cos(angle) * offset, y + math.sin(angle) * offset
+                self.particles.append(Particle(
+                    px, py, 0.0, 0.0, violet, radius, life, life, shape="ring"))
+            burst(8, "spore", 92, (3, 6), (0.48, 0.78),
+                  (violet, primary), spread=((0.0, 1.0), (2.1, 1.0), (4.2, 1.0)))
+        elif heavy:
+            # Chunky wreckage travels slowly; sparks peel away faster.
+            burst(8, "shard", 86, (8, 14), (0.72, 1.02),
+                  (primary, (165, 170, 181), hot))
+            burst(4, "spark", 195, (2, 5), (0.25, 0.48), (hot, primary))
+        else:
+            burst(8, "spark", 172, (2, 5), (0.30, 0.55), (primary, hot))
+            burst(3, "shard", 138, (4, 7), (0.42, 0.66), (primary, hot))
+
+    def _update_armadillo_cycle(self, enemy, cx, cy, dt, previous_x, previous_y):
+        """Advance the Colossal Armadillo's telegraphed body-roll cycle.
+
+        Return True when this boss's movement is owned by the custom cycle;
+        approach still uses the shared boss locomotion path.
+        """
+        state = enemy.armadillo_state
+        if enemy.hp <= 0:
+            return False
+        if state == "approach":
+            hold_x = BOSS_HOLD_X["colossal_armadillo"]
+            if enemy.x > hold_x + 0.5:
+                return False
+            enemy.x = hold_x
+            enemy.move_velocity = 0.0
+            enemy.armadillo_state = "guarded"
+            enemy.armadillo_timer = ARMADILLO_COMBAT["closed_duration"]
+            return True
+        # The developer arena's movement/attack switches pause this mechanic
+        # too; campaign PvE has no such gates and remains fully active.
+        if (not getattr(self, "enemy_movement_enabled", True)
+                or not getattr(self, "enemy_attacks_enabled", True)):
+            enemy.x = previous_x
+            enemy.y = previous_y
+            return True
+
+        cfg = ARMADILLO_COMBAT
+        hold_x = BOSS_HOLD_X["colossal_armadillo"]
+        if state == "guarded":
+            enemy.x = hold_x
+            enemy.y = enemy.base_y + math.sin(
+                self.combat_time * .38 + enemy.move_phase) * 2.0
+            enemy.armadillo_timer = max(0.0, enemy.armadillo_timer - dt)
+            if enemy.armadillo_timer <= 1e-6:
+                enemy.armadillo_state = "windup"
+                begin_attack_occurrence(enemy, "armadillo_roll")
+                enemy.armadillo_timer = cfg["windup_duration"]
+                enemy.armadillo_roll_start_x = enemy.x
+                enemy.armadillo_roll_target_x = max(
+                    180.0, float(cx) + cfg["target_offset"])
+                enemy.armadillo_roll_start_y = enemy.y
+                enemy.armadillo_roll_lane_y = float(cy)
+                enemy.armadillo_contact_done = False
+                enemy.armadillo_dodge_recorded = False
+                self._record_arena_attack()
+                self._record_armadillo_event("rolls")
+            return True
+
+        if state == "windup":
+            enemy.armadillo_timer = max(0.0, enemy.armadillo_timer - dt)
+            progress = 1.0 - enemy.armadillo_timer / cfg["windup_duration"]
+            eased = progress * progress * (3.0 - 2.0 * progress)
+            enemy.x = enemy.armadillo_roll_start_x
+            enemy.y = (enemy.armadillo_roll_start_y
+                       + (enemy.armadillo_roll_lane_y
+                          - enemy.armadillo_roll_start_y) * eased)
+            if enemy.armadillo_timer <= 1e-6:
+                enemy.armadillo_state = "rolling"
+                emit_combat_event(enemy, "attack_active", attack="armadillo_roll")
+                enemy.armadillo_timer = cfg["roll_duration"]
+                enemy.x = enemy.armadillo_roll_start_x
+                enemy.y = enemy.armadillo_roll_lane_y
+            return True
+
+        if state == "rolling":
+            enemy.armadillo_timer = max(0.0, enemy.armadillo_timer - dt)
+            progress = 1.0 - enemy.armadillo_timer / cfg["roll_duration"]
+            eased = progress * progress * (3.0 - 2.0 * progress)
+            enemy.x = (enemy.armadillo_roll_start_x
+                       + (enemy.armadillo_roll_target_x
+                          - enemy.armadillo_roll_start_x) * eased)
+            enemy.y = enemy.armadillo_roll_lane_y
+            if not enemy.armadillo_contact_done and hit_geometry.bodies_touch(
+                    (previous_x, previous_y), (enemy.x, enemy.y),
+                    self._previous_combat_center, (cx, cy),
+                    enemy_body_shape(enemy, cx),
+                    self.ship_shape(), self.ship_collision_angle):
+                enemy.armadillo_contact_done = True
+                emit_combat_event(enemy, "hitbox_contact",
+                                  attack="armadillo_roll")
+                self._record_armadillo_event("hits")
+                applied = self._apply_player_damage(enemy.damage * damage_balance.boss_hit_scale("contact"), cx, cy, source=enemy)
+                self._spawn_damage(cx, cy - 15, applied, (210, 235, 130))
+                self.hit_events.append((float(cx), float(cy), float(applied)))
+                if len(self.hit_events) > 32:
+                    del self.hit_events[:-16]
+                self._spawn_explosion(enemy.x, enemy.y, enemy.enemy_type,
+                                      is_boss=True)
+                if not self.is_idle:
+                    SFX.play("hit", 0.4)
+            elif (not enemy.armadillo_dodge_recorded
+                  and min(previous_x, enemy.x) - cfg["contact_radius_x"] <= cx
+                  <= max(previous_x, enemy.x) + cfg["contact_radius_x"]
+                  and abs(cy - enemy.armadillo_roll_lane_y)
+                  > cfg["contact_radius_y"]):
+                enemy.armadillo_dodge_recorded = True
+                self._record_dodge_avoid(enemy, enemy.damage)
+                self._record_armadillo_event("dodges")
+            if enemy.armadillo_timer <= 1e-6:
+                enemy.armadillo_state = "recovery"
+                emit_combat_event(enemy, "attack_recovery",
+                                  attack="armadillo_roll")
+                enemy.armadillo_timer = cfg["recovery_duration"]
+                enemy.x = enemy.armadillo_roll_target_x
+            return True
+
+        if state == "recovery":
+            enemy.x = enemy.armadillo_roll_target_x
+            enemy.y = enemy.armadillo_roll_lane_y
+            enemy.armadillo_timer = max(0.0, enemy.armadillo_timer - dt)
+            if enemy.armadillo_timer <= 1e-6:
+                enemy.armadillo_state = "returning"
+            return True
+
+        if state == "returning":
+            enemy.x = min(hold_x, enemy.x + cfg["return_speed"] * dt)
+            enemy.y += (enemy.base_y - enemy.y) * min(1.0, 3.0 * dt)
+            if enemy.x >= hold_x:
+                enemy.x = hold_x
+                enemy.armadillo_state = "guarded"
+                enemy.armadillo_timer = cfg["closed_duration"]
+            return True
+
+        # Unknown transient state: recover safely into the intended guard.
+        enemy.armadillo_state = "guarded"
+        enemy.armadillo_timer = cfg["closed_duration"]
+        enemy.x = hold_x
+        return True
 
     def update(self, dt: float, center=(100, 270), cannon_positions=None):
-        cx, cy = center
+        if self.logistics_runtime and not self.is_idle:
+            muzzle = (self.arsenal_runtime.muzzle or center)[0]
+            targets = self._arsenal_targets(muzzle)
+            targetable_boss = any(e.is_boss for e in targets)
+            before_charges = self.logistics_runtime.charges
+            self.logistics_runtime.advance(dt, targetable_boss=targetable_boss)
+            if self.logistics_runtime.charges > before_charges:
+                boss = next(e for e in targets if e.is_boss)
+                self.logistics_runtime.effect("gain", (boss.x, boss.y), self._last_combat_center or center)
+            if getattr(self, "logistics_auto", False) and (
+                    self.logistics_runtime.charges >= 3 or
+                    any(self._logistics_salvage_window(e) for e in targets)):
+                self.activate_logistics()
+        if self.arsenal_runtime:
+            self.arsenal_runtime.advance(dt)
+        if self.bastion_runtime:
+            muzzle = (self.arsenal_runtime.muzzle or (float(center[0]), float(center[1])))[0]
+            self.bastion_runtime.advance(dt, not self.is_idle and bool(self._arsenal_targets(muzzle)))
+        if self.survival_runtime and not self.is_idle:
+            self.survival_runtime.advance(dt)
+        base_cx, base_cy = center
+        previous_player_center = (self._last_combat_center
+                                  or (float(base_cx), float(base_cy)))
+        self._previous_combat_center = previous_player_center
+        dodge_y = self._dodge_offset(dt) if not self.is_idle else 0.0
+        if not self.is_idle:
+            dodge_y = max(55.0 - float(base_cy), min(485.0 - float(base_cy), dodge_y))
+            self.dodge_offset_y = dodge_y
+        cx, cy = float(base_cx), float(base_cy) + dodge_y
+        self._dodge_base_center = (float(base_cx), float(base_cy))
+        self._last_combat_center = (cx, cy)
+        if cannon_positions and dodge_y:
+            cannon_positions = [(x, y + dodge_y) for x, y in cannon_positions]
+        if self.arsenal_runtime and cannon_positions:
+            self.arsenal_runtime.muzzle = tuple(cannon_positions[0])
+        c = self.commander_runtime
+        if c and not self.is_idle:
+            c.advance(dt)
+            targets = self._commander_targets()
+            fleet = self.drone_runtime
+            old_mark = c.mark_id
+            c.update_mark(targets, self.manual_target, self.manual_module, fleet.leader if fleet else None)
+            if c.mark_id != old_mark and c.mark:
+                c.fx('acquire', (cx, cy), (c.mark.x, c.mark.y), .35)
+            if c.assist:
+                self._commander_assist((float(base_cx), float(base_cy)), targets)
         self.combat_time += dt
+        for effects in (self.normal_deaths, self.normal_impacts):
+            for effect in effects:
+                effect["age"] += dt
+            effects[:] = [effect for effect in effects
+                          if effect["age"] < effect["duration"]]
+        self._advance_boss_phases(dt)
+        self.room_scan_timer = max(0.0, self.room_scan_timer - dt)
         if self.boss_banner_t > 0:    # PAKET 8.8: Banner ausblenden
             self.boss_banner_t = max(0.0, self.boss_banner_t - dt)
 
@@ -1758,34 +4428,91 @@ class PvECombat:
                 self.champ_cd[_ci] = max(0.0, self.champ_cd[_ci] - dt)
         if self.crit_buff_t > 0.0:
             self.crit_buff_t = max(0.0, self.crit_buff_t - dt)
+        if self.manual_target not in self.enemies or getattr(self.manual_target, "hp", 0) <= 0:
+            self.manual_target = self.manual_module = None
+        elif self.manual_module is not None and (self.manual_module.destroyed
+                                                  or not self.manual_module.attackable):
+            self.manual_module = None
+        for enemy in self.enemies:
+            if phase_locked(enemy):
+                continue
+            state = enemy.defense_state
+            if enemy.is_boss and state:
+                state.advance(dt)
+                if state.regeneration_per_second > 0.0:
+                    enemy.hp = min(enemy.max_hp, enemy.hp + state.regeneration_per_second * dt)
+            attack = enemy.active_attack
+            if isinstance(attack, InterruptibleAttack):
+                if (enemy.enemy_type == "spire_walker"
+                        and not getattr(self, "enemy_attacks_enabled", True)):
+                    continue
+                released = attack.advance(dt)
+                if released and attack.attack_id == "arena_test_charge":
+                    self.projectiles.append(Projectile(
+                        x=enemy.x - 25.0, y=enemy.y, vx=-1.0, vy=0.0,
+                        damage=float(attack.damage), color=(255, 90, 90), size=7,
+                        speed=280.0, kind="enemy", projectile_type="emp_test", **self._hostile_stamp(enemy)))
+                    self._record_arena_projectile("enemy")
         
-        for p in list(self.particles):
+        particle_write = 0
+        for p in self.particles:
             p.x += p.vx * dt
             p.y += p.vy * dt
             p.life -= dt
-            if p.life <= 0: self.particles.remove(p)
+            if p.life > 0:
+                self.particles[particle_write] = p
+                particle_write += 1
+        del self.particles[particle_write:]
 
-        for mf in list(self.muzzle_flashes):
+        for impact in self.player_weapon_impacts:
+            impact[6] += dt
+        if self.player_weapon_impacts:
+            from player_weapon_art import impact_duration
+            from modular_weapon_fx import impact_duration as modular_impact_duration
+            self.player_weapon_impacts[:] = [i for i in self.player_weapon_impacts
+                                             if i[6] < (modular_impact_duration(i[3])
+                                                 if len(i) > 7 and i[7] else impact_duration(i[3], i[4]))]
+
+        flash_write = 0
+        for mf in self.muzzle_flashes:
             mf[3] -= dt
-            if mf[3] <= 0: self.muzzle_flashes.remove(mf)
+            if mf[3] > 0:
+                self.muzzle_flashes[flash_write] = mf
+                flash_write += 1
+        del self.muzzle_flashes[flash_write:]
 
 
-        for dn in list(self.damage_numbers):   # NEU PAKET 4: Schadenszahlen
+        number_write = 0
+        for dn in self.damage_numbers:   # NEU PAKET 4: Schadenszahlen
             dn.y += dn.vy * dt
             dn.vy *= (1.0 - 1.5 * dt)
             dn.life -= dt
-            if dn.life <= 0:
-                self.damage_numbers.remove(dn)
+            if dn.life > 0:
+                self.damage_numbers[number_write] = dn
+                number_write += 1
+        del self.damage_numbers[number_write:]
 
         # PAKET 8.8c: GLUTBOMBEN fliegen (Bezier-Bogen) und schlagen ein;
         # EISSPIESSE brechen aus und treffen einmal pro Spalte.
+        self.area_impacts[:] = [(x, y, r, life-dt) for x, y, r, life in self.area_impacts
+                                if life > dt]
+        for fx in self.boss_sequence_fx:
+            fx["age"] += dt
+        self.boss_sequence_fx[:] = [fx for fx in self.boss_sequence_fx
+                                    if fx["age"] < fx["duration"]]
+        self.boss_active_beams.clear()
+        self.boss_live_fx.clear()
         for b in list(self.boss_bombs):
             b.t += dt
             if b.t >= b.T:
+                self.area_impacts.append((b.tx, b.ty, BOMB_AOE_R, .3))
                 d = math.hypot(cx - b.tx, cy - b.ty)
-                if d < BOMB_AOE_R:
-                    self._ship_damage(b.damage * (1.0 - 0.45 * d / BOMB_AOE_R),
-                                      b.tx, b.ty)
+                if self.ship_hits_area((cx, cy), (b.tx, b.ty), BOMB_AOE_R):
+                    self._ship_damage(b.damage * (1.0 - 0.45 * min(d, BOMB_AOE_R) / BOMB_AOE_R),
+                                      b.tx, b.ty, **self._hostile_context(b))
+                elif dodge_y and self.ship_hits_area((base_cx, base_cy),
+                                                      (b.tx, b.ty), BOMB_AOE_R):
+                    self._record_dodge_avoid(self._hostile_source(b.hostile_owner_id), b.damage)
                 for _ in range(14):
                     ang = random.uniform(0, math.tau)
                     spd = random.uniform(40.0, 210.0)
@@ -1809,11 +4536,16 @@ class PvECombat:
         for s in list(self.boss_spikes):
             s.t += dt
             if not s.hit_done and s.t >= SPIKE_RISE_S * 0.35:
-                s.hit_done = True
-                if abs(cx - s.x) < SPIKE_R:
-                    self._ship_damage(s.damage, s.x, cy)
-                if not self.is_idle:
-                    SFX.play("hit", 0.4)
+                progress = min(1.0, s.t / SPIKE_RISE_S)
+                polygon = spike_polygon(s.x, s.t)
+                if hit_geometry.polygon_hits_shape(polygon, (cx, cy), self.ship_shape(),
+                                                   self.ship_collision_angle):
+                    s.hit_done = True
+                    self._ship_damage(s.damage, s.x, cy, **self._hostile_context(s))
+                    if not self.is_idle:
+                        SFX.play("hit", 0.4)
+                elif progress >= 1.0:
+                    s.hit_done = True
             if s.t < SPIKE_RISE_S:
                 # Frostpartikel an der aufsteigenden Spitze
                 p = s.t / SPIKE_RISE_S
@@ -1828,11 +4560,22 @@ class PvECombat:
                 self.boss_spikes.remove(s)
 
         rep_val = float(PLAYER_DATA.get("repair_per_level", 2.0))
-        base_regen = 1.5 + self.mod("regen", 0.0)   # NEU PAKET 4: Grundreparatur + NANO-REPARATUR
-        if self.player_hp < self.max_player_hp:
+        base_regen = repair_regeneration(self.repair_level, rep_val) + self.mod("regen", 0.0)
+        if self.logistics_runtime and not self.is_idle:
+            base_regen += self.logistics_runtime.stats.repair_bonus(
+                repair_regeneration(self.repair_level, rep_val))
+        if self.survival_runtime and not self.is_idle:
+            u = self.survival_runtime
+            base_regen += u.stats.regeneration_bonus(self.repair_uses_left > 0)
+            remaining = max(0., dt)
+            while remaining > 1e-9 and self.player_hp > 0:
+                step = min(remaining, 1. - u.regen_elapsed)
+                self._heal_player(base_regen * step, "regen")
+                u.finish_regen_slice(step, self.max_player_hp)
+                remaining -= step
+            self._survival_update(dt)
+        elif self.player_hp < self.max_player_hp:
             self.player_hp += base_regen * dt
-            if self.repair_level > 1:
-                self.player_hp += (self.repair_level * rep_val) * dt
         if self.is_idle and self.player_hp < self.max_player_hp:
             self.player_hp += 20 * dt
         self.player_hp = min(self.max_player_hp, self.player_hp)
@@ -1842,6 +4585,15 @@ class PvECombat:
             self.overdrive_cd = max(0.0, self.overdrive_cd - dt)
         if self.overdrive_timer > 0:
             self.overdrive_timer = max(0.0, self.overdrive_timer - dt)
+        if self.shield_guard_cd > 0.0:
+            self.shield_guard_cd = max(0.0, self.shield_guard_cd - dt)
+        if self.shield_guard_timer > 0.0:
+            self.shield_guard_timer = max(0.0, self.shield_guard_timer - dt)
+        if self.shield_guard_feedback_timer > 0.0:
+            self.shield_guard_feedback_timer = max(
+                0.0, self.shield_guard_feedback_timer - dt)
+            if self.shield_guard_feedback_timer <= 0.0:
+                self.shield_guard_feedback_amount = 0
         if self.retaliate_timer > 0 and not self.is_idle:
             self.retaliate_timer -= dt
             self.retaliate_tick -= dt
@@ -1856,10 +4608,13 @@ class PvECombat:
                 for tgt in _ret:
                     dx, dy = tgt.x - cx, tgt.y - cy
                     dist = math.hypot(dx, dy) or 1
-                    self.projectiles.append(Projectile(
+                    retaliation = Projectile(
                         x=cx, y=cy - 40, vx=dx / dist, vy=dy / dist,
                         damage=self.cannon_damage * 0.4, color=(153, 94, 255),
-                        size=3, speed=650.0, kind="player", is_drone=True))
+                        size=3, speed=650.0, kind="player", is_drone=True)
+                    retaliation.target_owner_id = id(tgt)
+                    self.projectiles.append(retaliation)
+                    self._record_arena_projectile("player", True)
             
         if self.spawn_queue > 0:
             self.spawn_timer -= dt
@@ -1872,16 +4627,58 @@ class PvECombat:
                 self.spawn_timer = random.uniform(2.5, 5.0) * _spd if self.is_idle \
                     else random.uniform(1.0, 2.5) * _spd
 
+        removed_enemy_ids = None
+        enemy_motion_segments = {}
         for e in list(self.enemies):
+            if phase_locked(e):
+                continue
+            previous_x, previous_y = e.x, e.y
             e.hit_flash = max(0.0, e.hit_flash - dt)
             # AUFTRAG DRACHEN-HURT: Verletz-Animation runterzaehlen
             e.hurt_t = max(0.0, e.hurt_t - dt)
+            if not e.is_boss and e.enemy_type in normal_enemies.PROFILES:
+                normal_enemies.advance(
+                    self, e, cx, cy, dt, (cx, cy) if dodge_y else previous_player_center,
+                    attacks_enabled=getattr(self, "enemy_attacks_enabled", True),
+                    movement_enabled=getattr(self, "enemy_movement_enabled", True))
+                if dt > 0.:
+                    e.vx, e.vy = (e.x - previous_x) / dt, (e.y - previous_y) / dt
+                enemy_motion_segments[id(e)] = ((previous_x, previous_y), (e.x, e.y))
+                continue
+            if not e.is_boss:
+                attack_before = e.anim_attack_t
+                e.anim_attack_t = max(0.0, e.anim_attack_t - dt)
+                release_remaining = normal_release_remaining(e.enemy_type)
+                if (e.pending_enemy_shot and attack_before > release_remaining
+                        >= e.anim_attack_t):
+                    e.pending_enemy_shot = False
+                    if getattr(self, "enemy_attacks_enabled", True):
+                        self._fire_normal_attack(e, cx, cy)
+                # The Eye deliberately sways around its hold point. Its tiny
+                # x oscillation must not restart approach/move animation.
+                visual_move_threshold = 412.0 if e.enemy_type == "eye" else 400.5
+                desired_anim = ("attack" if e.anim_attack_t > 0 else
+                                "hurt" if e.hurt_t > 0 else
+                                "move" if (e.move_velocity > 4.0
+                                           and e.x > visual_move_threshold
+                                           or e.dash_t > 0) else "idle")
+                if desired_anim != e.anim_state:
+                    e.anim_state = desired_anim
+                    e.anim_elapsed = 0.0
+                    emit_combat_event(e, "animation_state",
+                                      payload={"state": desired_anim},
+                                      repeatable=True)
+                else:
+                    e.anim_elapsed += dt
 
             if e.is_boss:
-                if (not e.enraged and e.enemy_type != "dragon"
+                if (not phase_config(e) and not e.enraged and e.enemy_type != "dragon"
                         and e.hp < e.max_hp * 0.5):
                     e.enraged = True
-                    e.damage = int(e.damage * 1.15)
+                    e.boss_phase_transition_t = phase_transition_duration(e.enemy_type)
+                    emit_combat_event(e, "phase_start",
+                                      payload={"phase": 2})
+                    e.damage = int(e.damage * damage_balance.phase_damage_multiplier(e.enemy_type))
                     e.speed += 8.0
                     if e.phase_visual:
                         e.visual_type = e.phase_visual
@@ -1891,111 +4688,182 @@ class PvECombat:
                 # draussen als Normalgegner (400), aber INNERHALB der
                 # Zielrange 450, damit Schiff/Drohnen sie wie jeden
                 # anderen Gegner behandeln (keine Bonus-Reichweite mehr).
-                stop_x = BOSS_HOLD_X.get(e.enemy_type, 400.0)
-                if e.x > stop_x:
-                    # Accelerate most of the approach, then ease into the
-                    # authored position so the encounter lock is predictable.
-                    cruise = (BOSS_APPROACH_BOOST
-                              if e.x > stop_x + BOSS_APPROACH_SLOWDOWN else 1.0)
-                    e.x -= e.speed * cruise * dt
+                spire_locked = (e.enemy_type == "spire_walker"
+                                and (bool(e.boss_sequence_key) or e.spire_state in
+                                     ("charging", "firing", "stomp_telegraph", "recovery")))
+                mantis_locked = bool(e.enemy_type == "obsidian_mantis" and e.mantis_state
+                                     and e.mantis_state.home is not None)
+                if mantis_locked:
+                    e.move_velocity = 0.
+                    stop_x = e.x
+                elif spire_locked:
+                    e.move_velocity = 0.0
+                    e.y = e.base_y
+                    stop_x = BOSS_HOLD_X.get(e.enemy_type, 400.0)
+                    e.x = max(stop_x, e.x)
                 else:
-                    e.x = stop_x
-                # PAKET 8.8c: echte Auf/Ab-Bewegung (vorher nur 4 px
-                # Zeichnungs-Bob): zwei ueberlagerte, langsame Sinuswellen,
-                # in Grenzen gehalten - Logik (Atem-Ziel etc.) folgt e.y.
-                e.y = e.base_y + math.sin(self.combat_time * BOSS_MOVE_SPD + e.move_phase) * BOSS_MOVE_AMP \
-                    + math.sin(self.combat_time * BOSS_MOVE_SPD2 + e.move_phase * 1.7) * BOSS_MOVE_AMP2
-                if e.y < BOSS_Y_MIN:
-                    e.y = BOSS_Y_MIN
-                elif e.y > BOSS_Y_MAX:
-                    e.y = BOSS_Y_MAX
+                    stop_x = BOSS_HOLD_X.get(e.enemy_type, 400.0)
+                profile_key = (e.visual_type if e.visual_type in MOVEMENT_PROFILES
+                               else e.enemy_type)
+                profile = MOVEMENT_PROFILES.get(profile_key, {})
+                approach_tau = profile.get("approach_tau", .30)
+                distance = max(0.0, e.x - stop_x)
+                cruise = (BOSS_APPROACH_BOOST
+                          if distance > BOSS_APPROACH_SLOWDOWN else 1.0)
+                brake_accel = profile.get("brake_accel", 180.0)
+                desired_speed = min(e.speed * cruise,
+                                    math.sqrt(2.0 * brake_accel * distance)) \
+                    if distance > 0.0 else 0.0
+                if not spire_locked and not mantis_locked:
+                    previous_move_velocity = e.move_velocity
+                    e.move_velocity = approach_velocity(
+                        e.move_velocity, desired_speed, dt, approach_tau)
+                    step_x = (previous_move_velocity + e.move_velocity) * 0.5 * dt
+                    if step_x >= distance:
+                        e.x = stop_x
+                        e.move_velocity = 0.0
+                    else:
+                        e.x -= step_x
+                # Individual low-amplitude body drift replaces the previous
+                # identical 55px bob on every boss. This is path movement,
+                # not a substitute for missing gait/wing animation.
+                if not spire_locked and not mantis_locked:
+                    bob_amp = profile.get("bob_amp", 4.0)
+                    bob_f = profile.get("bob_f", .5)
+                    sway_amp = profile.get("sway_amp", 1.5)
+                    sway_f = profile.get("sway_f", .3)
+                    e.y = e.base_y + math.sin(self.combat_time * bob_f + e.move_phase) * bob_amp \
+                        + math.sin(self.combat_time * sway_f + e.move_phase * 1.7) * sway_amp
+                    if e.y < BOSS_Y_MIN:
+                        e.y = BOSS_Y_MIN
+                    elif e.y > BOSS_Y_MAX:
+                        e.y = BOSS_Y_MAX
             else:
                 # AUFTRAG 21: TYP-EIGENE BEWEGUNG (Logik, nicht nur Zeichnung).
                 bh = ENEMY_BEHAVIOR.get(e.enemy_type)
+                move_profile = MOVEMENT_PROFILES.get(e.enemy_type, {})
+                approach_tau = move_profile.get("approach_tau", .24)
+                dash_boost = 0.0
                 if e.pattern == "kamikaze":
                     # HUSK: Rammt bis zur Festung durch (kein Stop bei 400).
-                    if (not e.kamikaze_hit
-                            and math.hypot(cx - e.x, cy - e.y) < 90.0):
-                        e.kamikaze_hit = True
-                        applied = self._apply_player_damage(
-                            e.damage * 1.5, e.x, e.y)
-                        self._spawn_damage(cx, cy - 40, int(applied),
-                                           (255, 110, 200))
-                        self._spawn_explosion(e.x, e.y, e.enemy_type)
-                        SFX.play("explosion", 0.4)
-                        self.enemies.remove(e)
-                        continue
-                    if e.x > cx - 20.0:
-                        e.x -= e.speed * dt
+                    desired_speed = e.speed if e.x > cx - 20.0 else 0.0
                 else:
                     stop_x = 400.0
-                    if e.x > stop_x:
-                        e.x -= e.speed * dt
-                    else:
+                    distance = max(0.0, e.x - stop_x)
+                    desired_speed = min(
+                        e.speed, math.sqrt(2.0 * 260.0 * distance)
+                    ) if distance > 0.0 else 0.0
+                    if e.x <= stop_x:
                         e.x = stop_x
                 # Phasen-DASH des WRAITH: alle 3.5-5.5 s ein kurzer
                 # Vorstoss (0.35 s), danach wieder normale Annaeherung.
                 if e.pattern == "dash":
                     if e.dash_t > 0.0:
                         e.dash_t -= dt
-                        e.x -= 260.0 * dt
+                        dash_boost = 260.0
                     else:
                         e.dash_cd -= dt
                         if e.dash_cd <= 0.0:
                             e.dash_t = 0.35
                             e.dash_cd = random.uniform(3.5, 5.5)
-                # Bob (Auf/Ab) + leichtes Sway-x um den Annaherungspfad,
-                # Amplituden/Frequenzen aus der Typ-Tabelle (klein).
-                if bh:
-                    e.y = e.base_y + math.sin(
-                        self.combat_time * bh["bob_f"] + e.mv_phase) * bh["bob_amp"]
-                    e.x += math.sin(
-                        self.combat_time * bh["sway_f"] + e.mv_phase * 1.3) \
-                        * bh["sway_amp"] * dt
+                previous_move_velocity = e.move_velocity
+                e.move_velocity = approach_velocity(
+                    e.move_velocity, desired_speed, dt, approach_tau)
+                if desired_speed > 0.0:
+                    step_x = ((previous_move_velocity + e.move_velocity) * 0.5
+                              + dash_boost) * dt
+                    if e.pattern != "kamikaze" and step_x >= max(0.0, e.x - 400.0):
+                        e.x = 400.0
+                        e.move_velocity = 0.0
+                    else:
+                        e.x -= step_x
+                # Individual locomotion values are centralized independently
+                # from attack cadence/projectile tuning.
+                e.y = e.base_y + math.sin(
+                    self.combat_time * move_profile.get("bob_f", .8) + e.mv_phase) \
+                    * move_profile.get("bob_amp", 4.0)
+                e.x += math.sin(
+                    self.combat_time * move_profile.get("sway_f", .6)
+                    + e.mv_phase * 1.3) * move_profile.get("sway_amp", 0.0) * dt
 
+            if (not e.is_boss and e.pattern == "kamikaze" and not e.kamikaze_hit
+                    and hit_geometry.bodies_touch(
+                        (previous_x, previous_y), (e.x, e.y), previous_player_center,
+                        (cx, cy), hit_geometry.strips(e.enemy_type, cx > e.x),
+                        self.ship_shape(), self.ship_collision_angle)):
+                e.kamikaze_hit = True
+                applied = self._apply_player_damage(e.damage * 1.5, e.x, e.y, source=e)
+                self._spawn_damage(cx, cy - 40, int(applied), (255, 110, 200))
+                self._spawn_explosion(e.x, e.y, e.enemy_type)
+                if not self.is_idle:
+                    SFX.play("explosion", 0.4)
+                if removed_enemy_ids is None:
+                    removed_enemy_ids = set()
+                removed_enemy_ids.add(id(e))
+                continue
+
+            if authored_bosses.owns_sequences(e) and e.boss_sequence_key:
+                # The action owns the body until recovery has returned it.
+                e.x, e.y = previous_x, previous_y
+                e.move_velocity = 0.
+            if (e.is_boss and e.enemy_type == "colossal_armadillo"
+                    and e.boss_phase == 1):
+                self._update_armadillo_cycle(
+                    e, cx, cy, dt, previous_x, previous_y)
+
+            if dt > 0.0:
+                e.vx = (e.x - previous_x) / dt
+                e.vy = (e.y - previous_y) / dt
+            enemy_motion_segments[id(e)] = (
+                (float(previous_x), float(previous_y)),
+                (float(e.x), float(e.y)))
             dist_to_ship = math.hypot(cx - e.x, cy - e.y)
             # Boss combat starts at its actual encounter position. Normal
             # enemies retain their previous attack-range behavior.
-            if e.is_boss and self._in_player_range(e):
+            if authored_bosses.owns_sequences(e):
+                if e.enemy_type != "colossal_armadillo" or e.boss_phase != 1:
+                    self._update_authored_boss(e, cx, cy, dt)
+                    if dt > 0.:
+                        e.vx, e.vy = (e.x - previous_x) / dt, (e.y - previous_y) / dt
+                    enemy_motion_segments[id(e)] = ((previous_x, previous_y), (e.x, e.y))
+                # Never run legacy salvos or bonus attacks for an owned boss.
+            elif (e.is_boss and e.enemy_type == "colossal_armadillo"
+                    and not self.is_idle):
+                # The dedicated rolling-body state machine owns this boss's
+                # attacks; generic salvos and bonus attacks stay disabled.
+                pass
+            elif e.is_boss and e.enemy_type == "spire_walker" and not self.is_idle:
+                # The dedicated charge/beam/leg-stomp state machine owns all
+                # Spire attacks. The legacy aimed volley and ice spikes stay off.
+                pass
+            elif e.is_boss and self._in_player_range(e):
                 # PAKET 8.8: Bosse feuern Faecher-Salven (_boss_shoot),
                 # Normalgegner wie gehabt einen gezielten Schuss.
-                # PAKET 8.8b: Der EISDRACHE hat den FLAMMEN-ATEM statt
-                # Kugel-Faechern (Strahl, telegrafiert, Schaden pro Tick).
-                # PAKET 8.8c: ZUSAETZLICH im eigenen Rhythmus GLUTBOMBEN
-                # bzw. EISSPIESSE (_boss_extra_attack) -> keine Monotonie.
-                if e.enemy_type == "dragon":
-                    self._dragon_breath(e, cx, cy, dt, dist_to_ship)
-                else:
-                    self._update_boss_attack(e, cx, cy, dt)
-                self._boss_extra_attack(e, cx, cy, dt, dist_to_ship)
-            elif dist_to_ship < ENEMY_ATTACK_RANGE:
+                # Opt-in tactical test attacks are isolated from the boss's
+                # ordinary attack state machine until their recovery ends.
+                test_attack = getattr(e, "active_attack", None)
+                tactical_busy = (isinstance(test_attack, InterruptibleAttack)
+                                 and test_attack.state not in ("idle", "complete"))
+                if not tactical_busy:
+                    # PAKET 8.8b: Der EISDRACHE hat den FLAMMEN-ATEM statt
+                    # Kugel-Faechern (Strahl, telegrafiert, Schaden pro Tick).
+                    # PAKET 8.8c: ZUSAETZLICH im eigenen Rhythmus GLUTBOMBEN
+                    # bzw. EISSPIESSE (_boss_extra_attack) -> keine Monotonie.
+                    if e.enemy_type == "dragon":
+                        self._dragon_breath(e, cx, cy, dt, dist_to_ship)
+                    else:
+                        self._update_boss_attack(e, cx, cy, dt)
+                    self._boss_extra_attack(e, cx, cy, dt, dist_to_ship)
+            elif dist_to_ship < (IDLE_ENEMY_ATTACK_RANGE if self.is_idle
+                                 else ENEMY_ATTACK_RANGE):
                 e.attack_cooldown -= dt
                 if e.attack_cooldown <= 0:
+                    e.anim_attack_t = NORMAL_ATTACK_DURATION
+                    e.pending_enemy_shot = True
+                    begin_attack_occurrence(e, e.enemy_type)
                     bh = ENEMY_BEHAVIOR.get(e.enemy_type)
                     cd_band = bh["cd"] if bh else (1.5, 3.0)
-                    p_speed = bh["proj_speed"] if bh else 250.0
-                    p_size = bh["proj_size"] if bh else 5
-                    p_col = ENEMY_FX_COL.get(e.enemy_type, (255, 0, 0))
                     e.attack_cooldown = random.uniform(*cd_band)
-                    dx, dy = cx - e.x, cy - e.y
-                    dist = math.hypot(dx, dy) or 1
-                    b_vx, b_vy = dx / dist, dy / dist
-                    attack = ENEMY_ATTACKS.get(e.enemy_type,
-                                               dict(projectile="plasma", count=1, spread=0, motion="straight"))
-                    count = attack["count"]
-                    for i in range(count):
-                        off = math.radians(attack["spread"]) * (i / max(1, count - 1) - .5)
-                        ca, sa = math.cos(off), math.sin(off)
-                        self.projectiles.append(
-                            Projectile(x=e.x, y=e.y,
-                                       vx=b_vx * ca - b_vy * sa,
-                                       vy=b_vx * sa + b_vy * ca,
-                                       damage=e.damage, color=p_col,
-                                       size=p_size, speed=p_speed,
-                                       kind="enemy", projectile_type=attack["projectile"],
-                                       motion=attack.get("motion", "straight"),
-                                       impact_radius=attack.get("impact", 0),
-                                       split_after=attack.get("split", 0)))
 
             if e.is_boss:
                 # Run after combat updates so rendering sees the exact attack
@@ -2010,23 +4878,50 @@ class PvECombat:
         # encounter-basierte Zielbarkeit aus _in_player_range(). Bosse
         # beginnen ihre eigenen Angriffe erst an ihrer Halteposition.
         # Normalgegner bleiben bei x < 450.
+        if removed_enemy_ids:
+            self.enemies[:] = [e for e in self.enemies
+                               if id(e) not in removed_enemy_ids]
         visible_enemies = [e for e in self.enemies
-                           if self._in_player_range(e)]
-        if visible_enemies and cannon_positions:
-            target = min(visible_enemies, key=lambda e: e.x)
-            self.auto_fire_timer -= dt
-            if self.auto_fire_timer <= 0:
-                self.auto_fire_timer = self.attack_rate
+                           if e.hp > 0 and self._in_player_range(e)]
+        if not self.main_fire_enabled:
+            self.auto_fire_timer = max(0.0, self.auto_fire_timer - max(0.0, dt))
+        if self.arsenal_runtime and cannon_positions and self.main_fire_enabled:
+            targets = self._arsenal_targets(cannon_positions[0][0])
+            if targets:
+                for _ in range(self._main_fire_salvos_due(dt)):
+                    self._fire_arsenal_salvo(cannon_positions[0], targets, cx)
+        elif visible_enemies and cannon_positions and self.main_fire_enabled:
+            # One timer, one muzzle, one target. The cannon type determines
+            # how many projectiles are released together.
+            priority = self.manual_target if self.manual_target in visible_enemies else None
+            target = priority if priority is not None else min(visible_enemies, key=lambda e: e.x)
+            for _ in range(self._main_fire_salvos_due(dt)):
                 SFX.play("shoot", 0.3)
-                for pos in cannon_positions[:self.cannon_count]:
-                    kx, ky = pos[0], pos[1]
-                    dx, dy = target.x - kx, target.y - ky
-                    dist = math.hypot(dx, dy) or 1
-                    self.projectiles.append(
-                        Projectile(x=kx, y=ky, vx=dx/dist, vy=dy/dist, damage=self.cannon_damage, color=(0, 255, 255), size=4, kind="player", is_drone=False,
-                                   speed=600.0 * max(0.5, self.mod("proj_speed_mult", 1.0)))   # NEU PAKET 7B: TEMPFELD
-                    )
-                    self.muzzle_flashes.append([kx, ky, math.atan2(dy, dx), 0.08])
+                kx, ky = cannon_positions[0]
+                module = self.manual_module if target is priority else None
+                if module is not None and (module.destroyed or not module.attackable):
+                    module = None
+                tx, ty = module.world_position(target, cx) if module else (target.x, target.y)
+                aim = math.atan2(ty - ky, tx - kx)
+                for offset in self.main_cannon_type.projectile_angles:
+                    angle = aim + math.radians(offset)
+                    projectile = Projectile(
+                        x=kx, y=ky, vx=math.cos(angle), vy=math.sin(angle),
+                                   damage=self.cannon_damage, color=(0, 255, 255),
+                                   size=4, kind="player", is_drone=False,
+                                   speed=600.0 * max(0.5, self.mod("proj_speed_mult", 1.0)),
+                                   piercing=(not self.is_idle
+                                             and self.mod("pierce", 0) > 0))
+                    projectile.target_module_id = module.component_id if module else None
+                    projectile.target_module_owner = id(target) if module else None
+                    projectile.target_owner_id = id(target)
+                    projectile.weapon_level = self.dmg_level
+                    projectile.weapon_view = self.weapon_art_view
+                    projectile.weapon_art_scale = self.weapon_art_scale
+                    projectile.weapon_modular_fx = self.weapon_modular_fx
+                    self.projectiles.append(projectile)
+                    self._record_arena_projectile("player", False)
+                self.muzzle_flashes.append([kx, ky, aim, 0.08])
 
         # -------------------------------------------------------------
         # PAKET 7C: HANGAR-DROHNEN als sichtbare Einheiten (ersetzt die
@@ -2034,9 +4929,10 @@ class PvECombat:
         # REAKTOR und TEMPFELD wirken weiter). Anzahl = (hangar-1) +
         # HANGAR-TAKTIK, gedeckelt auf 6 (Performance).
         # -------------------------------------------------------------
-        if self.hangar_level > 1:
-            desired = max(0, min(6, (self.hangar_level - 1)
-                                 + int(self.mod("extra_drones", 0))))
+        if self.drone_runtime:
+            self._update_fleet(dt, cx, cy, visible_enemies)
+        elif self.hangar_level > 1:
+            desired = hangar_drone_count(self.hangar_level, self.mod("extra_drones", 0))
             if len(self.drones) < desired:
                 self.drone_timer -= dt
                 if self.drone_timer <= 0:
@@ -2048,7 +4944,9 @@ class PvECombat:
                         idx=i, x=cx + 26.0, y=cy - 44.0,
                         phase=i * (math.tau / max(1, desired)) ,
                         fire_cd=0.7 + 0.25 * i, spawn_t=0.0))
-            drone_dmg = self.cannon_damage * float(PLAYER_DATA.get("drone_damage_mult", 0.5)) * (1.0 + self.mod("drone_dmg_pct", 0.0))
+            drone_dmg = (self.support_cannon_damage * float(PLAYER_DATA.get("drone_damage_mult", 0.5))
+                         * (1.0 + self.mod("drone_dmg_pct", 0.0))
+                         * self.hangar_drone_damage_mult())
             rate_mult = max(0.4, self.mod("drone_rate_mult", 1.0))
             for d in self.drones:
                 d.spawn_t = min(1.0, d.spawn_t + dt * 1.7)
@@ -2063,34 +4961,102 @@ class PvECombat:
                 d.x += (tx - d.x) * k
                 d.y += (ty - d.y) * k
                 if visible_enemies:
-                    tgt = min(visible_enemies,
-                              key=lambda e: math.hypot(e.x - d.x, e.y - d.y))
-                    d.angle = math.atan2(tgt.y - d.y, tgt.x - d.x)
+                    module = None
+                    if (self.manual_target in visible_enemies
+                            and self.manual_module is not None
+                            and self.manual_target.enemy_type == "spire_walker"
+                            and not self.manual_module.destroyed):
+                        tgt, module = self.manual_target, self.manual_module
+                    else:
+                        tgt = min(visible_enemies,
+                                  key=lambda e: math.hypot(e.x - d.x, e.y - d.y))
+                    target_x, target_y = (module.world_position(tgt, cx)
+                                          if module else (tgt.x, tgt.y))
+                    d.angle = math.atan2(target_y - d.y, target_x - d.x)
                     d.fire_cd -= dt
                     if d.fire_cd <= 0:
                         d.fire_cd = (1.15 + 0.18 * (d.idx % 3)) * rate_mult
-                        dx, dy = tgt.x - d.x, tgt.y - d.y
+                        dx, dy = target_x - d.x, target_y - d.y
                         dist = math.hypot(dx, dy) or 1
-                        self.projectiles.append(
-                            Projectile(x=d.x, y=d.y, vx=dx / dist, vy=dy / dist,
+                        projectile = Projectile(x=d.x, y=d.y, vx=dx / dist, vy=dy / dist,
                                        damage=drone_dmg, color=(255, 62, 177),
                                        size=3, speed=700.0, kind="player",
-                                       is_drone=True))
+                                       is_drone=True)
+                        projectile.target_module_id = module.component_id if module else None
+                        projectile.target_module_owner = id(tgt) if module else None
+                        projectile.target_owner_id = id(tgt)
+                        self.projectiles.append(projectile)
+                        self._record_arena_projectile("player", True)
                 else:
                     d.angle = math.atan2(d.y - prev_y, d.x - prev_x + 1e-6)
 
+        collision_index = None
+        active_enemy_ids = None
+        if len(self.enemies) >= PLAYER_COLLISION_GRID_THRESHOLD:
+            normal_grid = {}
+            boss_grid = {}
+            for enemy_index, enemy in enumerate(self.enemies):
+                grid = boss_grid if enemy.is_boss else normal_grid
+                cell_size = (PLAYER_BOSS_COLLISION_GRID_CELL if enemy.is_boss
+                             else PLAYER_COLLISION_GRID_CELL)
+                start, end = enemy_motion_segments.get(
+                    id(enemy), ((enemy.x, enemy.y), (enemy.x, enemy.y)))
+                min_x = math.floor(min(start[0], end[0]) / cell_size)
+                max_x = math.floor(max(start[0], end[0]) / cell_size)
+                min_y = math.floor(min(start[1], end[1]) / cell_size)
+                max_y = math.floor(max(start[1], end[1]) / cell_size)
+                for cell_x in range(min_x, max_x + 1):
+                    for cell_y in range(min_y, max_y + 1):
+                        grid.setdefault((cell_x, cell_y), []).append(
+                            (enemy_index, enemy))
+            collision_index = (normal_grid, boss_grid)
+            active_enemy_ids = {id(enemy) for enemy in self.enemies}
+
+        projectile_removal_ids = set() if self.projectiles else None
+        enemy_removal_ids = set() if self.enemies else None
         for p in list(self.projectiles):
-            p.age += dt
+            if p.cancelled:
+                projectile_removal_ids.add(id(p))
+                continue
+            # A lab scan suspends hostile shots without deleting them.
+            paused_for = 0.
+            if p.kind == "enemy":
+                paused_for = min(dt, p.tactical_pause)
+                p.tactical_pause = max(0., p.tactical_pause - dt)
+                if self.room_scan_timer > 0. or (paused_for > 0 and paused_for >= dt):
+                    continue
+            birth_delay = min(dt, p.birth_delay) if p.birth_delay else 0.
+            p.birth_delay = 0.
+            step_dt = max(0., dt - max(birth_delay, paused_for))
+            p.age += step_dt
             if p.kind == "enemy" and p.motion == "homing":
                 dx, dy = cx - p.x, cy - p.y
                 target_ang = math.atan2(dy, dx)
                 current_ang = math.atan2(p.vy, p.vx)
                 delta = (target_ang - current_ang + math.pi) % math.tau - math.pi
-                turn = max(-1.8 * dt, min(1.8 * dt, delta))
+                turn_dt = step_dt if paused_for else dt
+                turn = max(-1.8 * turn_dt, min(1.8 * turn_dt, delta))
                 current_ang += turn
                 p.vx, p.vy = math.cos(current_ang), math.sin(current_ang)
-            p.x += p.vx * p.speed * dt
-            p.y += p.vy * p.speed * dt
+            prev_x, prev_y = p.x, p.y
+            flight_dt = step_dt
+            detonated = False
+            if (p.kind == "enemy" and (p.impact_radius > 0 or p.normal_fx_kind)
+                    and p.impact_distance > 0 and p.speed > 0):
+                remaining = max(0., p.impact_distance - p.travel_distance)
+                flight_dt = min(step_dt, remaining / p.speed)
+                p.travel_distance += p.speed * flight_dt
+                detonated = p.travel_distance >= p.impact_distance - 1e-8
+            range_expired = False
+            if p.arsenal_max_x is not None and p.vx * p.speed > 0:
+                remaining = max(0.0, (p.arsenal_max_x - p.x) / (p.vx * p.speed))
+                if remaining <= flight_dt:
+                    flight_dt, range_expired = remaining, True
+            p.x += p.vx * p.speed * flight_dt
+            p.y += p.vy * p.speed * flight_dt
+            if self.collision_debug_enabled:
+                p.debug_segment = ((float(prev_x), float(prev_y)),
+                                   (float(p.x), float(p.y)))
             if p.motion == "sine":
                 if p.age == dt:
                     p.origin_y = p.y
@@ -2105,110 +5071,359 @@ class PvECombat:
                         x=p.x, y=p.y, vx=math.cos(angle), vy=math.sin(angle),
                         damage=max(1, int(p.damage * .62)), color=p.color,
                         size=max(2, p.size - 1), speed=p.speed * 1.08,
-                        kind="enemy", projectile_type="shard", motion="straight"))
-                if p in self.projectiles:
-                    self.projectiles.remove(p)
+                        kind="enemy", projectile_type="shard", motion="straight",
+                        hostile_owner_id=p.hostile_owner_id, hostile_occurrence=p.hostile_occurrence))
+                    self._record_arena_projectile("enemy")
+                self._record_collision_debug(
+                    "removed", reason="split", x=float(p.x), y=float(p.y),
+                    projectile_type=p.projectile_type)
+                projectile_removal_ids.add(id(p))
                 continue
             
             if p.kind == "player":
-                for e in list(self.enemies):
-                    # Enforce the same encounter gate at impact as at target
-                    # selection, including delayed cannon/drone projectiles.
-                    if not self._in_player_range(e):
+                rear, front, core_radius = projectile_core(p)
+                if collision_index is None:
+                    candidates = ((None, enemy) for enemy in list(self.enemies))
+                else:
+                    candidates = _enemy_collision_candidates(
+                        collision_index[0], collision_index[1],
+                        prev_x, prev_y, p.x, p.y,
+                        projectile_radius=max(abs(rear), abs(front)) + core_radius)
+                segment_x = p.x - prev_x
+                segment_y = p.y - prev_y
+                intersections = []
+                for candidate in candidates:
+                    if collision_index is None:
+                        e = candidate[1]
+                    else:
+                        _enemy_index, e = candidate
+                        if id(e) not in active_enemy_ids:
+                            self._record_collision_debug(
+                                "ignored", reason="inactive", target_id=id(e),
+                                projectile_type=p.projectile_type)
+                            continue
+                    if p.fleet_packet and id(e) != p.target_owner_id:
                         continue
+                    if enemy_removal_ids is not None and id(e) in enemy_removal_ids:
+                        self._record_collision_debug(
+                            "ignored", reason="already_destroyed",
+                            target_id=id(e), projectile_type=p.projectile_type)
+                        continue
+                    # Target acquisition and collision are separate: once
+                    # launched, a shot can hit any live body it physically
+                    # crosses even if that body is outside acquisition range.
+                    target_start, target_end = enemy_motion_segments.get(
+                        id(e), ((e.x, e.y), (e.x, e.y)))
                     # PAKET 8.8a: Boss-Trefferzone waechst mit der Groesse
-                    r_e = BOSS_HIT_R.get(e.enemy_type, 30) if e.is_boss else 30
-                    if math.hypot(e.x - p.x, e.y - p.y) < r_e:
-                        dmg = p.damage
-                        # AUFTRAG 8: LYRA ZIEL-OVERLAY addiert zeitweise
-                        # Krit-Chance (crit_buff_pct, siehe activate_champ_skill).
-                        crit = random.random() < (self.mod("crit_chance", 0.0)
-                                                  + (self.crit_buff_pct
-                                                     if self.crit_buff_t > 0.0
-                                                     else 0.0))
-                        if crit:
-                            dmg *= self.mod("crit_mult", 2.0)   # NEU PAKET 4: ZIELRECHNER/PANZERBRECHER
-                        if e.is_boss:                                                # PAKET 8.8
-                            dmg *= 1.0 - e.dr                                        # PAKET 8.8: Panzerung
-                            dmg *= 1.0 + self.mod("boss_dmg_pct", 0.0)               # BOSS-JAEGER (jetzt alle Bosse)
-                        if self.mod("bully", 0.0) > 0 and e.hp < e.max_hp * 0.5:
-                            dmg *= 1.0 + self.mod("bully", 0.0)   # NEU PAKET 4: BULLY
-                        dmg = max(1, int(dmg))
-                        e.hp -= dmg
-                        e.hit_flash = 0.15
-                        e.hurt_t = HURT_T_S   # DRACHEN-HURT: Schaden sichtbar
-                        # AUFTRAG 21: Treffer-Glitzer in der Typ-Farbe
-                        _fx = ENEMY_FX_COL.get(e.enemy_type, (0, 255, 255))
-                        self.particles.append(Particle(
-                            p.x, p.y,
-                            random.uniform(-50, 50), random.uniform(-50, 50),
-                            _fx, random.uniform(2.0, 4.0), 0.28, 0.28))
-                        if crit:
-                            self._spawn_damage(e.x, e.y - 30, dmg, (255, 190, 76), big=True)
-                        else:
-                            self._spawn_damage(e.x, e.y - 30, dmg, (0, 255, 255))
-                        if (self.mod("execute_chance", 0.0) > 0 and 0 < e.hp <= e.max_hp * 0.2
-                                and random.random() < self.mod("execute_chance", 0.0)):
-                            e.hp = -1   # NEU PAKET 4: EXEKUTOR
-                            self._spawn_damage(e.x, e.y - 55, "EXEK!", (255, 77, 100), big=True)
-                        if p in self.projectiles: self.projectiles.remove(p)
-                        if e.hp <= 0 and e in self.enemies:
-                            # SCHRITT 1a: Belohnung (Credits/Salvage/Cores)
-                            # jetzt gebuendelt im Helper - identisch zum
-                            # Kettenkill unten.
-                            self._grant_kill_rewards(e)
-                            self._spawn_explosion(e.x, e.y, e.enemy_type)
-                            SFX.play("explosion", 0.5)
-                            # PAKET 8: Abschuss fuer Quest-Fortschritt buchen
-                            self._quest_kill_book()
-                            if self.mod("explosive", 0) >= 1 and not self.is_idle:
-                                for o in list(self.enemies):   # NEU PAKET 4: SPRENGSPITZE
-                                    if o is e:
-                                        continue
-                                    if not self._in_player_range(o):
-                                        continue
-                                    if math.hypot(o.x - e.x, o.y - e.y) < 90:
-                                        o.hp -= self.cannon_damage * 0.3
-                                        o.hurt_t = HURT_T_S   # DRACHEN-HURT
-                                        self._spawn_damage(o.x, o.y - 30, int(self.cannon_damage * 0.3), (255, 190, 76))
-                                        if o.hp <= 0 and o in self.enemies:
-                                            # SCHRITT 1a: Kettenabschuss bekommt
-                                            # jetzt dieselbe Belohnung wie der
-                                            # Hauptkill (Credits + Core-Wurf),
-                                            # nicht nur die Quest-Buchung.
-                                            self._grant_kill_rewards(o)
-                                            self._spawn_explosion(o.x, o.y, o.enemy_type)
-                                            self.enemies.remove(o)
-                                            # PAKET 8: Kettenabschuss zaehlt mit
-                                            self._quest_kill_book()
-                            self.enemies.remove(e)
+                    if any(hit is e for hit in p.hit_targets):
+                        self._record_collision_debug(
+                            "ignored", reason="already_hit_this_projectile",
+                            target_id=id(e), projectile_type=p.projectile_type)
+                        continue
+                    body_t = hit_geometry.moving_capsule_time(
+                        (prev_x, prev_y), (p.x, p.y), target_start, target_end,
+                        enemy_body_shape(e, cx), (p.vx, p.vy),
+                        rear, front, core_radius)
+                    module_hit = None
+                    if e.is_boss and p.target_module_id and id(e) == p.target_module_owner:
+                        for mod in e.boss_modules:
+                            if mod.destroyed or not mod.attackable:
+                                continue
+                            if mod.component_id != p.target_module_id:
+                                continue
+                            mx, my = mod.world_position(e, cx)
+                            module_start = (mx + target_start[0] - target_end[0],
+                                            my + target_start[1] - target_end[1])
+                            mt = _moving_circle_segment_time(
+                                (prev_x, prev_y), (p.x, p.y), module_start,
+                                (mx, my), mod.radius + max(1, p.size))
+                            if mt is not None and (module_hit is None or mt < module_hit[0]):
+                                module_hit = (mt, mod)
+                    if module_hit and (p.target_module_id or body_t is None
+                                       or module_hit[0] <= body_t):
+                        intersections.append((module_hit[0], e, module_hit[1]))
+                    elif (not p.target_module_id or id(e) != p.target_module_owner) and body_t is not None:
+                        intersections.append((body_t, e, None))
+
+                # Resolve impacts in flight order so a single-target round
+                # stops at its first contact and a piercing round continues.
+                intersections.sort(key=lambda hit: hit[0])
+                for _along, e, module in intersections:
+                    if enemy_removal_ids is not None and id(e) in enemy_removal_ids:
+                        continue
+                    if (e.enemy_type == "obsidian_mantis" and e.is_boss and e.mantis_state
+                            and not p.is_drone and e.mantis_state.intercept()):
+                        projectile_removal_ids.add(id(p))
+                        self.boss_sequence_fx.append({"key": "mantis_impact", "mantis_owner": id(e),
+                            "x": prev_x + segment_x * _along, "y": prev_y + segment_y * _along,
+                            "age": 0., "duration": mantis.CONFIG.impact_seconds, "width": 55., "height": 40., "right": False})
+                        break
+                    if (e.enemy_type == "dreadmaw_behemoth" and e.is_boss
+                            and e.dreadmaw_state and e.dreadmaw_state.absorbing
+                            and not p.is_drone):
+                        e.dreadmaw_state.energy += max(0., p.damage)
+                        projectile_removal_ids.add(id(p))
+                        self.boss_sequence_fx.append({"key": "dreadmaw_impact",
+                            "boss_owner_id": id(e),
+                            "x": prev_x + segment_x * _along,
+                            "y": prev_y + segment_y * _along, "age": 0.,
+                            "duration": dreadmaw.CONFIG.impact_fx_seconds, "width": 48., "height": 38.,
+                            "right": p.vx > 0})
+                        break
+                    if p.weapon_level and p.weapon_art_scale > 0 and not p.is_drone:
+                        self.player_weapon_impacts.append([
+                            prev_x + segment_x * _along, prev_y + segment_y * _along,
+                            math.degrees(math.atan2(p.vy, p.vx)), p.weapon_level,
+                            p.weapon_view, p.weapon_art_scale, 0.0])
+                        if p.weapon_modular_fx:
+                            self.player_weapon_impacts[-1].append(True)
+                        if len(self.player_weapon_impacts) > 128:
+                            del self.player_weapon_impacts[:-128]
+                    if p.arsenal_salvo is not None and self.arsenal_runtime:
+                        x = prev_x + segment_x * _along
+                        y = prev_y + segment_y * _along
+                        if not self._arsenal_hit(p, e, module, x, y, enemy_removal_ids, active_enemy_ids):
+                            projectile_removal_ids.add(id(p))
+                            break
+                        continue
+                    p.hit_targets.append(e)
+                    if not p.piercing:
+                        projectile_removal_ids.add(id(p))
+                    dmg = p.damage
+                    impact_x = prev_x + segment_x * _along
+                    impact_y = prev_y + segment_y * _along
+                    # AUFTRAG 8: LYRA ZIEL-OVERLAY addiert zeitweise
+                    # Krit-Chance (crit_buff_pct, siehe activate_champ_skill).
+                    crit_chance = (self.arsenal_runtime.stats.support_crit_chance
+                                   if self.arsenal_runtime else self.mod("crit_chance", 0.0))
+                    fleet = self.drone_runtime if p.is_drone else None
+                    c = self.commander_runtime
+                    if fleet and not p.fleet_packet:
+                        z = fleet.stats.situation(p.fleet_wedge and e is fleet.leader,
+                                                  e is fleet.focus)
+                        dmg *= 1.0 + min(arsenal.SITUATION_CAP, z + (c.bonus(e, module) if c else 0.))
+                    crit = (False if p.fleet_packet else random.random() < min(
+                        arsenal.CRIT_CAP if self.arsenal_runtime else 1.0,
+                        crit_chance + (self.crit_buff_pct if self.crit_buff_t > 0 else 0.0)))
+                    if crit:
+                        dmg *= 2.0 if self.arsenal_runtime else self.mod("crit_mult", 2.0)   # NEU PAKET 4: ZIELRECHNER/PANZERBRECHER
+                    dmg = self._apply_enemy_damage(e, dmg,
+                        "drone_strike" if p.fleet_packet else "drone" if p.is_drone else "cannon",
+                        module=module)
+                    if (c and fleet and not p.fleet_packet and dmg > 0 and e.hp > 0 and not phase_locked(e)
+                            and (module is None or not module.destroyed)):
+                        extra = c.chain_hit(e, module)
+                        if extra:
+                            self._commander_strike(e, extra, 'chain', module, finalize=False)
+                    if fleet and dmg > 0:
+                        fleet.metrics["strike_hits" if p.fleet_packet else "hits"] += 1
+                        fleet.metrics["strike_damage" if p.fleet_packet else "damage"] += dmg
+                    self._record_collision_debug(
+                        "hit", target_id=id(e), target=e.enemy_type,
+                        aimed_target_id=p.target_owner_id,
+                        module=(module.component_id if module else None),
+                        x=float(impact_x), y=float(impact_y),
+                        projectile_type=p.projectile_type, damage=float(dmg),
+                        removal_reason="hit" if not p.piercing else None)
+                    if module is not None:
+                        self._spawn_damage(impact_x, impact_y, dmg, (255, 210, 100), big=True)
+                        if not p.piercing: projectile_removal_ids.add(id(p))
+                        continue
+                    e.hit_flash = 0.15
+                    # AUFTRAG 21: Treffer-Glitzer in der Typ-Farbe
+                    _fx = ENEMY_FX_COL.get(e.enemy_type, (0, 255, 255))
+                    self.particles.append(Particle(
+                        impact_x, impact_y,
+                        random.uniform(-50, 50), random.uniform(-50, 50),
+                        _fx, random.uniform(2.0, 4.0), 0.28, 0.28))
+                    if crit:
+                        self._spawn_damage(e.x, e.y - 30, dmg, (255, 190, 76), big=True)
+                    else:
+                        self._spawn_damage(e.x, e.y - 30, dmg, (0, 255, 255))
+                    if (self.mod("execute_chance", 0.0) > 0 and 0 < e.hp <= e.max_hp * 0.2
+                            and random.random() < self.mod("execute_chance", 0.0)):
+                        self._queue_normal_death(e)
+                        e.hp = 0    # NEU PAKET 4: EXEKUTOR
+                        self._resolve_boss_depletion(e)
+                        self._spawn_damage(e.x, e.y - 55, "EXEK!", (255, 77, 100), big=True)
+                    enemy_is_active = (id(e) in active_enemy_ids
+                                       if active_enemy_ids is not None
+                                       else id(e) not in enemy_removal_ids)
+                    if e.hp <= 0 and not phase_locked(e) and enemy_is_active:
+                        # SCHRITT 1a: Belohnung (Credits/Salvage/Cores)
+                        # jetzt gebuendelt im Helper - identisch zum
+                        # Kettenkill unten.
+                        self._grant_kill_rewards(e)
+                        self._spawn_explosion(e.x, e.y, e.enemy_type,
+                                          is_boss=getattr(e, "is_boss", False))
+                        SFX.play("explosion", 0.5)
+                        # PAKET 8: Abschuss fuer Quest-Fortschritt buchen
+                        self._quest_kill_book()
+                        if self.mod("explosive", 0) >= 1 and not self.is_idle:
+                            for o in list(self.enemies):   # NEU PAKET 4: SPRENGSPITZE
+                                if o is e or (enemy_removal_ids is not None
+                                              and id(o) in enemy_removal_ids):
+                                    continue
+                                if math.hypot(o.x - e.x, o.y - e.y) < 90:
+                                    self._apply_enemy_damage(o, self.cannon_damage * 0.3,
+                                                             "cannon")
+                                    self._spawn_damage(o.x, o.y - 30, int(self.cannon_damage * 0.3), (255, 190, 76))
+                                    other_is_active = (
+                                        id(o) in active_enemy_ids
+                                        if active_enemy_ids is not None
+                                        else id(o) not in enemy_removal_ids)
+                                    if o.hp <= 0 and not phase_locked(o) and other_is_active:
+                                        # SCHRITT 1a: Kettenabschuss bekommt
+                                        # jetzt dieselbe Belohnung wie der
+                                        # Hauptkill (Credits + Core-Wurf),
+                                        # nicht nur die Quest-Buchung.
+                                        self._grant_kill_rewards(o)
+                                        self._spawn_explosion(o.x, o.y, o.enemy_type,
+                                                      is_boss=getattr(o, "is_boss", False))
+                                        enemy_removal_ids.add(id(o))
+                                        if active_enemy_ids is not None:
+                                            active_enemy_ids.discard(id(o))
+                                        # PAKET 8: Kettenabschuss zaehlt mit
+                                        self._quest_kill_book()
+                        enemy_removal_ids.add(id(e))
+                        if active_enemy_ids is not None:
+                            active_enemy_ids.discard(id(e))
+                    if not p.piercing:
                         break
             
             elif p.kind == "enemy":
-                hit_distance = math.hypot(cx - p.x, cy - p.y)
-                if hit_distance < max(80.0, p.impact_radius):
+                rear, front, core_radius = projectile_core(p)
+                player_start = (cx, cy) if dodge_y else previous_player_center
+                if birth_delay and dt > 0:
+                    fraction = birth_delay / dt
+                    player_start = (player_start[0] + (cx - player_start[0]) * fraction,
+                                    player_start[1] + (cy - player_start[1]) * fraction)
+                fraction = min(1., flight_dt / step_dt) if step_dt > 0 else 1.
+                player_end = (player_start[0] + (cx - player_start[0]) * fraction,
+                              player_start[1] + (cy - player_start[1]) * fraction)
+                enemy_hit_t = hit_geometry.moving_capsule_time(
+                    (prev_x, prev_y), (p.x, p.y),
+                    player_start, player_end, self.ship_shape(), (p.vx, p.vy), rear, front, core_radius,
+                    self.ship_collision_angle)
+                if self.drone_runtime and p.interceptable and self.drone_runtime.can_intercept():
+                    intercept_t = _moving_circle_segment_time(
+                        (prev_x, prev_y), (p.x, p.y), player_start, player_end, 70.0)
+                    # Counterfactual at interception time, before any later shield changes.
+                    dr = self.mod("dr_pct", 0.0)
+                    if self.bastion_runtime:
+                        br = self.bastion_runtime
+                        dr = min(.60, dr + br.stats.reduction_bonus)
+                        fraction = (.90 if br.stats.rank(9) and br.shield_elapsed < .25
+                                    else .75 + .02 * br.stats.rank(2))
+                        mitigated = p.damage * (1. - dr)
+                        if not self.is_idle and self.shield_guard_timer > 0:
+                            mitigated *= 1. - fraction
+                        mitigated = max(0., mitigated - br.barrier_hp)
+                        effective = 0. if getattr(self, "invulnerable", False) else mitigated
+                    else:
+                        mitigated = p.damage * (1.0 - dr)
+                        if not self.is_idle and self.shield_guard_timer > 0:
+                            mitigated *= .25
+                        effective = (0 if getattr(self, "invulnerable", False)
+                                     else max(1, int(mitigated)))
+                    if (intercept_t is not None and (enemy_hit_t is None or intercept_t <= enemy_hit_t)
+                            and self.drone_runtime.intercept(
+                                prev_x + (p.x-prev_x)*intercept_t,
+                                prev_y + (p.y-prev_y)*intercept_t, p.damage, effective)):
+                        projectile_removal_ids.add(id(p))
+                        continue
+                if (dodge_y and not p.dodge_avoid_checked
+                        and enemy_hit_t is None):
+                    avoided = hit_geometry.moving_capsule_time(
+                        (prev_x, prev_y), (p.x, p.y), (base_cx, base_cy),
+                        (base_cx, base_cy), self.ship_shape(), (p.vx, p.vy),
+                        rear, front, core_radius, self.ship_collision_angle) is not None
+                    if avoided:
+                        p.dodge_avoid_checked = True
+                        if self.commander_runtime:
+                            k = self.commander_runtime
+                            if self.dodge_elapsed <= k.stats.dodge_window + 1e-9:
+                                p.commander_dodge_id = k.dodge_id
+                        else:
+                            self._record_dodge_avoid(self._hostile_source(p.hostile_owner_id), p.damage)
+                # Confirm that the shot has passed the whole ship before paying K9.
+                if (self.commander_runtime and p.commander_dodge_id > 0
+                        and p.commander_dodge_id == self.commander_runtime.dodge_id
+                        and enemy_hit_t is None and not detonated):
+                    l, top, r, bottom = hit_geometry._bounds(self.ship_shape())
+                    bound = math.hypot(max(abs(l), abs(r)), max(abs(top), abs(bottom)))
+                    away = (p.x-base_cx)*p.vx + (p.y-base_cy)*p.vy
+                    if away > bound + max(rear, front) + core_radius:
+                        p.commander_dodge_id = 0
+                        self._record_dodge_avoid(self._hostile_source(p.hostile_owner_id), p.damage,
+                                                 eligible=True)
+                if enemy_hit_t is not None or detonated:
                     # PUNKT-4-AUFTRAG: Schadensrechnung (ABFANG-FELD dr_pct,
                     # Idle-Schutz, LETZTER WILLE) zentral - Verhalten
                     # identisch zum bisherigen Projektil-Pfad (PAKET 7B).
-                    falloff = (max(.35, 1.0 - hit_distance / max(1.0, p.impact_radius))
-                               if p.impact_radius > 0 else 1.0)
-                    applied = self._apply_player_damage(p.damage * falloff, cx, cy)
-                    self._spawn_damage(p.x, p.y - 15, applied, (255, 77, 100))   # NEU PAKET 4: Schadenszahl (Spieler)
-                    # PAKET 8.3: Einschlag fuer die Damage-FX am Schiff buchen
-                    self.hit_events.append((float(p.x), float(p.y), float(applied)))
-                    if len(self.hit_events) > 32:      # Sicherheitsdeckel
-                        del self.hit_events[:-16]
-                    if self.mod("retaliate", 0) > 0:
-                        self.retaliate_timer = 2.0 + 0.5 * self.mod("retaliate", 0)   # NEU PAKET 4: PULSGENERATOR
-                    if p in self.projectiles: self.projectiles.remove(p)
+                    impact_t = enemy_hit_t if enemy_hit_t is not None else 1.
+                    impact_x = prev_x + (p.x - prev_x) * impact_t
+                    impact_y = prev_y + (p.y - prev_y) * impact_t
+                    if p.normal_fx_kind:
+                        self.normal_impacts.append({"kind": p.normal_fx_kind,
+                            "x": impact_x, "y": impact_y, "age": 0.,
+                            "duration": normal_enemies.IMPACT_SECONDS})
+                    hits_ship = (enemy_hit_t is not None or self.ship_hits_area(
+                        player_end, (impact_x, impact_y), p.impact_radius))
+                    if p.impact_radius > 0:
+                        self.area_impacts.append((impact_x, impact_y, p.impact_radius, .3))
+                    if p.impact_fx:
+                        self.boss_sequence_fx.append({
+                            "key": p.impact_fx, "x": impact_x, "y": impact_y,
+                            "boss_owner_id": p.boss_owner_id,
+                            "age": 0., "duration": .35, "width": 64.,
+                            "height": 40., "right": p.vx > 0})
+                    if hits_ship:
+                        applied = self._apply_player_damage(p.damage, cx, cy, **self._hostile_context(p))
+                        self._spawn_damage(impact_x, impact_y - 15, applied, (255, 77, 100))
+                        self.hit_events.append((float(impact_x), float(impact_y), float(applied)))
+                        if len(self.hit_events) > 32:
+                            del self.hit_events[:-16]
+                        if self.mod("retaliate", 0) > 0:
+                            self.retaliate_timer = 2.0 + 0.5 * self.mod("retaliate", 0)
+                    projectile_removal_ids.add(id(p))
+                    self._record_collision_debug(
+                        "removed", reason="player_impact" if hits_ship else "detonation", x=float(p.x),
+                        y=float(p.y), projectile_type=p.projectile_type)
                     if not self.is_idle:
-                        SFX.play("hit", 0.5)
+                        SFX.play("explosion" if p.impact_radius else "hit", 0.5)
 
-            if p.x > 650 or p.x < -100 or p.y < 0 or p.y > 600:
-                if p in self.projectiles: self.projectiles.remove(p)
+            if range_expired:
+                projectile_removal_ids.add(id(p))
+            if (p.x > 650 or p.x < -100 or p.y < 0 or p.y > 600):
+                if (p.kind == "player" and projectile_removal_ids is not None
+                        and id(p) not in projectile_removal_ids):
+                    self._record_collision_debug(
+                        "removed", reason="world_bounds", x=float(p.x),
+                        y=float(p.y), projectile_type=p.projectile_type,
+                        aimed_target_id=p.target_owner_id)
+                projectile_removal_ids.add(id(p))
+
+        if projectile_removal_ids:
+            self.projectiles[:] = [
+                projectile for projectile in self.projectiles
+                if id(projectile) not in projectile_removal_ids and not projectile.cancelled]
+        if enemy_removal_ids:
+            self.enemies[:] = [
+                enemy for enemy in self.enemies
+                if id(enemy) not in enemy_removal_ids]
+
+        # Resolve the Spire state machine after this frame's incoming player
+        # projectiles. If the last relay is hit on the charge's release frame,
+        # power loss wins and the pending beam is discarded.
+        if not self.is_idle:
+            for enemy in self.enemies:
+                if enemy.is_boss and enemy.enemy_type == "spire_walker":
+                    self._update_spire_walker(enemy, cx, cy, dt)
 
         # NEU: Stufe abgeschlossen, aber NICHT automatisch die nächste starten!
-        if not self.is_idle and not self.enemies and self.spawn_queue == 0:
+        if (not self.is_idle and not self.enemies and self.spawn_queue == 0
+                and not self.normal_deaths):
             self.stage_cleared = True
 
     # ---------------- SCHRITT 1a: Kill-Belohnung gebuendelt ------------
@@ -2218,57 +5433,48 @@ class PvECombat:
         SCHROTTBERGUNG und Data-Core-Wurf. Wird vom Hauptkill UND vom
         SPRENGSPITZE-Kettenkill benutzt, damit beide identisch entlohnt
         werden (SCHRITT 1a). Quest-Buchung bleibt beim Aufrufer."""
-        # PAKET 8.8b: IDLE-MAXIMUM - wenn main.py das Einkommen
-        # eingefroren hat (8 h Idle erreicht), gibt es hier NICHTS
-        # mehr (keine Credits, keine Cores); Abschuesse/Quests
-        # zaehlen weiter.
-        frozen = self.is_idle and (self.income_frozen
-                                   or self.income_delay_remaining_s > 0.0)
-        gain_mult = 0.0 if frozen else \
-            (1.0 + self.mod("idle_pct", 0.0)) if self.is_idle else (1.0 + self.mod("credit_pct", 0.0))
-        if not frozen:
-            gain_mult *= BAL_CREDITS * (BAL_IDLE_CREDITS if self.is_idle else 1.0)
-        reward = int(enemy.reward * gain_mult)   # NEU PAKET 4: IDLE-PROTOKOLL/KRIEGSKASSE
-        self.credits += reward
-        if not self.is_idle:                                 # NEU PAKET 7B
-            extra = int(self.mod("salvage_flat", 0))         # NEU PAKET 7B: SCHROTTBERGUNG
-            if extra:
-                self.credits += extra
+        # Idle income is accounted for by the shared persistent time ledger.
         if self.is_idle:
-            self.idle_loot_earned += reward
-            # Kills waehrend der 2-h-Anlaufphase zaehlen nicht fuer den
-            # Core-Rhythmus; der erste Core kann erst nach 60 vergütbaren
-            # Idle-Abschuessen entstehen.
-            if not frozen:
-                self.idle_kill_counter += 1
-            # PAKET 8.4: Idle-Cores seltener (1/25 -> 1/60 Kills)
-            # PAKET 8.8b: ... und gar nicht mehr nach 8 h
-            if not frozen and self.idle_kill_counter % 60 == 0:
-                # AUFTRAG 22: Core-Deckel je 24-h-Fenster (war ungedeckelt:
-                # ~105 Cores je 8-h-Sitzung; Offline-Bericht: 20).
-                if self.idle_cores_used < IDLE_LIVE_CORE_CAP:
-                    self.data_cores_earned += 1   # Idle -> Data Cores
-                    self.idle_cores_used += 1
+            return
+        logistics = self.logistics_runtime
+        if logistics:
+            if getattr(enemy, "_v2_reward_booked", False):
+                return
+            enemy._v2_reward_booked = True
+            _, total = logistics.stats.credits(enemy.reward, getattr(self, "v2_radar_level", 1))
+            reward = int(total * BAL_CREDITS)
         else:
-            # PAKET 7C/8.4: BALANCING DER CORE-VERGABE.
-            # Erstbeendung: 30% je Kill (vorher 100% - das
-            # flutete den Skill-Baum nach einer Kampagne).
-            # Wiederholung: 10% je Kill, Elite-Stufen (5,10)
-            # 25%, Boss 1 garantiert - Farmen lohnt nur
-            # noch marginal, First-Clear bleibt im Vorteil.
-            if self.is_repeat:
-                if self.stage_id == 15:
-                    cores = 1
-                elif self.stage_id in (5, 10):
-                    cores = 1 if random.random() < 0.25 else 0
-                else:
-                    cores = 1 if random.random() < 0.10 else 0
-                if random.random() < self.mod("core_chance", 0.0):
-                    cores += 1
+            gain_mult = (1.0 + self.mod("credit_pct", 0.0)) * BAL_CREDITS
+            reward = int(enemy.reward * gain_mult)
+        self.credits += reward
+        self.credits += int(self.mod("salvage_flat", 0))
+        # PAKET 7C/8.4: BALANCING DER CORE-VERGABE.
+        # Erstbeendung: 30% je Kill (vorher 100% - das
+        # flutete den Skill-Baum nach einer Kampagne).
+        # Wiederholung: 10% je Kill, Elite-Stufen (5,10)
+        # 25%, Boss 1 garantiert - Farmen lohnt nur
+        # noch marginal, First-Clear bleibt im Vorteil.
+        if self.is_repeat:
+            if self.stage_id == 15:
+                cores = 1
+            elif self.stage_id in (5, 10):
+                cores = 1 if random.random() < 0.25 else 0
             else:
-                cores = (1 if random.random() < 0.30 else 0) \
-                        + (1 if random.random() < self.mod("core_chance", 0.0) else 0)
-            self.data_cores_earned += cores
+                cores = 1 if random.random() < 0.10 else 0
+            if random.random() < self.mod("core_chance", 0.0):
+                cores += 1
+        else:
+            cores = (1 if random.random() < 0.30 else 0) \
+                    + (1 if random.random() < self.mod("core_chance", 0.0) else 0)
+        self.data_cores_earned += cores
+        if logistics:
+            before = logistics.charges
+            bonus = logistics.kill(id(enemy), boss=enemy.is_boss, eligible=enemy.reward > 0,
+                recursive=getattr(enemy, "_logistics_recursive", False),
+                roll=random.random if logistics.stats.rank(4) else None)
+            self.data_cores_earned += bonus
+            if logistics.charges > before:
+                logistics.effect("gain", (enemy.x, enemy.y), self._last_combat_center or (100., 270.))
 
     # ---------------- PAKET 8: Quest-Buchung ----------------
     def _quest_kill_book(self):

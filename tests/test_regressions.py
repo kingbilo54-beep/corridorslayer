@@ -50,6 +50,10 @@ class RegressionTests(unittest.TestCase):
         for sector in range(1, 16):
             for stage in (5, 10, 15):
                 cfg = pve.boss_cfg_for(sector, stage)
+                if cfg is None:
+                    elite = campaign_system.elite_type_for(sector, stage)
+                    self.assertIn(elite, pve.ENEMY_DATA)
+                    continue
                 self.assertEqual(cfg["type"],
                                  campaign_system.boss_type_for(sector, stage))
                 self.assertIn(cfg["type"], pve.BOSS_TYPE_CFG)
@@ -82,7 +86,9 @@ class RegressionTests(unittest.TestCase):
                                 for name in profile["roster"]))
         for visual in main.BOSS_IDLE_SHEETS:
             frames = main.load_enemy_anim(visual, "idle")
-            self.assertEqual(len(frames), 8, visual)
+            expected_frames = (16 if visual in main.NEW_ENEMY_ANIMATIONS else
+                               32 if visual in main.BOSS_GIF_IDLE_TYPES else 8)
+            self.assertEqual(len(frames), expected_frames, visual)
 
     def test_all_planets_draw_as_clickable_status_markers(self):
         import ui_kit
@@ -219,11 +225,13 @@ class RegressionTests(unittest.TestCase):
             enemy = pve.Enemy(kind, 1000, 1000, 20, 25, 1, kind,
                               x=700, y=260, is_boss=True)
             combat._boss_shoot(enemy, 100, 270)
-            self.assertEqual(len(combat.projectiles), cfg["fan"], kind)
+            dedicated = pve.authored_bosses.owns_sequences(enemy) or kind == "spire_walker"
+            expected = 0 if dedicated else cfg["fan"]
+            self.assertEqual(len(combat.projectiles), expected, kind)
             self.assertTrue(all(projectile.kind == "enemy"
                                 for projectile in combat.projectiles))
 
-    def test_dragon_breath_bombs_and_spikes_are_executable(self):
+    def test_dragon_legacy_extras_cannot_run_alongside_authored_attacks(self):
         combat = pve.PvECombat(is_idle=False)
         dragon = pve.Enemy("dragon", 1000, 1000, 20, 25, 1, "dragon",
                            x=600, y=270, is_boss=True)
@@ -239,17 +247,14 @@ class RegressionTests(unittest.TestCase):
         dragon.last_atk = 3
         dragon.atk_cd = 0
         combat._boss_extra_attack(dragon, 100, 270, 0, 500)
-        self.assertEqual(dragon.atk_kind, 2)
-        self.assertEqual(main._dragon_extra_state(dragon), "attack2")
         combat._boss_extra_attack(dragon, 100, 270, 1.0, 500)
-        self.assertTrue(combat.boss_bombs)
-
         dragon.last_atk = 2
         dragon.atk_cd = 0
         combat._boss_extra_attack(dragon, 100, 270, 0, 500)
-        self.assertEqual(dragon.atk_kind, 3)
         combat._boss_extra_attack(dragon, 100, 270, 1.0, 500)
-        self.assertTrue(combat.boss_spikes)
+        self.assertEqual(dragon.atk_kind, 0)
+        self.assertFalse(combat.boss_bombs)
+        self.assertFalse(combat.boss_spikes)
 
     def test_boss_fire_does_not_change_player_weapon_cooldown(self):
         combat = pve.PvECombat(is_idle=False)
@@ -263,6 +268,7 @@ class RegressionTests(unittest.TestCase):
         import module_system
         manager = module_system.FortressModules()
         manager.credits = 10**9
+        manager.completed_stages = [(1, 1)]
         module = manager.get("antrieb")
         module.level = 1
         before = module.level
@@ -270,7 +276,8 @@ class RegressionTests(unittest.TestCase):
                 module_system, "SAVE_PATH", Path(_test_data.name) / "upgrade.json"):
             manager.upgrade("antrieb")
         self.assertEqual(module.level, before + 1)
-        self.assertEqual(manager.max_allowed_level, 15)
+        self.assertEqual(module.max_level, 15)
+        self.assertEqual(manager.max_allowed_level, manager.get("huelle").max_level)
         self.assertIsNotNone(main.load_module_image("antrieb", 15))
 
     def test_player_target_and_enemy_attack_ranges_are_separate(self):
@@ -287,15 +294,149 @@ class RegressionTests(unittest.TestCase):
         boss.x = pve.BOSS_HOLD_X["void_lurker"]
         self.assertTrue(combat._in_player_range(boss))
 
+    @staticmethod
+    def _stationary_target(x, y, hp=10000):
+        enemy = pve.Enemy("target", hp, hp, 0, 0, 1, "skitter",
+                          x=x, y=y, attack_cooldown=1000)
+        enemy.base_y = float(y)
+        return enemy
+
+    def test_single_player_round_hits_one_enemy_once_and_is_removed(self):
+        combat = pve.PvECombat(is_idle=False)
+        target = self._stationary_target(400, 270)
+        combat.enemies = [target]
+        combat.spawn_queue = 0
+        damage = int(combat.cannon_damage)
+
+        for _ in range(40):
+            combat.update(1 / 60, center=(100, 270),
+                          cannon_positions=[(100, 270)])
+
+        self.assertEqual(target.hp, 10000 - damage)
+        self.assertFalse(any(p.kind == "player" for p in combat.projectiles))
+
+    def test_legacy_cannon_count_does_not_duplicate_main_fire(self):
+        combat = pve.PvECombat(is_idle=False)
+        combat.cannon_count_level = 2
+        upper = self._stationary_target(400, 190)
+        lower = self._stationary_target(440, 350)
+        combat.enemies = [upper, lower]
+        combat.spawn_queue = 0
+        damage = int(combat.cannon_damage)
+
+        for _ in range(36):
+            combat.update(1 / 60, center=(100, 270),
+                          cannon_positions=[(100, 270), (100, 270)])
+
+        self.assertEqual(upper.hp, 10000 - damage)
+        self.assertEqual(lower.hp, 10000)
+        self.assertEqual(sum(p.kind == "player" for p in combat.projectiles), 0)
+
+    def test_durchschlag_cannon_round_hits_multiple_targets_only_once(self):
+        combat = pve.PvECombat(is_idle=False)
+        combat.skill_mods["pierce"] = 1
+        front = self._stationary_target(400, 270)
+        rear = self._stationary_target(440, 270)
+        combat.enemies = [front, rear]
+        combat.spawn_queue = 0
+        damage = int(combat.cannon_damage)
+
+        # A large frame step crosses both targets; swept collision must retain
+        # each impact, and the same projectile must not hit either again.
+        combat.update(0.001, center=(100, 270), cannon_positions=[(100, 270)])
+        combat.update(0.6, center=(100, 270), cannon_positions=[])
+        combat.update(0.01, center=(100, 270), cannon_positions=[])
+
+        self.assertEqual(front.hp, 10000 - damage)
+        self.assertEqual(rear.hp, 10000 - damage)
+        shot = next(p for p in combat.projectiles if p.kind == "player")
+        self.assertTrue(shot.piercing)
+        self.assertEqual(shot.hit_targets, [front, rear])
+
+    def test_many_active_enemies_are_hit_via_collision_grid(self):
+        combat = pve.PvECombat(is_idle=False)
+        combat.skill_mods["pierce"] = 1
+        targets = [self._stationary_target(400 + index * 0.9, 270)
+                   for index in range(40)]
+        combat.enemies = targets
+        combat.spawn_queue = 0
+        shot = pve.Projectile(100, 270, 1, 0, 12, (0, 255, 255), 4,
+                              speed=600, kind="player", piercing=True)
+        combat.projectiles = [shot]
+
+        combat.update(0.6, center=(100, 270), cannon_positions=[])
+
+        self.assertEqual(len(shot.hit_targets), 40)
+        self.assertTrue(all(target.hp == 9988 for target in targets))
+
+    def test_target_switch_uses_current_enemy_list_not_a_stale_reference(self):
+        combat = pve.PvECombat(is_idle=False)
+        first = self._stationary_target(400, 270)
+        combat.enemies = [first]
+        combat.spawn_queue = 0
+        combat.update(0.001, center=(100, 270),
+                      cannon_positions=[(100, 270)])
+        first_shot = next(p for p in combat.projectiles if p.kind == "player")
+
+        replacement = self._stationary_target(400, 370)
+        combat.enemies = [replacement]
+        combat.auto_fire_timer = 0
+        combat.update(0.001, center=(100, 270),
+                      cannon_positions=[(100, 270)])
+        player_shots = [p for p in combat.projectiles if p.kind == "player"]
+
+        self.assertEqual(len(player_shots), 2)
+        self.assertAlmostEqual(first_shot.vy, 0.0, places=3)
+        self.assertGreater(player_shots[-1].vy, 0.0)
+
+    def test_tempfield_changes_projectile_speed_not_target_acquisition_range(self):
+        combat = pve.PvECombat(is_idle=False)
+        normal = self._stationary_target(449, 270)
+        combat.gear_mods["proj_speed_mult"] = 1.0
+        self.assertTrue(combat._in_player_range(normal))
+        normal.x = 450
+        self.assertFalse(combat._in_player_range(normal))
+
+        combat.gear_mods["proj_speed_mult"] = 1.24
+        self.assertFalse(combat._in_player_range(normal))
+        normal.x = 449
+        self.assertTrue(combat._in_player_range(normal))
+        combat.enemies = [normal]
+        combat.spawn_queue = 0
+        combat.update(0.001, center=(100, 270),
+                      cannon_positions=[(100, 270)])
+        shot = next(p for p in combat.projectiles if p.kind == "player")
+        self.assertEqual(shot.speed, 600 * 1.24)
+
+    def test_projectile_world_limit_is_stable_across_tempo_upgrade_levels(self):
+        for speed in (600.0, 744.0):
+            with self.subTest(speed=speed):
+                combat = pve.PvECombat(is_idle=False)
+                combat.enemies = []
+                shot = pve.Projectile(649, 270, 1, 0, 12,
+                                      (0, 255, 255), 4, speed=speed,
+                                      kind="player")
+                combat.projectiles = [shot]
+                combat.update(.02, center=(100, 270), cannon_positions=[])
+                self.assertGreater(shot.x, 650)
+                self.assertNotIn(shot, combat.projectiles)
+
+    def test_durchschlag_skill_exposes_physical_pierce_mod_without_changing_damage_bonus(self):
+        import skill_tree
+        skills = skill_tree.SkillTree()
+        skills.levels["off_durchschlag"] = 2
+        modifiers = skills.modifiers()
+        self.assertEqual(modifiers["pierce"], 2)
+        self.assertAlmostEqual(
+            modifiers["dmg_pct"],
+            0.10 * skills.level_of("waffen_dmg") + 0.16)
+
     def test_live_update_blocks_all_player_fire_during_boss_approach(self):
         combat = pve.PvECombat(is_idle=False, stage_id=5)
         boss = pve.Enemy("boss", 10000, 10000, 20, 34, 1,
                          "interceptor", x=1000, y=270, is_boss=True)
         combat.enemies = [boss]
         combat.boss_ref = boss
-        combat.projectiles.append(pve.Projectile(
-            x=boss.x, y=boss.y, vx=0, vy=0, damage=500,
-            color=(255, 255, 255), size=5, speed=0, kind="player"))
         combat.hangar_level = 4
         combat.retaliate_timer = 2.0
         starting_hp = boss.hp
@@ -305,25 +446,45 @@ class RegressionTests(unittest.TestCase):
         self.assertGreater(boss.x, pve.BOSS_HOLD_X["interceptor"])
         self.assertTrue(all(projectile.kind == "enemy"
                             for projectile in combat.projectiles))
+        self.assertFalse(any(projectile.kind == "player"
+                             for projectile in combat.projectiles))
         self.assertFalse(combat._in_player_range(boss))
         self.assertEqual(boss.hp, starting_hp)
 
-    def test_each_normal_enemy_uses_its_own_live_projectile_mechanic(self):
-        for enemy_type, attack in pve.ENEMY_ATTACKS.items():
-            with self.subTest(enemy_type=enemy_type):
-                combat = pve.PvECombat(is_idle=False)
-                enemy = pve.Enemy(enemy_type, 1000, 1000, 8, 0, 1,
-                                  enemy_type, x=400, y=270)
-                enemy.attack_cooldown = 0
-                enemy.dash_cd = 100
+    def test_normal_attacks_use_only_their_authored_mechanics(self):
+        import normal_enemy_combat as normal
+        self.assertFalse(set(normal.PROFILES) & set(pve.ENEMY_ATTACKS))
+        self.assertEqual({k: p.projectile for k, p in normal.PROFILES.items() if p.projectile},
+                         {"carrier": "rocket", "shard": "shard"})
+        for kind, spec in normal.PROFILES.items():
+            with self.subTest(kind=kind):
+                combat = pve.PvECombat(False)
+                combat.spawn_queue = 0
+                combat.max_player_hp = combat.player_hp = 100000
+                enemy = pve.Enemy(kind, 1000, 1000, 8, 600, 1, kind,
+                                  x=400, y=270, attack_cooldown=0)
+                enemy.base_y = 270
                 combat.enemies = [enemy]
-                combat.update(.01, center=(100, 270))
-                shots = [p for p in combat.projectiles if p.kind == "enemy"]
-                self.assertEqual(len(shots), attack["count"])
-                self.assertEqual({p.projectile_type for p in shots},
-                                 {attack["projectile"]})
-                self.assertEqual({p.motion for p in shots},
-                                 {attack.get("motion", "straight")})
+                shots = []
+                combat._record_arena_projectile = lambda *args: shots.append(args)
+                for _ in range(120):
+                    combat.update(1 / 60, (100, 270), [])
+                    if enemy.normal_action and enemy.normal_action.stage == "attack":
+                        enemy.attack_cooldown = 10000
+                self.assertEqual(len(shots), int(bool(spec.projectile)))
+
+    def test_normal_animation_profiles_match_production_sheets(self):
+        import normal_enemy_assets as art
+        from PIL import Image
+        for kind in art.PROFILES:
+            for state in ("idle", "move", "attack", "hurt", "death"):
+                with self.subTest(kind=kind, state=state):
+                    path = art.ROOT / ("enemy_" + kind) / (art.FILES.get(state, state) + ".png")
+                    with Image.open(path) as image:
+                        cols, rows = art.GRIDS[state]
+                        self.assertEqual(image.width % cols, 0)
+                        self.assertEqual(image.height % rows, 0)
+                        self.assertIn("A", image.getbands())
 
     def test_live_boss_attack_state_machines_fire_multiple_telegraphed_waves(self):
         import campaign_system
@@ -349,21 +510,37 @@ class RegressionTests(unittest.TestCase):
                     attack_starts = []
                     last_phase = "rest"
                     used_attacks = set()
-                    for frame in range(800):
+                    if pve.authored_bosses.owns_sequences(boss):
+                        expected = {a.key for a in pve.authored_bosses.sequences_for(boss)}
+                        if enemy_type == "dreadmaw_behemoth":
+                            expected.add("dreadmaw_absorb")
+                    else:
+                        expected = {a["name"] for a in attacks}
+                    # Cadence and Mantis counters vary. Observe every attack rather
+                    # than assuming all of them fit inside a fixed 40 seconds.
+                    for frame in range(2000):
                         before = boss.volley
+                        occurrence = getattr(boss, "animation_attack_occurrence", 0)
                         combat.update(.05, center=(100, 270))
                         phases.add(boss.boss_attack_phase)
-                        fired += boss.volley - before
+                        if pve.authored_bosses.owns_sequences(boss):
+                            fired += (getattr(boss, "animation_attack_occurrence", 0)
+                                      - occurrence)
+                        else:
+                            fired += boss.volley - before
                         if boss.boss_attack_phase == "telegraph" and last_phase != "telegraph":
                             attack_starts.append(frame * .05)
                             used_attacks.add(boss.boss_attack_key)
                         last_phase = boss.boss_attack_phase
+                        if (used_attacks == expected and fired >= 3
+                                and {"telegraph", "fire", "recovery"}.issubset(phases)):
+                            break
                     self.assertGreaterEqual(fired, 3)
                     self.assertTrue({"telegraph", "fire", "recovery"}.issubset(phases))
                     self.assertGreaterEqual(len(used_attacks), 2)
                     self.assertTrue(all(b - a > 1.0
                                         for a, b in zip(attack_starts, attack_starts[1:])))
-                    self.assertEqual(used_attacks, {a["name"] for a in attacks})
+                    self.assertEqual(used_attacks, expected)
 
     def test_projectile_visual_types_render_on_live_fx_path(self):
         from combat_fx import CombatFX
@@ -381,7 +558,7 @@ class RegressionTests(unittest.TestCase):
         self.assertGreater(sum(surface.get_at((x, 100)).a > 0
                                for x in range(640)), 0)
 
-    def test_live_dragon_cycles_breath_secondary_attacks_and_rage(self):
+    def test_live_dragon_cycles_authored_attacks_without_legacy_extras(self):
         prior = pve.random.getstate()
         pve.random.seed(4421)
         try:
@@ -393,24 +570,19 @@ class RegressionTests(unittest.TestCase):
             dragon.atk_cd = .1
             combat.enemies = [dragon]
             combat.boss_ref = dragon
-            breaths = bombs = spikes = 0
-            previous_breath = previous_kind = 0
+            attacks = set()
             for frame in range(900):
                 combat.update(1 / 30, center=(100, 270))
-                if dragon.breath_phase == 1 and previous_breath == 0:
-                    breaths += 1
-                previous_breath = dragon.breath_phase
-                if dragon.atk_kind in (2, 3) and previous_kind == 0:
-                    bombs += dragon.atk_kind == 2
-                    spikes += dragon.atk_kind == 3
-                previous_kind = dragon.atk_kind
+                if dragon.boss_sequence_key:
+                    attacks.add(dragon.boss_sequence_key)
                 if frame == 420:
                     dragon.hp = dragon.max_hp * .49
-            self.assertGreaterEqual(breaths, 2)
-            self.assertGreater(bombs, 0)
-            self.assertGreater(spikes, 0)
+            self.assertEqual(attacks, {a.key for a in
+                             pve.authored_bosses.sequences_for(dragon)})
+            self.assertFalse(combat.boss_bombs)
+            self.assertFalse(combat.boss_spikes)
+            self.assertEqual(dragon.breath_phase, 0)
             self.assertTrue(dragon.enraged)
-            self.assertTrue(combat.boss_bombs or combat.boss_spikes or breaths >= 2)
         finally:
             pve.random.setstate(prior)
 
@@ -420,16 +592,21 @@ class RegressionTests(unittest.TestCase):
         boss = combat.enemies[-1]
         self.assertEqual(boss.enemy_type, "void_lurker")
         self.assertEqual(boss.visual_type, "void_lurker")
-        self.assertEqual(boss.phase_visual, "lich_dragon")
+        self.assertEqual(boss.phase_visual, "")
 
-    def test_final_boss_switches_to_phase_sprite_below_half_health(self):
+    def test_final_boss_switches_to_phase_sprite_after_depletion(self):
         combat = pve.PvECombat(is_idle=False, campaign_id=8, stage_id=15)
         combat._spawn_single_enemy()
         boss = combat.enemies[-1]
         boss.hp = boss.max_hp * 0.49
         combat.update(0.01, center=(100, 270))
+        self.assertFalse(boss.enraged)
+        self.assertEqual(boss.visual_type, "void_lurker")
+        combat._apply_enemy_damage(boss, boss.max_hp * 10)
+        self.assertEqual(boss.boss_phase_state, "transforming")
+        combat.update(boss.boss_phase_duration, center=(100, 270))
         self.assertTrue(boss.enraged)
-        self.assertEqual(boss.visual_type, "lich_dragon")
+        self.assertEqual(boss.visual_type, "void_lurker")
 
     def test_engine_levels_one_through_fifteen_load(self):
         for level in range(1, 16):

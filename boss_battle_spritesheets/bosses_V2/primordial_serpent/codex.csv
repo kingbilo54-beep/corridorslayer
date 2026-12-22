@@ -1,0 +1,29 @@
+﻿path;frames;columns;rows;width;height;frame_ms;duration_ms;loop;anchor_x;anchor_y;trigger_0;trigger_1;active_0;fx;impact;unique;mechanic
+p1/idle.png;16;4;4;480;416;80;1280;1;240;208;;;;;;16;Idle
+p1/slither.png;24;6;4;480;416;50;1200;1;240;208;;;;;;24;Bewegung
+p1/hurt.png;8;4;2;480;416;50;400;0;240;208;;;;;;7;Treffer
+p1/piston_bite.png;20;5;4;480;416;50;1000;0;240;208;9;10;9-11;fx/fang_impact;fx/gear_impact;19;Angriff 1
+p1/steam_jet.png;20;5;4;480;416;50;1000;0;240;208;9;10;9-15;fx/steam_cone;fx/gear_impact;19;Angriff 2
+p1/coil_crush.png;24;6;4;480;416;50;1200;0;240;208;11;12;11-13;fx/coil_impact;fx/gear_impact;23;Spezial
+p1/recover.png;8;4;2;480;416;50;400;0;240;208;;;;;;8;Erholung
+p1/death.png;20;5;4;480;416;70;1400;0;240;208;;;;;;20;Tod
+p1/prepare.png;12;4;3;480;416;50;600;0;240;208;;;;;;11;Vorbereitung
+p1/p1_to_p2.png;28;7;4;480;416;50;1400;0;240;208;;;;;;28;Verwandlung
+p1/coil_hold.png;16;4;4;480;416;70;1120;1;240;208;;;;;;16;Sonderhaltung
+p2/idle.png;16;4;4;480;416;80;1280;1;240;208;;;;;;16;Idle
+p2/slither.png;24;6;4;480;416;50;1200;1;240;208;;;;;;24;Bewegung
+p2/hurt.png;8;4;2;480;416;50;400;0;240;208;;;;;;7;Treffer
+p2/clamp_bite.png;20;5;4;480;416;50;1000;0;240;208;9;10;9-11;fx/fang_impact;fx/gear_impact;19;Angriff 1
+p2/plasma_jet.png;20;5;4;480;416;50;1000;0;240;208;9;10;9-15;fx/plasma_cone;fx/gear_impact;19;Angriff 2
+p2/gear_storm.png;24;6;4;480;416;50;1200;0;240;208;11;12;11-11;fx/gear_disc;fx/gear_impact;23;Spezial
+p2/recover.png;8;4;2;480;416;50;400;0;240;208;;;;;;8;Erholung
+p2/death.png;20;5;4;480;416;70;1400;0;240;208;;;;;;20;Tod
+p2/prepare.png;12;4;3;480;416;50;600;0;240;208;;;;;;11;Vorbereitung
+p2/p2_to_p1.png;28;7;4;480;416;50;1400;0;240;208;;;;;;28;Verwandlung
+p2/gear_lock.png;16;4;4;480;416;70;1120;1;240;208;;;;;;16;Sonderhaltung
+fx/steam_cone.png;12;4;3;480;192;50;600;1;470;96;;;;;;12;beam
+fx/plasma_cone.png;12;4;3;480;192;50;600;1;470;96;;;;;;12;beam
+fx/gear_disc.png;12;4;3;152;104;50;600;1;76;52;;;;;;12;shot
+fx/coil_impact.png;12;4;3;256;256;50;600;0;128;128;;;;;;12;hit
+fx/fang_impact.png;12;4;3;256;256;50;600;0;128;128;;;;;;12;hit
+fx/gear_impact.png;12;4;3;256;256;50;600;0;128;128;;;;;;12;hit

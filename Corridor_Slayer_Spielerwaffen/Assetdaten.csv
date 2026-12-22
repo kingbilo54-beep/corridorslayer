@@ -1,0 +1,135 @@
+﻿Originalvorlage;Stufe;Ansicht;Passende Rumpfstufen;Datei;Framebreite_px;Framehoehe_px;Framezahl_gesamt;Spalten;Zeilen;FPS;Loop;Ebenenanker_x;Ebenenanker_y;Montageanker_Kanonenframe;Muendungen_Ruhe_Kanonenframe;Koordinaten_Montage
+kanonen_lvl_1.png;1;standard;1–10;kanone_01/standard/cannon_idle.png;376;372;1;1;1;0;nein;153;284;(153, 284);(340, 190);visuell ermittelter Vorschlag
+kanonen_lvl_1.png;1;standard;1–10;kanone_01/standard/cannon_fire_sheet.png;376;372;6;6;1;26;nein;153;284;(153, 284);(340, 190);visuell ermittelter Vorschlag
+kanonen_lvl_1.png;1;standard;1–10;kanone_01/standard/muzzle_flash_sheet.png;172;126;6;6;1;32;nein;30;34;(153, 284);(340, 190);visuell ermittelter Vorschlag
+kanonen_lvl_1.png;1;standard;1–10;kanone_01/standard/projectile.png;184;134;1;1;1;0;nein;50;44;(153, 284);(340, 190);visuell ermittelter Vorschlag
+kanonen_lvl_1.png;1;standard;1–10;kanone_01/standard/impact_sheet.png;168;168;10;5;2;28;nein;84;84;(153, 284);(340, 190);visuell ermittelter Vorschlag
+kanonen_lvl_1.png;1;spaet;11–12;kanone_01/spaet/cannon_idle.png;376;344;1;1;1;0;nein;153;265;(153, 265);(340, 199);visuell ermittelter Vorschlag
+kanonen_lvl_1.png;1;spaet;11–12;kanone_01/spaet/cannon_fire_sheet.png;376;344;6;6;1;26;nein;153;265;(153, 265);(340, 199);visuell ermittelter Vorschlag
+kanonen_lvl_1.png;1;spaet;11–12;kanone_01/spaet/muzzle_flash_sheet.png;172;126;6;6;1;32;nein;30;34;(153, 265);(340, 199);visuell ermittelter Vorschlag
+kanonen_lvl_1.png;1;spaet;11–12;kanone_01/spaet/projectile.png;184;134;1;1;1;0;nein;50;44;(153, 265);(340, 199);visuell ermittelter Vorschlag
+kanonen_lvl_1.png;1;spaet;11–12;kanone_01/spaet/impact_sheet.png;168;168;10;5;2;28;nein;84;84;(153, 265);(340, 199);visuell ermittelter Vorschlag
+kanonen_lvl_2.png;2;standard;1–10;kanone_02/standard/cannon_idle.png;344;348;1;1;1;0;nein;154;270;(154, 270);(312, 145);visuell ermittelter Vorschlag
+kanonen_lvl_2.png;2;standard;1–10;kanone_02/standard/cannon_fire_sheet.png;344;348;6;6;1;26;nein;154;270;(154, 270);(312, 145);visuell ermittelter Vorschlag
+kanonen_lvl_2.png;2;standard;1–10;kanone_02/standard/muzzle_flash_sheet.png;148;106;6;6;1;32;nein;24;28;(154, 270);(312, 145);visuell ermittelter Vorschlag
+kanonen_lvl_2.png;2;standard;1–10;kanone_02/standard/projectile.png;188;134;1;1;1;0;nein;46;40;(154, 270);(312, 145);visuell ermittelter Vorschlag
+kanonen_lvl_2.png;2;standard;1–10;kanone_02/standard/impact_sheet.png;166;184;10;5;2;28;nein;48;86;(154, 270);(312, 145);visuell ermittelter Vorschlag
+kanonen_lvl_2.png;2;spaet;11–12;kanone_02/spaet/cannon_idle.png;344;312;1;1;1;0;nein;154;234;(154, 234);(312, 151);visuell ermittelter Vorschlag
+kanonen_lvl_2.png;2;spaet;11–12;kanone_02/spaet/cannon_fire_sheet.png;344;312;6;6;1;26;nein;154;234;(154, 234);(312, 151);visuell ermittelter Vorschlag
+kanonen_lvl_2.png;2;spaet;11–12;kanone_02/spaet/muzzle_flash_sheet.png;148;106;6;6;1;32;nein;24;28;(154, 234);(312, 151);visuell ermittelter Vorschlag
+kanonen_lvl_2.png;2;spaet;11–12;kanone_02/spaet/projectile.png;188;134;1;1;1;0;nein;46;40;(154, 234);(312, 151);visuell ermittelter Vorschlag
+kanonen_lvl_2.png;2;spaet;11–12;kanone_02/spaet/impact_sheet.png;166;184;10;5;2;28;nein;48;86;(154, 234);(312, 151);visuell ermittelter Vorschlag
+kanonen_lvl_3.png;3;standard;1–10;kanone_03/standard/cannon_idle.png;220;212;1;1;1;0;nein;96;166;(96, 166);(193, 110);visuell ermittelter Vorschlag
+kanonen_lvl_3.png;3;standard;1–10;kanone_03/standard/cannon_fire_sheet.png;220;212;6;6;1;26;nein;96;166;(96, 166);(193, 110);visuell ermittelter Vorschlag
+kanonen_lvl_3.png;3;standard;1–10;kanone_03/standard/muzzle_flash_sheet.png;108;76;6;6;1;32;nein;18;20;(96, 166);(193, 110);visuell ermittelter Vorschlag
+kanonen_lvl_3.png;3;standard;1–10;kanone_03/standard/projectile.png;108;80;1;1;1;0;nein;32;28;(96, 166);(193, 110);visuell ermittelter Vorschlag
+kanonen_lvl_3.png;3;standard;1–10;kanone_03/standard/projectile_flight_sheet.png;108;80;8;8;1;24;ja;32;28;(96, 166);(193, 110);visuell ermittelter Vorschlag
+kanonen_lvl_3.png;3;standard;1–10;kanone_03/standard/impact_sheet.png;112;88;10;5;2;28;nein;56;44;(96, 166);(193, 110);visuell ermittelter Vorschlag
+kanonen_lvl_3.png;3;spaet;11–12;kanone_03/spaet/cannon_idle.png;220;196;1;1;1;0;nein;96;152;(96, 152);(193, 115);visuell ermittelter Vorschlag
+kanonen_lvl_3.png;3;spaet;11–12;kanone_03/spaet/cannon_fire_sheet.png;220;196;6;6;1;26;nein;96;152;(96, 152);(193, 115);visuell ermittelter Vorschlag
+kanonen_lvl_3.png;3;spaet;11–12;kanone_03/spaet/muzzle_flash_sheet.png;108;76;6;6;1;32;nein;18;20;(96, 152);(193, 115);visuell ermittelter Vorschlag
+kanonen_lvl_3.png;3;spaet;11–12;kanone_03/spaet/projectile.png;108;80;1;1;1;0;nein;32;28;(96, 152);(193, 115);visuell ermittelter Vorschlag
+kanonen_lvl_3.png;3;spaet;11–12;kanone_03/spaet/projectile_flight_sheet.png;108;80;8;8;1;24;ja;32;28;(96, 152);(193, 115);visuell ermittelter Vorschlag
+kanonen_lvl_3.png;3;spaet;11–12;kanone_03/spaet/impact_sheet.png;112;88;10;5;2;28;nein;56;44;(96, 152);(193, 115);visuell ermittelter Vorschlag
+kanonen_lvl_4.png;4;standard;1–10;kanone_04/standard/cannon_idle.png;252;228;1;1;1;0;nein;97;180;(97, 180);(228, 107) · (197, 120);visuell ermittelter Vorschlag
+kanonen_lvl_4.png;4;standard;1–10;kanone_04/standard/cannon_fire_sheet.png;252;228;12;6;2;26;nein;97;180;(97, 180);(228, 107) · (197, 120);visuell ermittelter Vorschlag
+kanonen_lvl_4.png;4;standard;1–10;kanone_04/standard/muzzle_flash_sheet.png;110;78;6;6;1;32;nein;18;20;(97, 180);(228, 107) · (197, 120);visuell ermittelter Vorschlag
+kanonen_lvl_4.png;4;standard;1–10;kanone_04/standard/projectile.png;128;92;1;1;1;0;nein;34;28;(97, 180);(228, 107) · (197, 120);visuell ermittelter Vorschlag
+kanonen_lvl_4.png;4;standard;1–10;kanone_04/standard/impact_sheet.png;116;112;10;5;2;28;nein;58;56;(97, 180);(228, 107) · (197, 120);visuell ermittelter Vorschlag
+kanonen_lvl_4.png;4;spaet;11–12;kanone_04/spaet/cannon_idle.png;252;212;1;1;1;0;nein;97;164;(97, 164);(228, 111) · (197, 123);visuell ermittelter Vorschlag
+kanonen_lvl_4.png;4;spaet;11–12;kanone_04/spaet/cannon_fire_sheet.png;252;212;12;6;2;26;nein;97;164;(97, 164);(228, 111) · (197, 123);visuell ermittelter Vorschlag
+kanonen_lvl_4.png;4;spaet;11–12;kanone_04/spaet/muzzle_flash_sheet.png;110;78;6;6;1;32;nein;18;20;(97, 164);(228, 111) · (197, 123);visuell ermittelter Vorschlag
+kanonen_lvl_4.png;4;spaet;11–12;kanone_04/spaet/projectile.png;128;92;1;1;1;0;nein;34;28;(97, 164);(228, 111) · (197, 123);visuell ermittelter Vorschlag
+kanonen_lvl_4.png;4;spaet;11–12;kanone_04/spaet/impact_sheet.png;116;112;10;5;2;28;nein;58;56;(97, 164);(228, 111) · (197, 123);visuell ermittelter Vorschlag
+kanonen_lvl_5.png;5;standard;1–10;kanone_05/standard/cannon_idle.png;280;248;1;1;1;0;nein;94;211;(94, 211);(256, 135) · (222, 146);visuell ermittelter Vorschlag
+kanonen_lvl_5.png;5;standard;1–10;kanone_05/standard/cannon_fire_sheet.png;280;248;12;6;2;26;nein;94;211;(94, 211);(256, 135) · (222, 146);visuell ermittelter Vorschlag
+kanonen_lvl_5.png;5;standard;1–10;kanone_05/standard/muzzle_flash_sheet.png;140;100;6;6;1;32;nein;24;26;(94, 211);(256, 135) · (222, 146);visuell ermittelter Vorschlag
+kanonen_lvl_5.png;5;standard;1–10;kanone_05/standard/projectile.png;150;110;1;1;1;0;nein;40;34;(94, 211);(256, 135) · (222, 146);visuell ermittelter Vorschlag
+kanonen_lvl_5.png;5;standard;1–10;kanone_05/standard/impact_sheet.png;164;144;10;5;2;28;nein;82;72;(94, 211);(256, 135) · (222, 146);visuell ermittelter Vorschlag
+kanonen_lvl_5.png;5;spaet;11–12;kanone_05/spaet/cannon_idle.png;280;232;1;1;1;0;nein;94;193;(94, 193);(256, 140) · (222, 150);visuell ermittelter Vorschlag
+kanonen_lvl_5.png;5;spaet;11–12;kanone_05/spaet/cannon_fire_sheet.png;280;232;12;6;2;26;nein;94;193;(94, 193);(256, 140) · (222, 150);visuell ermittelter Vorschlag
+kanonen_lvl_5.png;5;spaet;11–12;kanone_05/spaet/muzzle_flash_sheet.png;140;100;6;6;1;32;nein;24;26;(94, 193);(256, 140) · (222, 150);visuell ermittelter Vorschlag
+kanonen_lvl_5.png;5;spaet;11–12;kanone_05/spaet/projectile.png;150;110;1;1;1;0;nein;40;34;(94, 193);(256, 140) · (222, 150);visuell ermittelter Vorschlag
+kanonen_lvl_5.png;5;spaet;11–12;kanone_05/spaet/impact_sheet.png;164;144;10;5;2;28;nein;82;72;(94, 193);(256, 140) · (222, 150);visuell ermittelter Vorschlag
+kanonen_lvl_6.png;6;standard;1–10;kanone_06/standard/cannon_idle.png;316;280;1;1;1;0;nein;104;238;(104, 238);(291, 159) · (256, 175);visuell ermittelter Vorschlag
+kanonen_lvl_6.png;6;standard;1–10;kanone_06/standard/cannon_fire_sheet.png;316;280;12;6;2;26;nein;104;238;(104, 238);(291, 159) · (256, 175);visuell ermittelter Vorschlag
+kanonen_lvl_6.png;6;standard;1–10;kanone_06/standard/muzzle_flash_sheet.png;176;124;6;6;1;32;nein;26;28;(104, 238);(291, 159) · (256, 175);visuell ermittelter Vorschlag
+kanonen_lvl_6.png;6;standard;1–10;kanone_06/standard/projectile.png;182;130;1;1;1;0;nein;44;38;(104, 238);(291, 159) · (256, 175);visuell ermittelter Vorschlag
+kanonen_lvl_6.png;6;standard;1–10;kanone_06/standard/impact_sheet.png;228;202;10;5;2;28;nein;60;80;(104, 238);(291, 159) · (256, 175);visuell ermittelter Vorschlag
+kanonen_lvl_6.png;6;spaet;11–12;kanone_06/spaet/cannon_idle.png;316;268;1;1;1;0;nein;104;225;(104, 225);(291, 166) · (256, 181);visuell ermittelter Vorschlag
+kanonen_lvl_6.png;6;spaet;11–12;kanone_06/spaet/cannon_fire_sheet.png;316;268;12;6;2;26;nein;104;225;(104, 225);(291, 166) · (256, 181);visuell ermittelter Vorschlag
+kanonen_lvl_6.png;6;spaet;11–12;kanone_06/spaet/muzzle_flash_sheet.png;176;124;6;6;1;32;nein;26;28;(104, 225);(291, 166) · (256, 181);visuell ermittelter Vorschlag
+kanonen_lvl_6.png;6;spaet;11–12;kanone_06/spaet/projectile.png;182;130;1;1;1;0;nein;44;38;(104, 225);(291, 166) · (256, 181);visuell ermittelter Vorschlag
+kanonen_lvl_6.png;6;spaet;11–12;kanone_06/spaet/impact_sheet.png;226;196;10;5;2;28;nein;58;80;(104, 225);(291, 166) · (256, 181);visuell ermittelter Vorschlag
+kanonen_lvl_7.png;7;standard;1–10;kanone_07/standard/cannon_idle.png;180;160;1;1;1;0;nein;59;133;(59, 133);(159, 86) · (139, 95);visuell ermittelter Vorschlag
+kanonen_lvl_7.png;7;standard;1–10;kanone_07/standard/cannon_fire_sheet.png;180;160;12;6;2;26;nein;59;133;(59, 133);(159, 86) · (139, 95);visuell ermittelter Vorschlag
+kanonen_lvl_7.png;7;standard;1–10;kanone_07/standard/muzzle_flash_sheet.png;88;64;6;6;1;32;nein;16;18;(59, 133);(159, 86) · (139, 95);visuell ermittelter Vorschlag
+kanonen_lvl_7.png;7;standard;1–10;kanone_07/standard/projectile.png;92;68;1;1;1;0;nein;26;24;(59, 133);(159, 86) · (139, 95);visuell ermittelter Vorschlag
+kanonen_lvl_7.png;7;standard;1–10;kanone_07/standard/projectile_flight_sheet.png;92;68;8;8;1;24;ja;26;24;(59, 133);(159, 86) · (139, 95);visuell ermittelter Vorschlag
+kanonen_lvl_7.png;7;standard;1–10;kanone_07/standard/impact_sheet.png;92;80;10;5;2;28;nein;46;40;(59, 133);(159, 86) · (139, 95);visuell ermittelter Vorschlag
+kanonen_lvl_7.png;7;spaet;11–12;kanone_07/spaet/cannon_idle.png;180;152;1;1;1;0;nein;59;125;(59, 125);(159, 90) · (139, 98);visuell ermittelter Vorschlag
+kanonen_lvl_7.png;7;spaet;11–12;kanone_07/spaet/cannon_fire_sheet.png;180;152;12;6;2;26;nein;59;125;(59, 125);(159, 90) · (139, 98);visuell ermittelter Vorschlag
+kanonen_lvl_7.png;7;spaet;11–12;kanone_07/spaet/muzzle_flash_sheet.png;88;64;6;6;1;32;nein;16;18;(59, 125);(159, 90) · (139, 98);visuell ermittelter Vorschlag
+kanonen_lvl_7.png;7;spaet;11–12;kanone_07/spaet/projectile.png;92;68;1;1;1;0;nein;26;24;(59, 125);(159, 90) · (139, 98);visuell ermittelter Vorschlag
+kanonen_lvl_7.png;7;spaet;11–12;kanone_07/spaet/projectile_flight_sheet.png;92;68;8;8;1;24;ja;26;24;(59, 125);(159, 90) · (139, 98);visuell ermittelter Vorschlag
+kanonen_lvl_7.png;7;spaet;11–12;kanone_07/spaet/impact_sheet.png;92;80;10;5;2;28;nein;46;40;(59, 125);(159, 90) · (139, 98);visuell ermittelter Vorschlag
+kanonen_lvl_8.png;8;standard;1–10;kanone_08/standard/cannon_idle.png;192;164;1;1;1;0;nein;63;137;(63, 137);(174, 87) · (149, 96);visuell ermittelter Vorschlag
+kanonen_lvl_8.png;8;standard;1–10;kanone_08/standard/cannon_fire_sheet.png;192;164;12;6;2;26;nein;63;137;(63, 137);(174, 87) · (149, 96);visuell ermittelter Vorschlag
+kanonen_lvl_8.png;8;standard;1–10;kanone_08/standard/muzzle_flash_sheet.png;96;70;6;6;1;32;nein;18;20;(63, 137);(174, 87) · (149, 96);visuell ermittelter Vorschlag
+kanonen_lvl_8.png;8;standard;1–10;kanone_08/standard/projectile.png;104;78;1;1;1;0;nein;30;28;(63, 137);(174, 87) · (149, 96);visuell ermittelter Vorschlag
+kanonen_lvl_8.png;8;standard;1–10;kanone_08/standard/projectile_flight_sheet.png;104;78;8;8;1;24;ja;30;28;(63, 137);(174, 87) · (149, 96);visuell ermittelter Vorschlag
+kanonen_lvl_8.png;8;standard;1–10;kanone_08/standard/impact_sheet.png;116;100;10;5;2;28;nein;58;50;(63, 137);(174, 87) · (149, 96);visuell ermittelter Vorschlag
+kanonen_lvl_8.png;8;spaet;11–12;kanone_08/spaet/cannon_idle.png;192;156;1;1;1;0;nein;63;128;(63, 128);(174, 91) · (149, 99);visuell ermittelter Vorschlag
+kanonen_lvl_8.png;8;spaet;11–12;kanone_08/spaet/cannon_fire_sheet.png;192;156;12;6;2;26;nein;63;128;(63, 128);(174, 91) · (149, 99);visuell ermittelter Vorschlag
+kanonen_lvl_8.png;8;spaet;11–12;kanone_08/spaet/muzzle_flash_sheet.png;96;70;6;6;1;32;nein;18;20;(63, 128);(174, 91) · (149, 99);visuell ermittelter Vorschlag
+kanonen_lvl_8.png;8;spaet;11–12;kanone_08/spaet/projectile.png;104;78;1;1;1;0;nein;30;28;(63, 128);(174, 91) · (149, 99);visuell ermittelter Vorschlag
+kanonen_lvl_8.png;8;spaet;11–12;kanone_08/spaet/projectile_flight_sheet.png;104;78;8;8;1;24;ja;30;28;(63, 128);(174, 91) · (149, 99);visuell ermittelter Vorschlag
+kanonen_lvl_8.png;8;spaet;11–12;kanone_08/spaet/impact_sheet.png;116;100;10;5;2;28;nein;58;50;(63, 128);(174, 91) · (149, 99);visuell ermittelter Vorschlag
+kanonen_lvl_9.png;9;standard;1–10;kanone_09/standard/cannon_idle.png;200;180;1;1;1;0;nein;73;149;(73, 149);(177, 94) · (177, 107) · (161, 103) · (161, 118);visuell ermittelter Vorschlag
+kanonen_lvl_9.png;9;standard;1–10;kanone_09/standard/cannon_fire_sheet.png;200;180;24;6;4;26;nein;73;149;(73, 149);(177, 94) · (177, 107) · (161, 103) · (161, 118);visuell ermittelter Vorschlag
+kanonen_lvl_9.png;9;standard;1–10;kanone_09/standard/muzzle_flash_sheet.png;72;52;6;6;1;32;nein;12;14;(73, 149);(177, 94) · (177, 107) · (161, 103) · (161, 118);visuell ermittelter Vorschlag
+kanonen_lvl_9.png;9;standard;1–10;kanone_09/standard/projectile.png;96;70;1;1;1;0;nein;26;22;(73, 149);(177, 94) · (177, 107) · (161, 103) · (161, 118);visuell ermittelter Vorschlag
+kanonen_lvl_9.png;9;standard;1–10;kanone_09/standard/impact_sheet.png;114;108;10;5;2;24;nein;32;46;(73, 149);(177, 94) · (177, 107) · (161, 103) · (161, 118);visuell ermittelter Vorschlag
+kanonen_lvl_9.png;9;spaet;11–12;kanone_09/spaet/cannon_idle.png;200;172;1;1;1;0;nein;73;138;(73, 138);(177, 98) · (177, 111) · (161, 108) · (161, 119);visuell ermittelter Vorschlag
+kanonen_lvl_9.png;9;spaet;11–12;kanone_09/spaet/cannon_fire_sheet.png;200;172;24;6;4;26;nein;73;138;(73, 138);(177, 98) · (177, 111) · (161, 108) · (161, 119);visuell ermittelter Vorschlag
+kanonen_lvl_9.png;9;spaet;11–12;kanone_09/spaet/muzzle_flash_sheet.png;72;52;6;6;1;32;nein;12;14;(73, 138);(177, 98) · (177, 111) · (161, 108) · (161, 119);visuell ermittelter Vorschlag
+kanonen_lvl_9.png;9;spaet;11–12;kanone_09/spaet/projectile.png;96;70;1;1;1;0;nein;26;22;(73, 138);(177, 98) · (177, 111) · (161, 108) · (161, 119);visuell ermittelter Vorschlag
+kanonen_lvl_9.png;9;spaet;11–12;kanone_09/spaet/impact_sheet.png;112;106;10;5;2;24;nein;30;46;(73, 138);(177, 98) · (177, 111) · (161, 108) · (161, 119);visuell ermittelter Vorschlag
+kanonen_lvl_10.png;10;standard;1–10;kanone_10/standard/cannon_idle.png;224;188;1;1;1;0;nein;76;157;(76, 157);(203, 109) · (203, 126) · (186, 117) · (186, 135);visuell ermittelter Vorschlag
+kanonen_lvl_10.png;10;standard;1–10;kanone_10/standard/cannon_fire_sheet.png;224;188;24;6;4;26;nein;76;157;(76, 157);(203, 109) · (203, 126) · (186, 117) · (186, 135);visuell ermittelter Vorschlag
+kanonen_lvl_10.png;10;standard;1–10;kanone_10/standard/muzzle_flash_sheet.png;96;70;6;6;1;32;nein;18;20;(76, 157);(203, 109) · (203, 126) · (186, 117) · (186, 135);visuell ermittelter Vorschlag
+kanonen_lvl_10.png;10;standard;1–10;kanone_10/standard/projectile.png;112;84;1;1;1;0;nein;34;30;(76, 157);(203, 109) · (203, 126) · (186, 117) · (186, 135);visuell ermittelter Vorschlag
+kanonen_lvl_10.png;10;standard;1–10;kanone_10/standard/projectile_flight_sheet.png;112;84;8;8;1;24;ja;34;30;(76, 157);(203, 109) · (203, 126) · (186, 117) · (186, 135);visuell ermittelter Vorschlag
+kanonen_lvl_10.png;10;standard;1–10;kanone_10/standard/impact_sheet.png;120;108;10;5;2;24;nein;60;54;(76, 157);(203, 109) · (203, 126) · (186, 117) · (186, 135);visuell ermittelter Vorschlag
+kanonen_lvl_10.png;10;spaet;11–12;kanone_10/spaet/cannon_idle.png;224;184;1;1;1;0;nein;76;148;(76, 148);(203, 113) · (203, 131) · (186, 123) · (186, 137);visuell ermittelter Vorschlag
+kanonen_lvl_10.png;10;spaet;11–12;kanone_10/spaet/cannon_fire_sheet.png;224;184;24;6;4;26;nein;76;148;(76, 148);(203, 113) · (203, 131) · (186, 123) · (186, 137);visuell ermittelter Vorschlag
+kanonen_lvl_10.png;10;spaet;11–12;kanone_10/spaet/muzzle_flash_sheet.png;96;70;6;6;1;32;nein;18;20;(76, 148);(203, 113) · (203, 131) · (186, 123) · (186, 137);visuell ermittelter Vorschlag
+kanonen_lvl_10.png;10;spaet;11–12;kanone_10/spaet/projectile.png;112;84;1;1;1;0;nein;34;30;(76, 148);(203, 113) · (203, 131) · (186, 123) · (186, 137);visuell ermittelter Vorschlag
+kanonen_lvl_10.png;10;spaet;11–12;kanone_10/spaet/projectile_flight_sheet.png;112;84;8;8;1;24;ja;34;30;(76, 148);(203, 113) · (203, 131) · (186, 123) · (186, 137);visuell ermittelter Vorschlag
+kanonen_lvl_10.png;10;spaet;11–12;kanone_10/spaet/impact_sheet.png;120;108;10;5;2;24;nein;60;54;(76, 148);(203, 113) · (203, 131) · (186, 123) · (186, 137);visuell ermittelter Vorschlag
+kanonen_lvl_11.png;11;standard;1–10;kanone_11/standard/cannon_idle.png;356;204;1;1;1;0;nein;114;163;(114, 163);(334, 164) · (295, 181);visuell ermittelter Vorschlag
+kanonen_lvl_11.png;11;standard;1–10;kanone_11/standard/cannon_fire_sheet.png;356;204;12;6;2;22;nein;114;163;(114, 163);(334, 164) · (295, 181);visuell ermittelter Vorschlag
+kanonen_lvl_11.png;11;standard;1–10;kanone_11/standard/muzzle_flash_sheet.png;214;146;6;6;1;32;nein;28;30;(114, 163);(334, 164) · (295, 181);visuell ermittelter Vorschlag
+kanonen_lvl_11.png;11;standard;1–10;kanone_11/standard/projectile.png;246;168;1;1;1;0;nein;50;42;(114, 163);(334, 164) · (295, 181);visuell ermittelter Vorschlag
+kanonen_lvl_11.png;11;standard;1–10;kanone_11/standard/projectile_flight_sheet.png;246;168;8;8;1;24;ja;50;42;(114, 163);(334, 164) · (295, 181);visuell ermittelter Vorschlag
+kanonen_lvl_11.png;11;standard;1–10;kanone_11/standard/impact_sheet.png;264;220;10;5;2;24;nein;132;110;(114, 163);(334, 164) · (295, 181);visuell ermittelter Vorschlag
+kanonen_lvl_11.png;11;spaet;11–12;kanone_11/spaet/cannon_idle.png;356;208;1;1;1;0;nein;114;162;(114, 162);(334, 170) · (295, 186);visuell ermittelter Vorschlag
+kanonen_lvl_11.png;11;spaet;11–12;kanone_11/spaet/cannon_fire_sheet.png;356;208;12;6;2;22;nein;114;162;(114, 162);(334, 170) · (295, 186);visuell ermittelter Vorschlag
+kanonen_lvl_11.png;11;spaet;11–12;kanone_11/spaet/muzzle_flash_sheet.png;214;146;6;6;1;32;nein;28;30;(114, 162);(334, 170) · (295, 186);visuell ermittelter Vorschlag
+kanonen_lvl_11.png;11;spaet;11–12;kanone_11/spaet/projectile.png;246;168;1;1;1;0;nein;50;42;(114, 162);(334, 170) · (295, 186);visuell ermittelter Vorschlag
+kanonen_lvl_11.png;11;spaet;11–12;kanone_11/spaet/projectile_flight_sheet.png;246;168;8;8;1;24;ja;50;42;(114, 162);(334, 170) · (295, 186);visuell ermittelter Vorschlag
+kanonen_lvl_11.png;11;spaet;11–12;kanone_11/spaet/impact_sheet.png;264;216;10;5;2;24;nein;132;108;(114, 162);(334, 170) · (295, 186);visuell ermittelter Vorschlag
+kanonen_lvl_12.png;12;standard;1–10;kanone_12/standard/cannon_idle.png;372;232;1;1;1;0;nein;123;177;(123, 177);(338, 171) · (291, 195);visuell ermittelter Vorschlag
+kanonen_lvl_12.png;12;standard;1–10;kanone_12/standard/cannon_fire_sheet.png;372;232;12;6;2;22;nein;123;177;(123, 177);(338, 171) · (291, 195);visuell ermittelter Vorschlag
+kanonen_lvl_12.png;12;standard;1–10;kanone_12/standard/muzzle_flash_sheet.png;228;168;6;6;1;32;nein;44;48;(123, 177);(338, 171) · (291, 195);visuell ermittelter Vorschlag
+kanonen_lvl_12.png;12;standard;1–10;kanone_12/standard/projectile.png;334;226;1;1;1;0;nein;62;56;(123, 177);(338, 171) · (291, 195);visuell ermittelter Vorschlag
+kanonen_lvl_12.png;12;standard;1–10;kanone_12/standard/projectile_flight_sheet.png;334;226;8;8;1;24;ja;62;56;(123, 177);(338, 171) · (291, 195);visuell ermittelter Vorschlag
+kanonen_lvl_12.png;12;standard;1–10;kanone_12/standard/impact_sheet.png;276;256;10;5;2;24;nein;138;128;(123, 177);(338, 171) · (291, 195);visuell ermittelter Vorschlag
+kanonen_lvl_12.png;12;standard;1–10;kanone_12/standard/beam_strip.png;282;62;1;1;1;0;nein;0;31;(123, 177);(338, 171) · (291, 195);visuell ermittelter Vorschlag
+kanonen_lvl_12.png;12;spaet;11–12;kanone_12/spaet/cannon_idle.png;372;236;1;1;1;0;nein;123;182;(123, 182);(338, 179) · (291, 202);visuell ermittelter Vorschlag
+kanonen_lvl_12.png;12;spaet;11–12;kanone_12/spaet/cannon_fire_sheet.png;372;236;12;6;2;22;nein;123;182;(123, 182);(338, 179) · (291, 202);visuell ermittelter Vorschlag
+kanonen_lvl_12.png;12;spaet;11–12;kanone_12/spaet/muzzle_flash_sheet.png;228;168;6;6;1;32;nein;44;48;(123, 182);(338, 179) · (291, 202);visuell ermittelter Vorschlag
+kanonen_lvl_12.png;12;spaet;11–12;kanone_12/spaet/projectile.png;334;226;1;1;1;0;nein;62;56;(123, 182);(338, 179) · (291, 202);visuell ermittelter Vorschlag
+kanonen_lvl_12.png;12;spaet;11–12;kanone_12/spaet/projectile_flight_sheet.png;334;226;8;8;1;24;ja;62;56;(123, 182);(338, 179) · (291, 202);visuell ermittelter Vorschlag
+kanonen_lvl_12.png;12;spaet;11–12;kanone_12/spaet/impact_sheet.png;276;256;10;5;2;24;nein;138;128;(123, 182);(338, 179) · (291, 202);visuell ermittelter Vorschlag
+kanonen_lvl_12.png;12;spaet;11–12;kanone_12/spaet/beam_strip.png;282;62;1;1;1;0;nein;0;31;(123, 182);(338, 179) · (291, 202);visuell ermittelter Vorschlag

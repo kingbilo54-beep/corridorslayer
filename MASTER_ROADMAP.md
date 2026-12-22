@@ -6,7 +6,7 @@ Diese Datei ist die zentrale, verbindliche Entwicklungsroadmap. Die bisherige [R
 
 **SHP-01** ist abgeschlossen. Der [Konstruktionsstandard](reports/SHP_01_SCHIFFSKONSTRUKTION.md) und das [Ebenenschema](reports/SHP_01_EBENEN.svg) liegen vor.
 
-**SHP-02 bis SHP-04** sind für die getrennte Grafikproduktion abgeschlossen. Die [Rumpfproduktion](reports/SHP_02_MODULARE_RUMPFGRAFIKEN.md), [Kanonenproduktion](reports/SHP_03_MODULARE_KANONEN.md) und [Antriebsproduktion](reports/SHP_04_MODULARE_ANTRIEBE.md) dokumentieren Ebenen und Prüfungen. Die produktive Renderer-Umstellung folgt in SHP-05/06.
+**SHP-02 und SHP-03** sind für die getrennte Grafikproduktion abgeschlossen. **SHP-04 und SHP-05** sind funktional akzeptiert, gestalterische Restarbeiten bleiben zurückgestellt. **SHP-06** wurde im Kampfrenderer geprüft. [Waffeneffekte](reports/SHP_06_WAFFENEFFEKTE.md). **SHP-07** ist mit [Werftabschluss](reports/SHP_07_WERFTABSCHLUSS.md) und 707 bestandenen Tests abgeschlossen. Die manuelle Touchprüfung bleibt offen.
 
 ## Status und Zählung
 
@@ -15,17 +15,17 @@ Die Liste enthält 120 Aufgaben. Status und Kennungen werden aus den folgenden E
 | Status | Anzahl |
 | --- | ---: |
 | Offen | 41 |
-| In Bearbeitung | 0 |
+| In Bearbeitung | 1 |
 | Analysiert | 5 |
-| Teilweise umgesetzt | 49 |
-| Prüfung ausstehend | 5 |
+| Teilweise umgesetzt | 47 |
+| Prüfung ausstehend | 6 |
 | Abgeschlossen | 11 |
 | Zurückgestellt | 9 |
 | **Gesamt** | **120** |
 
 **Bewertung** Abgeschlossen setzt einen konkreten Nachweis für den genannten Umfang voraus. Teilweise umgesetzt kennzeichnet vorhandene Teile mit offenen Anforderungen. Prüfung ausstehend kennzeichnet vorhandene Ansätze ohne ausreichende Abnahme. Analysiert bezeichnet eine vorliegende Untersuchung mit offenen Entscheidungen. Offen kennzeichnet fehlende Umsetzung oder fehlenden Nachweis. In Bearbeitung und Zurückgestellt werden bei ausdrücklich festgehaltenem Bearbeitungs- beziehungsweise Zurückstellungsentscheid verwendet.
 
-Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_tests.log) dokumentieren 674 bestandene Tests in vier Gruppen. Diese Ergebnisse gelten für den damaligen Stand. Für die Erstellung dieser Dokumentation wurde die Testsuite nicht erneut ausgeführt.
+Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_tests.log) dokumentieren 674 bestandene Tests in vier Gruppen für den damaligen Stand. Die vollständige Suite für SHP-07 bestand mit [707 Tests in 70 Modulen](artifacts/SHP07_FINAL/suite/suite_summary.json).
 
 ## Bereits erreichte Meilensteine
 
@@ -37,7 +37,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 | Spielstände | Drei unabhängige Slots in [save_slots.py](save_slots.py), geprüft durch [Slot-Tests](tests/test_save_slots.py). |
 | Upgrade-Freischaltungen | [Zentrale Voraussetzungen](upgrade_unlocks.py) und [Tests](tests/test_upgrade_unlocks.py) für Werftkäufe. |
 | Idle-System | [Gemeinsames Zeitbudget](idle_economy.py) und [Tests](tests/test_idle_economy.py) für Live- und Offline-Vergütung. |
-| Werft | [Modulverwaltung](module_system.py), [Hardpoints](ship_hardpoints.py) und [Werfttests](tests/test_shipyard_comparison.py) sind vorhanden. Modulare Rumpfgrafiken stehen aus. |
+| Werft | [Modulverwaltung](module_system.py), [modularer Renderer](modular_ship_renderer.py) und [Werftabschluss](reports/SHP_07_WERFTABSCHLUSS.md) sind geprüft. |
 | Testarena | [Isolierte PvE-Testarena](combat_test_arena.py) mit [Tests](tests/test_combat_test_arena.py). Sie ist kein veröffentlichter Spielmodus. |
 | Animierte Hintergründe | [Renderer](campaign_backgrounds.py) mit begrenztem Cache und [Kampagnentests](tests/test_campaign_backgrounds.py). |
 | Normale Gegner | [Asset-Anbindung](normal_enemy_assets.py) und [Kampflogik](normal_enemy_combat.py) mit [Integrationstests](tests/test_normal_enemy_integration.py). Historische Assets bleiben erhalten. |
@@ -109,13 +109,13 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **SHP-03: Kanonen konstruktiv integrieren.** — Abgeschlossen · [Produktionsbericht](reports/SHP_03_MODULARE_KANONEN.md). Fünf Motive in zwei Ansichten, Feuer- und Effektdateien sowie zwölf Vorderkanten liegen separat vor. 92 zulässige und 88 Altprofil-Platzierungen wurden geprüft. Die produktive Umstellung bleibt SHP-05/06 vorbehalten.
 
-- **SHP-04: Antriebe konstruktiv integrieren.** — Abgeschlossen · [Produktionsbericht](reports/SHP_04_MODULARE_ANTRIEBE.md). Fünf Motive mit Flammen und Glow, zwölf Aufnahmekanten sowie mobile Varianten liegen vor. Alle 103 zulässigen und 77 Altprofil-Paare wurden zusammengesetzt und geprüft. Die produktive Umstellung bleibt SHP-05 vorbehalten.
+- **SHP-04: Antriebe konstruktiv integrieren.** — Funktional akzeptiert · [Finalisierung](reports/SHP_04_05_FINALISIERUNG.md). V2-Gehäuse und Energieebenen sind integriert. Optische Feinarbeit an Lichtwirkung und Übergängen bleibt zurückgestellt.
 
-- **SHP-05: Mehrschichtigen Schiffsrenderer implementieren.** — Teilweise umgesetzt · [Nachweis oder Bezug](reports/SHP_01_SCHIFFSKONSTRUKTION.md). Werft und Kampf kombinieren Rumpf, Antrieb und Kanone. Eine gemeinsame vollständige Ebenenbeschreibung mit Masken fehlt. Die Rumpfgrenzen und vorhandene Ausrüstung sollen die Auswahl modularer Ebenen bestimmen. Alte Profile behalten bereits erworbene Stufen. [Kompatibilitätskonzept](reports/SHP_01_RUMPF_MODUL_KOMPATIBILITAET.md)
+- **SHP-05: Mehrschichtigen Schiffsrenderer implementieren.** — Funktional akzeptiert · [Finalisierung](reports/SHP_04_05_FINALISIERUNG.md). Gemeinsame Komposition in Kampf, Idle, Testarena und Werft. Optische Feinabstimmung der Überdeckungen bleibt zurückgestellt.
 
-- **SHP-06: Rückstoß, Mündungsfeuer und Waffeneffekte.** — Teilweise umgesetzt · [Nachweis oder Bezug](tests/test_ship_hardpoints.py). Rückstoß, Mündung und Projektile sind am gemeinsamen Anker getestet. Abnahme mit neuer Vordergrundpanzerung steht aus.
+- **SHP-06: Rückstoß, Mündungsfeuer und Waffeneffekte.** — Technisch abgeschlossen · [Laufzeitprüfung](reports/SHP_06_WAFFENEFFEKTE.md). Modulare Effektfamilien, synchronisierte Laufbewegung und Mündungsanker sind im Kampfrenderer und in Regressionstests geprüft.
 
-- **SHP-07: Werftdarstellung überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](tests/test_shipyard_comparison.py). Werftvorschau und Vergleich sind vorhanden. Die Überarbeitung mit modularen Aufnahmen steht noch aus.
+- **SHP-07: Werftdarstellung überarbeiten.** — Abgeschlossen · [Werftabschluss](reports/SHP_07_WERFTABSCHLUSS.md), [Regressionstests](tests/test_shp07_shipyard.py). Aktuelle und nächste Außenansicht, Werte, Kosten und Voraussetzungen sind geprüft. 707 Tests bestanden, Laufzeitansichten für zwölf Rümpfe gesichtet. Manuelle Touchprüfung bleibt offen.
 
 ### INT – Interior V2
 
@@ -265,7 +265,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **TEC-02: Boss-HUD-Namen korrigieren.** — Prüfung ausstehend · [Nachweis oder Bezug](main.py). Boss-HUD ist im Renderer vorhanden. Eine gezielte vollständige Namensabnahme aller Begegnungen fehlt.
 
-- **TEC-03: Vollständige Versionierung relevanter Laufzeitdateien und Assets.** — Prüfung ausstehend · [Nachweis oder Bezug](README.md). Dateien und Assets liegen lokal vor. Vollständige Versionierung aller Laufzeitdateien ist nicht nachgewiesen.
+- **TEC-03: Vollständige Versionierung relevanter Laufzeitdateien und Assets.** — Prüfung ausstehend · [Staging und Abhängigkeiten](reports/TEC_03_GITHUB_SYNCHRONISATION.md). Die lokale Auswahl und Git-LFS-Objekte sind geprüft. Commit und Push stehen aus.
 
 - **TEC-04: Roadmap- und Dokumentationsverweise pflegen.** — Teilweise umgesetzt · [Nachweis oder Bezug](MASTER_ROADMAP.md). Zentrale Roadmap und Verweise sind angelegt. Laufende Pflege weiterer historischer Verweise bleibt erforderlich.
 

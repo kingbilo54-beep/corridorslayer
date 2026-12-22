@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "art_version": "V3",
+  "description": "Original generated keyframe art, native PNG exports and GIF previews.",
+  "notes": [
+    "Source atlases remain in each boss directory.",
+    "Anchor coordinates are suggested normalized pivots, to be calibrated in the renderer.",
+    "PNG exports preserve native pixels. Native tile sizes vary by source.",
+    "render_scale_to_idle is a suggested width normalization, not an applied resize.",
+    "Preview timing and source event mapping need in-game verification.",
+    "Phase 2 for interceptor, brute and dragon is a visual proposal without existing phase-2 gameplay.",
+    "GIF previews use binary transparency and 256 colors; PNGs retain full alpha."
+  ],
+  "bosses": {
+    "dragon": {
+      "manifest": "dragon/manifest.json",
+      "clip_count": 27
+    },
+    "astral_centaur": {
+      "manifest": "astral_centaur/manifest.json",
+      "clip_count": 20
+    },
+    "interceptor": {
+      "manifest": "interceptor/manifest.json",
+      "clip_count": 19
+    },
+    "brute": {
+      "manifest": "brute/manifest.json",
+      "clip_count": 19
+    },
+    "colossal_armadillo": {
+      "manifest": "colossal_armadillo/manifest.json",
+      "clip_count": 16
+    },
+    "corrupted_gryphon": {
+      "manifest": "corrupted_gryphon/manifest.json",
+      "clip_count": 19
+    },
+    "dreadmaw_behemoth": {
+      "manifest": "dreadmaw_behemoth/manifest.json",
+      "clip_count": 26
+    },
+    "obsidian_mantis": {
+      "manifest": "obsidian_mantis/manifest.json",
+      "clip_count": 25
+    },
+    "primordial_serpent": {
+      "manifest": "primordial_serpent/manifest.json",
+      "clip_count": 23
+    },
+    "shadow_weave": {
+      "manifest": "shadow_weave/manifest.json",
+      "clip_count": 22
+    },
+    "spire_walker": {
+      "manifest": "spire_walker/manifest.json",
+      "clip_count": 25
+    },
+    "void_lurker": {
+      "manifest": "void_lurker/manifest.json",
+      "clip_count": 31
+    }
+  },
+  "generation_brief": "generation_brief.json",
+  "design_review": "design_review.png",
+  "readme": "README.md"
+}

@@ -1,0 +1,28 @@
+﻿path;frames;columns;rows;width;height;frame_ms;duration_ms;loop;anchor_x;anchor_y;trigger_0;trigger_1;active_0;fx;impact;unique;mechanic
+p1/idle.png;16;4;4;480;416;80;1280;1;240;208;;;;;;16;Idle
+p1/flight.png;24;6;4;480;416;50;1200;1;240;208;;;;;;24;Bewegung
+p1/hurt.png;8;4;2;480;416;50;400;0;240;208;;;;;;7;Treffer
+p1/talon_sweep.png;20;5;4;480;416;50;1000;0;240;208;9;10;9-11;fx/talon_trail;fx/feather_impact;19;Angriff 1
+p1/wing_gust.png;20;5;4;480;416;50;1000;0;240;208;9;10;9-11;fx/gust;fx/feather_impact;19;Angriff 2
+p1/dive.png;24;6;4;480;416;50;1200;0;240;208;11;12;11-13;fx/dive_impact;fx/feather_impact;23;Spezial
+p1/recover.png;8;4;2;480;416;50;400;0;240;208;;;;;;8;Erholung
+p1/death.png;20;5;4;480;416;70;1400;0;240;208;;;;;;20;Tod
+p1/prepare.png;12;4;3;480;416;50;600;0;240;208;;;;;;11;Vorbereitung
+p1/p1_to_p2.png;28;7;4;480;416;50;1400;0;240;208;;;;;;28;Verwandlung
+p1/wing_brake.png;16;4;4;480;416;70;1120;1;240;208;;;;;;16;Sonderhaltung
+p2/idle.png;16;4;4;480;416;80;1280;1;240;208;;;;;;16;Idle
+p2/flight.png;24;6;4;480;416;50;1200;1;240;208;;;;;;24;Bewegung
+p2/hurt.png;8;4;2;480;416;50;400;0;240;208;;;;;;7;Treffer
+p2/talon_sweep.png;20;5;4;480;416;50;1000;0;240;208;9;10;9-11;fx/talon_trail;fx/feather_impact;19;Angriff 1
+p2/ember_gust.png;20;5;4;480;416;50;1000;0;240;208;9;10;9-11;fx/ember_fan;fx/feather_impact;19;Angriff 2
+p2/rupture_dive.png;24;6;4;480;416;50;1200;0;240;208;11;12;11-13;fx/dive_impact;fx/feather_impact;23;Spezial
+p2/recover.png;8;4;2;480;416;50;400;0;240;208;;;;;;8;Erholung
+p2/death.png;20;5;4;480;416;70;1400;0;240;208;;;;;;20;Tod
+p2/prepare.png;12;4;3;480;416;50;600;0;240;208;;;;;;11;Vorbereitung
+p2/p2_to_p1.png;28;7;4;480;416;50;1400;0;240;208;;;;;;28;Verwandlung
+p2/ember_hover.png;16;4;4;480;416;70;1120;1;240;208;;;;;;16;Sonderhaltung
+fx/talon_trail.png;12;4;3;256;256;50;600;0;128;128;;;;;;12;slash
+fx/gust.png;12;4;3;256;256;50;600;0;128;128;;;;;;12;slash
+fx/ember_fan.png;12;4;3;256;256;50;600;0;128;128;;;;;;12;slash
+fx/dive_impact.png;12;4;3;256;256;50;600;0;128;128;;;;;;12;hit
+fx/feather_impact.png;12;4;3;256;256;50;600;0;128;128;;;;;;12;hit

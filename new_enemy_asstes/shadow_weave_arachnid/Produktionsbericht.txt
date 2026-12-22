@@ -1,0 +1,48 @@
+SHADOW WEAVE ARACHNID | Pygame
+33 separate RGBA-PNGs • 696 belegte Zellen • 320 × 256 px je Frame
+Reihenfolge zeilenweise von links nach rechts. Körper unten mittig, Effekte mittig.
+27 Körperanimationen im Hauptordner, 6 Effekte unter effects/.
+Fehlende Dateien und technisch fehlgeschlagene Exporte: keine.
+
+Die schräge GIF-Ansicht wurde für die Linksansicht neu interpretiert.
+Phase 2 verwendet rote Netzadern. Die Intensität schwankt zwischen den Sheets.
+Raster, Alpha und Belegung wurden geprüft. Sichtprüfung anhand verkleinerter Sheets.
+Keine Freigabe für den direkten Spieleinsatz. Bei allen Körperanimationen sind
+Beinzahl, Gelenke und Maßstab im Abspieltest zu prüfen. Loop-Anschlüsse und
+Trefferzeitpunkte sind nicht garantiert. Schwache Rauchkanten sind möglich.
+Der Netztreffer endet mit fast unsichtbaren Partikeln.
+
+Datei | Frames | Spalten × Zeilen | Schwerpunkt der manuellen Prüfung
+idle.png | 16 | 4 × 4 | Loop, bei Laufbewegung zusätzlich Bodenkontakt und Schrittrhythmus
+walk.png | 32 | 8 × 4 | Loop, bei Laufbewegung zusätzlich Bodenkontakt und Schrittrhythmus
+sprint.png | 32 | 8 × 4 | Loop, bei Laufbewegung zusätzlich Bodenkontakt und Schrittrhythmus
+ambush_prepare.png | 16 | 4 × 4 | Pose und Übergang
+ambush_attack.png | 24 | 6 × 4 | Reichweite, Spitzen der Vorderbeine und Kontakt- bzw. Auslöseframe
+fang_attack.png | 16 | 4 × 4 | Reichweite, Spitzen der Vorderbeine und Kontakt- bzw. Auslöseframe
+leg_pierce_attack.png | 16 | 4 × 4 | Reichweite, Spitzen der Vorderbeine und Kontakt- bzw. Auslöseframe
+leg_combo.png | 32 | 8 × 4 | Reichweite, Spitzen der Vorderbeine und Kontakt- bzw. Auslöseframe
+web_shot_prepare.png | 16 | 4 × 4 | Pose und Übergang
+web_shot_attack.png | 16 | 4 × 4 | Reichweite, Spitzen der Vorderbeine und Kontakt- bzw. Auslöseframe
+web_barrage.png | 24 | 6 × 4 | Reichweite, Spitzen der Vorderbeine und Kontakt- bzw. Auslöseframe
+shadow_cast.png | 16 | 4 × 4 | Reichweite, Spitzen der Vorderbeine und Kontakt- bzw. Auslöseframe
+shadow_phase_out.png | 16 | 4 × 4 | Transparenz und Übergang zwischen Schattenzuständen
+shadow_phase_idle.png | 16 | 4 × 4 | Transparenz und Übergang zwischen Schattenzuständen
+shadow_phase_in.png | 16 | 4 × 4 | Transparenz und Übergang zwischen Schattenzuständen
+summon_prepare.png | 16 | 4 × 4 | Pose und Übergang
+summon_cast.png | 24 | 6 × 4 | Pose und Übergang
+recovery.png | 16 | 4 × 4 | Pose und Übergang
+damage_taken.png | 8 | 4 × 2 | Pose und Übergang
+phase2_transform.png | 32 | 8 × 4 | Pose und Übergang / Anschluss an rote Endform
+phase2_idle.png | 16 | 4 × 4 | Loop, bei Laufbewegung zusätzlich Bodenkontakt und Schrittrhythmus / Anschluss an rote Endform
+phase2_walk.png | 32 | 8 × 4 | Loop, bei Laufbewegung zusätzlich Bodenkontakt und Schrittrhythmus / Anschluss an rote Endform
+phase2_sprint.png | 32 | 8 × 4 | Loop, bei Laufbewegung zusätzlich Bodenkontakt und Schrittrhythmus / Anschluss an rote Endform
+phase2_attack.png | 32 | 8 × 4 | Reichweite, Spitzen der Vorderbeine und Kontakt- bzw. Auslöseframe / Anschluss an rote Endform
+phase2_summon.png | 24 | 6 × 4 | Pose und Übergang / Anschluss an rote Endform
+phase2_damage_taken.png | 8 | 4 × 2 | Pose und Übergang / Anschluss an rote Endform
+death.png | 32 | 8 × 4 | Pose und Übergang / Anschluss an rote Endform
+fx_web_projectile.png | 16 | 4 × 4 | Loop, bei Laufbewegung zusätzlich Bodenkontakt und Schrittrhythmus
+fx_web_impact.png | 24 | 6 × 4 | Rauchkante und Zentrierung beim Ausblenden
+fx_shadow_projectile.png | 16 | 4 × 4 | Loop, bei Laufbewegung zusätzlich Bodenkontakt und Schrittrhythmus
+fx_shadow_impact.png | 16 | 4 × 4 | Rauchkante und Zentrierung beim Ausblenden
+fx_shadow_portal.png | 24 | 6 × 4 | Rauchkante und Zentrierung beim Ausblenden
+fx_shadow_eruption.png | 24 | 6 × 4 | Rauchkante und Zentrierung beim Ausblenden

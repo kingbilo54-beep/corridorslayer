@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "sprite_convention": "Project-relative PNG path; recommended champions/<id>/figure.png (transparent full-body sprite). Portrait uses champions/<id>/portrait.jpg or .png.",
+  "champions": [
+    {
+      "id": "ingenieur",
+      "name": "INGENIEUR",
+      "rarity": "R",
+      "description": "Feldtechniker der Bunker-Infanterie. Haelt Systeme unter Feuer laufend und improvisiert Waffen aus Schrott.",
+      "sprite": "champions/ingenieur/figure.png",
+      "portrait": "champions/ingenieur/portrait.jpg",
+      "stats": {
+        "dmg_mult": 1.15,
+        "rate_mult": 1.05,
+        "hp": 95
+      },
+      "ability": {
+        "name": "FELD-REPARATUR",
+        "cd": 25.0,
+        "heal_pct": 0.12,
+        "desc": "Heilt sofort 12% der max. Huelle"
+      }
+    },
+    {
+      "id": "lyra",
+      "name": "LYRA",
+      "rarity": "E",
+      "description": "Taktikerin mit Gefechtsfeld-Overlay. Sieht Feindbewegungen, bevor sie auf den Scannern erscheinen.",
+      "sprite": "champions/lyra/figure.png",
+      "portrait": "champions/lyra/portrait.jpg",
+      "stats": {
+        "dmg_mult": 1.55,
+        "rate_mult": 1.15,
+        "hp": 105
+      },
+      "ability": {
+        "name": "ZIEL-OVERLAY",
+        "cd": 18.0,
+        "crit_pct": 0.25,
+        "dur": 6.0,
+        "desc": "6 s lang +25% Krit-Chance"
+      }
+    },
+    {
+      "id": "nova",
+      "name": "NOVA",
+      "rarity": "E",
+      "description": "Sturmtruppin mit Plasmakanone. Entlaedt Energiestoesse, die Panzerungen aufschmelzen.",
+      "sprite": "champions/nova/figure.png",
+      "portrait": "champions/nova/portrait.jpg",
+      "stats": {
+        "dmg_mult": 1.7,
+        "rate_mult": 1.2,
+        "hp": 120
+      },
+      "ability": {
+        "name": "PLASMASTOSS",
+        "cd": 12.0,
+        "mult": 4.0,
+        "desc": "Energieschuss: 4x Kanonenschaden aufs vorderste Ziel"
+      }
+    }
+  ]
+}
