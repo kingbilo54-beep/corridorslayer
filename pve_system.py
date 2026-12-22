@@ -1099,6 +1099,22 @@ def stage_late_dmg_factor(stage_id):
     return BAL_LATE_STAGE_DMG ** max(0, int(stage_id) - 8)
 
 
+def normal_spawn_pool(campaign_id, stage_id, ship_level):
+    """The actual two-family pool for a normal campaign wave."""
+    planet = campaign_system.planet_profile(campaign_id) or {}
+    roster = set(planet.get("roster", ()))
+    pool = [(key, data.get("Spawn_Weight", 10)) for key, data in ENEMY_DATA.items()
+            if (not roster or key in roster)
+            and ship_level >= int(data.get("Min_Ship_Level", 1))
+            and (key in normal_enemies.PROFILES or os.path.exists(os.path.join(ENEMY_FOLDER, f"enemy_{key}.png")))]
+    if not pool:
+        return [("skitter", 100)]
+    if len(pool) > 2:
+        indices = list(range(len(pool)))
+        random.Random(f"pool::{campaign_id}::{stage_id}").shuffle(indices)
+        pool = [pool[i] for i in sorted(indices[:2])]
+    return pool
+
 def idle_nominal_reward(stage_id, ship_level=1, campaign_id=1):
     """Mean reward of eligible normal enemies in the sector's actual spawn pool."""
     profile = campaign_system.planet_profile(campaign_id)
@@ -1474,6 +1490,8 @@ class PvECombat:
         self.interior_hangar = hangar.HangarRuntime()
         self.research = ResearchCombat()
         self.command_room = None
+        self.crew_room = None
+        self.expedition_mode = False
         self.energy_room = None
         self._command_barrage_index = 0
         self.bastion_runtime = None
@@ -2268,6 +2286,8 @@ class PvECombat:
             applied = min(module.hp,
                           max(1, int(raw * (1.0 - max(0.0, min(.95, dr)))))
                           if raw > 0 else 0)
+            if self.crew_room and source == "drone" and not self.is_idle:
+                applied += min(module.hp - applied, self.crew_room.drone_bonus(enemy, applied, module))
             module.hp = max(0.0, module.hp - applied)
             if enemy.enemy_type == "spire_walker" and applied:
                 enemy.spire_module_reaction_t = .35
@@ -2332,6 +2352,8 @@ class PvECombat:
                 multiplier *= 1.0 + self.mod("bully", 0.0)
             applied = (max(0., raw * multiplier) if source.startswith("research_") or source in ("bastion", "survival", "commander", "logistics")
                        else max(1, int(raw * multiplier)))
+            if self.crew_room and source == "drone" and not self.is_idle:
+                applied += min(max(0., enemy.hp - applied), self.crew_room.drone_bonus(enemy, applied))
             enemy.hp = max(0.0, enemy.hp - applied)
             if self.logistics_runtime and enemy.hp <= 0 and applied > 0:
                 enemy._logistics_recursive = source == "logistics"
@@ -2541,6 +2563,24 @@ class PvECombat:
         return bool(self.energy_room and not self.is_idle and not self.is_defeated
                     and not self.stage_cleared and self.energy_room.activate(key, self.max_player_hp))
 
+    def configure_interior_crew(self, assignments, rank):
+        import interior_crew
+        self.crew_room = interior_crew.CrewRuntime(assignments, rank) if rank else None
+        if self.crew_room and self.command_room:
+            self.command_room.points = min(100., self.command_room.points + self.crew_room.command_bonus)
+
+    def try_crew_repair(self, consume):
+        crew = self.crew_room
+        if (not self.is_idle and crew and not self.is_defeated and not self.stage_cleared
+                and crew.should_repair(self.player_hp, self.max_player_hp)):
+            if crew.free_repair:
+                self.player_hp = min(self.max_player_hp, self.player_hp + crew.repair_fraction * self.max_player_hp)
+            elif self.repair_uses_left <= 0 or not consume(crew.repair_fraction):
+                return False
+            crew.repaired_cell()
+            return True
+        return False
+
     def configure_interior_command(self, rank, loadout):
         self.command_room = command_room.CommandRuntime(rank, loadout) if rank else None
         self._command_barrage_index = 0
@@ -2612,6 +2652,8 @@ class PvECombat:
         if preview:
             return r.reason(key, **kw)
         result = r.cast(key, **kw)
+        if not result and self.crew_room and not self.is_idle:
+            self.crew_room.enhance_command(r, key)
         if not result and use_reserve:
             self.energy_room.consume_reserve("command")
         return result
@@ -2846,6 +2888,8 @@ class PvECombat:
         valid = [e for e in visible if not phase_locked(e)
                  and not (e.defense_state and e.defense_state.invulnerable)]
         valid.sort(key=lambda e: (math.hypot(e.x - cx, e.y - cy), e.x, e.y))
+        if self.crew_room and self.crew_room.fleet:
+            valid.sort(key=lambda e: not bool(self._hangar_module(e)))
         marked = getattr(self, "drone_marked_target", None)
         c = self.commander_runtime
         requested = (next((e for e in (self.manual_target, marked, c.mark)
@@ -2895,7 +2939,8 @@ class PvECombat:
             if target is None:
                 continue
             module = (self.manual_module if target is self.manual_target else None)
-            if d.hangar_role == "siege" and not requested:
+            if not requested and (d.hangar_role == "siege" or
+                                  (self.crew_room and self.crew_room.fleet and d.hangar_role in hangar.OFFENSIVE)):
                 module = self._hangar_module(target)
             if module and (module.destroyed or not module.attackable):
                 module = None
@@ -3042,36 +3087,8 @@ class PvECombat:
             reward = b_reward
             lane_y = 270
         else:
-            available_enemies = []
-            weights = []
-            planet = campaign_system.planet_profile(self.campaign_id) or {}
-            planet_roster = set(planet.get("roster", ()))
-            for k, data in ENEMY_DATA.items():
-                min_lvl = int(data.get("Min_Ship_Level", 1))
-                if (not planet_roster or k in planet_roster) and self.ship_level >= min_lvl:
-                    img_path = os.path.join(ENEMY_FOLDER, f"enemy_{k}.png")
-                    if k in normal_enemies.PROFILES or os.path.exists(img_path):
-                        available_enemies.append(k)
-                        weights.append(data.get("Spawn_Weight", 10))
-                    
-            if not available_enemies:
-                available_enemies = ["skitter"]
-                weights = [100]
-
-            # PAKET 8.3: ENT-Ueberladung - pro Stufe max. 2 Gegnertypen
-            # gleichzeitig. Vorher mischten sich ALLE freigeschalteten Typen
-            # in jeder Welle, was unruhig wirkte. Die Stufen-Paarung ist
-            # deterministisch (Seed aus Sektor+Stufe), damit jede Stufe
-            # ihr eigenes, konsistentes Gegnerpaar hat.
-            if len(available_enemies) > 2:
-                seed = f"pool::{self.campaign_id}::{self.stage_id}"
-                picker = random.Random(seed)
-                idx = list(range(len(available_enemies)))
-                picker.shuffle(idx)
-                keep = sorted(idx[:2])
-                available_enemies = [available_enemies[i] for i in keep]
-                weights = [weights[i] for i in keep]
-
+            available_enemies, weights = zip(*normal_spawn_pool(
+                self.campaign_id, self.stage_id, self.ship_level))
             e_type = random.choices(available_enemies, weights=weights, k=1)[0]
             data = ENEMY_DATA.get(e_type, {"Base_HP": 20, "Base_Speed": 50, "Base_Damage": 5, "Base_Reward": 10})
             
@@ -4840,6 +4857,8 @@ class PvECombat:
             if c.assist:
                 self._commander_assist((float(base_cx), float(base_cy)), targets)
         self.combat_time += dt
+        if self.crew_room and not self.is_idle:
+            self.crew_room.advance(dt)
         if self.energy_room and not self.is_idle:
             self.energy_room.advance(dt)
         if self.command_room and not self.is_idle:
@@ -5423,6 +5442,11 @@ class PvECombat:
                     else:
                         tgt = min(visible_enemies,
                                   key=lambda e: math.hypot(e.x - d.x, e.y - d.y))
+                    if (self.crew_room and self.crew_room.fleet and self.manual_target is None
+                            and not self.is_idle):
+                        preferred = next((e for e in visible_enemies if self._hangar_module(e)), None)
+                        if preferred:
+                            tgt, module = preferred, self._hangar_module(preferred)
                     if d.hangar_role == "siege" and self.manual_target is None:
                         tgt = next((e for e in visible_enemies if self._hangar_module(e)), tgt)
                         module = self._hangar_module(tgt)
@@ -5945,7 +5969,7 @@ class PvECombat:
         SPRENGSPITZE-Kettenkill benutzt, damit beide identisch entlohnt
         werden (SCHRITT 1a). Quest-Buchung bleibt beim Aufrufer."""
         # Idle income is accounted for by the shared persistent time ledger.
-        if self.is_idle:
+        if self.is_idle or self.expedition_mode:
             return
         logistics = self.logistics_runtime
         if logistics:

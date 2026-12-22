@@ -55,6 +55,7 @@ class SummonSystem:
         # Ausgeruestete Helden wirken mit ihren Stats + Faehigkeit im
         # Gefecht (main._sync_modules_to_combat / pve_system). Nur
         # BESSENE Helden sind ausruestbar; ein Key sitzt nur EINMAL.
+        self.service_officers = set()
         self.equipped = [None] * rcfg.CHAMPION_SLOTS
         self.pity_epic = 0
         self.pity_legendary = 0
@@ -67,6 +68,8 @@ class SummonSystem:
         Nur besessene Helden; ein bereits ausgeruesteter Key wechselt
         automatisch den Slot (kein Doppelsitz). Wirft ValueError bei
         ungueltigem Slot/Key oder wenn der Held nicht besessen ist."""
+        if key in self.service_officers:
+            raise ValueError("Champion dient im Mannschaftsquartier.")
         if not (0 <= int(slot) < rcfg.CHAMPION_SLOTS):
             raise ValueError("Ungueltiger Champion-Slot.")
         unit = rcfg.UNITS_BY_KEY.get(key)

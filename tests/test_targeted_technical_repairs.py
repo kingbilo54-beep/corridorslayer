@@ -911,7 +911,8 @@ class FortressRoomRegressionTests(unittest.TestCase):
         self.assertIsNone(modules.load_error)
         self.assertEqual(modules.fortress_rooms,
                          {"command": 0, "lab": 0, "production": 0,
-                          "reactor_chamber": 0, "defense_center": 0})
+                          "reactor_chamber": 0, "defense_center": 0,
+                          "navigation_center": 0, "crew_quarters": 0})
         self.assertEqual(modules.repair_cells, 0)
         self.assertEqual((modules.credits, modules.data_cores), (4321, 17))
         self.assertEqual(modules.modules["hangar"].level, 8)
@@ -922,8 +923,8 @@ class FortressRoomRegressionTests(unittest.TestCase):
 
     def test_room_and_repair_progress_round_trip_and_cell_capacity_clamps(self):
         modules = self._fresh_modules()
-        modules.fortress_rooms = {"command": 2, "lab": 1, "production": 2,
-                                 "reactor_chamber": 0, "defense_center": 0}
+        modules.fortress_rooms.update({"command": 2, "lab": 1, "production": 2,
+                                       "reactor_chamber": 0, "defense_center": 0})
         modules.repair_cells = 4
         modules.credits = 6789
         modules.data_cores = 22

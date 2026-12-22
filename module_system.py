@@ -243,6 +243,9 @@ class FortressModules:
         self.repair_cells = 0
         import interior_research
         self.interior_research = interior_research.empty()
+        import expedition_system
+        self.interior_expeditions = expedition_system.empty()
+        self.interior_crew = []
         if not self.modules:
             self.modules = {
                 "kanonen": UpgradeModule("kanonen", "Waffen / Kanonen", "Erhöht den Schaden der Hauptgeschütze", 1),
@@ -432,6 +435,64 @@ class FortressModules:
             raise OSError(self.save_error or "Raumkonfiguration konnte nicht gespeichert werden.")
         return clean
 
+    def expedition_begin(self, sector, contract=0):
+        from copy import deepcopy
+        import expedition_system as exp
+        old = deepcopy(self.interior_expeditions)
+        try:
+            base = exp.reward_base(sector)
+            plan = exp.begin(self.interior_expeditions, sector, int(self.ng_plus),
+                int(self.fortress_rooms.get("navigation_center", 0)), contract, self.highest_campaign, base)
+            if not self.save():
+                raise OSError(self.save_error or "Einsatz konnte nicht gespeichert werden.")
+            return plan
+        except (ValueError, OSError):
+            self.interior_expeditions = old
+            raise
+
+    def expedition_checkpoint(self, run, snapshot):
+        from copy import deepcopy
+        if self.interior_expeditions["pending"] != run.plan or run.current or not run.completed:
+            raise ValueError("Kein gültiger Wegpunktprüfpunkt.")
+        old = deepcopy(self.interior_expeditions.get("checkpoint"))
+        self.interior_expeditions["checkpoint"] = {
+            "routes": [r.index for r in run.completed], "combat": snapshot}
+        if not self.save():
+            self.interior_expeditions["checkpoint"] = old
+            raise OSError(self.save_error or "Prüfpunkt konnte nicht gespeichert werden.")
+
+    def expedition_finish(self, run=None):
+        from copy import deepcopy
+        import expedition_system as exp
+        old = deepcopy(self.interior_expeditions), self.credits, self.data_cores
+        try:
+            if run is None:
+                self.interior_expeditions["pending"] = None
+                self.interior_expeditions["checkpoint"] = None
+                reward = (0, 0)
+            else:
+                reward = exp.settle(self.interior_expeditions, run)
+                self.credits += reward[0]
+                self.data_cores += reward[1]
+            if not self.save():
+                raise OSError(self.save_error or "Einsatz konnte nicht abgerechnet werden.")
+            return reward
+        except (ValueError, OSError):
+            self.interior_expeditions, self.credits, self.data_cores = old
+            raise
+
+    def configure_interior_crew(self, raw, summon):
+        import interior_crew as crew
+        selected = crew.validate(raw, self.fortress_rooms.get("crew_quarters", 0), summon.owned, self.fortress_rooms)
+        old, equipped, blocked = self.interior_crew, list(summon.equipped), set(summon.service_officers)
+        self.interior_crew = selected
+        summon.service_officers = crew.officers(selected)
+        summon.equipped = [None if k in summon.service_officers else k for k in summon.equipped]
+        if not self.save():
+            self.interior_crew, summon.equipped, summon.service_officers = old, equipped, blocked
+            raise OSError(self.save_error or "Mannschaft konnte nicht gespeichert werden.")
+        return selected
+
     def research_view(self, now=None):
         import interior_research as research
         return research.view(self.interior_research, now)
@@ -597,6 +658,10 @@ class FortressModules:
             repair_cells = min(repair_cells, fortress_rooms.repair_capacity(room_levels))
             import interior_research
             research_state = interior_research.clean(data.get("interior_research"))
+            import expedition_system
+            import interior_crew
+            expeditions = expedition_system.clean(data.get("interior_expeditions"))
+            crew = interior_crew.clean(data.get("interior_crew"), room_levels.get("crew_quarters", 0))
             raw_levels = data.get("levels", {})
             if not isinstance(raw_levels, dict):
                 raise ValueError("levels muss ein JSON-Objekt enthalten.")
@@ -670,6 +735,8 @@ class FortressModules:
         self.interior_hangar_slots = hangar_slots
         self.repair_cells = repair_cells
         self.interior_research = research_state
+        self.interior_expeditions = expeditions
+        self.interior_crew = crew
         for key, level in module_levels.items():
             self.modules[key].level = level
         self.rpg_raw = rpg_raw
@@ -712,6 +779,8 @@ class FortressModules:
                 "interior_hangar_slots": list(self.interior_hangar_slots),
                 "repair_cells": int(self.repair_cells),
                 "interior_research": self.interior_research,
+                "interior_expeditions": self.interior_expeditions,
+                "interior_crew": self.interior_crew,
                 "saved_at": time.time(),
                 "play_time_s": float(self.play_time_s),
                 "play_time_known": bool(self.play_time_known),

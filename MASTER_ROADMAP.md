@@ -4,28 +4,31 @@ Diese Datei ist die zentrale, verbindliche Entwicklungsroadmap. Die bisherige [R
 
 ## Aktueller und nächster Entwicklungsschritt
 
-**SHP-01** ist abgeschlossen. Der [Konstruktionsstandard](reports/SHP_01_SCHIFFSKONSTRUKTION.md) und das [Ebenenschema](reports/SHP_01_EBENEN.svg) liegen vor.
+**INT-14 und INT-15** sind im regulären Interior und PvE integriert. Die [Navigation](reports/INT_14_NAVIGATION_KONZEPT.md) und die [Mannschaft](reports/INT_15_MANNSCHAFTSQUARTIERE_KONZEPT.md) dokumentieren Umfang, Messungen und Grenzen. Die [zweite Roadmap](ROADMAP_2_BACKLOG.md) sammelt zurückgestellte Darstellungs- und Bedienungswünsche.
 
-**SHP-02 und SHP-03** sind für die getrennte Grafikproduktion abgeschlossen. **SHP-04 und SHP-05** sind funktional akzeptiert, gestalterische Restarbeiten bleiben zurückgestellt. **SHP-06** wurde im Kampfrenderer geprüft. [Waffeneffekte](reports/SHP_06_WAFFENEFFEKTE.md). **SHP-07** ist mit [Werftabschluss](reports/SHP_07_WERFTABSCHLUSS.md) und 707 bestandenen Tests abgeschlossen. Die manuelle Touchprüfung bleibt offen.
+Als nächster eigenständiger Schritt bietet sich der separate Einstieg für **MOD-03** an. Der Expeditionskern ist bereits verfügbar. Eine eigene Modusauswahl und weitere Modusgestaltung bleiben offen. Sichtbare Außenänderungen nach INT-16 bleiben ein separates Vorhaben.
 
 ## Status und Zählung
 
-Die Liste enthält 120 Aufgaben. Status und Kennungen werden aus den folgenden Einträgen gezählt. Der Abgleich stützt sich auf die verlinkten Berichte, Implementierungen und Tests. Ein verlinkter Codepfad bei einer offenen Aufgabe zeigt den verwandten Bestand. Er belegt die geplante Funktion noch nicht.
+Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der verbindlichen Einträge.
 
 | Status | Anzahl |
 | --- | ---: |
-| Offen | 40 |
-| In Bearbeitung | 1 |
+| Offen | 39 |
 | Analysiert | 5 |
-| Teilweise umgesetzt | 46 |
-| Prüfung ausstehend | 5 |
-| Abgeschlossen | 14 |
+| Teilweise umgesetzt | 38 |
+| Prüfung ausstehend | 4 |
+| Abgeschlossen | 16 |
+| Umgesetzt | 4 |
+| Funktional akzeptiert | 2 |
+| Im freigegebenen Umfang umgesetzt | 2 |
+| Technisch abgeschlossen | 1 |
 | Zurückgestellt | 9 |
 | **Gesamt** | **120** |
 
-**Bewertung** Abgeschlossen setzt einen konkreten Nachweis für den genannten Umfang voraus. Teilweise umgesetzt kennzeichnet vorhandene Teile mit offenen Anforderungen. Prüfung ausstehend kennzeichnet vorhandene Ansätze ohne ausreichende Abnahme. Analysiert bezeichnet eine vorliegende Untersuchung mit offenen Entscheidungen. Offen kennzeichnet fehlende Umsetzung oder fehlenden Nachweis. In Bearbeitung und Zurückgestellt werden bei ausdrücklich festgehaltenem Bearbeitungs- beziehungsweise Zurückstellungsentscheid verwendet.
+**Bewertung** Abgeschlossen setzt einen konkreten Nachweis für den genannten Umfang voraus. Teilweise umgesetzt kennzeichnet vorhandene Teile mit offenen Anforderungen. Prüfung ausstehend kennzeichnet vorhandene Ansätze ohne ausreichende Abnahme. Analysiert bezeichnet eine vorliegende Untersuchung mit offenen Entscheidungen. Offen kennzeichnet fehlende Umsetzung oder fehlenden Nachweis. Die Statusbezeichnungen werden wie in den jeweiligen Einträgen gezählt.
 
-Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_tests.log) dokumentieren 674 bestandene Tests in vier Gruppen für den damaligen Stand. Die vollständige Suite für SHP-07 bestand mit [707 Tests in 70 Modulen](artifacts/SHP07_FINAL/suite/suite_summary.json).
+Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_tests.log) dokumentieren 674 bestandene Tests. Der frühere [SHP-07-Lauf](artifacts/SHP07_FINAL/suite/suite_summary.json) umfasste 707 Tests. Die aktuelle Suite bestand mit 843 Tests. Die Prüfung für INT-14/15 wird im [Navigationskonzept](reports/INT_14_NAVIGATION_KONZEPT.md) und im [Mannschaftskonzept](reports/INT_15_MANNSCHAFTSQUARTIERE_KONZEPT.md) nachgewiesen.
 
 ## Bereits erreichte Meilensteine
 
@@ -41,7 +44,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 | Testarena | [Isolierte PvE-Testarena](combat_test_arena.py) mit [Tests](tests/test_combat_test_arena.py). Sie ist kein veröffentlichter Spielmodus. |
 | Animierte Hintergründe | [Renderer](campaign_backgrounds.py) mit begrenztem Cache und [Kampagnentests](tests/test_campaign_backgrounds.py). |
 | Normale Gegner | [Asset-Anbindung](normal_enemy_assets.py) und [Kampflogik](normal_enemy_combat.py) mit [Integrationstests](tests/test_normal_enemy_integration.py). Historische Assets bleiben erhalten. |
-| Interior | [Raumansichten](fortress_interior.py) und drei [funktionale Raumreihen](fortress_room_system.py). Die meisten Räume bieten derzeit Navigation. |
+| Interior | [Raumansichten](fortress_interior.py), [Raumränge](fortress_room_system.py), Hangar, Kommando, Forschung, Fertigung, Reaktor, Verteidigung, [Navigation](reports/INT_14_NAVIGATION_KONZEPT.md) und [Mannschaft](reports/INT_15_MANNSCHAFTSQUARTIERE_KONZEPT.md) sind integriert. Außenüberlagerungen bleiben offen. |
 | Champions | [Registry](champions/registry.json) und [Beschwörung](summon_system.py) mit aktiven Fähigkeiten und Sammlungsboni. Ausbau und Gesamtbalance bleiben offen. |
 | Quests | [Tages- und Wochenaufgaben](quest_system.py) sowie [Meilensteine](milestone_system.py). Weitere Aufgabenarten und Belohnungsabnahme bleiben offen. |
 
@@ -146,10 +149,13 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 - **INT-12: Reaktor- und Energiesystem.** — Umgesetzt · [Konzept](reports/INT_12_13_REAKTOR_VERTEIDIGUNG_KONZEPT.md) · [Implementierung und Messungen](reports/INT_12_13_IMPLEMENTIERUNG.md). Zwei Ränge, Energieverteilung und gemeinsame Reserve für F08/F11 sind integriert.
 
 - **INT-13: Funktionale Verteidigungssysteme.** — Umgesetzt · [Konzept](reports/INT_12_13_REAKTOR_VERTEIDIGUNG_KONZEPT.md) · [Prüfung](reports/INT_12_13_IMPLEMENTIERUNG.md). Drei Ränge bieten begrenzten aktiven Schutz gegen Projektile, Strahlen und Kontakt oder Flächen. Manuelle Spielabnahme bleibt offen.
+  - **Offene Balanceprüfung INT-12/13** · Die [automatischen Vergleichsläufe](reports/INT_12_13_IMPLEMENTIERUNG.md) zeigen bei S15/15 nur zwei Seeds je Variante. Ohne Nexus mit Mischflotte sank die Zeit offensiv von 54,10 auf 48,78 s, während die Resthülle von 75,28 auf 71,25 % fiel. Die dynamische Variante kombiniert Transfers und F11; deren Einzelbeiträge bleiben zu trennen.
+  - **Offene Schutzabnahme** · Strahlverteiler und Stoßanker verhinderten in den natürlichen Stichproben keinen Schaden. Gezielte Angriffsklassen-Tests belegen die Funktion. Nutzen bei echten Warnzeiten, Auswahl zwischen Systemen und Bedienlast im manuellen Spiel prüfen.
+  - **Offene Wirtschaft** · 593.000 Credits und 121 Cores für beide Räume können andere Spätziele verdrängen. Kaufzeitpunkte und Nutzen pro investierter Ressource mit unterschiedlichen regulären Builds prüfen. Preise und Kampfwerte bleiben bis zur Freigabe unverändert.
 
-- **INT-14: Navigation und Expeditionen.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_interior.py). Navigationsraum ist vorhanden. Expeditionen aus diesem Raum sind nicht implementiert.
+- **INT-14: Navigation und Expeditionen.** — Abgeschlossen · [Konzept und Prüfung](reports/INT_14_NAVIGATION_KONZEPT.md) · [Routen](expedition_system.py) · [Tests](tests/test_interior_ops.py). Vier Ränge, Aufgaben, sichere Ausfahrt, Fundbuch und persistente Abrechnung sind integriert. Der gemeinsame Kern dient MOD-03.
 
-- **INT-15: Crew- und Championverwaltung.** — Teilweise umgesetzt · [Interior V2](reports/INTERIOR_V2_ARCHITEKTUR.md). Die Beschwörungskammer öffnet die bestehende Champion-Oberfläche. Eine eigenständige Crew-Verwaltung fehlt.
+- **INT-15: Mannschaftsquartiere.** — Abgeschlossen · [Konzept und Prüfung](reports/INT_15_MANNSCHAFTSQUARTIERE_KONZEPT.md) · [Dienstposten](interior_crew.py). Zwei Ränge, reguläres Personal und drei individuell eingesetzte Champion-Offiziere wirken im PvE. Die manuelle Spielabnahme bleibt offen.
 
 - **INT-16: Sichtbare und messbare Auswirkungen des Innenausbaus im Kampf.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_room_system.py). Scan und Reparaturzellen wirken im Spiel. Sichtbare Außenänderungen durch den Innenausbau fehlen.
 
@@ -159,7 +165,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **MOD-02: Boss Rush.** — Offen · [Nachweis oder Bezug](combat_test_arena.py). Die Testarena bietet Bossprüfungen. Ein regulärer Boss-Rush-Modus ist nicht nachgewiesen.
 
-- **MOD-03: Expeditionen.** — Offen · [Nachweis oder Bezug](campaign_system.py). Kein spielbarer Expeditionsmodus nachgewiesen.
+- **MOD-03: Expeditionen.** — Teilweise umgesetzt · [Gemeinsamer Expeditionskern](expedition_system.py) · [Interior-Einstieg](reports/INT_14_NAVIGATION_KONZEPT.md). Spielbare Routen, Ziele und Abrechnung bestehen im Interior. Ein eigenständiger Moduseinstieg bleibt offen.
 
 - **MOD-04: Fortress Defense.** — Offen · [Nachweis oder Bezug](fortress_interior.py). Verteidigungsraum ist vorhanden. Ein eigener Fortress-Defense-Modus fehlt.
 

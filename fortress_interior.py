@@ -57,7 +57,7 @@ LOCATIONS = {
     "navigation_center": {
         "label": "Navigation",
         "paths": tuple(f"navigation_center/Navigation_Center_Stage_{n}.png" for n in range(1, 5)),
-        "room_id": None, "accent": (95, 220, 255),
+        "room_id": "navigation_center", "accent": (95, 220, 255),
         "embedded_labels": ("top", "bottom"),
     },
     "defense_center": {
@@ -68,7 +68,7 @@ LOCATIONS = {
     },
     "crew_quarters": {
         "label": "Mannschaftsquartier", "path": "crew_quarters/10_Crew_Quarters.png",
-        "room_id": None, "accent": (158, 199, 255),
+        "room_id": "crew_quarters", "accent": (158, 199, 255),
         "embedded_labels": ("top", "bottom"),
     },
 }

@@ -3,6 +3,16 @@ from dataclasses import dataclass
 import interior_command as command
 
 ROOMS = {
+    "navigation_center": {
+        "name": "Navigationszentrale", "description": "Optionale Expeditionen und Routen",
+        "ranks": ((12000, 4, 9, 2), (38000, 10, 10, 3), (95000, 20, 11, 4), (220000, 40, 12, 5)),
+        "effects": ("Zwei Wegpunkte", "Drei Wegpunkte und Anomalien", "Verzweigte Routen", "Zwei Einsatzverträge"),
+    },
+    "crew_quarters": {
+        "name": "Mannschaftsquartier", "description": "Dienstposten und Champion-Offiziere",
+        "ranks": ((70000, 16, 11, 3), (180000, 36, 12, 4)),
+        "effects": ("Ein Dienstposten", "Zwei Dienstposten"),
+    },
     "reactor_chamber": {
         "name": "Reaktorkammer",
         "description": "Manuelle Energieverteilung und Forschungsreserve",
@@ -97,7 +107,7 @@ def next_rank(room_id, current_level):
     credits, cores, hull, campaign = ROOMS[room_id]["ranks"][level]
     if level == 0:
         hull = max(hull, INTERIOR_HULL_UNLOCKS[room_id])
-    if level == MAX_ROOM_LEVEL - 1:
+    if level == len(ROOMS[room_id]["ranks"]) - 1:
         hull = max(hull, 12)  # Full Interior expansion is available at R12.
     return {"credits": credits, "cores": cores, "hull": hull,
             "campaign": campaign, "effect": ROOMS[room_id]["effects"][level]}

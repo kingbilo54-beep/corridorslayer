@@ -189,6 +189,8 @@ import interior_hangar as hangar
 import interior_command as command_room
 import interior_energy as energy_room
 from interior_energy_ui import EnergyUI
+from interior_ops_ui import InteriorOpsUI, OPS_ROOMS
+import interior_crew as crew_room
 import ship_hardpoints
 import shipyard_preview
 import rpg_progression
@@ -3608,7 +3610,7 @@ def _draw_shield_guard_fx(surface, center, scale, active_timer,
              (cx, cy + int(76 * scale)), anchor="midtop")
 
 
-class Game(EnergyUI):
+class Game(EnergyUI, InteriorOpsUI):
     STAGE_CLEAR = "stage_clear"
     VICTORY = "victory"          # AUFTRAG 6: Endscreen nach Kampagne 5 (+ NG+)
     INTRO = "intro"
@@ -3743,6 +3745,13 @@ class Game(EnergyUI):
         self.sel_module = "kanonen"     # PAKET 7B: Werft-Auswahl
         # One authoritative route for the Fortress interior.
         self._fortress_nav_stack = ["ship"]
+        self._expedition = None
+        self._ops_crew_draft = None
+        self._ops_resume_snapshot = None
+        self._ops_checkpoint_dirty = False
+        self._ops_abort_confirm = False
+        self._ops_log_open = False
+        self._ops_log_page = 0
         self._summon_from_interior = False
         self.selected_room_id = "command"
         self._werft_stage = None
@@ -3845,6 +3854,15 @@ class Game(EnergyUI):
                                                      self.summon, self.milestones)
         self.modules.rpg_ref = self._rpg_bundle
         self._rpg_bundle.restore(self.modules.rpg_raw)
+        # A damaged or externally edited profile must not grant an unowned officer.
+        self.modules.interior_crew = [
+            {"role": row["role"], "officer": row["officer"] if
+             self.summon.owned.get(row["officer"], 0) else None}
+            for row in self.modules.interior_crew
+        ]
+        self.summon.service_officers = crew_room.officers(self.modules.interior_crew)
+        self.summon.equipped = [None if k in self.summon.service_officers else k
+                                for k in self.summon.equipped]
         if not isinstance(self.modules.rpg_raw, dict) or "milestones" not in self.modules.rpg_raw:
             self.milestones.record("stage_clears", len(set(self.modules.completed_stages)))
             self.milestones.record("summons", sum(self.summon.owned.values()))
@@ -3950,6 +3968,13 @@ class Game(EnergyUI):
         self._kill_seen = {"active": {"normal": 0, "elite": 0, "boss": 0},
                            "idle": {"normal": 0, "elite": 0, "boss": 0}}
         self._fortress_nav_stack = ["ship"]
+        self._expedition = None
+        self._ops_crew_draft = None
+        self._ops_resume_snapshot = None
+        self._ops_checkpoint_dirty = False
+        self._ops_abort_confirm = False
+        self._ops_log_open = False
+        self._ops_log_page = 0
         self._summon_from_interior = False
         self.selected_room_id = "command"
         self.selected_sector = 0
@@ -4606,6 +4631,9 @@ class Game(EnergyUI):
         levels = getattr(self.modules, "fortress_rooms", {})
         combat.configure_interior_command(self.modules.command_interior_rank,
                                           self.modules.interior_command_loadout)
+        if not combat.is_idle:
+            combat.configure_interior_crew(self.modules.interior_crew,
+                                           levels.get("crew_quarters", 0))
         combat.configure_research(self.modules.research_view()["loadout"])
         combat.configure_interior_energy(levels.get(energy_room.REACTOR, 0),
                                          levels.get(energy_room.DEFENSE, 0),
@@ -4629,7 +4657,7 @@ class Game(EnergyUI):
         self.show_message("FORSCHUNGSSCAN · FEINDLICHE SCHÜSSE ANGEHALTEN", 2.0)
         SFX.play("upgrade", 0.35)
 
-    def _use_repair_cell(self):
+    def _use_repair_cell(self, fraction=None):
         if self.idle_mode or self.modules.repair_cells <= 0 \
                 or self.pve.repair_uses_left <= 0:
             return
@@ -4639,8 +4667,9 @@ class Game(EnergyUI):
             return
         old = (self.modules.repair_cells, self.pve.player_hp,
                self.pve.repair_uses_left)
-        restored = min(missing, self.pve.max_player_hp *
-                       fortress_room_system.REPAIR_CELL_HULL_FRACTION)
+        fraction = (fortress_room_system.REPAIR_CELL_HULL_FRACTION if fraction is None
+                    else max(0.0, min(1.0, float(fraction))))
+        restored = min(missing, self.pve.max_player_hp * fraction)
         self.modules.repair_cells -= 1
         self.pve.player_hp += restored
         self.pve.repair_uses_left -= 1
@@ -4650,6 +4679,7 @@ class Game(EnergyUI):
             return
         self.show_message(f"REPARATURZELLE · +{int(restored)} HÜLLE", 2.0)
         SFX.play("upgrade", 0.4)
+        return True
 
     def _restart_stage(self):
         campaign = self.selected_sector if self.selected_sector > 0 else self.pve.campaign_id
@@ -5087,6 +5117,11 @@ class Game(EnergyUI):
                 and self.test_arena.last_panel.collidepoint(pos):
             self._ptr = {"kind": "arena_scroll", "last_y": pos[1]}
             return
+        if self.state == self.PLAYING and getattr(self, "_expedition", None):
+            for hit_rect, index in getattr(self, "_ops_hits", []):
+                if hit_rect.collidepoint(pos):
+                    self._ptr = {"kind": "ops_signal", "id": index}
+                    return
         if self.state in (self.PLAYING, self.TEST_ARENA):
             for hit_rect, target_id in reversed(getattr(self, "_combat_target_hitboxes", [])):
                 if hit_rect.collidepoint(pos):
@@ -5115,6 +5150,10 @@ class Game(EnergyUI):
         if p["kind"] == "milestone_scroll":
             return
         if p["kind"] == "arena_scroll":
+            return
+        if p["kind"] == "ops_signal":
+            if self.state == self.PLAYING:
+                self._ops_world_release(pos, p["id"])
             return
         if p["kind"] == "combat_target":
             if self.state == self.TEST_ARENA and self.test_arena:
@@ -5219,7 +5258,18 @@ class Game(EnergyUI):
             else:
                 self.state = self.MENU
         elif self.state == self.RESEARCH:
-            self._fortress_navigate("back")
+            if (self._room_entered and self.selected_deck_id == "navigation_center"
+                    and getattr(self,"_ops_log_open",False)):
+                self._ops_log_open=False
+            elif (self._room_entered and self.selected_deck_id == "navigation_center"
+                    and getattr(self, "_expedition", None)):
+                self._ops_abort_confirm = True
+                self.show_message("EINSATZ · ABBRUCH ODER AUSFAHRT WÄHLEN")
+            else:
+                self._ops_crew_draft = None
+                self._ops_role = None
+                self._ops_confirm_crew = False
+                self._fortress_navigate("back")
         elif self.state == self.SUMMON:
             self._exit_summoning()
         elif self.state == self.SKILLTREE and self.skill_v2_profile is not None:
@@ -5394,7 +5444,16 @@ class Game(EnergyUI):
             if self.idle_mode:
                 self.idle_combat.update(dt, center, mounted_cannons)
             else:
-                self.pve.update(dt, center, mounted_cannons)
+                run = getattr(self, "_expedition", None)
+                if run and run.current:
+                    if not self.pve.stage_cleared:
+                        run.random_call(self.pve.update, dt, center, mounted_cannons)
+                else:
+                    self.pve.update(dt, center, mounted_cannons)
+                if not self.pve.stage_cleared and not self.pve.is_defeated:
+                    if (self.pve.try_crew_repair(self._use_repair_cell)
+                            and self.pve.crew_room.free_repair):
+                        self.show_message("FELDMEISTER · NOTREPARATUR AKTIV", 2.0)
             self._apply_weapon_shot_feedback(combat, poses, before_items)
             try:   # PAKET A3: Defekt-Schutzschalter
                 self.fx.update(dt, combat, center)
@@ -5409,6 +5468,9 @@ class Game(EnergyUI):
                 dt,
                 combat.player_hp / max(1.0, combat.max_player_hp),
                 (ship_wx, ship_wy))
+            if getattr(self, "_expedition", None):
+                self._ops_advance(dt)
+                return
             # PAKET 8: Quest-Fortschritt aus echten Gefechts-Ereignissen
             # (Deltas der Kill-Statistik; neues Gefecht startet bei 0).
             seen = self._kill_seen["idle" if self.idle_mode else "active"]
@@ -5667,6 +5729,21 @@ class Game(EnergyUI):
             return
 
         if st == self.RESEARCH:
+            if self._room_entered and self.selected_deck_id in OPS_ROOMS:
+                if bid.startswith("ops_"):
+                    self._ops_action(bid)
+                    return
+                if bid in ("room_exit", "res_back"):
+                    if self.selected_deck_id == "navigation_center" and getattr(self,"_ops_log_open",False):
+                        self._ops_log_open=False
+                        return
+                    if self.selected_deck_id == "navigation_center" and getattr(self, "_expedition", None):
+                        self._ops_abort_confirm = True
+                        self.show_message("EINSATZ · ABBRUCH ODER AUSFAHRT WÄHLEN")
+                        return
+                    self._ops_crew_draft = None
+                    self._ops_role = None
+                    self._ops_confirm_crew = False
             if getattr(self, "_energy_room_open", False) and bid.startswith("energy_ui_"):
                 self._energy_room_action(bid)
                 return
@@ -5957,6 +6034,11 @@ class Game(EnergyUI):
             elif bid == "pau_sound":
                 self._toggle_sound()
             elif bid == "pau_giveup":
+                if getattr(self, "_expedition", None) and not self.idle_mode:
+                    if self.pve.command_room:
+                        self.pve.command_room.settle(self.pve._command_pay)
+                    self._ops_close(False)
+                    return
                 self._collect_idle_loot()
                 if not self.idle_mode and getattr(self.pve, "command_room", None):
                     self.pve.command_room.settle(self.pve._command_pay)
@@ -7542,6 +7624,8 @@ class Game(EnergyUI):
         }
         if not self._interior_available():
             return ui
+        if self._room_entered and self.selected_deck_id in OPS_ROOMS:
+            return {**ui, **self._ops_room_layout()}
         if self._room_entered and getattr(self, "_energy_room_open", False) and self.selected_deck_id in (energy_room.REACTOR, energy_room.DEFENSE):
             return self._energy_room_layout()
         if self._room_entered and self.selected_deck_id in ("lab", "production") and getattr(self, "_research_panel", False):
@@ -7623,6 +7707,9 @@ class Game(EnergyUI):
     def draw_fortress_rooms(self):
         W, H = ui_kit.W, ui_kit.H
         self._ui = self._layout_fortress_rooms()
+        if self._room_entered and self.selected_deck_id in OPS_ROOMS:
+            self._ops_draw_room(SCREEN)
+            return
         if (self._room_entered and getattr(self, "_energy_room_open", False)
                 and self.selected_deck_id in (energy_room.REACTOR, energy_room.DEFENSE)):
             self._energy_room_draw(SCREEN)
@@ -9057,6 +9144,8 @@ class Game(EnergyUI):
         SCREEN.set_clip(rect)
         try:
             self._draw_world(combat, s, ox, oy)
+            if not self.idle_mode and getattr(self, "_expedition", None):
+                self._ops_world(SCREEN, combat_render_view(s, ox, oy))
             if not self.idle_mode:
                 self._draw_command_world(combat, s, ox, oy)
         finally:
