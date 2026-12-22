@@ -1,0 +1,110 @@
+[
+  {
+    "hull_px": 160,
+    "housing_scale": 1,
+    "state": "normal",
+    "visible_housing_height_px": 25.15,
+    "root_width_ratio": 0.88,
+    "max_width_ratio": 1.13,
+    "projected_length_fraction": 0.341
+  },
+  {
+    "hull_px": 160,
+    "housing_scale": 1,
+    "state": "boost",
+    "visible_housing_height_px": 25.15,
+    "root_width_ratio": 0.95,
+    "max_width_ratio": 1.26,
+    "projected_length_fraction": 0.406
+  },
+  {
+    "hull_px": 160,
+    "housing_scale": 1.25,
+    "state": "normal",
+    "visible_housing_height_px": 32.5,
+    "root_width_ratio": 0.88,
+    "max_width_ratio": 1.13,
+    "projected_length_fraction": 0.341
+  },
+  {
+    "hull_px": 160,
+    "housing_scale": 1.25,
+    "state": "boost",
+    "visible_housing_height_px": 32.5,
+    "root_width_ratio": 0.95,
+    "max_width_ratio": 1.26,
+    "projected_length_fraction": 0.407
+  },
+  {
+    "hull_px": 160,
+    "housing_scale": 1.5,
+    "state": "normal",
+    "visible_housing_height_px": 38.91,
+    "root_width_ratio": 0.88,
+    "max_width_ratio": 1.14,
+    "projected_length_fraction": 0.343
+  },
+  {
+    "hull_px": 160,
+    "housing_scale": 1.5,
+    "state": "boost",
+    "visible_housing_height_px": 38.91,
+    "root_width_ratio": 0.95,
+    "max_width_ratio": 1.26,
+    "projected_length_fraction": 0.407
+  },
+  {
+    "hull_px": 420,
+    "housing_scale": 1,
+    "state": "normal",
+    "visible_housing_height_px": 66.31,
+    "root_width_ratio": 0.89,
+    "max_width_ratio": 1.13,
+    "projected_length_fraction": 0.341
+  },
+  {
+    "hull_px": 420,
+    "housing_scale": 1,
+    "state": "boost",
+    "visible_housing_height_px": 66.31,
+    "root_width_ratio": 0.95,
+    "max_width_ratio": 1.27,
+    "projected_length_fraction": 0.407
+  },
+  {
+    "hull_px": 420,
+    "housing_scale": 1.25,
+    "state": "normal",
+    "visible_housing_height_px": 85.29,
+    "root_width_ratio": 0.89,
+    "max_width_ratio": 1.14,
+    "projected_length_fraction": 0.341
+  },
+  {
+    "hull_px": 420,
+    "housing_scale": 1.25,
+    "state": "boost",
+    "visible_housing_height_px": 85.29,
+    "root_width_ratio": 0.95,
+    "max_width_ratio": 1.26,
+    "projected_length_fraction": 0.407
+  },
+  {
+    "hull_px": 420,
+    "housing_scale": 1.5,
+    "state": "normal",
+    "visible_housing_height_px": 102.17,
+    "root_width_ratio": 0.88,
+    "max_width_ratio": 1.13,
+    "projected_length_fraction": 0.342
+  },
+  {
+    "hull_px": 420,
+    "housing_scale": 1.5,
+    "state": "boost",
+    "visible_housing_height_px": 102.17,
+    "root_width_ratio": 0.95,
+    "max_width_ratio": 1.26,
+    "projected_length_fraction": 0.407
+  }
+]
