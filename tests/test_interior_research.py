@@ -31,9 +31,13 @@ class ResearchRules(unittest.TestCase):
         self.assertEqual(len(tech.TECH), 11)
         m = rich()
         for key in ("F08", "F11"):
-            self.assertTrue(tech.TECH[key].deferred)
+            self.assertFalse(tech.TECH[key].deferred)
             self.assertTrue(tech.requirements(key, {"researched": list(tech.TECH)}, 12,
                                               m.fortress_rooms, 2))
+        m.fortress_rooms.update(reactor_chamber=2, defense_center=2)
+        for key in ("F08", "F11"):
+            self.assertFalse(tech.requirements(key, {"researched": list(tech.TECH)}, 12,
+                                               m.fortress_rooms, 2))
         m.cosmetic_hull = 8
         with self.assertRaises(ValueError):
             m.research_action("start", "F01", now=100)
@@ -294,12 +298,13 @@ class ResearchCombatTests(unittest.TestCase):
         self.assertEqual(r.relay_until, 0)
         self.assertIsNone(r.beam)
 
-    def test_deferred_devices_cannot_be_restored_as_equipped(self):
+    def test_reserve_device_requires_inventory_when_loading(self):
         raw = tech.empty()
-        raw["inventory"] = ["F08"]
         raw["loadout"]["aux"] = "F08"
         with self.assertRaises(ValueError):
             tech.clean(raw)
+        raw["inventory"] = ["F08"]
+        self.assertEqual(tech.clean(raw)["loadout"]["aux"], "F08")
 
 
 class ResearchRoomUITests(unittest.TestCase):

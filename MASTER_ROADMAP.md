@@ -133,19 +133,19 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **INT-07: Innenausbau äußerlich sichtbar machen.** — Teilweise umgesetzt · [Interior V2](reports/INTERIOR_V2_ARCHITEKTUR.md). Reservierte Außenanker sind über den modularen Renderer abrufbar. Sichtbare Überlagerungen bleiben ausstehend.
 
-- **INT-08: Eigenständige technologische Forschung.** — Im freigegebenen Umfang umgesetzt · [Konzept](reports/INT_08_FORSCHUNGSZENTRUM_KONZEPT.md) · [Implementierung und Messung](reports/INT_08_09_IMPLEMENTIERUNG.md). Vier Stufen, Forschungszeit, Missionsbeschleunigung und Offline-Fortschritt sind integriert. F08/F11 bleiben bis INT-12/13 gesperrt. Scan-Ränge bleiben erhalten.
+- **INT-08: Eigenständige technologische Forschung.** — Im freigegebenen Umfang umgesetzt · [Konzept](reports/INT_08_FORSCHUNGSZENTRUM_KONZEPT.md) · [Implementierung und Messung](reports/INT_08_09_IMPLEMENTIERUNG.md). Vier Stufen, Forschungszeit, Missionsbeschleunigung und Offline-Fortschritt sind integriert. F08/F11 sind mit den Raumvoraussetzungen aus INT-12/13 verfügbar. Scan-Ränge bleiben erhalten.
   - **Offen · Thermallanze F02:** Im [PvE-Vergleich](reports/INT_08_09_IMPLEMENTIERUNG.md) war sie im Finale bei 6 SP mit 61,09 s gegenüber 46,58 s Standard und bei 36 SP mit 50,97 s gegenüber 33,40 s schwächer. Zielkontakt und der Verlust von Arsenal-Effekten gezielt getrennt prüfen; über Anpassungen anschließend entscheiden.
   - **Offen · Strahlrelais F04/F10:** Die natürlichen [Vergleichsläufe](reports/INT_08_09_IMPLEMENTIERUNG.md) erreichten keine Relais-Schadenstakte. Der gezielte Regressionstest deckt die 60/40-Aufteilung ab. Nutzen mit beweglichen Zielpaaren, Kontaktzeiten und realer Bedienung praktisch validieren.
 
-- **INT-09: Fertigungssystem und herstellbare Technologien.** — Im freigegebenen Umfang umgesetzt · [Implementierung und Messung](reports/INT_08_09_IMPLEMENTIERUNG.md). Baupläne, Gerätebestand, Umrüstungen und drei Ausrüstungsplätze sind integriert. Reparaturzellen bleiben getrennt; F08/F11 hängen von INT-12/13 ab.
+- **INT-09: Fertigungssystem und herstellbare Technologien.** — Im freigegebenen Umfang umgesetzt · [Implementierung und Messung](reports/INT_08_09_IMPLEMENTIERUNG.md). Baupläne, Gerätebestand, Umrüstungen und drei Ausrüstungsplätze sind integriert. Reparaturzellen bleiben getrennt. F08/F11 verwenden die Reserve aus INT-12/13.
 
 - **INT-10: Hangar und individuelle Drohnenkonfiguration.** — Umgesetzt · [Konzept und Implementierung](reports/INT_10_HANGAR_KONZEPT.md) · [PvE-Prüfung](artifacts/INT10_HANGAR/vergleich_auswertung.md). Fünf Rumpfstufen, sechs Rollen, freie Platzbelegung, Systemimpulse und Bestandsschutz sind integriert. Manuelle Spielabnahme der vorläufigen Darstellung bleibt möglich.
 
 - **INT-11: Kommandozentrale und aktive taktische Fähigkeiten.** — Umgesetzt · [Konzept und PvE-Prüfung](reports/INT_11_KOMMANDOZENTRALE_KONZEPT.md). Fünf Raumränge, zehn Befehle, Kommandopunkte, Belegung und Kampf-HUD sind integriert. [Messdaten](artifacts/INT11_KOMMANDO/vergleich.csv) und [Nexus-Vergleiche](artifacts/INT11_KOMMANDO/synergien.csv) dokumentieren die automatisierte Prüfung.
 
-- **INT-12: Reaktor- und Energiesystem.** — Konzept erarbeitet · Umsetzung offen · [Gemeinsames Konzept INT-12/13](reports/INT_12_13_REAKTOR_VERTEIDIGUNG_KONZEPT.md). Vorgeschlagen sind zwei Ränge mit manueller Energieverteilung und gemeinsamem Reservevertrag für F08/F11.
+- **INT-12: Reaktor- und Energiesystem.** — Umgesetzt · [Konzept](reports/INT_12_13_REAKTOR_VERTEIDIGUNG_KONZEPT.md) · [Implementierung und Messungen](reports/INT_12_13_IMPLEMENTIERUNG.md). Zwei Ränge, Energieverteilung und gemeinsame Reserve für F08/F11 sind integriert.
 
-- **INT-13: Funktionale Verteidigungssysteme.** — Konzept erarbeitet · Umsetzung offen · [Gemeinsames Konzept INT-12/13](reports/INT_12_13_REAKTOR_VERTEIDIGUNG_KONZEPT.md). Drei Ränge mit begrenzten, manuell aktivierten Schutzsystemen sind konzipiert. Raum und Kampfpfad sind noch nicht funktional erweitert.
+- **INT-13: Funktionale Verteidigungssysteme.** — Umgesetzt · [Konzept](reports/INT_12_13_REAKTOR_VERTEIDIGUNG_KONZEPT.md) · [Prüfung](reports/INT_12_13_IMPLEMENTIERUNG.md). Drei Ränge bieten begrenzten aktiven Schutz gegen Projektile, Strahlen und Kontakt oder Flächen. Manuelle Spielabnahme bleibt offen.
 
 - **INT-14: Navigation und Expeditionen.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_interior.py). Navigationsraum ist vorhanden. Expeditionen aus diesem Raum sind nicht implementiert.
 

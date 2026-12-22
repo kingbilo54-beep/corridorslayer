@@ -40,8 +40,8 @@ ROOMS = (
     Room("lab", "Forschungszentrum", "Forschung", -1, .51, (196, 114, 255), "lab", "research"),
     Room("navigation_center", "Navigation", "Navigation", -1, .70, (95, 220, 255), exterior="navigation"),
     Room("production", "Fertigungsbucht", "Fertigung", 1, .51, (94, 255, 176), "production", "manufacturing"),
-    Room("defense_center", "Verteidigungszentrale", "Verteidigung", -1, .89, (255, 117, 129), exterior="defense"),
-    Room("reactor_chamber", "Reaktorkammer", "Reaktor", -1, .13, (237, 114, 255), exterior="reactor"),
+    Room("defense_center", "Verteidigungsleitstand", "Verteidigung", -1, .89, (255, 117, 129), "defense_center", "defense"),
+    Room("reactor_chamber", "Reaktorkammer", "Reaktor", -1, .13, (237, 114, 255), "reactor_chamber", "reactor"),
     Room("crew_quarters", "Mannschaftsquartier", "Quartier", 1, .70, (158, 199, 255)),
 )
 BY_ID = {room.key: room for room in ROOMS}

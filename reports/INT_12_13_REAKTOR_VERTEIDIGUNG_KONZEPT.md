@@ -1,6 +1,6 @@
 # INT-12 und INT-13 – Reaktor und Verteidigungsleitstand
 
-Konzeptstand · Vorschlag zur Freigabe. Die folgenden Werte und Schnittstellen sind Planungswerte. Sie verändern noch keine Spiellogik, Spielstände oder Forschungsfreigaben.
+Umgesetzt · Die Werte und Schnittstellen sind im Spiel integriert. Messungen und Grenzen stehen im [Implementierungsbericht](INT_12_13_IMPLEMENTIERUNG.md).
 
 ## 1. Ausgangslage und Ziel
 
@@ -8,13 +8,13 @@ Der Reaktor verteilt ein knappes Budget auf Hauptwaffe, offensive Drohnen und Sc
 
 | Bestand | Bedeutung für den Entwurf |
 | --- | --- |
-| [Raumregeln](../fortress_room_system.py) und [Kaufpfad](../module_system.py) | Reaktor und Verteidigung sind als Orte ab R11 beziehungsweise R10 vorgesehen. Funktionale Raumränge sind für diese beiden Orte noch nicht definiert. Raumkäufe prüfen Rumpf, höchsten erreichten Kampagnenstand und Ressourcen. |
+| [Raumregeln](../fortress_room_system.py) und [Kaufpfad](../module_system.py) | Reaktor und Verteidigung sind als Orte ab R11 beziehungsweise R10 vorgesehen. Zwei Reaktor- und drei Verteidigungsränge sind definiert. Raumkäufe prüfen Rumpf, höchsten erreichten Kampagnenstand und Ressourcen. |
 | [Kampfpfad](../pve_system.py) und [Bastion](../skilltree_v2/bastion.py) | Bestehende Panzerung, Schildimpuls, Bastion-Barriereschutz und nachgelagerte Schutzsysteme besitzen eigene Regeln. Kontinuierliche Treffer werden bereits an Schildgrenzen aufgeteilt. |
 | [Hangar](../interior_hangar.py) | Schutzdrohnen und Technikimpulse haben begrenzte Einsätze. Die offensive Rolle eines belegten Platzes entfällt entsprechend. |
 | [Kommando](../interior_command.py) | 100 maximale Kommandopunkte, Start 50, Regeneration 3/s. Letzte Bastion verschiebt begrenzt Schaden und erzeugt eine spätere Zahlungspflicht. |
-| [Forschung](../interior_research.py) und [Forschungsgefecht](../research_combat.py) | F08 und F11 sind gesperrt. F05 besitzt zwei Frontfeld-Einsätze, jeweils 2 s, 8 % Maximalhülle und 18 s Sperre. |
+| [Forschung](../interior_research.py) und [Forschungsgefecht](../research_combat.py) | F08 und F11 verwenden die gemeinsame Reaktorreserve mit Raumvoraussetzungen. F05 besitzt zwei Frontfeld-Einsätze, jeweils 2 s, 8 % Maximalhülle und 18 s Sperre. |
 
-Alle folgenden Zahlen sind vorgeschlagene Startwerte für spätere kontrollierte PvE-Tests. Die Rechenbeispiele sind Modellrechnungen, keine gemessenen Kampfresultate.
+Die folgenden Zahlen sind implementiert. Die Rechenbeispiele sind Modellrechnungen. Der Implementierungsbericht enthält gesonderte PvE-Messungen.
 
 ## 2. Ausbau und Kosten
 
@@ -30,7 +30,7 @@ Die Ränge werden nacheinander gekauft. Die Kampagnenzahl entspricht dem Wert h�
 | **Verteidigung gesamt** | | | **283.000** | **59** | |
 | **Reaktor gesamt** | | | **310.000** | **62** | |
 
-Zusammen ergeben sich 593.000 Credits und 121 Cores. Forschung und Fertigung werden separat bezahlt. Die Preise sind ein Vorschlag für die späte Entwicklung. Bei angenommenen frei verfügbaren 500 beziehungsweise 2.000 Credits/min entsprechen die Raumkosten rund 1.186 beziehungsweise 297 aktiven Minuten. Cores, andere Ausgaben und vorhandenes Guthaben können den tatsächlichen Zeitraum stark ändern. Diese Annahmen stellen keine gemessenen Einkommen dar. Für eine spätere Freigabe ist ein Vergleich mit den dann aktuellen Wirtschaftsdaten erforderlich.
+Zusammen ergeben sich 593.000 Credits und 121 Cores. Forschung und Fertigung werden separat bezahlt. Die Preise gelten für die späte Entwicklung. Bei angenommenen frei verfügbaren 500 beziehungsweise 2.000 Credits/min entsprechen die Raumkosten rund 1.186 beziehungsweise 297 aktiven Minuten. Cores, andere Ausgaben und vorhandenes Guthaben können den tatsächlichen Zeitraum stark ändern. Diese Annahmen stellen keine gemessenen Einkommen dar. Der Implementierungsbericht vergleicht sie mit den vorhandenen Wirtschaftsprotokollen.
 
 Die Ränge sind unabhängig kaufbar. Weder der Reaktor noch der Leitstand verlangt vorher den jeweils anderen Raum. Dadurch bleiben defensive und offensive Investitionswege möglich. Die Forschungstechnologien folgen ihren eigenen Voraussetzungen.
 
@@ -47,7 +47,7 @@ Die Einstellung besteht aus ganzzahligen Einheiten W für Waffen, D für Drohnen
 
 Bei Rang II ergänzt der Aufstieg die vorhandene Verteilung um zwei Einheiten. Die Vorgabe verteilt sie in der Reihenfolge W, D, V auf Bereiche mit freiem Platz und beginnt bei Bedarf erneut bei W. Bei 2/2/2 ergibt das 3/3/2. Bereits verteilte Einheiten bleiben erhalten. Es entsteht keine Heilung oder Aufladung. Ein Spieler kann die Einheiten anschließend frei verschieben.
 
-Außerhalb des Kampfes ist die Verteilung kostenlos änderbar. Im Kampf verschiebt eine bestätigte Aktion genau eine Einheit von einem Bereich in einen anderen. Danach sperrt eine gemeinsame Uhr 2 s lang jede weitere Verschiebung. Quelle und Ziel müssen gültig sein. Die Anzeige zeigt Verteilung, Faktoren und Restzeit vor der Bestätigung. Pausen halten die Simulationsuhr an. Phasenwechsel, Unterbrechungen und Nachladen erzeugen weder Einheiten noch eine zusätzliche Reserve.
+Außerhalb des Kampfes ist die Verteilung kostenlos änderbar. Im Kampf verschiebt eine bestätigte Aktion genau eine Einheit von einem Bereich in einen anderen. Danach sperrt eine gemeinsame Uhr 2 s lang jede weitere Verschiebung. Quelle und Ziel müssen gültig sein. Die Anzeige zeigt Verteilung und Faktoren. Die Transferbuttons zeigen die Verfügbarkeit. Pausen halten die Simulationsuhr an. Phasenwechsel, Unterbrechungen und Nachladen erzeugen weder Einheiten noch eine zusätzliche Reserve.
 
 ### 3.2 Wirkungsformeln
 
@@ -89,7 +89,7 @@ Der Leitstand erzeugt keine dauerhafte Immunität. Eine kleine Einzelattacke kan
 
 ## 5. Forschungsanschluss F08 und F11
 
-Die bestehende Forschung und Fertigung behalten ihre Preise, Zeitregeln, Plätze und Abhängigkeiten. Beide Technologien bleiben bis zur Implementierung und Prüfung des folgenden Vertrags gesperrt.
+Die bestehende Forschung und Fertigung behalten ihre Preise, Zeitregeln, Plätze und Abhängigkeiten. Beide Technologien sind mit den folgenden Raumvoraussetzungen verfügbar.
 
 | Technologie | Zusätzliche Raumvoraussetzungen | Bestehende Voraussetzungen | Forschung | Fertigung |
 | --- | --- | --- | --- | --- |
@@ -104,7 +104,7 @@ Eine Reaktorreserve ist ein separates, einmaliges Einsatzrecht pro aktivem PvE-G
 - F11 bietet zusätzlich vor dem Gefecht die Wahl zwischen Feldreserve und Kommandoreserve. Im Feldmodus gilt genau die F08-Regel. Im Kommandomodus kann der Spieler einmal 20 Kommandopunkte bei einem gültigen Befehl sparen, mindestens bis 0 Punkte Kosten. Notfallprotokoll, Totaloffensive und Letzte Bastion sind ausgeschlossen. Alle Ziel-, Zeit-, Sperr- und sonstigen Bedingungen gelten weiter. Die Reserve wird erst bei erfolgreicher Ausführung verbraucht. Im Kommandomodus gibt es keinen dritten Feldeinsatz.
 - Ein abgebrochener oder ungültiger Versuch verändert weder Reserve noch Punkte oder Sperren. Bei Abschluss oder Abbruch des Gefechts wird der Laufzeitzustand verworfen. Ein neu gestartetes echtes Gefecht erhält seine normalen Anfangswerte.
 
-Der Vertragsvorschlag sieht einen zentralen Reservestatus mit den Zuständen bereit und verbraucht sowie der vorgewählten Verwendung vor. Die Kauf- und Ausrüstungsprüfung liest dieselben Anforderungen. Der Kampfpfad prüft zuerst alle Voraussetzungen und bucht anschließend Reserve und Wirkung gemeinsam. F08 und F11 dürfen keine separate Reserve anlegen. Die bestehenden Forschungs- und Fertigungspfade bleiben die Quelle für Besitz und Umrüstung.
+Der zentrale Reservestatus speichert Bereitschaft und vorgewählte Verwendung für das Gefecht. Die Kauf- und Ausrüstungsprüfung liest dieselben Anforderungen. Der Kampfpfad prüft zuerst alle Voraussetzungen und bucht anschließend Reserve und Wirkung gemeinsam. F08 und F11 dürfen keine separate Reserve anlegen. Die bestehenden Forschungs- und Fertigungspfade bleiben die Quelle für Besitz und Umrüstung.
 
 ## 6. Zusammenspiel im Kampf
 
@@ -119,7 +119,7 @@ Der zentrale Schadenspfad behält seine bestehenden Schutzschritte. Für neue fe
 | Champions | Bisherige Champion-Effekte bleiben unverändert. Reaktor verstärkt weder Champion-Schaden noch deren Abklingzeiten. |
 | Forschung und Fertigung | Geräte benötigen ihren bestehenden Ausrüstungsplatz. F08/F11 fügen keinen vierten Platz hinzu. Die Scan-Funktion und Reparaturzellen bleiben getrennt. |
 
-Für die spätere Implementierung braucht jedes feindliche Ereignis eine eindeutige Angriffsklasse und eine Ereigniskennung. Direkte Projektile, aktive Strahlen sowie Fläche und Kontakt müssen zuverlässig unterscheidbar sein. Bei nicht klassifizierbaren Altangriffen greift kein neuer spezialisierter Leitstandsschutz. Der vorhandene Schutz bleibt wirksam. Die Anzeige nennt diese Einschränkung bei fehlender Klassifizierung.
+Der Schadenspfad verwendet Angriffsklassen für die neuen Schutzsysteme und vorhandene Ereigniskennungen für Treffer. Direkte Projektile, aktive Strahlen sowie Fläche und Kontakt müssen zuverlässig unterscheidbar sein. Bei nicht klassifizierbaren Altangriffen greift kein neuer spezialisierter Leitstandsschutz. Der vorhandene Schutz bleibt wirksam. Unklassifizierte Altangriffe erhalten keinen spezialisierten Leitstandsschutz.
 
 ## 7. Mathematische Prüfung
 
@@ -155,19 +155,14 @@ Bastions präziser Schild kann mit entsprechender Fähigkeit für das kurze gül
 
 Bei 300.000 Maximalhülle entsprechen 3 % Technikheilung 9.000 Hülle. Das bestehende 6-%-Gesamtlimit entspricht 18.000. Die neuen Räume erhöhen weder diese Grenzen noch den Heilfaktor. Zeitlich verschobene Bastionsschulden bleiben vollständig zahlbar. Ein höherer Hüllenwert vergrößert absolute Prozentpools, weshalb die Prüfung neben niedrigen auch hohe Hüllenwerte einbeziehen muss.
 
-Logistik beeinflusst weiterhin nur die jeweils dafür vorgesehenen Wirtschafts- und Regenerationspfade. Für die neuen Raumpreise wird kein zusätzlicher Rabatt eingeführt. Bei späterer Umsetzung sind vorhandene Preisregeln zu prüfen, ohne die Wirkung auf Modulpreise auf Räume auszuweiten. Überleben, Kommandant und Bastion behalten ihre bestehenden Auslöser. Neuer Leitstandsschutz zählt weder als Schildabsorption noch als zusätzliche Ausweichaktion.
+Logistik beeinflusst weiterhin nur die jeweils dafür vorgesehenen Wirtschafts- und Regenerationspfade. Für die neuen Raumpreise wird kein zusätzlicher Rabatt eingeführt. Die Raumkäufe verwenden ihre Listenpreise ohne Modulrabatt. Überleben, Kommandant und Bastion behalten ihre bestehenden Auslöser. Neuer Leitstandsschutz zählt weder als Schildabsorption noch als zusätzliche Ausweichaktion.
 
 ## 8. Bedienung und Bestandsschutz
 
 Die Reaktoransicht zeigt Budget, Verteilung, effektive Faktoren und die Transfersperre. Der Leitstand zeigt für jedes System Angriffsklasse, Dauer, Sperre und Ladungen sowie die zwei verfügbaren Plätze. Im Kampf reichen kompakte, getrennte Anzeigen für aktive Zeit, Restlimit und Reserve. Die Anzeige darf bestehende Bosswarnungen nicht verdecken. Außerhalb des Kampfes sind Auswahl und Umverteilung kostenlos.
 
-Alte Raum- und Schiffsstufen, Ressourcen, Geräte, Skills und Fortschritt bleiben erhalten. Bei der späteren Einführung fehlen neuen Profilfeldern zunächst die neuen Raumränge und die Reservekonfiguration. Ein fehlender Raumrang gewährt keine neue Wirkung. Bestehende Scan-, Reparatur-, Hangar- und Kommandoränge bleiben unverändert. Der spätere Ladepfad muss unbekannte Felder erhalten und neue Einstellungen vor der Anwendung validieren. Ein ungültiges Energieprofil erhält eine neutrale zulässige Vorgabe ohne Veränderung von Guthaben oder Käufen.
+Alte Raum- und Schiffsstufen, Ressourcen, Geräte, Skills und Fortschritt bleiben erhalten. Bei älteren Profilen fehlen zunächst die neuen Raumränge und die Reservekonfiguration. Ein fehlender Raumrang gewährt keine neue Wirkung. Bestehende Scan-, Reparatur-, Hangar- und Kommandoränge bleiben unverändert. Der Ladepfad validiert neue Einstellungen vor der Anwendung. Ein ungültiges Energieprofil erhält eine neutrale zulässige Vorgabe ohne Veränderung von Guthaben oder Käufen.
 
-## 9. Offene Abnahme vor Implementierung
+## 9. Prüfung und offene Abnahme
 
-- Alle zulässigen Energieverteilungen, Rangwechsel, Transfersperren und Treffer an Zeitgrenzen bei 30, 60 und 144 FPS prüfen.
-- F08/F11 mit fehlenden Voraussetzungen, belegtem Geräteplatz, ungültigem Befehl, ausgeschöpftem Feld und Phasenwechsel prüfen. Die Reserve darf nur einmal verbraucht werden.
-- Schutz gegen direkte Projektile, Strahlen und Flächen bei passender und unpassender Klasse mit Schild, Hangar, Bastion und Letzter Bastion im echten PvE-Pfad vergleichen.
-- Stärkste Kombinationen mit und ohne Nexus, offensive und defensive Flotten sowie kurze und lange Begegnungen mit identischen Seeds messen. Besonders auf effektive Heilung, Schuldzahlung und wiederholte Auslöser achten.
-- Preise, benötigte aktive Spielzeit und verfügbare Cores anhand aktueller Wirtschaftsdaten erneut prüfen. Kein Zwang zum Kauf für den Kampagnenabschluss.
-- Altprofile und neue Profile über Speichern und Laden prüfen. Vor Freigabe bleiben die vorgeschlagenen Zahlen offen für gezielte Anpassungen.
+Automatisierte Prüfungen decken Verteilungen, Transfers, Schutzklassen, Zeitgrenzen bei 30, 60 und 144 FPS, gemeinsame Limits, F08/F11 und die Speicherpfade ab. Die [PvE-Vergleiche](INT_12_13_IMPLEMENTIERUNG.md) enthalten ausgewählte offensive und defensive Verteilungen. Separate Belastungsläufe lösen jede Schutzklasse über echte Angriffe aus. Die wirtschaftliche Bewertung nutzt vorhandene historische Simulationen. Die manuelle Spielabnahme bleibt offen. Der Implementierungsbericht dokumentiert Messumfang und Grenzen.

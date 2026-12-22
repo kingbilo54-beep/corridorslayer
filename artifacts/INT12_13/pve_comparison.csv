@@ -1,0 +1,17 @@
+profile,scenario,seed,fps,nexus,fleet,result,seconds,hull_pct,cannon,drones,other,incoming_raw,incoming_booked,kinetic_prevented,beam_prevented,shock_prevented,transfers,reserve_commands
+normal,baseline,1729,30,full,hunters,win,41.27,100.0,114510.61,0,2975.77,0,0,0,0,0,0,0
+normal,offense,1729,30,full,hunters,win,41.27,100.0,114510.61,0,2975.77,0,0,0,0,0,0,0
+normal,defense,1729,30,full,hunters,win,41.27,100.0,114510.61,0,2975.77,0,0,0,0,0,0,0
+normal,dynamic,1729,30,full,hunters,win,41.27,100.0,114510.61,0,2975.77,0,0,0,0,0,2,0
+normal,baseline,1901,30,full,hunters,win,40.73,100.0,110210.64,0,0.0,0,0,0,0,0,0,0
+normal,offense,1901,30,full,hunters,win,40.73,100.0,110210.64,0,0.0,0,0,0,0,0,0,0
+normal,defense,1901,30,full,hunters,win,40.73,100.0,110210.64,0,0.0,0,0,0,0,0,0,0
+normal,dynamic,1901,30,full,hunters,win,40.73,100.0,110210.64,0,0.0,0,0,0,0,0,2,0
+finale,baseline,1729,30,full,hunters,win,28.27,90.33,749413.33,15697,1141.67,17051.07,8950.07,0,0,0,0,0
+finale,offense,1729,30,full,hunters,win,25.3,88.68,750024.76,15252.0,975.24,14072.07,9416.07,110.55,0,0,0,0
+finale,defense,1729,30,full,hunters,win,28.27,92.05,749413.33,15697,1141.67,17051.07,7876.07,0,0,0,0,0
+finale,dynamic,1729,30,full,hunters,win,24.67,90.27,751818.76,13458.0,975.24,14072.07,8407.2,98.7,0,0.0,2,1
+finale,baseline,1901,30,full,hunters,win,30.37,82.91,749214.69,16210.0,827.31,19209.94,13639.06,0,0,0,0,0
+finale,offense,1901,30,full,hunters,win,27.87,84.81,747739.76,17537,975.24,17051.07,11895.52,0.0,0,0,0,0
+finale,defense,1901,30,full,hunters,win,30.37,85.53,749214.69,16210.0,827.31,19209.94,12002.37,0,0,0,0,0
+finale,dynamic,1901,30,full,hunters,win,25.6,90.15,750357.76,14919.0,975.24,14072.07,8505.91,0.0,0,0.0,2,1

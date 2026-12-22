@@ -521,9 +521,12 @@ class VisualIntegrationTests(unittest.TestCase):
 
     def test_fortress_first_rank_costs_fit_first_campaign_income(self):
         first_rank_cost = sum(fortress_room_system.ROOMS[key]["ranks"][0][0]
-                              for key in fortress_room_system.ROOMS)
+                              for key in ("command", "lab", "production"))
         self.assertEqual(first_rank_cost, 1050)
         self.assertLess(first_rank_cost, 1900)
+        late_cost = sum(fortress_room_system.ROOMS[key]["ranks"][0][0]
+                        for key in ("reactor_chamber", "defense_center"))
+        self.assertEqual(late_cost, 118000)
 
     def test_campaign_map_scene_paths_resolve_to_existing_images(self):
         view = map_locations.SceneView(os.path.join(main._BASE, "scenes"))
@@ -907,7 +910,8 @@ class FortressRoomRegressionTests(unittest.TestCase):
             modules.load()
         self.assertIsNone(modules.load_error)
         self.assertEqual(modules.fortress_rooms,
-                         {"command": 0, "lab": 0, "production": 0})
+                         {"command": 0, "lab": 0, "production": 0,
+                          "reactor_chamber": 0, "defense_center": 0})
         self.assertEqual(modules.repair_cells, 0)
         self.assertEqual((modules.credits, modules.data_cores), (4321, 17))
         self.assertEqual(modules.modules["hangar"].level, 8)
@@ -918,7 +922,8 @@ class FortressRoomRegressionTests(unittest.TestCase):
 
     def test_room_and_repair_progress_round_trip_and_cell_capacity_clamps(self):
         modules = self._fresh_modules()
-        modules.fortress_rooms = {"command": 2, "lab": 1, "production": 2}
+        modules.fortress_rooms = {"command": 2, "lab": 1, "production": 2,
+                                 "reactor_chamber": 0, "defense_center": 0}
         modules.repair_cells = 4
         modules.credits = 6789
         modules.data_cores = 22

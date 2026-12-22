@@ -3,6 +3,18 @@ from dataclasses import dataclass
 import interior_command as command
 
 ROOMS = {
+    "reactor_chamber": {
+        "name": "Reaktorkammer",
+        "description": "Manuelle Energieverteilung und Forschungsreserve",
+        "ranks": ((90000, 20, 11, 3), (220000, 42, 12, 4)),
+        "effects": ("6 Energieeinheiten und Reserve", "8 Energieeinheiten"),
+    },
+    "defense_center": {
+        "name": "Verteidigungsleitstand",
+        "description": "Aktive Schutzsysteme für verschiedene Angriffsklassen",
+        "ranks": ((28000, 8, 10, 2), (75000, 17, 11, 3), (180000, 34, 12, 4)),
+        "effects": ("Kinetischer Ableiter", "Strahlverteiler und zweiter Platz", "Stoßanker"),
+    },
     "command": {
         "name": "Kommandozentrale",
         "description": "Taktische Befehle und Kampagnen-Intel",
@@ -68,7 +80,7 @@ def clean_levels(raw):
         if isinstance(value, bool):
             raise ValueError(f"Ungültige Raumstufe: {key}")
         level = int(value)
-        if not 0 <= level <= (5 if key == "command" else MAX_ROOM_LEVEL):
+        if not 0 <= level <= len(ROOMS[key]["ranks"]):
             raise ValueError(f"Raumstufe außerhalb des Bereichs: {key}")
         out[key] = level
     return out
@@ -80,7 +92,7 @@ def next_rank(room_id, current_level):
     if room_id == "command":
         return command.next_quote(current_level, 0)
     level = int(current_level)
-    if level >= MAX_ROOM_LEVEL:
+    if level >= len(ROOMS[room_id]["ranks"]):
         return None
     credits, cores, hull, campaign = ROOMS[room_id]["ranks"][level]
     if level == 0:
@@ -103,5 +115,5 @@ def room_effect(room_levels, room_id):
     if room_id == "command":
         rank = int(room_levels.get(room_id, 0))
         return (f"Kommandorang {rank}" if rank else "Nicht gebaut")
-    level = max(0, min(MAX_ROOM_LEVEL, int(room_levels.get(room_id, 0))))
+    level = max(0, min(len(ROOMS[room_id]["ranks"]), int(room_levels.get(room_id, 0))))
     return ROOMS[room_id]["effects"][level - 1] if level else "Nicht gebaut"

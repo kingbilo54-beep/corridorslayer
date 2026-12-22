@@ -235,6 +235,8 @@ class FortressModules:
         # Key starten sauber bei 0.
         self.ng_plus = 0
         self.fortress_rooms = {key: 0 for key in fortress_rooms.ROOMS}
+        import interior_energy
+        self.interior_energy_config = interior_energy.clean_config(None, 0, 0)
         self.interior_command_loadout = list(command_room.DEFAULT)
         self.interior_hangar_rank = 0
         self.interior_hangar_slots = ["hunter"] * 6
@@ -344,15 +346,18 @@ class FortressModules:
             raise ValueError(f"Kampagne {quote['campaign']} erforderlich.")
         if self.credits < quote["credits"] or self.data_cores < quote["cores"]:
             raise ValueError("Nicht genügend Credits oder Data Cores.")
-        old = (self.credits, self.data_cores, self.fortress_rooms[room_id])
+        old = (self.credits, self.data_cores, self.fortress_rooms[room_id], self.interior_energy_config)
         self.credits -= quote["credits"]
         self.data_cores -= quote["cores"]
         if room_id == "command":
             self.fortress_rooms[room_id] = quote["rank"]
         else:
             self.fortress_rooms[room_id] += 1
+        import interior_energy as energy
+        self.interior_energy_config = energy.clean_config(self.interior_energy_config,
+            self.fortress_rooms.get(energy.REACTOR, 0), self.fortress_rooms.get(energy.DEFENSE, 0))
         if not self.save():
-            self.credits, self.data_cores, self.fortress_rooms[room_id] = old
+            self.credits, self.data_cores, self.fortress_rooms[room_id], self.interior_energy_config = old
             raise OSError(self.save_error or "Raum-Upgrade konnte nicht gespeichert werden.")
         return quote
 
@@ -416,6 +421,17 @@ class FortressModules:
             self.interior_hangar_slots = old
             raise OSError(self.save_error or "Flotte konnte nicht gespeichert werden.")
 
+    def configure_interior_energy(self, config):
+        import interior_energy as energy
+        clean = energy.validate_config(config, self.fortress_rooms.get(energy.REACTOR, 0),
+                                       self.fortress_rooms.get(energy.DEFENSE, 0))
+        old = self.interior_energy_config
+        self.interior_energy_config = clean
+        if not self.save():
+            self.interior_energy_config = old
+            raise OSError(self.save_error or "Raumkonfiguration konnte nicht gespeichert werden.")
+        return clean
+
     def research_view(self, now=None):
         import interior_research as research
         return research.view(self.interior_research, now)
@@ -441,11 +457,11 @@ class FortressModules:
                 self.data_cores += cores
             elif action == "craft":
                 cost, cores = research.craft(state, key, self.fortress_rooms,
-                                             self.credits, self.data_cores)
+                                             self.credits, self.data_cores, self.ship_hull_level)
                 self.credits -= cost
                 self.data_cores -= cores
             elif action == "equip":
-                research.equip(state, slot, key)
+                research.equip(state, slot, key, self.fortress_rooms, self.ship_hull_level)
             else:
                 raise ValueError("Unbekannte Forschungsaktion.")
             if persist and not self.save():
@@ -571,6 +587,9 @@ class FortressModules:
             ng_plus = max(0, int(data.get("ng_plus", 0)))
             skill_respec_pending = data.get("skill_respec_pending") is True
             room_levels = fortress_rooms.clean_levels(data.get("fortress_rooms", {}))
+            import interior_energy
+            energy_config = interior_energy.clean_config(data.get("interior_energy_config"),
+                room_levels.get(interior_energy.REACTOR, 0), room_levels.get(interior_energy.DEFENSE, 0))
             from interior_hangar import clean_slots
             hangar_rank = max(0, min(5, int(data.get("interior_hangar_rank", 0))))
             hangar_slots = clean_slots(data.get("interior_hangar_slots"))
@@ -643,6 +662,7 @@ class FortressModules:
         self.ng_plus = ng_plus
         self.skill_respec_pending = skill_respec_pending
         self.fortress_rooms = room_levels
+        self.interior_energy_config = energy_config
         command_rank = command_room.rank_for_hull(room_levels.get("command", 0), cosmetic_hull)
         self.interior_command_loadout = (command_room.clean_loadout(data.get("interior_command_loadout"), command_rank)
             if command_rank else list(command_room.DEFAULT))
@@ -686,6 +706,7 @@ class FortressModules:
                 "skill_respec_pending": bool(
                     getattr(self, "skill_respec_pending", False)),
                 "fortress_rooms": dict(self.fortress_rooms),
+                "interior_energy_config": self.interior_energy_config,
                 "interior_command_loadout": list(self.interior_command_loadout),
                 "interior_hangar_rank": self.interior_hangar_rank,
                 "interior_hangar_slots": list(self.interior_hangar_slots),

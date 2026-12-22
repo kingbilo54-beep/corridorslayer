@@ -187,6 +187,8 @@ import fortress_interior
 import fortress_map
 import interior_hangar as hangar
 import interior_command as command_room
+import interior_energy as energy_room
+from interior_energy_ui import EnergyUI
 import ship_hardpoints
 import shipyard_preview
 import rpg_progression
@@ -3606,7 +3608,7 @@ def _draw_shield_guard_fx(surface, center, scale, active_timer,
              (cx, cy + int(76 * scale)), anchor="midtop")
 
 
-class Game:
+class Game(EnergyUI):
     STAGE_CLEAR = "stage_clear"
     VICTORY = "victory"          # AUFTRAG 6: Endscreen nach Kampagne 5 (+ NG+)
     INTRO = "intro"
@@ -4259,6 +4261,7 @@ class Game:
         """Apply one transition to the Fortress route stack."""
         stack = self._fortress_nav_stack
         current = stack[-1]
+        self._energy_room_open = False
         if action == "ship":
             stack[:] = ["ship"]
         elif action == "junction":
@@ -4604,6 +4607,12 @@ class Game:
         combat.configure_interior_command(self.modules.command_interior_rank,
                                           self.modules.interior_command_loadout)
         combat.configure_research(self.modules.research_view()["loadout"])
+        combat.configure_interior_energy(levels.get(energy_room.REACTOR, 0),
+                                         levels.get(energy_room.DEFENSE, 0),
+                                         self.modules.interior_energy_config)
+        self._energy_hud = False
+        self._energy_room_open = False
+        self._command_use_reserve = False
         self._research_hud = False
         self._command_hud_key = None
         self._command_aiming = False
@@ -5158,6 +5167,12 @@ class Game:
         Android-ZURUECK-Taste bleibt aktiv (pausiert / schliesst gestuft),
         weil sie zum System gehoert und auf dem Handy keine Tastatur ist."""
         k = event.key
+        if k == pygame.K_AC_BACK and getattr(self, "_energy_room_open", False):
+            self._energy_room_open = False
+            return
+        if k == pygame.K_AC_BACK and getattr(self, "_energy_hud", False):
+            self._energy_hud = False
+            return
         if k == pygame.K_AC_BACK and getattr(self, "_research_panel", False):
             self._research_panel = False
             return
@@ -5652,6 +5667,16 @@ class Game:
             return
 
         if st == self.RESEARCH:
+            if getattr(self, "_energy_room_open", False) and bid.startswith("energy_ui_"):
+                self._energy_room_action(bid)
+                return
+            if (bid == "energy_ui_open" and self._room_entered
+                    and self.selected_deck_id in (energy_room.REACTOR, energy_room.DEFENSE)):
+                self._energy_draft = energy_room.clean_config(self.modules.interior_energy_config,
+                    self.modules.fortress_rooms.get(energy_room.REACTOR, 0),
+                    self.modules.fortress_rooms.get(energy_room.DEFENSE, 0))
+                self._energy_room_open = True
+                return
             if bid.startswith("research_") and self._room_entered and self.selected_deck_id in ("lab", "production"):
                 self._research_room_action(bid)
                 return
@@ -5828,6 +5853,9 @@ class Game:
             return
 
         if st == self.PLAYING:
+            if bid == "hud_energy" or bid.startswith("hud_energy_"):
+                self._energy_hud_action(bid)
+                return
             if bid == "hud_research":
                 self._research_hud = True
                 return
@@ -6610,6 +6638,8 @@ class Game:
                 actions.append(("mode", f"ZÜNDER · {rt.mode}"))
         if rt.aux in ("F05", "F08", "F11"):
             actions.append(("field", f"FRONTFELD · {rt.field_left}"))
+            if self.pve.energy_room and self.pve.energy_room.can_reserve("field") and rt.field_left == 0:
+                actions.append(("reserve_field", "RESERVE · FELD"))
         if rt.aux in ("F04", "F10"):
             actions.extend((("secondary", "NEBENZIEL WÄHLEN"), ("relay", f"RELAIS · {rt.relay_left}")))
         if rt.aux in ("F07", "F10"):
@@ -6684,6 +6714,8 @@ class Game:
         ui = {}
         bar = action_bar_rect()
         self._hud_bar_rect = bar
+        if not self.idle_mode and getattr(self, "_energy_hud", False):
+            return self._energy_hud_layout()
         if not self.idle_mode and getattr(self, "_research_hud", False):
             return self._layout_research_hud()
         isz = icon_touch()
@@ -6797,6 +6829,9 @@ class Game:
                                     research.loadout.get("ammo") or research.aux):
             ui["hud_research"] = Btn("hud_research", pygame.Rect(W-margin()-u(132), u(58), u(132), u(34)),
                                      "GERÄTE", "EINSATZ", VIOLET)
+        if not self.idle_mode and getattr(self.pve, "energy_room", None):
+            ui["hud_energy"] = Btn("hud_energy", pygame.Rect(W//2-u(62), u(58), u(124), u(34)),
+                                    "ENERGIE", "SYSTEME", CYAN)
         if not self.idle_mode and getattr(self.pve, "command_room", None):
             if getattr(self, "_command_hud_key", None) is not None:
                 return self._layout_command_hud()
@@ -7033,7 +7068,8 @@ class Game:
         if key == "barrage" and point is None and primary[0]:
             point = (primary[0].x, primary[0].y)
         return dict(target=primary[0], module=primary[1], alternate=alt[0],
-                    alternate_module=alt[1], mode=mode, reset_key=reset, point=point)
+                    alternate_module=alt[1], mode=mode, reset_key=reset, point=point,
+                    use_reserve=bool(getattr(self, "_command_use_reserve", False)))
 
     def _command_reset_options(self):
         r = self.pve.command_room
@@ -7096,9 +7132,14 @@ class Game:
             if key == "emergency":
                 button("hud_cmd_reset", x+pad, top, inner, bh, "SPERRE WÄHLEN",
                        str(args["reset_key"] or "KEINE VERFÜGBAR").upper())
+            energy = self.pve.energy_room
+            if (energy and energy.can_reserve("command") and key not in energy_room.COMMAND_EXCLUDED):
+                button("hud_cmd_reserve", x+pad, y+int(h*.30), inner, max(u(24), int(h*.11)),
+                       "KOMMANDORESERVE", "EIN" if args["use_reserve"] else "AUS")
             reason = self.pve.activate_interior_command(key, preview=True, **args)
+            cost = max(0., c.cost - (energy_room.RESERVE_DISCOUNT if args["use_reserve"] else 0.))
             button("hud_cmd_cast", x+pad, y+int(h*.64), inner, bh,
-                   "AUSLÖSEN", reason or f"{c.cost:.0f} KP", not reason)
+                   "AUSLÖSEN", reason or f"{cost:.0f} KP", not reason)
             button("hud_cmd_back", x+pad, y+int(h*.81), inner, bh, "ZURÜCK")
         return ui
 
@@ -7119,7 +7160,8 @@ class Game:
         if key:
             desc = command_room.COMMANDS[key].description
             text(SCREEN, desc, fit_font(desc, 10, panel.w-u(24)), ICE,
-                 (panel.centerx, panel.y+int(panel.h*.25)), "midtop")
+                 (panel.centerx, panel.y+int(panel.h*(.19 if self.pve.energy_room and
+                     self.pve.energy_room.can_reserve("command") else .25))), "midtop")
 
     def _command_hud_action(self, bid):
         r = self.pve.command_room
@@ -7136,10 +7178,13 @@ class Game:
             if key not in r.loadout:
                 return
             self._command_hud_key = key
+            self._command_use_reserve = False
             self._command_hud_primary = self._command_hud_alt = None
             self._command_zone_point = None
             self._command_hud_mode = (self._command_modes() or [""])[0] if key == "fleet" else ""
             self._command_hud_reset = (self._command_reset_options() or [None])[0]
+        elif bid == "hud_cmd_reserve":
+            self._command_use_reserve = not getattr(self, "_command_use_reserve", False)
         elif bid == "hud_cmd_zone":
             self._command_aiming = True
             self._command_hud_key = None
@@ -7497,6 +7542,8 @@ class Game:
         }
         if not self._interior_available():
             return ui
+        if self._room_entered and getattr(self, "_energy_room_open", False) and self.selected_deck_id in (energy_room.REACTOR, energy_room.DEFENSE):
+            return self._energy_room_layout()
         if self._room_entered and self.selected_deck_id in ("lab", "production") and getattr(self, "_research_panel", False):
             return self._research_room_layout()
         if not self._room_entered:
@@ -7524,6 +7571,9 @@ class Game:
                         W - m - action_w, H - u(112), action_w, u(44)),
                     "AUSBAUEN", "", CYAN,
                     enabled=self._room_upgrade_display_state(room_id)["enabled"])
+                if room_id in (energy_room.REACTOR, energy_room.DEFENSE) and self.modules.fortress_rooms.get(room_id, 0):
+                    ui["energy_ui_open"] = Btn("energy_ui_open", pygame.Rect(m, H-u(204),
+                        min(u(310), W-2*m), u(36)), "KONFIGURIEREN", "RAUMEFFEKTE", VIOLET)
                 if room_id in ("lab", "production"):
                     ui["research_open"] = Btn("research_open",
                         pygame.Rect(m, H-u(204), min(u(310), W-2*m), u(36)),
@@ -7573,6 +7623,10 @@ class Game:
     def draw_fortress_rooms(self):
         W, H = ui_kit.W, ui_kit.H
         self._ui = self._layout_fortress_rooms()
+        if (self._room_entered and getattr(self, "_energy_room_open", False)
+                and self.selected_deck_id in (energy_room.REACTOR, energy_room.DEFENSE)):
+            self._energy_room_draw(SCREEN)
+            return
         if self._room_entered and self.selected_deck_id in ("lab", "production") and getattr(self, "_research_panel", False):
             self._draw_research_room()
             return
@@ -7640,7 +7694,7 @@ class Game:
         ui_kit.heading_text(SCREEN, title, 16, accent, (W // 2, u(22)), "midtop",
                             int(W * .75))
         if room_id:
-            text(SCREEN, f"RANG {level}/{fortress_room_system.MAX_ROOM_LEVEL}  ·  "
+            text(SCREEN, f"RANG {level}/{len(fortress_room_system.ROOMS[room_id]['ranks'])}  ·  "
                          f"CREDITS {self.modules.credits:,}  ·  DATA CORES {self.modules.data_cores}",
                  F(9), ICE, (W // 2, u(52)), "midtop")
         else:
@@ -7650,6 +7704,8 @@ class Game:
             display = self._room_upgrade_display_state(room_id)
             quote = display["quote"]
             build = self._ui[f"room_upgrade_{room_id}"]
+            if "energy_ui_open" in self._ui:
+                draw_compact_btn(SCREEN, self._ui["energy_ui_open"], pressed=self._pressed("energy_ui_open"))
             if "research_open" in self._ui:
                 draw_compact_btn(SCREEN, self._ui["research_open"], pressed=self._pressed("research_open"))
             info_rect = pygame.Rect(margin(), u(68), W - 2 * margin(), u(74))
@@ -9058,6 +9114,8 @@ class Game:
                 neon_text(SCREEN, "CREDIT-TAGESLIMIT ERREICHT", F(10), RED,
                           (W - m, m + u(64)), "topright")
         self._ui = self._layout_hud()
+        if getattr(self, "_energy_hud", False) and not self.idle_mode:
+            self._energy_hud_draw(SCREEN)
         if getattr(self, "_command_hud_key", None) is not None and not self.idle_mode:
             self._draw_command_hud()
         if getattr(self, "_research_hud", False) and not self.idle_mode:

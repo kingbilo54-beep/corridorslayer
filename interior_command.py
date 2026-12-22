@@ -128,7 +128,7 @@ class CommandRuntime:
             pay(amount)
 
     def reason(self, key, *, hp=1., max_hp=1., target=None, module=None,
-               alternate=None, alternate_module=None, mode="", eligible=True, reset_key=None, roles=(), point=None):
+               alternate=None, alternate_module=None, mode="", eligible=True, reset_key=None, roles=(), point=None, cost_discount=0.):
         if key not in COMMANDS or key not in self.loadout:
             return "Befehl nicht ausgerüstet"
         c = COMMANDS[key]
@@ -136,7 +136,7 @@ class CommandRuntime:
             return "Befehlssperre"
         if self.clock + 1e-9 < self.ready.get(key, 0.):
             return "Abklingzeit"
-        if self.points + 1e-9 < c.cost:
+        if self.points + 1e-9 < max(0., c.cost - min(20., max(0., cost_discount))):
             return "Zu wenig Kommandopunkte"
         if key in self.active or c.offensive and any(COMMANDS[k].offensive for k in self.active):
             return "Offensiver Auftrag bereits aktiv"
@@ -172,7 +172,7 @@ class CommandRuntime:
         if error:
             return error
         c = COMMANDS[key]
-        self.points = max(0., self.points - c.cost)
+        self.points = max(0., self.points - max(0., c.cost - min(20., max(0., kw.get("cost_discount", 0.)))))
         self.global_ready = self.clock + GLOBAL_CD
         self.ready[key] = self.clock + c.cooldown
         self.metrics["casts_" + key] += 1

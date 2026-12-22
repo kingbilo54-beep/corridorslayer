@@ -2,7 +2,7 @@
 
 ## Umfang
 
-Vier Forschungsstufen und elf Katalogeinträge sind definiert. F01–F07 sowie F09/F10 sind erforschbar, fertigbar und ausrüstbar. F08/F11 bleiben bis zum verbindlichen Reaktor- und Verteidigungsvertrag gesperrt. Die bestehenden Labor-Scans, Reparaturzellen und Werftstufen bleiben erhalten.
+Vier Forschungsstufen und elf Katalogeinträge sind definiert. F01–F07 sowie F09/F10 sind erforschbar, fertigbar und ausrüstbar. F08/F11 wurden anschließend mit INT-12/13 freigeschaltet. Siehe [aktuellen Stand](INT_12_13_IMPLEMENTIERUNG.md). Die bestehenden Labor-Scans, Reparaturzellen und Werftstufen bleiben erhalten.
 
 - [interior_research.py](../interior_research.py) enthält Katalog, Voraussetzungen, Zeit- und Missionsfortschritt, Rezepte und Platzprüfung.
 - [research_combat.py](../research_combat.py) enthält die gefechtsgebundenen Geräte, Ladungen, Sperren und Effekte. [pve_system.py](../pve_system.py) bindet sie in den regulären Schaden, die Projektile und die Drohnen ein.
@@ -50,4 +50,4 @@ python -B -m unittest discover -s tests -v
 
 Vollständige Suite: **800/800 bestanden**. Die 19 neuen Forschungs- und Gerätetests sind enthalten. Ein zuvor gefundener HUD-Fallback für ältere Testobjekte wurde korrigiert und erneut geprüft.
 
-F08/F11 bleiben gesperrt. Die provisorischen Effekte benötigen eine manuelle Sichtprüfung im Spiel. Besonders Thermallanze und Relais sollten mit beweglichen Zielen und längeren Gegnergruppen weiter beobachtet werden. Die automatisierten Läufe belegen keinen generellen Vorteil dieser Geräte.
+Die damaligen Vergleichsläufe enthielten F08/F11 noch nicht. Die provisorischen Effekte benötigen eine manuelle Sichtprüfung im Spiel. Besonders Thermallanze und Relais sollten mit beweglichen Zielen und längeren Gegnergruppen weiter beobachtet werden. Die automatisierten Läufe belegen keinen generellen Vorteil dieser Geräte.

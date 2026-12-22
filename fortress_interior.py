@@ -5,7 +5,7 @@ from collections import OrderedDict
 import pygame
 
 ROOMS = ("command", "lab", "production")
-ACCENTS = {"command": (74, 224, 255), "lab": (196, 114, 255),
+ACCENTS = {"reactor_chamber": (237, 114, 255), "defense_center": (255, 117, 129), "command": (74, 224, 255), "lab": (196, 114, 255),
            "production": (94, 255, 176)}
 
 
@@ -46,7 +46,7 @@ LOCATIONS = {
     "reactor_chamber": {
         "label": "Reaktorkammer",
         "paths": tuple(f"reactro_chamber/Reactor_Chamber_Stage_{n}.png" for n in range(1, 5)),
-        "room_id": None, "accent": (237, 114, 255),
+        "room_id": "reactor_chamber", "accent": (237, 114, 255),
         "embedded_labels": ("top",),
     },
     "hangar_deck": {
@@ -63,7 +63,7 @@ LOCATIONS = {
     "defense_center": {
         "label": "Verteidigungsleitstand",
         "paths": tuple(f"defense_center/Defense_Center_Stage_{n}.png" for n in range(1, 5)),
-        "room_id": None, "accent": (255, 117, 129),
+        "room_id": "defense_center", "accent": (255, 117, 129),
         "embedded_labels": ("top", "bottom"),
     },
     "crew_quarters": {

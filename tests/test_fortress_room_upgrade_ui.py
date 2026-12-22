@@ -20,6 +20,8 @@ import ui_kit
 
 
 ROOM_LOCATION = {
+    "reactor_chamber": "reactor_chamber",
+    "defense_center": "defense_center",
     "command": "command",
     "lab": "lab",
     "production": "production",
@@ -45,7 +47,7 @@ class FortressRoomUpgradeUITests(unittest.TestCase):
         self.modules = self.game.modules
         self.modules.fortress_rooms = {key: 0
                                        for key in fortress_room_system.ROOMS}
-        self.modules.credits = 100_000
+        self.modules.credits = 1_000_000
         self.modules.data_cores = 100
         self.modules.cosmetic_hull = 12
         self.modules.highest_campaign = 99

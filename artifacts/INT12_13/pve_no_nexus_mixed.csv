@@ -1,0 +1,17 @@
+profile,scenario,seed,fps,nexus,fleet,result,seconds,hull_pct,cannon,drones,other,incoming_raw,incoming_booked,kinetic_prevented,beam_prevented,shock_prevented,transfers,reserve_commands
+normal,baseline,1729,30,none,mixed,win,44.47,100.0,112337.38,4456,693.0,0,0,0,0,0,0,0
+normal,offense,1729,30,none,mixed,win,44.47,100.0,111523.38,5162,801.0,0,0,0,0,0,0,0
+normal,defense,1729,30,none,mixed,win,44.47,100.0,112337.38,4456,693.0,0,0,0,0,0,0,0
+normal,dynamic,1729,30,none,mixed,win,44.47,100.0,111936.38,4803,747.0,0,0,0,0,0,2,1
+normal,baseline,1901,30,none,mixed,win,44.33,100.0,106738.64,3164,308.0,0,0,0,0,0,0,0
+normal,offense,1901,30,none,mixed,win,44.33,100.0,106192.64,3662,356.0,0,0,0,0,0,0,0
+normal,defense,1901,30,none,mixed,win,44.33,100.0,106738.64,3164,308.0,0,0,0,0,0,0,0
+normal,dynamic,1901,30,none,mixed,win,44.33,100.0,106469.64,3409,332.0,0,0,0,0,0,2,1
+finale,baseline,1729,30,none,mixed,win,56.13,80.12,751622.0,14630.0,0.0,41067.89,12182.3,0,0,0,0,0
+finale,offense,1729,30,none,mixed,win,49.6,71.09,749837.0,16415.0,0.0,35440.89,17263.32,0,0,0,0,0
+finale,defense,1729,30,none,mixed,win,56.13,82.66,751622.0,14630.0,0.0,41067.89,10720.42,0,0,0,0,0
+finale,dynamic,1729,30,none,mixed,win,50.0,75.61,752874.0,13378.0,0.0,36261.01,14666.59,0,0,0.0,2,1
+finale,baseline,1901,30,none,mixed,win,52.07,70.44,751946.0,14306.0,0.0,38419.89,17677.72,0,0,0,0,0
+finale,offense,1901,30,none,mixed,win,47.97,71.42,751783.0,14469.0,0.0,33282.01,17042.21,0,0,0,0,0
+finale,defense,1901,30,none,mixed,win,52.07,74.13,751946.0,14306.0,0.0,38419.89,15556.39,0,0,0,0,0
+finale,dynamic,1901,30,none,mixed,win,45.9,70.0,754130.0,12122.0,0.0,32267.09,17822.15,0.0,0,0.0,2,1

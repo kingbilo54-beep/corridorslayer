@@ -44,8 +44,8 @@ TECH = {
         "2 Minen · Radius 70 · 20 s Sperre · ersetzt einen Bomber-Schuss",
         ("F02",), (("hangar", 1),), craft_credits=2800, craft_cores=3),
     "F08": Technology("Reservefeldgerät", 3, 28000, 12, 50, "aux",
-        "Frontfeld mit einzelner Reaktorreserve", ("F05",), ingredients=("F05",),
-        craft_credits=4500, craft_cores=4, deferred=True),
+        "Frontfeld mit einzelner Reaktorreserve", ("F05",), rooms=(("reactor_chamber", 1), ("defense_center", 1)), ingredients=("F05",),
+        craft_credits=4500, craft_cores=4),
     "F09": Technology("Verbundmagazin", 4, 45000, 18, 70, "ammo",
         "4 gemeinsame Ladungen · Haft, Abprall oder Verbund · 10 s Sperre",
         ("F03", "F06"), ingredients=("F03", "F06"), craft_credits=8500, craft_cores=7),
@@ -53,8 +53,8 @@ TECH = {
         "3 gemeinsame Ladungen · Relais und Mine · Verbund kostet 2",
         ("F04", "F07"), ingredients=("F04", "F07"), craft_credits=10000, craft_cores=9),
     "F11": Technology("Verbundkern", 4, 65000, 26, 90, "aux",
-        "Einzelreserve für Feld oder Kommando", ("F08",), (("command", 1),),
-        ("F08",), 15000, 12, True),
+        "Einzelreserve für Feld oder Kommando", ("F08",), (("command", 1), ("reactor_chamber", 2), ("defense_center", 2)),
+        ("F08",), 15000, 12, False),
 }
 TIER_GATES = {1: (9, 1), 2: (10, 1), 3: (11, 2), 4: (12, 3)}
 SLOTS = ("weapon", "ammo", "aux")
@@ -144,10 +144,13 @@ def requirements(key, state, hull, rooms, hangar_rank):
             missing.append(f"{dep} erforschen")
     for room, rank in t.rooms:
         current = hangar_rank if room == "hangar" else int(rooms.get(room, 0))
+        if room == "command":
+            import interior_command
+            current = interior_command.rank_for_hull(current, hull)
         if current < rank:
-            missing.append(f"{ {'hangar':'Hangar','production':'Fertigung','command':'Kommando'}.get(room, room)} {current}/{rank}")
+            missing.append(f"{ {'hangar':'Hangar','production':'Fertigung','command':'Kommando','reactor_chamber':'Reaktor','defense_center':'Verteidigung'}.get(room, room)} {current}/{rank}")
     if t.deferred:
-        missing.append("INT-12/13 noch nicht verfügbar")
+        missing.append("Technologie noch nicht verfügbar")
     return missing
 
 
@@ -199,12 +202,14 @@ def mission_win(state, sector, mission, now=None):
     settle(state, now)
 
 
-def craft(state, key, rooms, credits, cores):
+def craft(state, key, rooms, credits, cores, hull=None):
     t = TECH[key]
     if key not in state["researched"] or t.deferred:
         raise ValueError("Bauplan nicht verfügbar.")
     if not rooms.get("production", 0) and not (key in ("F01", "F02") and rooms.get("lab", 0)):
         raise ValueError("Fertigungsbucht I erforderlich.")
+    if key in ("F08", "F11"):
+        _check_reserve_rooms(key, rooms, hull)
     if key in state["inventory"]:
         raise ValueError("Gerät bereits im Bestand.")
     for part in t.ingredients:
@@ -218,7 +223,21 @@ def craft(state, key, rooms, credits, cores):
     return t.craft_credits, t.craft_cores
 
 
-def equip(state, slot, key):
+def _check_reserve_rooms(key, rooms, hull):
+    if rooms is None:
+        raise ValueError("Raumvoraussetzungen fehlen.")
+    for room, rank in TECH[key].rooms:
+        current = int(rooms.get(room, 0))
+        if room == "command":
+            import interior_command
+            current = interior_command.rank_for_hull(current, hull or 0)
+        if current < rank:
+            raise ValueError("Reaktor, Verteidigung oder Kommando nicht ausreichend ausgebaut.")
+
+
+def equip(state, slot, key, rooms=None, hull=None):
+    if key in ("F08", "F11"):
+        _check_reserve_rooms(key, rooms, hull)
     if slot not in SLOTS:
         raise ValueError("Unbekannter Geräteplatz.")
     if key is not None and key != "standard" and (
@@ -242,9 +261,9 @@ def action_issue(action, key, slot, state, hull, rooms, hangar_rank, credits, co
         if action == "start":
             start(draft, key, hull, rooms, hangar_rank, credits, cores, now=time.time())
         elif action == "craft":
-            craft(draft, key, rooms, credits, cores)
+            craft(draft, key, rooms, credits, cores, hull)
         elif action == "equip":
-            equip(draft, slot, key)
+            equip(draft, slot, key, rooms, hull)
         else:
             raise ValueError("Unbekannte Aktion.")
     except (ValueError, KeyError) as exc:

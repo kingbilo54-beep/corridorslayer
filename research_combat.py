@@ -44,7 +44,7 @@ class ResearchCombat:
         self.mode = (AMMO.get(self.loadout.get("ammo")) or ("adhesive",))[0]
         self.ammo_left = 4 if self.loadout.get("ammo") == "F09" else 3
         aux = self.loadout.get("aux")
-        self.field_left = 2 if aux == "F05" else 0
+        self.field_left = 2 if aux in ("F05", "F08", "F11") else 0
         self.relay_left = 3 if aux in ("F04", "F10") else 0
         self.mine_left = 2 if aux in ("F07", "F10") else 0
         self.shared_left = 3 if aux == "F10" else 0
@@ -138,7 +138,7 @@ class ResearchCombat:
     def relay_valid(self, combat, secondary):
         return self.relay_drone(combat, secondary) is not None
 
-    def activate(self, action, combat):
+    def activate(self, action, combat, *, reserve=False):
         if combat.is_idle:
             return False
         if action == "arm":
@@ -148,10 +148,12 @@ class ResearchCombat:
         if action == "secondary":
             return self.cycle_secondary(combat)
         if action == "field":
-            if (self.aux != "F05" or not self.field_left
-                    or self.field_ready > self.clock):
+            if (self.aux not in ("F05", "F08", "F11") or self.field_ready > self.clock + 1e-9
+                    or (reserve and (self.aux not in ("F08", "F11") or self.field_left != 0))
+                    or (not reserve and self.field_left <= 0)):
                 return False
-            self.field_left -= 1
+            if not reserve:
+                self.field_left -= 1
             self.field_ready = self.clock + 18.
             self.field_until = self.clock + 2.
             self.field_hp = .08 * combat.max_player_hp
@@ -336,7 +338,7 @@ class ResearchCombat:
         self.beam_event += dt
         while self.beam_tick + 1e-9 >= .25 and self.valid(combat, primary):
             self.beam_tick -= .25
-            raw = .90 * combat.cannon_damage / combat.attack_rate * .25
+            raw = .90 * combat.cannon_damage * getattr(combat, "_energy_factor", lambda _: 1.)(0) / combat.attack_rate * .25
             ar = combat.arsenal_runtime
             chance = (ar.stats.crit_chance if ar else combat.mod("crit_chance", 0.))
             chance += combat.crit_buff_pct if combat.crit_buff_t > 0 else 0.

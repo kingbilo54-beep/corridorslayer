@@ -1,6 +1,6 @@
 # INT-08 – Forschungszentrum
 
-**Stand** · INT-08/09 im freigegebenen Umfang umgesetzt. F08 und F11 bleiben bis zur Umsetzung von INT-12/13 gesperrt. [Implementierung und Messungen](INT_08_09_IMPLEMENTIERUNG.md).
+**Stand** · INT-08/09 im freigegebenen Umfang umgesetzt. F08 und F11 sind seit INT-12/13 mit ihren Raumvoraussetzungen verfügbar. [Implementierung und Messungen](INT_08_09_IMPLEMENTIERUNG.md).
 
 ## 1. Grundlage
 
@@ -12,7 +12,7 @@
 | [Werft und Kampfwerte](../module_system.py), [Nexus-Auflösung](../skilltree_v2/arsenal.py) | Kanonenstufe, Antrieb, Rumpf, Spielerlevel und wirksame Boni liefern die Grundwerte. Arsenal verändert unter anderem Krits, Reichweite, Zusatzläufe, Durchschlag und Sprengspitze. Forschung schafft Geräte mit eigenen Einsatzregeln. |
 | [Hangar](INT_10_HANGAR_KONZEPT.md), [Laufzeit](../interior_hangar.py) | Sechs reguläre Plätze, sechs Rollen. Bomber, Belagerung, Schutz, Stör und Technik behalten ihre Regeln. Die neuen Geräte nutzen vorhandene offensive Drohnen. |
 | [Kommando](INT_11_KOMMANDOZENTRALE_KONZEPT.md), [Laufzeit](../interior_command.py) | Befehle behalten Plätze, Punkte, Sperren und Zielregeln. Ein späteres Gerät kann eine einzelne Reaktorreserve für einen Befehl einsetzen. |
-| [Reaktor und Verteidigung](../MASTER_ROADMAP.md) | Eigene funktionale Systeme INT-12 und INT-13 sind noch offen. F08 und F11 setzen eine abgenommene Schnittstelle für eine Reserve voraus und bleiben bis dahin gesperrt. |
+| [Reaktor und Verteidigung](../MASTER_ROADMAP.md) | INT-12 und INT-13 stellen die gemeinsame Reserve bereit. F08 und F11 prüfen die jeweiligen Raumränge. |
 | [Interior](../fortress_interior.py) und [Schiffsmap](../fortress_map.py) | Vier Laborbilder sind registriert. Die Map öffnet ab R9 das Labor. Alte Raumränge bleiben erhalten. |
 
 Forschung liefert dauerhafte Baupläne. Erst ein in der Fertigungsbucht gebautes und ausgerüstetes Gerät verändert den Kampf. Die Standardkanone und alle bestehenden Werft-, Nexus-, Champion- und Raumfunktionen bleiben ohne Forschung nutzbar. Es gibt keine zusätzlichen permanenten Prozentboni auf die Grundwerte.
@@ -46,7 +46,7 @@ Ein Profil besitzt einen aktiven Forschungsplatz. Ein Projekt wird beim Start be
 
 ## 4. Technologiekatalog
 
-Alle Forschungspreise sind einmalige Listenpreise. Die bisherigen Projekt-IDs, Stufen, Zeiten und Abhängigkeiten bleiben erhalten. F08 und F11 sind bis zur Bereitstellung der erforderlichen Systeme sichtbar und gesperrt. Die getrennten Fertigungskosten stehen in Abschnitt 6.
+Alle Forschungspreise sind einmalige Listenpreise. Die bisherigen Projekt-IDs, Stufen, Zeiten und Abhängigkeiten bleiben erhalten. F08 und F11 prüfen die erforderlichen Raumränge bei Forschungsstart, Fertigung und Ausrüstung. Die getrennten Fertigungskosten stehen in Abschnitt 6.
 
 | ID | Technologie und Bauplan | Stufe | Vorprojekte und weitere Bedingungen | Credits | Cores | Zeit |
 | --- | --- | --- | --- | ---: | ---: | ---: |
@@ -119,7 +119,7 @@ F02 ist die Voraussetzung für die erforschte thermische Zündung. Das Rack selb
 
 **Verteidigungsgerät mit Reaktoranbindung.** Eine Fertigungsumrüstung des Frontfeldgeräts. Es behält dessen Winkel, Dauer, Kapazität und Sperre. Ein funktionsfähiger Reaktor stellt höchstens eine reservierbare Energieeinheit je Gefecht bereit. Nach Verbrauch beider normalen Feldeinsätze kann der Spieler diese Einheit für genau einen dritten Einsatz verwenden. Die 18-s-Sperre bleibt bestehen.
 
-Das Gerät lädt sich im Kampf nicht weiter auf. Die Reserve ist an den späteren Vertrag von INT-12/13 gebunden. Ohne Reaktor und Verteidigungsleitstand bleiben Forschung und Fertigung gesperrt. Die zusätzliche Nutzung schützt höchstens weitere 8 % der Maximalhülle unter denselben Trefferbedingungen.
+Das Gerät lädt sich im Kampf nicht weiter auf. Die Reserve nutzt den Vertrag von INT-12/13. Ohne Reaktor und Verteidigungsleitstand bleiben Forschung und Fertigung gesperrt. Die zusätzliche Nutzung schützt höchstens weitere 8 % der Maximalhülle unter denselben Trefferbedingungen.
 
 ### F09 · Verbundmagazin
 
@@ -135,9 +135,9 @@ Drei gemeinsame Ladungen je Gefecht, höchstens zwei Minen und drei Relaisaktivi
 
 ### F11 · Verbundkern
 
-**Reaktor- und Verteidigungsgerät.** Die Erweiterung des Reservefeldgeräts kann die einzelne Reaktorreserve vor dem Gefecht entweder der Verteidigung oder der Kommandozentrale zuweisen. Für die Verteidigung gelten die Regeln von F08. Für Kommando kostet der erste gültige ausgerüstete Befehl 20 Punkte weniger, mindestens 0. Der Spieler aktiviert den Einsatz selbst. Notfallprotokoll ist ausgeschlossen.
+**Reaktor- und Verteidigungsgerät.** Die Erweiterung des Reservefeldgeräts kann die einzelne Reaktorreserve vor dem Gefecht entweder der Verteidigung oder der Kommandozentrale zuweisen. Für die Verteidigung gelten die Regeln von F08. Für Kommando kostet der erste gültige ausgerüstete Befehl 20 Punkte weniger, mindestens 0. Der Spieler aktiviert den Einsatz selbst. Notfallprotokoll, Totaloffensive und Letzte Bastion sind ausgeschlossen.
 
-Ein gültiger Totaloffensive-Einsatz kostet beispielsweise 45 statt 65 Punkte. Die normalen Einzel- und gemeinsamen Sperren, Zielbedingungen und Ausschlüsse gelten weiter. Die Reserve wird nur beim gültigen Einsatz verbraucht. Sie kann danach nicht für das Frontfeld genutzt werden. Es gibt keine erneute Aufladung, keine zweite Ermäßigung und keine Änderung der Kommandopunkt-Regeneration. Ohne verfügbare Kommandozentrale und funktionierenden Reaktor bleibt die Technologie gesperrt.
+Ein gültiger Fokusfeuer-Einsatz kostet beispielsweise 20 statt 40 Punkte. Die normalen Einzel- und gemeinsamen Sperren, Zielbedingungen und Ausschlüsse gelten weiter. Die Reserve wird nur beim gültigen Einsatz verbraucht. Sie kann danach nicht für das Frontfeld genutzt werden. Es gibt keine erneute Aufladung, keine zweite Ermäßigung und keine Änderung der Kommandopunkt-Regeneration. Ohne verfügbare Kommandozentrale und funktionierenden Reaktor bleibt die Technologie gesperrt.
 
 ## 5. Ausrüstung und Kampfregeln
 
@@ -294,6 +294,5 @@ Die Labor-Scans und Reparaturzellen behalten ihren bisherigen Bestand.
 Die reproduzierbaren PvE-Messungen und ihre Grenzen stehen im
 [Abschlussbericht](INT_08_09_IMPLEMENTIERUNG.md).
 
-F08 und F11 bleiben gesperrt, bis Reaktor und Verteidigung ihre gemeinsame
-Reserve verbindlich bereitstellen. Die vorhandenen Grafiken und
+F08 und F11 nutzen die gemeinsame Reserve aus [INT-12/13](INT_12_13_REAKTOR_VERTEIDIGUNG_KONZEPT.md). Die vorhandenen Grafiken und
 provisorischen Kampfeffekte bleiben bis zur gestalterischen Abnahme in Gebrauch.
