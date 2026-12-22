@@ -1,0 +1,289 @@
+{
+  "frame_px": [
+    448,
+    192
+  ],
+  "columns": 4,
+  "rows": 3,
+  "frames": 11,
+  "anchor_px": [
+    420,
+    96
+  ],
+  "reference_hull_width_px": 800,
+  "exhaust_unit": [
+    -0.939052,
+    -0.343776
+  ],
+  "playback": {
+    "normal": "loop",
+    "movement": "loop",
+    "dodge": "once"
+  },
+  "preview_frame_durations_ms": [
+    80,
+    80,
+    90,
+    120,
+    90,
+    80,
+    100,
+    80,
+    80,
+    80,
+    90
+  ],
+  "key_order": [
+    "00",
+    "01",
+    "02",
+    "03",
+    "03b",
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "09b"
+  ],
+  "source_registration": {
+    "normal": [
+      {
+        "root_x": 1565.0,
+        "root_y": 112.0,
+        "tail_x": 275.0,
+        "height": 86.0,
+        "wave_phase": 0.10077519379844961
+      },
+      {
+        "root_x": 1576.0,
+        "root_y": 115.0,
+        "tail_x": 200.0,
+        "height": 107.0,
+        "wave_phase": 0.17950581395348839
+      },
+      {
+        "root_x": 1570.0,
+        "root_y": 112.0,
+        "tail_x": 190.0,
+        "height": 109.0,
+        "wave_phase": 0.263768115942029
+      },
+      {
+        "root_x": 1587.0,
+        "root_y": 112.0,
+        "tail_x": 194.0,
+        "height": 122.0,
+        "wave_phase": 0.353194544149318
+      },
+      {
+        "root_x": 1592.0,
+        "root_y": 111.0,
+        "tail_x": 193.0,
+        "height": 127.0,
+        "wave_phase": 0.5225160829163689
+      },
+      {
+        "root_x": 1610.0,
+        "root_y": 113.0,
+        "tail_x": 174.0,
+        "height": 120.0,
+        "wave_phase": 0.6023676880222841
+      },
+      {
+        "root_x": 1612.0,
+        "root_y": 112.0,
+        "tail_x": 162.0,
+        "height": 126.0,
+        "wave_phase": 0.7124137931034483
+      },
+      {
+        "root_x": 1625.0,
+        "root_y": 113.0,
+        "tail_x": 165.0,
+        "height": 96.0,
+        "wave_phase": 0.7993150684931507
+      },
+      {
+        "root_x": 1642.0,
+        "root_y": 116.0,
+        "tail_x": 126.38,
+        "height": 98.0,
+        "wave_phase": 0.8847864240376876
+      },
+      {
+        "root_x": 1682.0,
+        "root_y": 117.0,
+        "tail_x": 192.0,
+        "height": 83.0,
+        "wave_phase": 0.9664429530201343
+      },
+      {
+        "root_x": 1684.482,
+        "root_y": 117.0,
+        "tail_x": 227.0,
+        "height": 83.0,
+        "wave_phase": 0.45042202922574687
+      }
+    ],
+    "movement": [
+      {
+        "root_x": 1568.0,
+        "root_y": 119.0,
+        "tail_x": 218.0,
+        "height": 133.0,
+        "wave_phase": 0.11777777777777777
+      },
+      {
+        "root_x": 1579.2669999999998,
+        "root_y": 120.0,
+        "tail_x": 159.0,
+        "height": 170.0,
+        "wave_phase": 0.18958899981482344
+      },
+      {
+        "root_x": 1572.0,
+        "root_y": 119.0,
+        "tail_x": 149.0,
+        "height": 160.0,
+        "wave_phase": 0.29304286718200984
+      },
+      {
+        "root_x": 1593.0,
+        "root_y": 120.0,
+        "tail_x": 150.0,
+        "height": 178.0,
+        "wave_phase": 0.37422037422037424
+      },
+      {
+        "root_x": 1596.8300000000017,
+        "root_y": 119.0,
+        "tail_x": 142.0,
+        "height": 178.0,
+        "wave_phase": 0.514032567379007
+      },
+      {
+        "root_x": 1616.0,
+        "root_y": 119.0,
+        "tail_x": 138.0,
+        "height": 169.0,
+        "wave_phase": 0.6231393775372125
+      },
+      {
+        "root_x": 1618.0,
+        "root_y": 119.0,
+        "tail_x": 137.0,
+        "height": 178.0,
+        "wave_phase": 0.6860229574611749
+      },
+      {
+        "root_x": 1629.0,
+        "root_y": 121.0,
+        "tail_x": 123.0,
+        "height": 160.0,
+        "wave_phase": 0.799468791500664
+      },
+      {
+        "root_x": 1645.0,
+        "root_y": 123.0,
+        "tail_x": 107.0,
+        "height": 163.0,
+        "wave_phase": 0.8823146944083224
+      },
+      {
+        "root_x": 1688.0,
+        "root_y": 117.0,
+        "tail_x": 182.0,
+        "height": 136.0,
+        "wave_phase": 0.9561752988047809
+      },
+      {
+        "root_x": 1692.0,
+        "root_y": 117.0,
+        "tail_x": 204.0,
+        "height": 131.0,
+        "wave_phase": 0.27956989247311825
+      }
+    ],
+    "dodge": [
+      {
+        "root_x": 1572.0,
+        "root_y": 168.0,
+        "tail_x": 155.0,
+        "height": 228.0,
+        "wave_phase": 0.12067748764996472
+      },
+      {
+        "root_x": 1590.0,
+        "root_y": 166.0,
+        "tail_x": 96.0,
+        "height": 271.0,
+        "wave_phase": 0.19076305220883535
+      },
+      {
+        "root_x": 1577.0,
+        "root_y": 168.0,
+        "tail_x": 71.0,
+        "height": 266.0,
+        "wave_phase": 0.2602921646746348
+      },
+      {
+        "root_x": 1594.0,
+        "root_y": 168.0,
+        "tail_x": 80.0,
+        "height": 284.0,
+        "wave_phase": 0.38771466314398945
+      },
+      {
+        "root_x": 1598.0,
+        "root_y": 167.0,
+        "tail_x": 78.0,
+        "height": 282.0,
+        "wave_phase": 0.5006578947368421
+      },
+      {
+        "root_x": 1630.0,
+        "root_y": 168.0,
+        "tail_x": 101.0,
+        "height": 284.0,
+        "wave_phase": 0.604970568999346
+      },
+      {
+        "root_x": 1631.0,
+        "root_y": 168.0,
+        "tail_x": 97.0,
+        "height": 292.0,
+        "wave_phase": 0.681877444589309
+      },
+      {
+        "root_x": 1642.0,
+        "root_y": 168.0,
+        "tail_x": 91.0,
+        "height": 282.0,
+        "wave_phase": 0.7949709864603481
+      },
+      {
+        "root_x": 1668.0,
+        "root_y": 167.0,
+        "tail_x": 79.0,
+        "height": 281.0,
+        "wave_phase": 0.8691000629326621
+      },
+      {
+        "root_x": 1704.0,
+        "root_y": 161.0,
+        "tail_x": 151.0,
+        "height": 263.0,
+        "wave_phase": 0.952994204764971
+      },
+      {
+        "root_x": 1706.0,
+        "root_y": 160.0,
+        "tail_x": 177.0,
+        "height": 252.0,
+        "wave_phase": 0.2184434270765206
+      }
+    ]
+  },
+  "note": "All frames use separately generated painted key art; no interpolation."
+}
