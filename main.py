@@ -4603,6 +4603,8 @@ class Game:
         levels = getattr(self.modules, "fortress_rooms", {})
         combat.configure_interior_command(self.modules.command_interior_rank,
                                           self.modules.interior_command_loadout)
+        combat.configure_research(self.modules.research_view()["loadout"])
+        self._research_hud = False
         self._command_hud_key = None
         self._command_aiming = False
         combat.room_scan_charges = fortress_room_system.scan_capacity(levels)
@@ -5156,6 +5158,12 @@ class Game:
         Android-ZURUECK-Taste bleibt aktiv (pausiert / schliesst gestuft),
         weil sie zum System gehoert und auf dem Handy keine Tastatur ist."""
         k = event.key
+        if k == pygame.K_AC_BACK and getattr(self, "_research_panel", False):
+            self._research_panel = False
+            return
+        if k == pygame.K_AC_BACK and getattr(self, "_research_hud", False):
+            self._research_hud = False
+            return
         if k == pygame.K_AC_BACK and getattr(self, "_upgrade_panel", None):
             self._upgrade_panel = None
             return
@@ -5434,6 +5442,8 @@ class Game:
                         stage_id=self.pve.stage_id,
                         credits_earned=result["credits_earned"], persist=False
                     )
+                    if not ship_mission:
+                        self.modules.research_mission_win(self.selected_sector, self.pve.stage_id)
                     if self.active_ship_mission_id:
                         self.modules.complete_ship_mission(
                             self.active_ship_id, self.active_ship_mission_id, persist=False)
@@ -5642,6 +5652,9 @@ class Game:
             return
 
         if st == self.RESEARCH:
+            if bid.startswith("research_") and self._room_entered and self.selected_deck_id in ("lab", "production"):
+                self._research_room_action(bid)
+                return
             if bid == "room_ship":
                 self._fortress_navigate("ship")
             elif bid == "res_rooms":
@@ -5815,6 +5828,20 @@ class Game:
             return
 
         if st == self.PLAYING:
+            if bid == "hud_research":
+                self._research_hud = True
+                return
+            if bid.startswith("hud_research_"):
+                action = bid[len("hud_research_"):]
+                if action == "close":
+                    self._research_hud = False
+                elif self.pve.research_action(action):
+                    self.show_message("GERÄT · EINSATZ BESTÄTIGT")
+                    if action != "secondary" and action != "mode":
+                        self._research_hud = False
+                else:
+                    self.show_message("GERÄT · VORAUSSETZUNG NICHT ERFÜLLT")
+                return
             if bid.startswith("hud_cmd_") or bid == "hud_command":
                 self._command_hud_action(bid)
                 return
@@ -6568,12 +6595,97 @@ class Game:
             ui[b.id] = b
         return ui
 
+    def _research_hud_rect(self):
+        W, H = ui_kit.W, ui_kit.H
+        return pygame.Rect(max(margin(), (W-min(W-2*margin(), u(510)))//2),
+                           int(H*.20), min(W-2*margin(), u(510)), min(int(H*.58), u(260)))
+
+    def _layout_research_hud(self):
+        r = self._research_hud_rect()
+        rt = self.pve.research
+        actions = []
+        if rt.loadout.get("ammo"):
+            actions.append(("arm", f"MUNITION SCHARF · {rt.ammo_left}"))
+            if rt.loadout["ammo"] == "F09":
+                actions.append(("mode", f"ZÜNDER · {rt.mode}"))
+        if rt.aux in ("F05", "F08", "F11"):
+            actions.append(("field", f"FRONTFELD · {rt.field_left}"))
+        if rt.aux in ("F04", "F10"):
+            actions.extend((("secondary", "NEBENZIEL WÄHLEN"), ("relay", f"RELAIS · {rt.relay_left}")))
+        if rt.aux in ("F07", "F10"):
+            actions.append(("mine", f"MINE · {rt.mine_left}"))
+            if rt.aux == "F10":
+                actions.append(("hybrid_mine", "VERBUNDMINE"))
+        gap = u(5)
+        bw = (r.w-3*gap)//2
+        bh = max(u(27), min(u(40), (r.h-u(56))//max(1,(len(actions)+1)//2)))
+        ui = {}
+        for i, (action, label) in enumerate(actions):
+            bid = "hud_research_" + action
+            ui[bid] = Btn(bid, pygame.Rect(r.x+gap+(i%2)*(bw+gap), r.y+u(43)+(i//2)*(bh+gap),
+                                           bw, bh), label, "", VIOLET)
+        ui["hud_research_close"] = Btn("hud_research_close",
+            pygame.Rect(r.x+gap, r.bottom-u(35), r.w-2*gap, u(30)), "SCHLIESSEN", "", CYAN)
+        return ui
+
+    def _draw_research_world(self, combat, T, scale):
+        rt = getattr(combat, "research", None)
+        if not rt:
+            return
+        def point(pos):
+            x, y = T(*pos)
+            return int(x), int(y)
+        if rt.muzzle_pulse:
+            pos, started, charged = rt.muzzle_pulse
+            age = rt.clock-started
+            if age < .16:
+                p = point(pos)
+                radius = max(3, int((5+35*age/.16)*scale))
+                pygame.draw.circle(SCREEN, (255, 190, 110) if charged else (125, 220, 255),
+                                   p, radius, max(1, int(2*scale)))
+        for x, y, started, source in rt.effects:
+            age = max(0., rt.clock-started)
+            radius = max(2, int((4+38*age/.45)*scale))
+            pygame.draw.circle(SCREEN, (175, 115, 255), point((x, y)), radius, max(1,int(scale)))
+        for shot in combat.projectiles:
+            if getattr(shot, "research_weapon", "") == "F01":
+                p = point((shot.x, shot.y))
+                color = (255, 170, 95) if shot.research_ammo else (135, 225, 255)
+                pygame.draw.circle(SCREEN, color, p, max(3, int(6*scale)), max(1,int(scale)))
+        if rt.beam:
+            a, b = map(point, rt.beam)
+            for color, width in (((48, 65, 142), 7), ((94, 212, 255), 4), ((233, 255, 255), 1)):
+                pygame.draw.line(SCREEN, color, a, b, max(1, int(width*scale)))
+            pygame.draw.circle(SCREEN, (173, 110, 255), b, max(3, int(7*scale)), 1)
+            if rt.relay_link and rt.secondary:
+                a = point(rt.beam[1])
+                relay = point(rt.relay_link)
+                b = point((rt.secondary.x, rt.secondary.y))
+                pygame.draw.lines(SCREEN, (152, 100, 255), False, (a, relay, b), max(1, int(2*scale)))
+        if rt.mine:
+            m = rt.mine
+            f = min(1., m["age"]/max(1e-9, m["travel"]))
+            x = m["x"]*(1-f)+m["tx"]*f
+            y = m["y"]*(1-f)+m["ty"]*f
+            pos = point((x, y))
+            pygame.draw.circle(SCREEN, (255, 160, 76), pos, max(3, int(6*scale)))
+            if m["age"] >= m["travel"] + .8:
+                pygame.draw.circle(SCREEN, (255, 125, 65), pos, max(4, int(70*scale)), 1)
+        if rt.field_until > rt.clock and rt.field_hp > 0:
+            x, y = getattr(combat, "_last_combat_center", None) or (100., 270.)
+            pos = point((x+28, y))
+            pygame.draw.arc(SCREEN, (90, 230, 255),
+                (pos[0]-int(25*scale), pos[1]-int(32*scale), max(2,int(50*scale)), max(2,int(64*scale))),
+                -math.pi/4, math.pi/4, max(1,int(3*scale)))
+
     def _layout_hud(self):
         """PAKET 7A: schmale Aktionsleiste unten - die Spielwelt bleibt frei."""
         W, H = ui_kit.W, ui_kit.H
         ui = {}
         bar = action_bar_rect()
         self._hud_bar_rect = bar
+        if not self.idle_mode and getattr(self, "_research_hud", False):
+            return self._layout_research_hud()
         isz = icon_touch()
         x = u(8)
         ui["hud_pause"] = Btn("hud_pause", pygame.Rect(x, bar.y + (bar.h - isz) // 2,
@@ -6680,6 +6792,11 @@ class Game:
                     min(u(340), 2*(W//2-min(u(170), W//3))), u(42)), label, "SYSTEMIMPULS", CYAN)
             ui["hud_tech_close"] = Btn("hud_tech_close", pygame.Rect(W//2-u(70), int(H*.35)+u(144),
                 u(140), u(36)), "SCHLIESSEN", "", MUTED)
+        research = getattr(self.pve, "research", None)
+        if not self.idle_mode and research and (research.weapon != "standard" or
+                                    research.loadout.get("ammo") or research.aux):
+            ui["hud_research"] = Btn("hud_research", pygame.Rect(W-margin()-u(132), u(58), u(132), u(34)),
+                                     "GERÄTE", "EINSATZ", VIOLET)
         if not self.idle_mode and getattr(self.pve, "command_room", None):
             if getattr(self, "_command_hud_key", None) is not None:
                 return self._layout_command_hud()
@@ -7156,6 +7273,220 @@ class Game:
             text(SCREEN, line, fit_font(line, 9, panel.w-u(24)),
                  (ICE, CYAN, ICE, MUTED)[i], (panel.x+u(12), panel.y+u(5)+i*(panel.h-u(8))//4))
 
+    def _research_room_state(self):
+        return (getattr(self, "_research_tab", "research"), getattr(self, "_research_choice", "F01"),
+                getattr(self, "_research_slot", "weapon"))
+
+    def _research_room_action(self, bid):
+        import interior_research as tech
+        if bid == "research_open":
+            self._research_panel = True
+            self._research_page = 0
+            self._research_tab, self._research_choice, self._research_slot = (
+                ("research", "F01", "weapon") if self.selected_deck_id == "lab"
+                else ("craft", "F01", "weapon"))
+            self._research_confirm = False
+        elif bid == "research_close":
+            self._research_panel = False
+        elif bid.startswith("research_tab_"):
+            self._research_tab = bid[len("research_tab_"):]
+            self._research_page = 0
+            self._research_choice = "F01"
+            self._research_confirm = False
+        elif bid.startswith("research_slot_"):
+            self._research_slot = bid[len("research_slot_"):]
+            self._research_page = 0
+            self._research_choice = "standard" if self._research_slot == "weapon" else "none"
+        elif bid.startswith("research_pick_page_"):
+            delta = -1 if bid.endswith("_0") else 1
+            self._research_page = max(0, getattr(self, "_research_page", 0) + delta)
+            keys = list(tech.TECH) if self._research_tab != "equip" else (
+                ["standard" if self._research_slot == "weapon" else "none"] + [
+                    k for k in self.modules.research_view()["inventory"]
+                    if tech.TECH[k].slot == self._research_slot and not tech.TECH[k].deferred])
+            self._research_choice = keys[min(len(keys)-1, self._research_page*3)]
+        elif bid.startswith("research_pick_"):
+            self._research_choice = bid[len("research_pick_"):]
+            self._research_confirm = False
+        elif bid == "research_cancel":
+            if not getattr(self, "_research_confirm", False):
+                self._research_confirm = True
+                self.show_message("Abbruch erneut wählen, um anteilige Erstattung zu bestätigen.")
+                return
+            self._research_confirm = False
+            try:
+                self.modules.research_action("cancel")
+            except (ValueError, OSError) as exc:
+                self.show_message(str(exc))
+        elif bid in ("research_start", "research_pause", "research_craft", "research_equip", "research_unequip"):
+            tab, key, slot = self._research_room_state()
+            action = bid[len("research_"):]
+            try:
+                if action == "equip":
+                    self.modules.research_action("equip", None if key == "none" else key, slot)
+                elif action == "unequip":
+                    self.modules.research_action("equip", "standard" if slot == "weapon" else None, slot)
+                elif action == "pause":
+                    self.modules.research_action("pause")
+                else:
+                    self.modules.research_action(action, key)
+                self.show_message("Forschung und Ausrüstung gespeichert.")
+            except (ValueError, KeyError, OSError) as exc:
+                self.show_message(str(exc))
+
+    def _research_room_layout(self):
+        import interior_research as tech
+        W, H = ui_kit.W, ui_kit.H
+        m, gap = margin(), u(7)
+        tab, choice, slot = self._research_room_state()
+        state = self.modules.research_view()
+        ui = {}
+        ui["research_close"] = Btn("research_close", pygame.Rect(m, m, icon_touch(), icon_touch()),
+                                   icon="back", accent=CYAN)
+        tw = (W - 2*m - 2*gap) // 3
+        for i, (key, label) in enumerate((("research", "FORSCHUNG"), ("craft", "FERTIGUNG"),
+                                          ("equip", "AUSRÜSTUNG"))):
+            bid = "research_tab_" + key
+            ui[bid] = Btn(bid, pygame.Rect(m+i*(tw+gap), u(65), tw, u(36)), label, "",
+                          CYAN, active=tab == key)
+        top = u(112)
+        if tab == "equip":
+            sw = (W-2*m-2*gap)//3
+            for i, key in enumerate(tech.SLOTS):
+                bid = "research_slot_" + key
+                ui[bid] = Btn(bid, pygame.Rect(m+i*(sw+gap), top, sw, u(32)),
+                              tech.SLOT_NAMES[key].upper(), "", VIOLET, active=slot == key)
+            top += u(40)
+        if tab == "equip":
+            keys = (["standard"] if slot == "weapon" else ["none"]) + [
+                k for k in state["inventory"] if tech.TECH[k].slot == slot and not tech.TECH[k].deferred]
+            if choice not in keys:
+                choice = keys[0]
+                self._research_choice = choice
+        else:
+            keys = list(tech.TECH)
+        # A compact selector with scrolling pages keeps all eleven projects reachable.
+        page_size = 3
+        if choice not in keys and choice == "none":
+            choice = keys[0]
+        page = max(0, min((len(keys)-1)//page_size, getattr(self, "_research_page", 0)))
+        self._research_page = page
+        width = max(u(115), int((W-2*m)*.34))
+        row_h = min(u(51), max(u(32), int(H*.095)))
+        for i, key in enumerate(keys[page*page_size:page*page_size+page_size]):
+            bid = "research_pick_" + key
+            if key in ("standard", "none"):
+                name = "Standardkanone" if key == "standard" else "Kein Gerät"
+            else:
+                name = tech.TECH[key].name
+            status = ("GELERNT" if key in state["researched"] else
+                      "VORHANDEN" if key in state["inventory"] else key if key in tech.TECH else "BASIS")
+            ui[bid] = Btn(bid, pygame.Rect(m, top+i*(row_h+gap), width, row_h),
+                          name.upper(), status, VIOLET, active=choice == key)
+        page_y = top+3*(row_h+gap)
+        half = (width-gap)//2
+        for i, (delta, label) in enumerate(((-1, "ZURÜCK"), (1, "WEITER"))):
+            bid = "research_pick_page_" + str(delta+1)
+            ui[bid] = Btn(bid, pygame.Rect(m+i*(half+gap), page_y, half, u(32)),
+                          label, f"SEITE {page+1}/{max(1,(len(keys)+2)//3)}", CYAN,
+                          enabled=0 <= page+delta < max(1,(len(keys)+2)//3))
+        rx, rw = m+width+gap, W-m-(m+width+gap)
+        detail = pygame.Rect(rx, top, max(1,rw), max(u(92), H-top-u(125)))
+        self._research_detail_rect = detail
+        bottom = H-u(55)
+        bw = (W-2*m-gap)//2
+        issue = ""
+        if tab in ("research", "craft", "equip"):
+            action = {"research":"start", "craft":"craft", "equip":"equip"}[tab]
+            chosen = None if choice == "none" else choice
+            issue = tech.action_issue(action, chosen, slot, state, self.modules.ship_hull_level,
+                self.modules.fortress_rooms, self.modules.hangar_interior_rank,
+                self.modules.credits, self.modules.data_cores)
+        self._research_action_issue = issue
+        if tab == "research":
+            ui["research_start"] = Btn("research_start", pygame.Rect(m,bottom,bw,u(40)),
+                                       "FORSCHEN", "", GREEN, enabled=not issue)
+            ui["research_pause"] = Btn("research_pause", pygame.Rect(m+bw+gap,bottom,bw,u(40)),
+                                       "PAUSE / WEITER", "", CYAN, enabled=bool(state["project"]))
+            if state["project"]:
+                ui["research_cancel"] = Btn("research_cancel", pygame.Rect(rx, detail.bottom-u(38), rw, u(34)),
+                    "ABBRUCH BESTÄTIGEN" if getattr(self,"_research_confirm",False) else "FORSCHUNG ABBRECHEN",
+                    "", AMBER)
+        elif tab == "craft":
+            ui["research_craft"] = Btn("research_craft", pygame.Rect(m,bottom,W-2*m,u(40)),
+                                       "FERTIGEN", "", GREEN, enabled=not issue)
+        else:
+            ui["research_equip"] = Btn("research_equip", pygame.Rect(m,bottom,bw,u(40)),
+                                       "AUSRÜSTEN", "", GREEN, enabled=not issue and chosen != state["loadout"].get(slot))
+            ui["research_unequip"] = Btn("research_unequip", pygame.Rect(m+bw+gap,bottom,bw,u(40)),
+                                         "ABLEGEN", "", MUTED)
+        return ui
+
+    def _draw_research_room(self):
+        import interior_research as tech
+        W, H = ui_kit.W, ui_kit.H
+        tab, key, slot = self._research_room_state()
+        state = self.modules.research_view()
+        SCREEN.fill((5, 10, 20))
+        grid_bg(SCREEN, self.elapsed)
+        ui_kit.heading_text(SCREEN, "FORSCHUNG & FERTIGUNG", 15, CYAN, (W//2, u(14)), "midtop", int(W*.72))
+        status = f"{self.modules.credits:,} CR · {self.modules.data_cores} CORES"
+        text(SCREEN, status, F(12), ICE, (W//2,u(43)), "midtop")
+        panel = self._research_detail_rect
+        glass_panel(SCREEN, panel, accent=CYAN, radius=8, alpha=232)
+        lines = []
+        if key in tech.TECH:
+            t = tech.TECH[key]
+            lines.extend([f"{key} · {t.name.upper()}", t.effect])
+            if tab == "research":
+                missing = tech.requirements(key, state, self.modules.ship_hull_level,
+                    self.modules.fortress_rooms, self.modules.hangar_interior_rank)
+                lines += [f"STUFE {t.tier} · {t.minutes} MIN · {t.credits:,} CR / {t.cores} C",
+                          "Erforscht" if key in state["researched"] else
+                          " · ".join(missing) if missing else "Voraussetzungen erfüllt"]
+                project = state["project"]
+                if project:
+                    pct = min(100, int(100*project["elapsed"]/tech.duration(project["id"])))
+                    lines.append(f"Aktiv: {project['id']} · {pct}% · {int(max(0,tech.duration(project['id'])-project['elapsed']))} s"
+                                 + f" · {len(project['missions'])}/5 Missionen"
+                                 + (" · PAUSE" if project["paused"] else ""))
+            elif tab == "craft":
+                lines += [f"FERTIGUNG {t.craft_credits:,} CR / {t.craft_cores} C",
+                          "Bauplan vorhanden" if key in state["researched"] else "Bauplan fehlt",
+                          "Verbraucht: " + (", ".join(t.ingredients) or "keine Geräte")]
+            else:
+                lines += ["Platz: " + tech.SLOT_NAMES[t.slot]]
+        else:
+            lines = ["STANDARDKANONE" if key == "standard" else "KEIN GERÄT",
+                     "Aktuell: " + str(state["loadout"].get(slot) or "Keines")]
+        if tab == "equip":
+            lines.append("Ausgerüstet: " + str(state["loadout"].get(slot) or "Keines"))
+        issue = getattr(self, "_research_action_issue", "")
+        if issue:
+            lines.append("GESPERRT · " + issue)
+        x, y = panel.x+u(12), panel.y+u(10)
+        maxw = max(10, panel.w-u(20))
+        bottom = panel.bottom - (u(42) if tab == "research" and state["project"] else u(5))
+        for i, line in enumerate(lines):
+            font = F(14 if i == 0 else 12)
+            words, row = str(line).split(), ""
+            for word in words + [""]:
+                candidate = (row+" "+word).strip()
+                if row and (font.size(candidate)[0] > maxw or not word):
+                    if y+font.get_height() > bottom:
+                        break
+                    text(SCREEN, row, font, CYAN if i == 0 else ICE, (x,y))
+                    y += font.get_height()+u(3)
+                    row = word
+                else:
+                    row = candidate
+            y += u(3)
+        for bid, button in self._ui.items():
+            if bid == "research_close":
+                ui_kit.draw_compact_icon_btn(SCREEN, button, pressed=self._pressed(bid))
+            else:
+                draw_compact_btn(SCREEN, button, pressed=self._pressed(bid))
+
     def _layout_fortress_rooms(self):
         W, H = ui_kit.W, ui_kit.H
         m, isz = margin(), icon_touch()
@@ -7166,6 +7497,8 @@ class Game:
         }
         if not self._interior_available():
             return ui
+        if self._room_entered and self.selected_deck_id in ("lab", "production") and getattr(self, "_research_panel", False):
+            return self._research_room_layout()
         if not self._room_entered:
             ui["room_ship"] = Btn("room_ship", pygame.Rect(m + isz + u(10), m + u(4), u(118), u(34)),
                                   "AUSSENHÜLLE", "WERFT", CYAN)
@@ -7191,6 +7524,11 @@ class Game:
                         W - m - action_w, H - u(112), action_w, u(44)),
                     "AUSBAUEN", "", CYAN,
                     enabled=self._room_upgrade_display_state(room_id)["enabled"])
+                if room_id in ("lab", "production"):
+                    ui["research_open"] = Btn("research_open",
+                        pygame.Rect(m, H-u(204), min(u(310), W-2*m), u(36)),
+                        "FORSCHUNG / AUSRÜSTUNG" if room_id == "lab" else "FERTIGUNG / AUSRÜSTUNG",
+                        "TECHNOLOGIEN", VIOLET)
                 if room_id == "production":
                     ui["room_craft"] = Btn("room_craft", pygame.Rect(
                         m, H - u(112), action_w, u(44)),
@@ -7235,6 +7573,9 @@ class Game:
     def draw_fortress_rooms(self):
         W, H = ui_kit.W, ui_kit.H
         self._ui = self._layout_fortress_rooms()
+        if self._room_entered and self.selected_deck_id in ("lab", "production") and getattr(self, "_research_panel", False):
+            self._draw_research_room()
+            return
         location_id = self.selected_deck_id
         room_id = fortress_interior.LOCATIONS.get(location_id, {}).get("room_id")
         level = (self.modules.command_interior_rank if room_id == "command" else
@@ -7309,6 +7650,8 @@ class Game:
             display = self._room_upgrade_display_state(room_id)
             quote = display["quote"]
             build = self._ui[f"room_upgrade_{room_id}"]
+            if "research_open" in self._ui:
+                draw_compact_btn(SCREEN, self._ui["research_open"], pressed=self._pressed("research_open"))
             info_rect = pygame.Rect(margin(), u(68), W - 2 * margin(), u(74))
             glass_panel(SCREEN, info_rect, accent=accent, radius=8, alpha=218)
             info_x = info_rect.x + u(12)
@@ -8717,6 +9060,14 @@ class Game:
         self._ui = self._layout_hud()
         if getattr(self, "_command_hud_key", None) is not None and not self.idle_mode:
             self._draw_command_hud()
+        if getattr(self, "_research_hud", False) and not self.idle_mode:
+            r = self._research_hud_rect()
+            glass_panel(SCREEN, r, accent=VIOLET, radius=10, alpha=245)
+            rt = self.pve.research
+            status = f"GERÄTE · {rt.ammo_left} MUNITION · {rt.field_hp:.0f} FELD"
+            text(SCREEN, status, fit_font(status, 10, r.w-u(16)), ICE, (r.centerx,r.y+u(9)), "midtop")
+            if rt.secondary:
+                text(SCREEN, rt.secondary.enemy_type, F(8), VIOLET, (r.centerx,r.y+u(24)), "midtop")
         draw_action_bar(SCREEN, self._hud_bar_rect, CYAN, self.elapsed)
         if getattr(self, "_hangar_tech_open", False) and not self.idle_mode:
             panel = pygame.Rect(ui_kit.W//2-min(u(190), ui_kit.W//2-u(8)), int(ui_kit.H*.35)-u(38),
@@ -9435,6 +9786,8 @@ class Game:
         except Exception:
             self._fx_broken("draw")
             self.fx.draw(SCREEN, combat, T, s, self.elapsed)
+        if not self.idle_mode:
+            self._draw_research_world(combat, T, s)
         for shot in getattr(combat, "projectiles", ()):
             role = getattr(shot, "hangar_role", "hunter")
             if role in ("bomber", "siege", "jammer"):

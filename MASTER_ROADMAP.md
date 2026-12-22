@@ -133,9 +133,9 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **INT-07: Innenausbau äußerlich sichtbar machen.** — Teilweise umgesetzt · [Interior V2](reports/INTERIOR_V2_ARCHITEKTUR.md). Reservierte Außenanker sind über den modularen Renderer abrufbar. Sichtbare Überlagerungen bleiben ausstehend.
 
-- **INT-08: Eigenständige technologische Forschung.** — Teilweise umgesetzt · [Forschungskonzept](reports/INT_08_FORSCHUNGSZENTRUM_KONZEPT.md) · [Bestehende Scan-Ränge](fortress_room_system.py). Elf Forschungsprojekte und ihre Grenzen sind vorgeschlagen. Die Umsetzung steht aus; zwei Projekte hängen von INT-12 und INT-13 ab.
+- **INT-08: Eigenständige technologische Forschung.** — Im freigegebenen Umfang umgesetzt · [Konzept](reports/INT_08_FORSCHUNGSZENTRUM_KONZEPT.md) · [Implementierung und Messung](reports/INT_08_09_IMPLEMENTIERUNG.md). Vier Stufen, Forschungszeit, Missionsbeschleunigung und Offline-Fortschritt sind integriert. F08/F11 bleiben bis INT-12/13 gesperrt. Scan-Ränge bleiben erhalten.
 
-- **INT-09: Fertigungssystem und herstellbare Technologien.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_room_system.py). Fertigungsbucht produziert Reparaturzellen. Herstellbare Technologien fehlen.
+- **INT-09: Fertigungssystem und herstellbare Technologien.** — Im freigegebenen Umfang umgesetzt · [Implementierung und Messung](reports/INT_08_09_IMPLEMENTIERUNG.md). Baupläne, Gerätebestand, Umrüstungen und drei Ausrüstungsplätze sind integriert. Reparaturzellen bleiben getrennt; F08/F11 hängen von INT-12/13 ab.
 
 - **INT-10: Hangar und individuelle Drohnenkonfiguration.** — Umgesetzt · [Konzept und Implementierung](reports/INT_10_HANGAR_KONZEPT.md) · [PvE-Prüfung](artifacts/INT10_HANGAR/vergleich_auswertung.md). Fünf Rumpfstufen, sechs Rollen, freie Platzbelegung, Systemimpulse und Bestandsschutz sind integriert. Manuelle Spielabnahme der vorläufigen Darstellung bleibt möglich.
 

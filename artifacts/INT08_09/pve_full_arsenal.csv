@@ -1,0 +1,9 @@
+profile,variant,seed,fps,arsenal_sp,result,seconds,hull_pct,main_dps_theory,cannon_damage,drone_damage,device_damage,ammo_fired
+finale,standard,1729,30,36,win,33.93,75.89,43292.41,753956.0,12296.0,0,0
+finale,pressure,1729,30,36,win,35.27,78.85,40668.62,753144.0,13108.0,0,0
+finale,thermal,1729,30,36,win,52.23,55.1,21828.1,743632.0,22620.0,0,0
+finale,pressure_adhesive,1729,30,36,win,35.27,78.85,40668.62,731179.44,13108.0,21964.56,3
+finale,standard,1901,30,36,win,32.87,79.35,43292.41,753956.0,12296.0,0,0
+finale,pressure,1901,30,36,win,34.07,75.89,40668.62,752796.0,13456.0,0,0
+finale,thermal,1901,30,36,win,49.7,52.35,21828.1,744560.0,21692.0,0,0
+finale,pressure_adhesive,1901,30,36,win,34.07,75.89,40668.62,730831.44,13456.0,21964.56,3

@@ -239,6 +239,8 @@ class FortressModules:
         self.interior_hangar_rank = 0
         self.interior_hangar_slots = ["hunter"] * 6
         self.repair_cells = 0
+        import interior_research
+        self.interior_research = interior_research.empty()
         if not self.modules:
             self.modules = {
                 "kanonen": UpgradeModule("kanonen", "Waffen / Kanonen", "Erhöht den Schaden der Hauptgeschütze", 1),
@@ -414,6 +416,48 @@ class FortressModules:
             self.interior_hangar_slots = old
             raise OSError(self.save_error or "Flotte konnte nicht gespeichert werden.")
 
+    def research_view(self, now=None):
+        import interior_research as research
+        return research.view(self.interior_research, now)
+
+    def research_action(self, action, key=None, slot=None, now=None, persist=True):
+        """One transaction for wallet, plans, inventory and loadout."""
+        from copy import deepcopy
+        import interior_research as research
+        old = deepcopy(self.interior_research), self.credits, self.data_cores
+        state = self.interior_research
+        try:
+            research.settle(state, now)
+            if action == "start":
+                cost, cores = research.start(state, key, self.ship_hull_level,
+                    self.fortress_rooms, self.hangar_interior_rank, self.credits, self.data_cores, now)
+                self.credits -= cost
+                self.data_cores -= cores
+            elif action == "pause":
+                research.pause(state, now)
+            elif action == "cancel":
+                credits, cores = research.cancel(state, now)
+                self.credits += credits
+                self.data_cores += cores
+            elif action == "craft":
+                cost, cores = research.craft(state, key, self.fortress_rooms,
+                                             self.credits, self.data_cores)
+                self.credits -= cost
+                self.data_cores -= cores
+            elif action == "equip":
+                research.equip(state, slot, key)
+            else:
+                raise ValueError("Unbekannte Forschungsaktion.")
+            if persist and not self.save():
+                raise OSError(self.save_error or "Forschung konnte nicht gespeichert werden.")
+        except (ValueError, KeyError, TypeError, OSError):
+            self.interior_research, self.credits, self.data_cores = old
+            raise
+
+    def research_mission_win(self, sector, mission, now=None):
+        import interior_research as research
+        research.mission_win(self.interior_research, sector, mission, now)
+
     def craft_repair_cell(self):
         """Manufacture one active-use field repair cell."""
         capacity = fortress_rooms.repair_capacity(self.fortress_rooms)
@@ -532,6 +576,8 @@ class FortressModules:
             hangar_slots = clean_slots(data.get("interior_hangar_slots"))
             repair_cells = max(0, int(data.get("repair_cells", 0)))
             repair_cells = min(repair_cells, fortress_rooms.repair_capacity(room_levels))
+            import interior_research
+            research_state = interior_research.clean(data.get("interior_research"))
             raw_levels = data.get("levels", {})
             if not isinstance(raw_levels, dict):
                 raise ValueError("levels muss ein JSON-Objekt enthalten.")
@@ -603,6 +649,7 @@ class FortressModules:
         self.interior_hangar_rank = hangar_rank
         self.interior_hangar_slots = hangar_slots
         self.repair_cells = repair_cells
+        self.interior_research = research_state
         for key, level in module_levels.items():
             self.modules[key].level = level
         self.rpg_raw = rpg_raw
@@ -643,6 +690,7 @@ class FortressModules:
                 "interior_hangar_rank": self.interior_hangar_rank,
                 "interior_hangar_slots": list(self.interior_hangar_slots),
                 "repair_cells": int(self.repair_cells),
+                "interior_research": self.interior_research,
                 "saved_at": time.time(),
                 "play_time_s": float(self.play_time_s),
                 "play_time_known": bool(self.play_time_known),

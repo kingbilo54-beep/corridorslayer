@@ -1,6 +1,6 @@
 # INT-08 – Forschungszentrum
 
-**Stand** · Überarbeiteter Konzeptvorschlag zur Freigabe. Die neuen Technologien, Geräte und Fertigungsrezepte sind Planwerte. Es wurden keine Spielmechaniken oder Grafiken implementiert.
+**Stand** · INT-08/09 im freigegebenen Umfang umgesetzt. F08 und F11 bleiben bis zur Umsetzung von INT-12/13 gesperrt. [Implementierung und Messungen](INT_08_09_IMPLEMENTIERUNG.md).
 
 ## 1. Grundlage
 
@@ -273,7 +273,7 @@ Vor dem Gefecht werden Hauptwaffe, Munition und Zusatzgerät gewählt. Nicht nut
 
 Für die spätere Darstellung sind unterscheidbare Mündungen, Strahlkontakt, Zündkassetten, Minen, Feldwinkel und Reservestatus vorgesehen. Vorhandene Schiffs- und Effektgrafiken können als Grundlage dienen. Neue Grafiken und Änderungen am Renderer sind in diesem Auftrag nicht vorgesehen.
 
-## 10. Prüfplan für eine spätere Umsetzung
+## 10. Ursprünglicher Prüfplan
 
 1. R1–R12, Labor-Ränge 0–III und Altprofile prüfen. Scan-Zahl, bisherige Reparaturzellen und bestehende Ausrüstung müssen erhalten bleiben.
 2. Alle Forschungsvoraussetzungen, Zeit- und Missionsfortschritt, Abbruch, Pause, Offline-Zeit, Uhrkorrektur und wiederholtes Laden prüfen. Gleiche Mission und NG+ dürfen nicht doppelt zählen. Drei unabhängige Slots abdecken.
@@ -284,10 +284,16 @@ Für die spätere Darstellung sind unterscheidbare Mündungen, Strahlkontakt, Z�
 7. Frontfeld gegen passende und unpassende Projektile, Strahlen und Flächen testen. F08/F11 erst nach INT-12/13 mit echten Mindestzeiten und gemeinsamem Reserveverbrauch prüfen. Phasenwechsel dürfen keine Ladungen erneuern.
 8. Gleiche PvE-Seeds für Standard, schwere Hauptwaffe, Strahl/Staffel und Feld/Reaktor vergleichen. Zeit, Resthülle, Schaden je Quelle, verhinderten Schaden und tatsächliche Geräteeinsätze messen. Bei dominanten Kombinationen die Ursache vor einer Freigabe prüfen.
 
-## 11. Offene Entscheidungen
+## 11. Implementierungsstand und offene Punkte
 
-- Die vorgeschlagenen Preise, Wirkungsfaktoren und Zeiten benötigen eine gemeinsame Wirtschaftssimulation mit realen Raumkäufen.
-- INT-09 muss den dauerhaften Gerätebestand, Rezeptumrüstungen und die atomare Speicherung bereitstellen. Bestehende Reparaturzellen bleiben davon getrennt.
-- INT-12/13 müssen eine einzelne belastbare Reaktorreserve und die Verteidigungsschnittstelle definieren. F08/F11 bleiben bis dahin gesperrt.
-- Der Strahl benötigt einen geprüften Kollisions- und Zeitpfad. Seine Nexus-Kompatibilität und die tatsächliche Spielbarkeit bei beweglichen Zielen sind offen.
-- Sichtbarkeit und Bedienung der Geräte sind später im Kampfrenderer zu prüfen. Dieses Konzept enthält keine neue Grafikproduktion oder ausgeführten PvE-Versuche.
+Forschung, Fertigung, Ausrüstung und die verfügbaren Geräte sind in
+[interior_research.py](../interior_research.py), [research_combat.py](../research_combat.py),
+[main.py](../main.py) und [pve_system.py](../pve_system.py) integriert.
+Der gespeicherte Forschungsplatz zählt Echtzeit und eindeutige Missionssiege.
+Die Labor-Scans und Reparaturzellen behalten ihren bisherigen Bestand.
+Die reproduzierbaren PvE-Messungen und ihre Grenzen stehen im
+[Abschlussbericht](INT_08_09_IMPLEMENTIERUNG.md).
+
+F08 und F11 bleiben gesperrt, bis Reaktor und Verteidigung ihre gemeinsame
+Reserve verbindlich bereitstellen. Die vorhandenen Grafiken und
+provisorischen Kampfeffekte bleiben bis zur gestalterischen Abnahme in Gebrauch.

@@ -290,6 +290,7 @@ class Salvo:
     cadence_bonus: bool = False
     splash_checked: bool = False
     secondary_used: float = 0.0
+    special: bool = False
 
 
 @dataclass
@@ -335,7 +336,7 @@ class ArsenalRuntime:
         if len(self.effects) > 256:
             del self.effects[:-256]
 
-    def new_salvo(self, roll, crit_bonus=0.0):
+    def new_salvo(self, roll, crit_bonus=0.0, *, special=False):
         self.next_id += 1
         critical = roll < min(CRIT_CAP, self.stats.crit_chance + max(0.0, crit_bonus))
         factor = self.stats.crit_multiplier if critical else 1.0
@@ -343,12 +344,12 @@ class ArsenalRuntime:
         self.metrics["critical_salvos"] += int(critical)
         self.metrics["main_fired"] += 1
         self.metrics["side_fired"] += self.stats.side_count
-        charged = self.stats.cadence and self.cadence_progress >= 3
+        charged = not special and self.stats.cadence and self.cadence_progress >= 3
         if charged:
             self.cadence_progress = 0
             self.metrics["cadence_salvos"] += 1
         return Salvo(self.next_id, critical, factor, self.stats.main_damage * factor,
-                     cadence_bonus=charged)
+                     cadence_bonus=charged, special=special)
 
     def primary_bonus(self, salvo, boss, mark_bonus=0.):
         return 1.0 + min(SITUATION_CAP, (self.stats.boss_bonus if boss else 0.0)
@@ -359,7 +360,7 @@ class ArsenalRuntime:
             salvo.successful = True
             self.successful_salvos += 1
             self.metrics["successful_salvos"] += 1
-            if self.stats.cadence and not salvo.cadence_bonus:
+            if self.stats.cadence and not salvo.cadence_bonus and not salvo.special:
                 self.cadence_progress = min(3, self.cadence_progress + 1)
 
     def reserve_secondary(self, salvo, requested):

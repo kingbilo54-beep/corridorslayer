@@ -19,6 +19,7 @@ from main_cannon import cannon_type
 from skilltree_v2 import arsenal
 from skilltree_v2.drones import FleetRuntime
 import interior_hangar as hangar
+from research_combat import ResearchCombat
 import interior_command as command_room
 from skilltree_v2.bastion import BastionRuntime
 
@@ -1340,6 +1341,10 @@ class Projectile:
     hangar_role: str = ""
     hangar_base: float = 0.
     hangar_dodge_id: int = 0
+    research_weapon: str = ""
+    research_ammo: str = ""
+    research_special_salvo: bool = False
+    research_secondary: bool = False
     damage_event_key: object = field(default_factory=object, repr=False, compare=False)
 
 @dataclass
@@ -1465,6 +1470,7 @@ class PvECombat:
         self.arsenal_runtime = None  # Explicit arena opt-in.
         self.drone_runtime = None
         self.interior_hangar = hangar.HangarRuntime()
+        self.research = ResearchCombat()
         self.command_room = None
         self._command_barrage_index = 0
         self.bastion_runtime = None
@@ -2111,8 +2117,10 @@ class PvECombat:
         kx, ky = muzzle
         runtime.muzzle = (kx, ky)
         runtime.target_id = id(primary)
+        ammo = self.research.fire_ammo()
+        self.research.shot_effect((kx, ky), ammo)
         salvo = runtime.new_salvo(random.random(),
-            self.crit_buff_pct if self.crit_buff_t > 0 else 0.0)
+            self.crit_buff_pct if self.crit_buff_t > 0 else 0.0, special=bool(ammo))
         for lane in range(1 + runtime.stats.side_count):
             target = primary if lane == 0 or lane > len(others) else others[lane - 1]
             module = selected_module if target is primary else None
@@ -2125,11 +2133,15 @@ class PvECombat:
                 angle += math.radians(-spread if lane == 1 else spread)
             limit = BOSS_HOLD_X.get(target.enemy_type, 400.0) if target.is_boss else 450.0
             projectile = Projectile(kx, ky, math.cos(angle), math.sin(angle),
-                runtime.stats.main_damage * (1.0 if lane == 0 else arsenal.SIDE_FACTOR),
+                runtime.stats.main_damage * (1.55 if self.research.weapon == "F01" else 1.) *
+                (1.0 if lane == 0 else arsenal.SIDE_FACTOR),
                 (0, 255, 255) if lane == 0 else (110, 215, 255), 4,
-                speed=runtime.stats.projectile_speed, kind="player",
-                piercing=runtime.stats.pierce_rank > 0, arsenal_salvo=salvo,
+                speed=runtime.stats.projectile_speed * (.8 if self.research.weapon == "F01" else 1.), kind="player",
+                piercing=runtime.stats.pierce_rank > 0 and not ammo, arsenal_salvo=salvo,
                 arsenal_lane=lane, arsenal_max_x=runtime.range_limit(kx, limit))
+            projectile.research_weapon = self.research.weapon
+            projectile.research_ammo = ammo if lane == 0 and ammo else ""
+            projectile.research_special_salvo = bool(ammo)
             projectile.target_module_id = module.component_id if module else None
             projectile.target_module_owner = id(target) if module else None
             projectile.target_owner_id = id(target)
@@ -2182,13 +2194,17 @@ class PvECombat:
             c = self.commander_runtime
             mark_bonus = c.bonus(enemy, module) if c else 0.
             bonus = self._command_bonus(enemy, module, position=(x, y))
-            raw = p.damage * salvo.crit_factor * (runtime.primary_bonus(salvo, enemy.is_boss, mark_bonus) + bonus)
+            raw = (p.damage * salvo.crit_factor *
+                   (runtime.primary_bonus(salvo, enemy.is_boss, mark_bonus) + bonus) *
+                   self.research.direct_factor(p.research_ammo))
             before = module.hp if module is not None else enemy.hp
             applied = self._apply_enemy_damage(enemy, raw, "cannon", module=module, command_direct=True)
             if applied > 0 and p.arsenal_lane == 0:
                 self.interior_hangar.direct_hit(enemy, module, self._hangar_count())
             if applied <= 0:
                 return False
+            if p.research_ammo:
+                self._research_contact(p.research_ammo, enemy, module, p.damage * salvo.crit_factor, x, y)
             if applied > 0:
                 if self.survival_runtime and self.survival_runtime.stats.rank(7) and p.arsenal_lane == 0:
                     u = self.survival_runtime
@@ -2212,7 +2228,7 @@ class PvECombat:
                         self._commander_strike(enemy, extra, 'chain', module, finalize=False)
                 if salvo.critical:
                     runtime.effect("critical", x, y, 0.25, 16.0)
-                if runtime.stats.splash and not salvo.splash_checked:
+                if runtime.stats.splash and not p.research_special_salvo and not salvo.splash_checked:
                     salvo.splash_checked = True
                     candidates = sorted((math.hypot(o.x-x, o.y-y), i, o)
                         for i, o in enumerate(self.enemies) if o is not enemy and o.hp > 0
@@ -2229,7 +2245,8 @@ class PvECombat:
                 self._spawn_damage(x, y - 15, applied, (255, 190, 76) if salvo.critical
                                    else (0, 255, 255), big=salvo.critical)
             self._arsenal_finish_target(enemy, removed, active_ids)
-        return follow < runtime.stats.pierce_rank and salvo.secondary_used < arsenal.SECONDARY_CAP * salvo.main_value
+        return (p.piercing and follow < runtime.stats.pierce_rank
+                and salvo.secondary_used < arsenal.SECONDARY_CAP * salvo.main_value)
 
     def _apply_enemy_damage(self, enemy, raw, source="cannon", module=None, *, command_direct=False):
         raw = max(0.0, float(raw))
@@ -2281,7 +2298,8 @@ class PvECombat:
             multiplier = 1.0
             if enemy.is_boss:
                 multiplier *= 1.0 - enemy.dr
-                multiplier *= 1.0 + self.mod("boss_dmg_pct", 0.0)
+                if not source.startswith("research_") or source == "research_beam":
+                    multiplier *= 1.0 + self.mod("boss_dmg_pct", 0.0)
             if state:
                 if state.armor_state == "closed":
                     armor = max(0.0, min(.95, state.closed_armor_dr))
@@ -2305,9 +2323,9 @@ class PvECombat:
                 if spire_generator_count(enemy) <= 0:
                     multiplier *= SPIRE_WALKER_COMBAT[
                         "depowered_body_damage_multiplier"]
-            if self.mod("bully", 0.0) > 0 and enemy.hp < enemy.max_hp * .5:
+            if (not source.startswith("research_") or source == "research_beam") and self.mod("bully", 0.0) > 0 and enemy.hp < enemy.max_hp * .5:
                 multiplier *= 1.0 + self.mod("bully", 0.0)
-            applied = (max(0., raw * multiplier) if source in ("bastion", "survival", "commander", "logistics")
+            applied = (max(0., raw * multiplier) if source.startswith("research_") or source in ("bastion", "survival", "commander", "logistics")
                        else max(1, int(raw * multiplier)))
             enemy.hp = max(0.0, enemy.hp - applied)
             if self.logistics_runtime and enemy.hp <= 0 and applied > 0:
@@ -2429,7 +2447,7 @@ class PvECombat:
     def attack_rate(self):
         if self.arsenal_runtime:
             return self.arsenal_runtime.stats.interval(self.arsenal_runtime.active_left > 0,
-                bool(self.logistics_runtime and self.logistics_runtime.supply_active))
+                bool(self.logistics_runtime and self.logistics_runtime.supply_active)) * self.research.interval_factor
         base = float(PLAYER_DATA.get("base_fire_rate", 0.8))
         drive_rate = drive_fire_rate_multiplier(self.speed_level)
         rate = base * BAL_PLAYER_RATE / drive_rate
@@ -2440,7 +2458,7 @@ class PvECombat:
         # (kein Namenskonflikt mehr mit "adrenaline_dmg")
         if self.mod("adrenaline_cool", 0) >= 1 and self.player_hp < self.max_player_hp * 0.3:
             rate *= EMERGENCY_COOLING_INTERVAL_FACTOR
-        return rate
+        return rate * self.research.interval_factor
     
     @property
     def cannon_count(self):
@@ -2480,11 +2498,17 @@ class PvECombat:
         return 1.0 + ch * (self.mod("crit_mult", 2.0) - 1.0)
 
     def salvo_damage(self):
-        """Expected damage of one main-cannon attack."""
+        """Expected damage of one main-cannon attack or beam interval."""
+        if self.research.weapon == "F02":
+            return .90 * self.cannon_damage * self.expected_crit_mult()
+        if self.research.weapon == "F01":
+            factor = 1.55
+        else:
+            factor = 1.
         if self.arsenal_runtime:
-            return self.cannon_damage * (1 + arsenal.SIDE_FACTOR *
+            return factor * self.cannon_damage * (1 + arsenal.SIDE_FACTOR *
                 self.arsenal_runtime.stats.side_count) * self.expected_crit_mult()
-        return (len(self.main_cannon_type.projectile_angles) * self.cannon_damage
+        return (factor * len(self.main_cannon_type.projectile_angles) * self.cannon_damage
                 * self.expected_crit_mult())
 
     def cannon_dps(self, boss=False):
@@ -2494,7 +2518,7 @@ class PvECombat:
             z = stats.boss_bonus if boss else 0.0
             normal = 1.0 + min(arsenal.SITUATION_CAP, z)
             charged = 1.0 + min(arsenal.SITUATION_CAP, z + 0.20)
-            result *= (0.75 * normal + 0.25 * charged) if stats.cadence else normal
+            result *= (0.75 * normal + 0.25 * charged) if stats.cadence and self.research.weapon != "F02" else normal
         return result
 
     def configure_interior_command(self, rank, loadout):
@@ -2620,6 +2644,24 @@ class PvECombat:
         if self.command_room:
             self.command_room.active.pop("analysis", None)
             self.command_room.active.pop("barrage", None)
+
+    def configure_research(self, loadout):
+        self.research = ResearchCombat(loadout if not self.is_idle else None)
+
+    def research_action(self, action):
+        return self.research.activate(action, self)
+
+    def _research_contact(self, mode, target, module, raw, x, y):
+        if not mode:
+            return
+        bounce = self.research.on_hit(self, mode, target, module, raw, x, y)
+        if bounce:
+            other, damage = bounce
+            dx, dy = other.x-x, other.y-y
+            distance = math.hypot(dx, dy) or 1.
+            self.projectiles.append(Projectile(x, y, dx/distance, dy/distance, damage,
+                (176, 112, 255), 3, speed=480., kind="player",
+                target_owner_id=id(other), research_secondary=True))
 
     def configure_interior_hangar(self, rank, slots):
         self.interior_hangar.configure(rank, slots)
@@ -2824,6 +2866,8 @@ class PvECombat:
             dx, dy = tx - d.x, ty - d.y
             dist = math.hypot(dx, dy) or 1.0
             base = fleet.stats.damage
+            if d.hangar_role == "bomber" and self.research.launch_mine(self, d.x, d.y, target, base):
+                continue
             shot = Projectile(d.x, d.y, dx / dist, dy / dist, base * hangar.DAMAGE[d.hangar_role],
                               (255, 62, 177), 3, speed=700., kind="player", is_drone=True,
                               target_owner_id=id(target), fleet_wedge=wedge and fleet.active_count > 1,
@@ -2894,6 +2938,7 @@ class PvECombat:
             * (1.0 - boss_dr) * (1.0 + self.mod("boss_dmg_pct", 0.0))
 
     def spawn_stage(self):
+        self.research = ResearchCombat(self.research.loadout)
         self.command_room = None
         self._command_barrage_index = 0
         self.interior_hangar = hangar.HangarRuntime(rank=self.interior_hangar.rank,
@@ -4229,7 +4274,7 @@ class PvECombat:
 
     def _apply_player_damage(self, raw_amount, x, y, *, continuous=False, source=None,
                              attack_id=None, event_id=None, hostile=True, duration=None,
-                             _shield_at=None, _interval=None):
+                             _shield_at=None, _interval=None, projectile_direction=None):
         """PUNKT-4-AUFTRAG: EIN zentraler Schadenspfad am Schiff, den jetzt
         ALLE Schadensquellen benutzen (Gegner-/Boss-Projektile, Drachen-
         Atem, GLUTBOMBEN/EISSPIESSE). Reihenfolge wie im bisherigen
@@ -4287,6 +4332,7 @@ class PvECombat:
                     self.interior_hangar.defense_success("shield", self._hangar_count())
                     if self.command_room:
                         self.command_room.counter(source, "shield")
+                loss = self.research.field_absorb(loss, projectile_direction)
                 if self.command_room:
                     loss = self.command_room.defer(loss, self.max_player_hp)
             self.player_hp = max(1. if self.is_idle else 0., before - loss)
@@ -4334,6 +4380,7 @@ class PvECombat:
         if hostile and not self.is_idle and raw_amount > 0:
             applied = self.interior_hangar.protect(applied, self.max_player_hp, self._hangar_count(),
                 threshold=self._command_protect_threshold())
+            applied = self.research.field_absorb(applied, projectile_direction)
             if self.command_room:
                 applied = self.command_room.defer(applied, self.max_player_hp)
         if self.is_idle:
@@ -5222,11 +5269,15 @@ class PvECombat:
         if removed_enemy_ids:
             self.enemies[:] = [e for e in self.enemies
                                if id(e) not in removed_enemy_ids]
+        if not self.is_idle:
+            self.research.advance(self, dt, cannon_positions[0] if cannon_positions else None)
         visible_enemies = [e for e in self.enemies
                            if e.hp > 0 and self._in_player_range(e)]
         if not self.main_fire_enabled:
             self.auto_fire_timer = max(0.0, self.auto_fire_timer - max(0.0, dt))
-        if self.arsenal_runtime and cannon_positions and self.main_fire_enabled:
+        if self.research.weapon == "F02" and not self.is_idle:
+            pass  # The beam integrates contact time in ResearchCombat.
+        elif self.arsenal_runtime and cannon_positions and self.main_fire_enabled:
             targets = self._arsenal_targets(cannon_positions[0][0])
             if targets:
                 for _ in range(self._main_fire_salvos_due(dt)):
@@ -5245,15 +5296,23 @@ class PvECombat:
                     module = None
                 tx, ty = module.world_position(target, cx) if module else (target.x, target.y)
                 aim = math.atan2(ty - ky, tx - kx)
-                for offset in self.main_cannon_type.projectile_angles:
+                ammo = self.research.fire_ammo()
+                self.research.shot_effect((kx, ky), ammo)
+                angles = self.main_cannon_type.projectile_angles
+                main_lane = min(range(len(angles)), key=lambda i: abs(angles[i]))
+                for lane, offset in enumerate(angles):
                     angle = aim + math.radians(offset)
                     projectile = Projectile(
                         x=kx, y=ky, vx=math.cos(angle), vy=math.sin(angle),
-                                   damage=self.cannon_damage, color=(0, 255, 255),
+                                   damage=self.cannon_damage * (1.55 if self.research.weapon == "F01" else 1.), color=(0, 255, 255),
                                    size=4, kind="player", is_drone=False,
-                                   speed=600.0 * max(0.5, self.mod("proj_speed_mult", 1.0)),
-                                   piercing=(not self.is_idle
+                                   speed=600.0 * max(0.5, self.mod("proj_speed_mult", 1.0)) *
+                                         (.8 if self.research.weapon == "F01" else 1.),
+                                   piercing=(not self.is_idle and not ammo
                                              and self.mod("pierce", 0) > 0))
+                    projectile.research_weapon = self.research.weapon
+                    projectile.research_ammo = ammo if lane == main_lane and ammo else ""
+                    projectile.research_special_salvo = bool(ammo)
                     projectile.target_module_id = module.component_id if module else None
                     projectile.target_module_owner = id(target) if module else None
                     projectile.target_owner_id = id(target)
@@ -5325,6 +5384,8 @@ class PvECombat:
                         d.fire_cd = (1.15 + 0.18 * (d.idx % 3)) * rate_mult * hangar.INTERVAL[d.hangar_role]
                         dx, dy = target_x - d.x, target_y - d.y
                         dist = math.hypot(dx, dy) or 1
+                        if d.hangar_role == "bomber" and self.research.launch_mine(self, d.x, d.y, tgt, drone_dmg):
+                            continue
                         projectile = Projectile(x=d.x, y=d.y, vx=dx / dist, vy=dy / dist,
                                        damage=drone_dmg * hangar.DAMAGE[d.hangar_role], color=(255, 62, 177),
                                        size=3, speed=700.0, kind="player",
@@ -5451,7 +5512,7 @@ class PvECombat:
                                 "ignored", reason="inactive", target_id=id(e),
                                 projectile_type=p.projectile_type)
                             continue
-                    if (p.fleet_packet or p.hangar_role == "jammer") and id(e) != p.target_owner_id:
+                    if (p.fleet_packet or p.research_secondary or p.hangar_role == "jammer") and id(e) != p.target_owner_id:
                         continue
                     if enemy_removal_ids is not None and id(e) in enemy_removal_ids:
                         self._record_collision_debug(
@@ -5532,6 +5593,10 @@ class PvECombat:
                             self.player_weapon_impacts[-1].append(True)
                         if len(self.player_weapon_impacts) > 128:
                             del self.player_weapon_impacts[:-128]
+                    if p.research_secondary:
+                        self.research._apply(self, e, module, p.damage, "research_ricochet")
+                        projectile_removal_ids.add(id(p))
+                        break
                     if p.arsenal_salvo is not None and self.arsenal_runtime:
                         x = prev_x + segment_x * _along
                         y = prev_y + segment_y * _along
@@ -5569,10 +5634,16 @@ class PvECombat:
                         crit_chance + (self.crit_buff_pct if self.crit_buff_t > 0 else 0.0)))
                     if crit:
                         dmg *= 2.0 if self.arsenal_runtime else self.mod("crit_mult", 2.0)   # NEU PAKET 4: ZIELRECHNER/PANZERBRECHER
+                    raw_critical = dmg
+                    dmg *= self.research.direct_factor(p.research_ammo)
                     hangar_before = (module.hp if module is not None else e.hp)
                     dmg = self._apply_enemy_damage(e, dmg,
                         "drone_strike" if p.fleet_packet else "drone" if p.is_drone else "cannon",
                         module=module, command_direct=direct)
+                    if dmg > 0 and p.research_ammo:
+                        self._research_contact(p.research_ammo, e, module,
+                            p.damage * (self.mod("crit_mult", 2.0) if crit else 1.),
+                            prev_x + segment_x * _along, prev_y + segment_y * _along)
                     if (dmg > 0 and not p.is_drone and p.weapon_level > 0
                             and (p.arsenal_salvo is None or p.arsenal_lane == 0)):
                         self.interior_hangar.direct_hit(e, module, self._hangar_count())
@@ -5630,7 +5701,7 @@ class PvECombat:
                         SFX.play("explosion", 0.5)
                         # PAKET 8: Abschuss fuer Quest-Fortschritt buchen
                         self._quest_kill_book()
-                        if self.mod("explosive", 0) >= 1 and not self.is_idle:
+                        if self.mod("explosive", 0) >= 1 and not self.is_idle and not p.research_special_salvo:
                             for o in list(self.enemies):   # NEU PAKET 4: SPRENGSPITZE
                                 if o is e or (enemy_removal_ids is not None
                                               and id(o) in enemy_removal_ids):
@@ -5764,7 +5835,9 @@ class PvECombat:
                             "age": 0., "duration": .35, "width": 64.,
                             "height": 40., "right": p.vx > 0})
                     if hits_ship:
-                        applied = self._apply_player_damage(p.damage, cx, cy, **self._hostile_context(p))
+                        applied = self._apply_player_damage(p.damage, cx, cy,
+                            projectile_direction=(p.vx, p.vy) if enemy_hit_t is not None and not p.impact_radius else None,
+                            **self._hostile_context(p))
                         self._spawn_damage(impact_x, impact_y - 15, applied, (255, 77, 100))
                         self.hit_events.append((float(impact_x), float(impact_y), float(applied)))
                         if len(self.hit_events) > 32:
