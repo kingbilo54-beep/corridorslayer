@@ -26,8 +26,10 @@ class InteriorOpsUI:
         def add(key, x, y, w, h, label, sub="", enabled=True, active=False):
             buttons[key] = ui.Btn(key, pygame.Rect(x,y,w,h), label, sub, ui.CYAN,
                                   enabled=enabled, active=active)
+        exit_label = ("ZUR SPIELMODUSWAHL" if getattr(self, "_mode_navigation_origin", False)
+                      else "ZUR SCHIFFSMAP")
         add("room_exit", (W-min(ui.u(340), W-2*m))//2, H-ui.u(55),
-            min(ui.u(340), W-2*m), ui.u(42), "ZUR SCHIFFSMAP")
+            min(ui.u(340), W-2*m), ui.u(42), exit_label)
         rank = self.modules.fortress_rooms.get(room, 0)
         run = getattr(self, "_expedition", None) if room == "navigation_center" else None
         pending = self.modules.interior_expeditions["pending"] if room == "navigation_center" else None

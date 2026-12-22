@@ -116,6 +116,11 @@ class InteriorV2Tests(unittest.TestCase):
         self.assertEqual(g.state, g.RESEARCH)
         self.assertEqual(g._fortress_nav_stack, ["ship", "junction"])
         g.state = g.MENU
+        self.assertNotIn("btn_summon", g._layout_menu())
+        g._fire("btn_summon")
+        self.assertEqual(g.state, g.MENU)
+        g.modules.cosmetic_hull = 7
+        self.assertIn("btn_summon", g._layout_menu())
         g._fire("btn_summon")
         self.assertFalse(g._summon_from_interior)
         g._fire("sm_back")

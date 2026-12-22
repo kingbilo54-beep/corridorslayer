@@ -338,16 +338,27 @@ class FortressModules:
             return command_room.next_quote(level, self.ship_hull_level)
         return fortress_rooms.next_rank(room_id, level)
 
+    def room_upgrade_requirements(self, quote):
+        """Return the same unmet requirements for the preview and the purchase."""
+        if quote is None:
+            return ()
+        checks = (("hull", self.ship_hull_level, quote["hull"]),
+                  ("campaign", self.highest_campaign, quote["campaign"]),
+                  ("credits", self.credits, quote["credits"]),
+                  ("cores", self.data_cores, quote["cores"]))
+        return tuple((key, current, required) for key, current, required in checks
+                     if current < required)
+
     def upgrade_room(self, room_id):
         """Purchase the next room rank; revert live values if saving fails."""
         quote = self.room_upgrade_quote(room_id)
         if quote is None:
             raise ValueError("Dieser Raum ist vollständig ausgebaut.")
-        if self.ship_hull_level < quote["hull"]:
-            raise ValueError(f"Rumpfstufe {quote['hull']} erforderlich.")
-        if self.highest_campaign < quote["campaign"]:
-            raise ValueError(f"Kampagne {quote['campaign']} erforderlich.")
-        if self.credits < quote["credits"] or self.data_cores < quote["cores"]:
+        for key, _, required in self.room_upgrade_requirements(quote):
+            if key == "hull":
+                raise ValueError(f"Rumpfstufe {required} erforderlich.")
+            if key == "campaign":
+                raise ValueError(f"Kampagne {required} erforderlich.")
             raise ValueError("Nicht genügend Credits oder Data Cores.")
         old = (self.credits, self.data_cores, self.fortress_rooms[room_id], self.interior_energy_config)
         self.credits -= quote["credits"]

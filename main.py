@@ -185,6 +185,7 @@ import campaign_system
 import fortress_room_system
 import fortress_interior
 import fortress_map
+import game_modes
 import interior_hangar as hangar
 import interior_command as command_room
 import interior_energy as energy_room
@@ -3616,6 +3617,7 @@ class Game(EnergyUI, InteriorOpsUI):
     INTRO = "intro"
     LOADING = "loading"
     MENU = "menu"
+    MODES = "game_modes"
     PLAYING = "playing"
     STAGES = "stages"
     SETTINGS = "settings"
@@ -3745,6 +3747,7 @@ class Game(EnergyUI, InteriorOpsUI):
         self.sel_module = "kanonen"     # PAKET 7B: Werft-Auswahl
         # One authoritative route for the Fortress interior.
         self._fortress_nav_stack = ["ship"]
+        self._mode_navigation_origin = False
         self._expedition = None
         self._ops_crew_draft = None
         self._ops_resume_snapshot = None
@@ -3968,6 +3971,7 @@ class Game(EnergyUI, InteriorOpsUI):
         self._kill_seen = {"active": {"normal": 0, "elite": 0, "boss": 0},
                            "idle": {"normal": 0, "elite": 0, "boss": 0}}
         self._fortress_nav_stack = ["ship"]
+        self._mode_navigation_origin = False
         self._expedition = None
         self._ops_crew_draft = None
         self._ops_resume_snapshot = None
@@ -4282,6 +4286,23 @@ class Game(EnergyUI, InteriorOpsUI):
         return fortress_map.map_available(self.modules.ship_hull_level,
                                           self.modules.fortress_rooms)
 
+    def _summoning_in_interior(self):
+        return (self._interior_available() and fortress_map.accessible(
+            "summoning", self.modules.ship_hull_level, self.modules.fortress_rooms))
+
+    def _open_mode(self, key):
+        """Enter the existing room through the same access checks as the ship map."""
+        if not game_modes.entry_available(key, self.modules.ship_hull_level,
+                                          self.modules.fortress_rooms):
+            return False
+        room = game_modes.BY_KEY[key].entry_room
+        self._fortress_navigate("ship")
+        if not self._fortress_navigate("junction") or not self._fortress_navigate("room", room):
+            return False
+        self._mode_navigation_origin = True
+        self.state = self.RESEARCH
+        return True
+
     def _fortress_navigate(self, action, location_id=None):
         """Apply one transition to the Fortress route stack."""
         stack = self._fortress_nav_stack
@@ -4289,6 +4310,7 @@ class Game(EnergyUI, InteriorOpsUI):
         self._energy_room_open = False
         if action == "ship":
             stack[:] = ["ship"]
+            self._mode_navigation_origin = False
         elif action == "junction":
             if not self._interior_available():
                 return False
@@ -4307,6 +4329,11 @@ class Game(EnergyUI, InteriorOpsUI):
         elif action == "back":
             if current == "ship":
                 self.state = self.MENU
+            elif (isinstance(current, tuple) and current[1] == "navigation_center"
+                  and getattr(self, "_mode_navigation_origin", False)):
+                stack[:] = ["ship"]
+                self._mode_navigation_origin = False
+                self.state = self.MODES
             else:
                 stack.pop()
         else:
@@ -5244,6 +5271,8 @@ class Game(EnergyUI, InteriorOpsUI):
             self._slot_action("slot_back")
         elif self.state == self.MENU:
             self._return_to_title()
+        elif self.state == self.MODES:
+            self.state = self.MENU
         elif self.show_upgrades:
             self.show_upgrades = False
         elif self.state == self.STAGES:
@@ -5608,7 +5637,7 @@ class Game(EnergyUI, InteriorOpsUI):
                     self._collect_idle_report()
                 return
             # PAKET 8.1: aktiven Menuepunkt merken (deutlicher Cyan-Akzent)
-            if bid in ("btn_idle", "btn_research", "btn_skills", "btn_stages",
+            if bid in ("btn_idle", "btn_research", "btn_skills", "btn_stages", "btn_modes",
                        "btn_daily", "btn_weekly", "btn_summon", "btn_milestones",
                        "btn_settings"):
                 self._nav_active = bid
@@ -5642,6 +5671,8 @@ class Game(EnergyUI, InteriorOpsUI):
                 self.selected_sector = 0
                 self._map_deselect()
                 self.state = self.STAGES
+            elif bid == "btn_modes":
+                self.state = self.MODES
             elif bid == "btn_settings":
                 self.settings_return_state = self.MENU
                 self.state = self.SETTINGS
@@ -5653,8 +5684,9 @@ class Game(EnergyUI, InteriorOpsUI):
                 self.state = self.QUESTS_WEEKLY
             elif bid == "btn_milestones":
                 self.state = self.MILESTONES
-            elif bid == "btn_summon":           # Schnellzugriff auf die Beschwörung
+            elif bid == "btn_summon" and not self._summoning_in_interior():
                 self._summon_from_interior = False
+                self._summon_tab = "summon"
                 self.state = self.SUMMON
             elif bid == "menu_left":            # PAKET 8: Leisten-Scroll
                 self._menu_scroll = max(0.0, self._menu_scroll - u(150))
@@ -5665,6 +5697,13 @@ class Game(EnergyUI, InteriorOpsUI):
                 self._quit()
             elif bid == "snd_menu":
                 self._toggle_sound()
+            return
+
+        if st == self.MODES:
+            if bid == "modes_back":
+                self.state = self.MENU
+            elif bid.startswith("mode_"):
+                self._open_mode(bid[len("mode_"):])
             return
 
         # ---------------- PAKET 8: QUEST-SCREEN ----------------
@@ -6648,6 +6687,32 @@ class Game(EnergyUI, InteriorOpsUI):
             text(SCREEN, message, fit_font(message, 11, W - u(32)), RED,
                  (W // 2, H - u(8)), "midbottom")
 
+    def _layout_modes(self):
+        W, H = ui_kit.W, ui_kit.H
+        m, gap = margin(), u(8)
+        width = min(u(560), W - 2 * m)
+        x = (W - width) // 2
+        height = min(u(66), max(1, (H - u(145) - 4 * gap) // len(game_modes.MODES)))
+        buttons = {}
+        for i, mode in enumerate(game_modes.MODES):
+            bid = "mode_" + mode.key
+            available = game_modes.entry_available(mode.key, self.modules.ship_hull_level,
+                                                   self.modules.fortress_rooms)
+            buttons[bid] = Btn(bid, pygame.Rect(x, u(66) + i * (height + gap), width, height),
+                mode.name.upper(), game_modes.entry_hint(mode.key, self.modules.ship_hull_level,
+                                                        self.modules.fortress_rooms),
+                CYAN if available else VIOLET, enabled=available)
+        buttons["modes_back"] = Btn("modes_back", pygame.Rect(x, H - u(56), width, u(42)),
+                                    "ZURÜCK", "HAUPTMENÜ", CYAN)
+        return buttons
+
+    def draw_modes(self):
+        self._draw_menu_backdrop(overlay_alpha=96)
+        self._draw_header("SPIELMODI", CYAN)
+        self._ui = self._layout_modes()
+        for bid, button in self._ui.items():
+            draw_compact_btn(SCREEN, button, pressed=self._pressed(bid))
+
     def _layout_menu(self):
         """PAKET 8.1: kompakte Navigationsleiste - 9 feste Buttons (~65x34,
         Gruppe ~55-65 % der Breite, zentriert, gleichmassige Abstaende).
@@ -6668,9 +6733,13 @@ class Game(EnergyUI, InteriorOpsUI):
             ("btn_research", "WERFT", "flask", MAGENTA),
             ("btn_skills", "NEXUS", "hex", AMBER),
             ("btn_stages", "GALAXIE", "map", GREEN),
+            ("btn_modes", "MODI", "play", CYAN),
             ("btn_daily", "DAILY", "list", ICE),
             ("btn_weekly", "WEEKLY", "calendar", VIOLET),
-            ("btn_summon", "SUMMON", "star", MAGENTA),
+        ]
+        if not self._summoning_in_interior():
+            items.append(("btn_summon", "SUMMON", "star", MAGENTA))
+        items += [
             ("btn_milestones", "ZIELE", "target", AMBER),
             ("btn_settings", "SYSTEM", "gear", VIOLET),
             ("btn_quit", "ENDE", "power", RED),
@@ -7685,14 +7754,13 @@ class Game(EnergyUI, InteriorOpsUI):
         hull = int(self.modules.ship_hull_level)
         campaign = int(self.modules.highest_campaign)
         missing = []
-        if credits < quote["credits"]:
-            missing.append(f"{quote['credits'] - credits} CR")
-        if cores < quote["cores"]:
-            missing.append(f"{quote['cores'] - cores} CORE")
-        if hull < quote["hull"]:
-            missing.append("Rumpf-Freischaltung")
-        if campaign < quote["campaign"]:
-            missing.append("Kampagnen-Freischaltung")
+        for key, current, required in self.modules.room_upgrade_requirements(quote):
+            missing.append({
+                "hull": "Rumpf-Freischaltung",
+                "campaign": "Kampagnen-Freischaltung",
+                "credits": f"{required - current} CR",
+                "cores": f"{required - current} CORE",
+            }[key])
         requirements = (f"RUMPF {hull}/{quote['hull']} · "
                         f"KAMPAGNE {campaign}/{quote['campaign']}")
         status = ("BEREIT" if not missing else "FEHLT: " + " · ".join(missing))
@@ -8618,7 +8686,7 @@ class Game(EnergyUI, InteriorOpsUI):
         ui_kit.draw_action_bar(SCREEN, bar, ui_kit.NEON_PINK, self.elapsed)
         prev_clip = SCREEN.get_clip()
         SCREEN.set_clip(bar)
-        order = ["btn_idle", "btn_research", "btn_skills", "btn_stages",
+        order = ["btn_idle", "btn_research", "btn_skills", "btn_stages", "btn_modes",
                  "btn_daily", "btn_weekly", "btn_summon", "btn_milestones",
                  "btn_settings", "btn_quit"]
         for bid in order:
@@ -11484,6 +11552,8 @@ class Game(EnergyUI, InteriorOpsUI):
                 self.draw_save_screen()
             elif st == self.MENU:
                 self.draw_menu()
+            elif st == self.MODES:
+                self.draw_modes()
             elif st == self.RESEARCH:
                 self.draw_research()
             elif st == self.SETTINGS:

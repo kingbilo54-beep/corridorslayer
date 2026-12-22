@@ -4,9 +4,9 @@ Diese Datei ist die zentrale, verbindliche Entwicklungsroadmap. Die bisherige [R
 
 ## Aktueller und nächster Entwicklungsschritt
 
-**INT-14 und INT-15** sind im regulären Interior und PvE integriert. Die [Navigation](reports/INT_14_NAVIGATION_KONZEPT.md) und die [Mannschaft](reports/INT_15_MANNSCHAFTSQUARTIERE_KONZEPT.md) dokumentieren Umfang, Messungen und Grenzen. Die [zweite Roadmap](ROADMAP_2_BACKLOG.md) sammelt zurückgestellte Darstellungs- und Bedienungswünsche.
+**MOD-03 und Interior** sind über die gemeinsame Moduswahl und die vorhandenen Räume integriert. Die [Abschlussprüfung](reports/MOD03_INTERIOR_ABSCHLUSS.md) dokumentiert die acht funktionalen Räume und ihre verbleibenden Aufgaben. Die [zweite Roadmap](ROADMAP_2_BACKLOG.md) sammelt zurückgestellte Darstellungs- und Bedienungswünsche.
 
-Als nächster eigenständiger Schritt bietet sich der separate Einstieg für **MOD-03** an. Der Expeditionskern ist bereits verfügbar. Eine eigene Modusauswahl und weitere Modusgestaltung bleiben offen. Sichtbare Außenänderungen nach INT-16 bleiben ein separates Vorhaben.
+Als nächste eigenständige Schritte bleiben die sichtbaren Außenmodule nach **INT-03, INT-07 und INT-16** sowie die abschließende Gesamtbalance zurückgestellt. Die weiteren Spielmodi nach MOD-01/02/04/05 bleiben offen.
 
 ## Status und Zählung
 
@@ -16,10 +16,10 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 | --- | ---: |
 | Offen | 39 |
 | Analysiert | 5 |
-| Teilweise umgesetzt | 38 |
+| Teilweise umgesetzt | 35 |
 | Prüfung ausstehend | 4 |
-| Abgeschlossen | 16 |
-| Umgesetzt | 4 |
+| Abgeschlossen | 18 |
+| Umgesetzt | 5 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 1 |
@@ -28,7 +28,7 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 
 **Bewertung** Abgeschlossen setzt einen konkreten Nachweis für den genannten Umfang voraus. Teilweise umgesetzt kennzeichnet vorhandene Teile mit offenen Anforderungen. Prüfung ausstehend kennzeichnet vorhandene Ansätze ohne ausreichende Abnahme. Analysiert bezeichnet eine vorliegende Untersuchung mit offenen Entscheidungen. Offen kennzeichnet fehlende Umsetzung oder fehlenden Nachweis. Die Statusbezeichnungen werden wie in den jeweiligen Einträgen gezählt.
 
-Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_tests.log) dokumentieren 674 bestandene Tests. Der frühere [SHP-07-Lauf](artifacts/SHP07_FINAL/suite/suite_summary.json) umfasste 707 Tests. Die aktuelle Suite bestand mit 843 Tests. Die Prüfung für INT-14/15 wird im [Navigationskonzept](reports/INT_14_NAVIGATION_KONZEPT.md) und im [Mannschaftskonzept](reports/INT_15_MANNSCHAFTSQUARTIERE_KONZEPT.md) nachgewiesen.
+Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_tests.log) dokumentieren 674 bestandene Tests. Der frühere [SHP-07-Lauf](artifacts/SHP07_FINAL/suite/suite_summary.json) umfasste 707 Tests. Die aktuelle Suite bestand mit 852 Tests. Die [Abschlussprüfung](reports/MOD03_INTERIOR_ABSCHLUSS.md) beschreibt den Lauf für MOD-03 und Interior.
 
 ## Bereits erreichte Meilensteine
 
@@ -128,9 +128,9 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **INT-03: Funktionale Verbindung zwischen Außen- und Innenausbau.** — Teilweise umgesetzt · [Interior V2](reports/INTERIOR_V2_ARCHITEKTUR.md). Raumanker sind im modularen Renderer verfügbar. Sichtbare Außenüberlagerungen und ihre Ausbauzustände fehlen.
 
-- **INT-04: Doppelte Upgrade-Systeme vermeiden.** — Teilweise umgesetzt · [Raumlogik](fortress_room_system.py). Die Schiffsmap nutzt die vorhandenen Raumränge und dieselbe Beschwörungslogik. Der vollständige Abgleich zukünftiger Systeme bleibt offen.
+- **INT-04: Doppelte Upgrade-Systeme vermeiden.** — Abgeschlossen · [Abschlussprüfung](reports/MOD03_INTERIOR_ABSCHLUSS.md) · [Raumlogik](fortress_room_system.py). Raumvorschau und Kauf verwenden dieselbe Prüfung. Beschwörung und Expeditionen teilen ihre vorhandenen Funktionen über die Zugänge.
 
-- **INT-05: Individuelle Raumfunktionen ausarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_room_system.py). Kommando, Labor und Fertigung besitzen funktionale Ränge. Weitere Räume sind überwiegend Navigation.
+- **INT-05: Individuelle Raumfunktionen ausarbeiten.** — Abgeschlossen · [Abschlussprüfung](reports/MOD03_INTERIOR_ABSCHLUSS.md). Hangar, Kommando, Forschung, Fertigung, Reaktor, Verteidigung, Navigation und Mannschaft besitzen funktionale Laufzeitpfade.
 
 - **INT-06: Interior-Kosten und langfristige Progression.** — Teilweise umgesetzt · [Interior V2](reports/INTERIOR_V2_ARCHITEKTUR.md). Bestehende Preise bleiben erhalten. Raumzugang und letzte Ausbaustufe sind rumpfabhängig. Das langfristige Gesamtmodell bleibt offen.
 
@@ -165,7 +165,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **MOD-02: Boss Rush.** — Offen · [Nachweis oder Bezug](combat_test_arena.py). Die Testarena bietet Bossprüfungen. Ein regulärer Boss-Rush-Modus ist nicht nachgewiesen.
 
-- **MOD-03: Expeditionen.** — Teilweise umgesetzt · [Gemeinsamer Expeditionskern](expedition_system.py) · [Interior-Einstieg](reports/INT_14_NAVIGATION_KONZEPT.md). Spielbare Routen, Ziele und Abrechnung bestehen im Interior. Ein eigenständiger Moduseinstieg bleibt offen.
+- **MOD-03: Expeditionen.** — Umgesetzt · [Gemeinsamer Expeditionskern](expedition_system.py) · [Moduswahl und Abschlussprüfung](reports/MOD03_INTERIOR_ABSCHLUSS.md). Die zentrale Moduswahl und die Schiffsmap öffnen dieselbe Navigation mit Routen, Zielen, Prüfständen und Abrechnung. Weitere Modi bleiben in Vorbereitung.
 
 - **MOD-04: Fortress Defense.** — Offen · [Nachweis oder Bezug](fortress_interior.py). Verteidigungsraum ist vorhanden. Ein eigener Fortress-Defense-Modus fehlt.
 
