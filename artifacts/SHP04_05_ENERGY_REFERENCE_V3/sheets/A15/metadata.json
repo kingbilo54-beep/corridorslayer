@@ -1,0 +1,154 @@
+{
+  "stage": 15,
+  "frame_px": [
+    450,
+    360
+  ],
+  "native_frame_px": [
+    900,
+    720
+  ],
+  "origin_in_v2_px": [
+    -460,
+    -260
+  ],
+  "pixels_per_v2_pixel": 0.5,
+  "nozzles_in_frame_px": [
+    [
+      393.80977426111633,
+      258.075821564607
+    ]
+  ],
+  "frames": 16,
+  "columns": 4,
+  "rows": 4,
+  "fps": 24,
+  "mobile_frame_px": [
+    225,
+    180
+  ],
+  "mobile_pixels_per_v2_pixel": 0.25,
+  "source": "ImageGen, 4 painted key poses per mode; intermediate frames use optical-flow interpolation",
+  "normal_target_hull_width_fraction": 0.225,
+  "profiles": {
+    "normal": {
+      "sheet": "normal.png",
+      "mobile_sheet": "normal_mobile.png",
+      "playback": "loop"
+    },
+    "movement": {
+      "sheet": "movement.png",
+      "mobile_sheet": "movement_mobile.png",
+      "playback": "loop"
+    },
+    "dodge": {
+      "sheet": "dodge.png",
+      "mobile_sheet": "dodge_mobile.png",
+      "playback": "once"
+    }
+  },
+  "source_registration": {
+    "normal": [
+      {
+        "source_roots_px": [
+          [
+            730.0,
+            311.3622741699219
+          ]
+        ]
+      },
+      {
+        "source_roots_px": [
+          [
+            730.0,
+            311.0699462890625
+          ]
+        ]
+      },
+      {
+        "source_roots_px": [
+          [
+            730.0,
+            295.5319519042969
+          ]
+        ]
+      },
+      {
+        "source_roots_px": [
+          [
+            730.0,
+            295.3208312988281
+          ]
+        ]
+      }
+    ],
+    "movement": [
+      {
+        "source_roots_px": [
+          [
+            743.0,
+            286.3038635253906
+          ]
+        ]
+      },
+      {
+        "source_roots_px": [
+          [
+            743.5050048828125,
+            285.3733215332031
+          ]
+        ]
+      },
+      {
+        "source_roots_px": [
+          [
+            743.0,
+            286.5470275878906
+          ]
+        ]
+      },
+      {
+        "source_roots_px": [
+          [
+            743.0,
+            286.1705627441406
+          ]
+        ]
+      }
+    ],
+    "dodge": [
+      {
+        "source_roots_px": [
+          [
+            736.4869995117188,
+            308.0166015625
+          ]
+        ]
+      },
+      {
+        "source_roots_px": [
+          [
+            743.0,
+            308.1163024902344
+          ]
+        ]
+      },
+      {
+        "source_roots_px": [
+          [
+            767.0,
+            273.88592529296875
+          ]
+        ]
+      },
+      {
+        "source_roots_px": [
+          [
+            741.0,
+            282.8608093261719
+          ]
+        ]
+      }
+    ]
+  }
+}

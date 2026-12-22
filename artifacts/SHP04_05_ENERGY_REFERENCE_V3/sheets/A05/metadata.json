@@ -1,0 +1,206 @@
+{
+  "stage": 5,
+  "frame_px": [
+    390,
+    290
+  ],
+  "native_frame_px": [
+    780,
+    580
+  ],
+  "origin_in_v2_px": [
+    -340,
+    -120
+  ],
+  "pixels_per_v2_pixel": 0.5,
+  "nozzles_in_frame_px": [
+    [
+      350.3443612842971,
+      182.5136401604891
+    ],
+    [
+      338.02292222927395,
+      217.52217334857085
+    ]
+  ],
+  "frames": 16,
+  "columns": 4,
+  "rows": 4,
+  "fps": 24,
+  "mobile_frame_px": [
+    195,
+    145
+  ],
+  "mobile_pixels_per_v2_pixel": 0.25,
+  "source": "ImageGen, 4 painted key poses per mode; intermediate frames use optical-flow interpolation",
+  "normal_target_hull_width_fraction": 0.13,
+  "profiles": {
+    "normal": {
+      "sheet": "normal.png",
+      "mobile_sheet": "normal_mobile.png",
+      "playback": "loop"
+    },
+    "movement": {
+      "sheet": "movement.png",
+      "mobile_sheet": "movement_mobile.png",
+      "playback": "loop"
+    },
+    "dodge": {
+      "sheet": "dodge.png",
+      "mobile_sheet": "dodge_mobile.png",
+      "playback": "once"
+    }
+  },
+  "source_registration": {
+    "normal": [
+      {
+        "source_roots_px": [
+          [
+            673.0,
+            290.878173828125
+          ],
+          [
+            673.0,
+            435.276611328125
+          ]
+        ]
+      },
+      {
+        "source_roots_px": [
+          [
+            652.0,
+            294.07928466796875
+          ],
+          [
+            652.0,
+            433.7572021484375
+          ]
+        ]
+      },
+      {
+        "source_roots_px": [
+          [
+            674.0,
+            287.9223937988281
+          ],
+          [
+            675.281982421875,
+            430.7669982910156
+          ]
+        ]
+      },
+      {
+        "source_roots_px": [
+          [
+            653.0,
+            291.9067077636719
+          ],
+          [
+            653.0,
+            436.40740966796875
+          ]
+        ]
+      }
+    ],
+    "movement": [
+      {
+        "source_roots_px": [
+          [
+            688.0,
+            290.450439453125
+          ],
+          [
+            690.0,
+            437.1111145019531
+          ]
+        ]
+      },
+      {
+        "source_roots_px": [
+          [
+            694.0,
+            291.1147766113281
+          ],
+          [
+            698.0,
+            439.9448547363281
+          ]
+        ]
+      },
+      {
+        "source_roots_px": [
+          [
+            692.5050048828125,
+            290.1261901855469
+          ],
+          [
+            696.0,
+            438.7155456542969
+          ]
+        ]
+      },
+      {
+        "source_roots_px": [
+          [
+            693.0,
+            289.8609313964844
+          ],
+          [
+            700.0,
+            438.5172424316406
+          ]
+        ]
+      }
+    ],
+    "dodge": [
+      {
+        "source_roots_px": [
+          [
+            630.0,
+            274.1549987792969
+          ],
+          [
+            628.0,
+            383.5425109863281
+          ]
+        ]
+      },
+      {
+        "source_roots_px": [
+          [
+            627.0,
+            273.36590576171875
+          ],
+          [
+            628.0,
+            385.7960205078125
+          ]
+        ]
+      },
+      {
+        "source_roots_px": [
+          [
+            722.0,
+            273.09906005859375
+          ],
+          [
+            726.0,
+            388.7716369628906
+          ]
+        ]
+      },
+      {
+        "source_roots_px": [
+          [
+            629.0,
+            271.61749267578125
+          ],
+          [
+            627.3280029296875,
+            386.6332702636719
+          ]
+        ]
+      }
+    ]
+  }
+}
