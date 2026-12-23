@@ -6,3 +6,12 @@ Zurückgestellte Verbesserungen für eine spätere Etappe. Die bestehenden Funkt
 - Sichtbare Raumhintergründe, die erst bei Interaktion durch Konfigurationsfenster bedeckt werden.
 - Ein einheitliches Bedienungsprinzip für sämtliche Räume.
 - Optischer Feinschliff der Raumgrafiken und Interfaces.
+
+## Meilensteinmenü
+
+- Eigenständige Oberfläche ohne gewöhnlichen Hauptmenühintergrund.
+- Kategorien Kampagne, Endless, Schiffsausbau, Champions, Spielmodi und Langzeitziele.
+- Scrollbare Einträge mit Fortschrittsanzeige, sichtbaren Belohnungen und Abholfunktion. Erfüllte, abholbare und bereits abgeholte Einträge eindeutig unterscheiden.
+- Reguläre Meilensteine können Juwelen vergeben. Einmalige Abholung und bestehende Belege bleiben erhalten. Mengen und Preise bleiben offen.
+
+Siehe [MOD-01-Konzept](reports/MOD_01_ENDLESS_KONZEPT.md) und QST-03 in der Master-Roadmap. Die Oberfläche bleibt eine spätere Aufgabe.
