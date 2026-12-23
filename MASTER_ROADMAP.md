@@ -6,7 +6,7 @@ Diese Datei ist die zentrale, verbindliche Entwicklungsroadmap. Die bisherige [R
 
 **MOD-03 und Interior** sind über die gemeinsame Moduswahl und die vorhandenen Räume integriert. Die [Abschlussprüfung](reports/MOD03_INTERIOR_ABSCHLUSS.md) dokumentiert die acht funktionalen Räume und ihre verbleibenden Aufgaben. Die [zweite Roadmap](ROADMAP_2_BACKLOG.md) sammelt zurückgestellte Darstellungs- und Bedienungswünsche.
 
-Das [Endless-Konzept](reports/MOD_01_ENDLESS_KONZEPT.md) liegt zur gemeinsamen Bewertung vor. Die Umsetzung von **MOD-01** steht aus. Die sichtbaren Außenmodule nach **INT-03, INT-07 und INT-16** sowie die abschließende Gesamtbalance bleiben zurückgestellt. MOD-02/04/05 bleiben offen.
+Das [überarbeitete Endless-Konzept](reports/MOD_01_ENDLESS_KONZEPT.md) liegt mit [isolierten PvE-Proben](reports/MOD_01_PROBEMESSUNG.csv) zur Bewertung vor. Die Umsetzung von **MOD-01** steht aus. Die sichtbaren Außenmodule nach **INT-03, INT-07 und INT-16** sowie die abschließende Gesamtbalance bleiben zurückgestellt. MOD-02/04/05 bleiben offen.
 
 ## Status und Zählung
 
@@ -161,7 +161,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 ### MOD – Neue Spielmodi
 
-- **MOD-01: Endless-Modus.** — Analysiert · [Konzept](reports/MOD_01_ENDLESS_KONZEPT.md). Wellen, Bossreferenzen, Ausfahrt, Rekorde und vorgeschlagene Auszahlungen sind beschrieben. Gemeinsame Bewertung und spätere Umsetzung stehen aus.
+- **MOD-01: Endless-Modus.** — Analysiert · [Revidiertes Konzept](reports/MOD_01_ENDLESS_KONZEPT.md). Begrenzte Skalierung, sechs Herausforderungen, Prüfpunktversorgung, Meilensteine und Logistik-Budget sind mit [PvE-Proben](reports/MOD_01_PROBEMESSUNG.csv) dokumentiert. Vollständige Läufe, Freigabe und Umsetzung stehen aus.
 
 - **MOD-02: Boss Rush.** — Offen · [Nachweis oder Bezug](combat_test_arena.py). Die Testarena bietet Bossprüfungen. Ein regulärer Boss-Rush-Modus ist nicht nachgewiesen.
 
