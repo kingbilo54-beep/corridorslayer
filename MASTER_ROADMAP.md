@@ -179,13 +179,13 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 ### CHM – Champions und Summons
 
-- **CHM-01: Gesamtkonzept für Champions und Summons.** — Teilweise umgesetzt · [Nachweis oder Bezug](champions/README.md). Registry und Beschwörung sind dokumentiert. Ein vollständiges Gesamtkonzept für alle Klassen fehlt. Die spätere Rolle der Champions in Kampagne, Statuswerten und weiteren Systemen bleibt eine offene Konzeptentscheidung.
+- **CHM-01: Gesamtkonzept für Champions und Summons.** — Teilweise umgesetzt · [Asset-Bestandsaufnahme](reports/CHAMPION_ASSET_VORBEREITUNG.md). Registry und Beschwörung sind dokumentiert. Die spätere Rolle der Champions in Kampagne, Statuswerten und weiteren Systemen bleibt eine offene Konzeptentscheidung.
 
 - **CHM-02: Individuelle Klassen und Fähigkeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](champions/registry.json). Drei Champions besitzen unterschiedliche Werte und Fähigkeiten. Ein vollständiger Klassenkatalog ist nicht belegt.
 
-- **CHM-03: Erste vollständige Champion-Auswahl.** — Teilweise umgesetzt · [Nachweis oder Bezug](champions/registry.json). Ingenieur, Lyra und Nova sind registriert. Die Zielgröße einer vollständigen Auswahl ist nicht dokumentiert.
+- **CHM-03: Erste vollständige Champion-Auswahl.** — Teilweise umgesetzt · [Registry und Asset-Bestand](reports/CHAMPION_ASSET_VORBEREITUNG.md). Ingenieur, Lyra und Nova sind registriert. Kuroi, Luna und Solaris liegen als unregistrierte Bildentwürfe vor. Die Zielgröße einer vollständigen Auswahl bleibt offen.
 
-- **CHM-04: Champion-Sprites und Animationen.** — Teilweise umgesetzt · [Nachweis oder Bezug](champions/README.md). Alle drei registrierten Figuren haben Bilddateien. Ein vollständiger Satz individueller Animationen ist nicht belegt.
+- **CHM-04: Champion-Sprites und Animationen.** — Teilweise umgesetzt · [Produktionsvorgaben](reports/CHAMPION_ASSET_VORBEREITUNG.md). Drei getrennte Manifeste und eine Validierung bereiten die spätere Produktion vor. Vollständige freigestellte Figuren und individuelle Animationssheets sind noch nicht abgenommen.
 
 - **CHM-05: Aktive und passive Fähigkeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](summon_system.py). Aktive Fähigkeiten und passive Sammlungsboni bestehen. Die Abdeckung aller geplanten Champion-Rollen fehlt. Die künftige Rolle aktiver und passiver Champion-Fähigkeiten wird gesondert entschieden.
 
@@ -193,7 +193,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **CHM-07: Summon- und Championprogression ausbalancieren.** — Analysiert · [Nachweis oder Bezug](tests/test_stage10_comparison.py). Vergleichswerkzeuge decken Skillbäume ab. Eine eigenständige vollständige Summon-Balance ist nicht dokumentiert.
 
-- **CHM-08: Champion- und Summon-Oberfläche überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](champions/registry.json). Champion-Verwaltung ist vorhanden. Eine abschließende Oberflächenabnahme ist nicht belegt.
+- **CHM-08: Champion- und Summon-Oberfläche überarbeiten.** — Teilweise umgesetzt · [Pygame-Prüfung und Rendererbedarf](reports/CHAMPION_ASSET_VORBEREITUNG.md). Beschwörung, Sammlung und Auswahl wurden mit vorhandenen Bildern gerendert geprüft. Die Anbindung der künftigen Animationspakete und die visuelle Endabnahme stehen aus.
 
 ### QST – Quests und Langzeitmotivation
 
