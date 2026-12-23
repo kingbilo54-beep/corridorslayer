@@ -48,25 +48,50 @@ Die Raster sind aus Bildinhalt und Abmessungen abgeleitet. Framezeiten, Reihenfo
 
 ## Produktionsvorgaben
 
-Je registriertem Champion liegen `metadata.json` und eine Anleitung in `effects/` unter `champions/<id>/new_asset/`. Der Status ist `planned`. Die Angaben sind Zielwerte und keine Messung fertiggestellter Animationen.
+### Verbindlicher Standard für CHM-01 bis CHM-05 und CHM-08
 
-| Datei | Empfehlung | Verwendung |
-| --- | --- | --- |
-| `master.png` | 1536 × 2048, transparentes RGBA | Ganzkörperillustration mit vollständig sichtbarer Silhouette und etwas Rand. |
-| `portrait.png` | 768 × 768, RGBA | Gesicht und Oberkörper, ruhiger Ausschnitt für kleine Karten und die Sammlung. |
-| `idle.png` | 512 × 512 je Frame, 8 Frames, Raster 4 × 2, 12 FPS, Schleife | Gleichmäßiger Zyklus mit stabiler Standposition. Gesamtbild 2048 × 1024. |
-| `ability.png` | 512 × 512 je Frame, 12 Frames, Raster 4 × 3, 20 FPS, einmalig | Vorbereitung, Aktion und Rückkehr. Gesamtbild 2048 × 1536. |
-| `effects/*.png` | 256 × 256 je Frame, zunächst 8 Frames, Raster 4 × 2, 20 FPS | Individuelle visuelle Rückmeldung, getrennt vom Körper. Bei größeren Effekten die Zielgröße im Manifest anpassen. |
+Der Standard gilt für Ingenieur, Lyra, Nova und jeden zukünftigen Champion. Die Bestandsaufnahme oben beschreibt den früheren Prüfstand. Die Manifeste in `champions/<id>/new_asset/` dokumentieren Produktionsziele mit Status `planned`. Sie bestätigen weder eine Lieferung noch die Integration ins Spiel.
 
-Für die drei Figuren ist eine konsistente Dreiviertelansicht nach rechts vorgesehen, passend zur Blickrichtung des Spielerschiffs. Porträts dürfen frontal bleiben. Die Bildmitte der Figur und der Standanker müssen zwischen Frames stabil sein. Alle Koordinaten beziehen sich normiert auf die jeweilige Frame-Zelle, mit Ursprung oben links. Die empfohlenen Körperanker liegen bei `[0.5, 0.88]`, der Effektanker bei `[0.5, 0.5]`. Frames liegen zeilenweise ohne Zwischenräume. Transparente Ränder müssen Platz für Bewegung lassen und dürfen keine Schachbrettmuster enthalten. Bei sehr kleinen Karten ist eine eigene lesbare Porträtkomposition wichtiger als zusätzliche Details.
+**Freigabe.** Das freigegebene Lyra-Masterbild ist die verbindliche Stilreferenz. Maßgeblich ist die semi-realistische, stilisierte, handgemalte Verbindung von Dark Fantasy und Science-Fiction mit klaren Formen und mehrschichtiger Schattierung. Jeder Champion erhält ein eigenes Design, eine erkennbare Silhouette und individuelle Fähigkeitseffekte. Stilgerechte, bereits freigegebene Masterbilder und Porträts bleiben erhalten. Zuerst nur das Masterbild zur visuellen Freigabe vorlegen. Erst danach die übrigen Assets anhand genau dieser Fassung produzieren.
 
-Für Ingenieur ist ein Reparaturimpuls, für Lyra ein Ziel-Overlay und für Nova ein Plasma-Einschlag als Effektmotiv vorgeschlagen. Sie illustrieren vorhandene Fähigkeiten und ändern deren Wirkung nicht. Weitere Effektblätter können später mit eigener Geometrie im Manifest ergänzt werden.
+### Animationsrichtwerte
+
+| Sequenz | Frames | FPS | Dauer | Wiedergabe |
+| --- | ---: | ---: | ---: | --- |
+| Idle | 32 | 12 | 2,67 s | nahtlose Schleife |
+| Buff- oder Heilungsaktivierung | 32 | 16 | 2 s | einmalig |
+| Aufstieg | 24 | 16 | 1,5 s | einmalig |
+| Luftangriff | 32 | 16 | 2 s | einmalig |
+| Landung | 24 | 16 | 1,5 s | einmalig |
+| Projektil oder Energieübertragung | 24 | 16 | 1,5 s | je Auslösung |
+| Einschlag oder Fähigkeitseffekt | 24 | 16 | 1,5 s | je Auslösung oder Schleife bei anhaltender Wirkung |
+| Beschwörungseffekt | 48 | 16 | 3 s | einmalig |
+
+Die Werte gelten pro Sequenz. Nach visueller Prüfung dürfen Framezahl und FPS angepasst werden. Grund und tatsächliche Werte im Manifest festhalten. Animationen können überlappen. Ihre Gesamtdauer bestimmt weder Abklingzeit noch Zeitpunkt oder Dauer einer Spielwirkung.
+
+### Rollen und Produktionspläne
+
+**Support** zeigt Vorbereitung, erkennbare Aktivierung, Energie- oder Signalübertragung, sichtbare Wirkung am Spielerschiff und ruhige Rückkehr ins Idle. **Offensive** zeigt Vorbereitung, Aufstieg, Luftangriff, Projektil oder direkte Schadenswirkung, Einschlag und Rückkehr mit Landung. Für jede neue Figur zuerst die reale Fähigkeit und ihr Ziel bestimmen, dann die passenden Phasen wählen. Passive Sammlungsboni lösen allein keine aktive Sequenz aus.
+
+| Produktionsplan | Abnahme anhand der [Registry](../champions/registry.json) |
+| --- | --- |
+| [Ingenieur](../champions/ingenieur/new_asset/effects/README.md) · Support | Feld-Reparatur mit aktivierter Hand, ausfahrenden Werkzeugarmen, Drohnen und türkis-amberfarbenem Energiestrahl. Rekonstruktion an der Schiffshülle zeigt die sofortige Heilung von 12 % der maximalen Hülle. |
+| [Lyra](../champions/lyra/new_asset/effects/README.md) · Support | Visier und Kristalle richten sich aus. Ein Scan überträgt die Zielinformationen. Zielring mit freier Mitte und sichtbare Aura am Spielerschiff zeigen +25 % Krit-Chance für 6 s. Kein eigener Schaden oder Heilimpuls. |
+| [Nova](../champions/nova/new_asset/effects/README.md) · Offensive | Plasmakanone vorbereiten, aufsteigen, in der Luft ausrichten und feuern. Plasmaprojektil und Einschlag kennzeichnen das vorderste Ziel mit vierfachem Kanonenschaden. Kontrolliert zurückkehren, landen und ins Idle übergehen. |
+
+### Produktion und Sichtprüfung
+
+1. Hauptposen und Übergänge festlegen. Danach natürliche Beschleunigung, Abbremsen und flüssige Zwischenframes ausarbeiten. Ausrüstung eigenständig und koordiniert bewegen. Keine künstlich vervielfältigten Frames und keine bloße Verschiebung der Gesamtfigur.
+2. Anatomie, Maßstab, Anker und Dreiviertelansicht nach rechts stabil halten. Flugbahn und Standanker getrennt behandeln. In **jedem Ganzkörperframe** links und rechts jeweils mindestens 10 % der Zellbreite, oben und unten jeweils mindestens 10 % der Zellhöhe vollständig transparent halten. Ausrüstung, Kleidung und Leuchten mitzählen. Keine abgeschnittenen Elemente, Farbsäume oder gemalten Schachbrettmuster.
+3. Pro Animation ein eigenes RGBA-PNG-Spritesheet mit gleich großen Zellen und eine gleichnamige GIF-Vorschau unter `previews/` liefern. Statische Dateien sind `master.png` und `portrait.png`. Für Effekte gilt der Unterordner `effects/`. Das Raster wird zeilenweise von links oben gelesen, ohne Zwischenräume.
+4. In `metadata.json` tatsächliche Dateipfade, Bild- und Zellmaße, Raster (Spalten × Zeilen), Reihenfolge, Framezahl, FPS, Framedauer in ms (1000 / FPS), Schleifenverhalten und normierte Anker je Zelle ab links oben erfassen. Bei gerichteten Effekten Start- und Zielanker angeben. Planwerte vor Abnahme mit den Exporten abgleichen.
+5. Alle Frames auf hellem und dunklem Grund sowie die komplette Sequenz in Originalgeschwindigkeit prüfen. Schleifenübergang, Bewegungsfluss, Standfestigkeit und Lesbarkeit am Schiff kontrollieren. Die Vorschau darf zur Prüfung wiederholen, auch wenn der Spieleffekt einmalig läuft.
 
 ## Spätere Renderer-Anbindung
 
-1. Einen separaten, größenbegrenzten Ladecache für freigegebene Manifeste einführen. PNGs erst bei Bedarf laden und Frame-Zellen aus den Metadaten lesen. Das bestehende Registry- und Fallback-Verhalten für unvollständige Pakete beibehalten.
+1. Einen separaten, größenbegrenzten Ladecache für freigegebene Manifeste einführen. Animationssheets und skalierte Frames nur für die aktuelle Ansicht oder Aktion bei Bedarf laden, bei erreichtem Speicherlimit die am längsten ungenutzten Einträge verwerfen und Frame-Zellen aus den Metadaten lesen. Das bestehende Registry- und Fallback-Verhalten für unvollständige Pakete beibehalten.
 2. Im Beschwörungs- und Sammlungsrenderer Ganzkörper und Porträt getrennt auflösen. Das Porträt proportional in die Zielkarte einpassen. Auswahl und Zugänglichkeit bleiben unverändert.
 3. Für eine spätere Kampfvisualisierung die vorhandenen Fähigkeitsereignisse als Auslöser verwenden. Animationen und Effekte dürfen Schadensberechnung, Abklingzeit oder Heilung nicht verändern. Da derzeit keine Figuren im Kampffeld gezeichnet werden, muss die spätere Platzierung gesondert entschieden werden.
 4. Vor Freigabe PNG-Transparenz, Frame-Grenzen, Anker, Schleifen und Lesbarkeit bei kleinen Größen visuell abnehmen. Der Validator prüft Metadaten und optional PNG-Header und Maße. Er ersetzt keine Sichtprüfung der Freistellung oder Bewegung.
 
-Die isolierte Prüfung läuft mit `python tools/validate_champion_visuals.py`. Nach Lieferung aller Bilder prüft `python tools/validate_champion_visuals.py --require-assets` zusätzlich ihre PNG-Header und Abmessungen. Die zweite Prüfung ist für die geplanten Pakete noch nicht erfüllt.
+Die isolierte Prüfung läuft mit `python tools/validate_champion_visuals.py`. Nach Lieferung aller Bilder prüft `python tools/validate_champion_visuals.py --require-assets` zusätzlich ihre PNG-Header und Abmessungen. Zusätzliche Körperphasen wie `ascent` und `landing` separat prüfen, da der bisherige Validator nur Master, Porträt, Idle, Ability und die Effektliste erfasst. Die zweite Prüfung ist für die geplanten Pakete noch nicht erfüllt.

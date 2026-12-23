@@ -180,20 +180,26 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 ### CHM – Champions und Summons
 
 - **CHM-01: Gesamtkonzept für Champions und Summons.** — Teilweise umgesetzt · [Asset-Bestandsaufnahme](reports/CHAMPION_ASSET_VORBEREITUNG.md). Registry und Beschwörung sind dokumentiert. Die spätere Rolle der Champions in Kampagne, Statuswerten und weiteren Systemen bleibt eine offene Konzeptentscheidung.
+  - [Produktionsstandard](reports/CHAMPION_ASSET_VORBEREITUNG.md#produktionsvorgaben) · Für alle bestehenden und künftigen Champions gilt das freigegebene Lyra-Masterbild als Stilreferenz. Erst nach visueller Freigabe des jeweiligen Masterbilds beginnt die vollständige Produktion.
 
 - **CHM-02: Individuelle Klassen und Fähigkeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](champions/registry.json). Drei Champions besitzen unterschiedliche Werte und Fähigkeiten. Ein vollständiger Klassenkatalog ist nicht belegt.
+  - [Produktionsstandard](reports/CHAMPION_ASSET_VORBEREITUNG.md#produktionsvorgaben) · Für jede Fähigkeit die passende Sequenz planen. Support zeigt Aktivierung, Übertragung und Wirkung am Spielerschiff. Offensive zeigt Vorbereitung, Aufstieg, Luftangriff, Projektil oder Direktwirkung, Einschlag und Rückkehr mit Landung.
 
 - **CHM-03: Erste vollständige Champion-Auswahl.** — Teilweise umgesetzt · [Registry und Asset-Bestand](reports/CHAMPION_ASSET_VORBEREITUNG.md). Ingenieur, Lyra und Nova sind registriert. Kuroi, Luna und Solaris liegen als unregistrierte Bildentwürfe vor. Die Zielgröße einer vollständigen Auswahl bleibt offen.
+  - [Produktionsstandard](reports/CHAMPION_ASSET_VORBEREITUNG.md#produktionsvorgaben) · Ingenieur, Lyra und Nova nach den individuellen Produktionsplänen prüfen. Stilgerechte, freigegebene Masterbilder und Porträts erhalten. Dieselbe Abnahme gilt für jede spätere Erweiterung.
 
 - **CHM-04: Champion-Sprites und Animationen.** — Teilweise umgesetzt · [Produktionsvorgaben](reports/CHAMPION_ASSET_VORBEREITUNG.md). Drei getrennte Manifeste und eine Validierung bereiten die spätere Produktion vor. Vollständige freigestellte Figuren und individuelle Animationssheets sind noch nicht abgenommen.
+  - [Produktionsstandard](reports/CHAMPION_ASSET_VORBEREITUNG.md#produktionsvorgaben) · Richtwerte nach Sichtprüfung anpassbar. Idle 32 Frames bei 12 FPS, Aktivierung und Luftangriff je 32, Aufstieg, Landung, Projektile, Übertragung und Fähigkeitseffekte je 24, Beschwörung 48 bei jeweils 16 FPS. Separate PNG-Sheets, GIFs und Metadaten abnehmen. Pro Ganzkörperframe mindestens 10 % transparenter Rand auf jeder Seite.
 
 - **CHM-05: Aktive und passive Fähigkeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](summon_system.py). Aktive Fähigkeiten und passive Sammlungsboni bestehen. Die Abdeckung aller geplanten Champion-Rollen fehlt. Die künftige Rolle aktiver und passiver Champion-Fähigkeiten wird gesondert entschieden.
+  - [Produktionsstandard](reports/CHAMPION_ASSET_VORBEREITUNG.md#produktionsvorgaben) · Die Animation folgt dem tatsächlichen Fähigkeitsereignis. Feld-Reparatur, Ziel-Overlay und Plasmastoß getrennt abnehmen. Visuelle Phasen dürfen weder Wirkung noch Timing der Mechanik verändern.
 
 - **CHM-06: Nexus-Synergien.** — Teilweise umgesetzt · [Nachweis oder Bezug](tests/test_commander_v2.py). Nexus und Champion-Boni werden berücksichtigt. Eine vollständige Synergieabnahme fehlt. Die spätere Verbindung von Champions mit Nexus und weiteren Systemen bleibt konzeptionell offen.
 
 - **CHM-07: Summon- und Championprogression ausbalancieren.** — Analysiert · [Nachweis oder Bezug](tests/test_stage10_comparison.py). Vergleichswerkzeuge decken Skillbäume ab. Eine eigenständige vollständige Summon-Balance ist nicht dokumentiert.
 
 - **CHM-08: Champion- und Summon-Oberfläche überarbeiten.** — Teilweise umgesetzt · [Pygame-Prüfung und Rendererbedarf](reports/CHAMPION_ASSET_VORBEREITUNG.md). Beschwörung, Sammlung und Auswahl wurden mit vorhandenen Bildern gerendert geprüft. Die Anbindung der künftigen Animationspakete und die visuelle Endabnahme stehen aus.
+  - [Produktionsstandard](reports/CHAMPION_ASSET_VORBEREITUNG.md#produktionsvorgaben) · Porträt und Silhouette in Zielgröße prüfen, individuelle Beschwörung in Normalgeschwindigkeit abnehmen. Sheets nur bei Bedarf laden, Animationscaches begrenzen und bestehende Fallbacks erhalten.
 
 ### QST – Quests und Langzeitmotivation
 

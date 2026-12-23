@@ -9,11 +9,11 @@
       "file": "master.png",
       "size_px": [
         1536,
-        2048
+        1536
       ],
       "anchor": [
         0.5,
-        0.96
+        0.85
       ]
     },
     "portrait": {
@@ -29,53 +29,143 @@
     },
     "idle": {
       "file": "idle.png",
+      "preview": "previews/idle.gif",
+      "size_px": [
+        6144,
+        3072
+      ],
       "frame_size_px": [
-        512,
-        512
+        768,
+        768
       ],
       "grid": [
-        4,
-        2
+        8,
+        4
       ],
-      "frame_count": 8,
+      "frame_count": 32,
       "fps": 12,
+      "frame_duration_ms": 83.33333333333333,
       "loop": true,
       "anchor": [
         0.5,
-        0.88
+        0.85
       ]
     },
     "ability": {
       "file": "ability.png",
+      "preview": "previews/ability.gif",
+      "size_px": [
+        6144,
+        3072
+      ],
       "frame_size_px": [
-        512,
-        512
+        768,
+        768
       ],
       "grid": [
-        4,
-        3
+        8,
+        4
       ],
-      "frame_count": 12,
-      "fps": 20,
+      "frame_count": 32,
+      "fps": 16,
+      "frame_duration_ms": 62.5,
       "loop": false,
       "anchor": [
         0.5,
-        0.88
+        0.85
       ]
     },
     "effects": [
       {
         "file": "effects/target_overlay.png",
+        "preview": "previews/target_overlay.gif",
+        "size_px": [
+          2304,
+          1536
+        ],
         "frame_size_px": [
-          256,
-          256
+          384,
+          384
         ],
         "grid": [
-          4,
-          2
+          6,
+          4
         ],
-        "frame_count": 8,
-        "fps": 20,
+        "frame_count": 24,
+        "fps": 16,
+        "frame_duration_ms": 62.5,
+        "loop": false,
+        "anchor": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "file": "effects/targeting_pulse.png",
+        "preview": "previews/targeting_pulse.gif",
+        "size_px": [
+          2304,
+          1536
+        ],
+        "frame_size_px": [
+          384,
+          384
+        ],
+        "grid": [
+          6,
+          4
+        ],
+        "frame_count": 24,
+        "fps": 16,
+        "frame_duration_ms": 62.5,
+        "loop": false,
+        "anchor": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "file": "effects/critical_buff.png",
+        "preview": "previews/critical_buff.gif",
+        "size_px": [
+          2304,
+          1536
+        ],
+        "frame_size_px": [
+          384,
+          384
+        ],
+        "grid": [
+          6,
+          4
+        ],
+        "frame_count": 24,
+        "fps": 16,
+        "frame_duration_ms": 62.5,
+        "loop": true,
+        "anchor": [
+          0.5,
+          0.5
+        ]
+      },
+      {
+        "file": "effects/summon_effect.png",
+        "preview": "previews/summon_effect.gif",
+        "size_px": [
+          3072,
+          2304
+        ],
+        "frame_size_px": [
+          384,
+          384
+        ],
+        "grid": [
+          8,
+          6
+        ],
+        "frame_count": 48,
+        "fps": 16,
+        "frame_duration_ms": 62.5,
         "loop": false,
         "anchor": [
           0.5,
@@ -83,5 +173,7 @@
         ]
       }
     ]
-  }
+  },
+  "frame_order": "row_major_left_to_right_top_to_bottom",
+  "minimum_full_body_padding_per_side": 0.1
 }
