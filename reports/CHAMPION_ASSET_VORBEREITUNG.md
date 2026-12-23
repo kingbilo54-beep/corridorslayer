@@ -8,7 +8,7 @@ Die Registry enthält Ingenieur, Lyra und Nova. Nur diese drei sind derzeit übe
 
 | Ansicht | Aktueller Pfad und Verhalten |
 | --- | --- |
-| Beschwörung | `main._draw_summon_ceremony()` lädt beim Aufdecken `SummonSystem.sprite()` und damit `figure.png` aus der Registry. Ergebnis-Karten bevorzugen `portrait.jpg`, bei fehlendem Porträt folgt das Figurensprite. |
+| Beschwörung | `Game._draw_summon_ceremony()` lädt beim Aufdecken `SummonSystem.sprite()` und damit `figure.png` aus der Registry. Ergebnis-Karten bevorzugen `portrait.jpg`, bei fehlendem Porträt folgt das Figurensprite. |
 | Sammlung | Karten verwenden `sprite()`, die große Ansicht verwendet `portrait()` mit Figuren-Fallback. Nicht besessene Karten werden abgeblendet. |
 | Auswahl | Die Sammlung und die aktive Teamleiste bilden die Auswahl. Die Leiste nutzt Porträts, ersatzweise Figuren. Ausrüstung und Wechsel benutzen die vorhandene `SummonSystem`-Logik. |
 | Kampf | Die ausgerüsteten Champions liefern Werte und Fähigkeiten. Das HUD zeigt Namen beziehungsweise Fähigkeiten und Abklingzeiten. Es wird kein Champion-Körper-Spritesheet abgespielt. Ingenieur zeigt Heilungsfeedback, Lyra setzt den Krit-Buff, Nova erzeugt am Ziel Schadenszahl und Partikel. Die Effekte stammen aus dem bestehenden Kampfcode. |
@@ -25,7 +25,20 @@ Die vier Wege wurden mit isolierten temporären Daten im echten Pygame-Zeichenpf
 
 `figure.png` und `portrait.jpg` sind statisch. Die Porträts enthalten Hintergründe und werden als opake Flächen geladen. `sprite()` skaliert registrierte Figuren proportional in die angeforderte Größe. Fehlt die Figur, wird zunächst ein vorhandenes `summon/units`-Sprite versucht, danach gegebenenfalls ein prozeduraler Ersatz. Bei fehlendem Porträt wird `sprite()` verwendet. Die Bildcaches sind nach Schlüssel und Größe organisiert, derzeit ohne feste Obergrenze.
 
-Im lokalen Arbeitsverzeichnis lag zusätzlich `champions/ingenieur/new_asset/master.png` mit 1254 × 1254 RGB. Es zeigt einen anderen Entwurf mit deckendem grauem Hintergrund. Diese lokale Quelldatei ist nicht registriert, erfüllt die unten empfohlenen Zielmaße und Freistellung noch nicht und wurde für diesen Auftrag weder verändert noch versioniert.
+## Lokal hinzugekommene Kandidaten
+
+Unter `champions/ingenieur/new_asset/` lagen bei der abschließenden Prüfung zusätzliche, unversionierte Bilddateien vor. Sie wurden weder verändert noch in diesen Commit aufgenommen.
+
+| Datei | Gemessene Größe | Vorläufiger Befund |
+| --- | --- | --- |
+| `master.png` | 1254 × 1254 RGB | Ganzkörperentwurf mit deckendem grauem Hintergrund. |
+| `portrait.png` | 1254 × 1254 RGBA | Porträtkandidat. Zielausschnitt und Transparenz prüfen. |
+| `idle.png` | 3072 × 1536 RGBA | Bildinhalt passt zu einem möglichen 4 × 2-Raster mit 768 × 768 pro Zelle. |
+| `repair_beam.png` | 3072 × 384 RGBA | Mögliches 8 × 1-Raster mit 384 × 384 pro Zelle. |
+| `repair_drone.png` | 1280 × 640 RGBA | Mögliches 4 × 2-Raster mit 320 × 320 pro Zelle. |
+| `repair_impact.png` | 1536 × 768 RGBA | Mögliches 4 × 2-Raster mit 384 × 384 pro Zelle. Die letzte Zelle ist bei dieser Aufteilung leer. |
+
+Die Raster sind aus Bildinhalt und Abmessungen abgeleitet. Framezeiten, Reihenfolge und Anker sind noch zu bestätigen. Eine `ability.png` wurde lokal nicht gefunden. Die Kandidaten weichen von den geplanten Zielmaßen und Effektpfaden ab. Die Manifeste bleiben Produktionsvorgaben, bis die Kandidaten geprüft und ihre tatsächlichen Werte eingetragen sind.
 
 ## Weitere Materialien
 
