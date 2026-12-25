@@ -15,10 +15,10 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 | Status | Anzahl |
 | --- | ---: |
 | Offen | 38 |
-| Analysiert | 6 |
+| Analysiert | 7 |
 | Teilweise umgesetzt | 35 |
 | Prüfung ausstehend | 4 |
-| Abgeschlossen | 18 |
+| Abgeschlossen | 17 |
 | Umgesetzt | 5 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
@@ -86,11 +86,11 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **BAL-05: HP-Entwicklung aller zwölf Rumpfstufen.** — Analysiert · [Nachweis oder Bezug](hull_progression.py). Zwölf Rümpfe und Grenznutzen sind berechnet. Einzelne Bonusvorschläge des älteren Berichts sind keine Freigabe.
 
-- **BAL-06: Upgrade-Kosten und Einnahmen abstimmen.** — Abgeschlossen · [Bisherige Umsetzung](reports/BAL_06_08_UMSETZUNG.md). [Aktuelle Kostenprüfung](reports/SPIELSTANDVERSIONEN_UND_UPGRADE_OEKONOMIE.md) enthält alle Modulpreise und Pflichtpfade. Weitere Preisänderungen bedürfen der Freigabe.
+- **BAL-06: Upgrade-Kosten und Einnahmen abstimmen.** — Analysiert · [Bisherige Umsetzung](reports/BAL_06_08_UMSETZUNG.md). [Neue Entscheidungsvorlage](reports/SPIELSTAND_UND_PROGRESSIONSZIELE.md) vergleicht Listenpreise und Pflichtpfade. Weitere Preisänderungen bedürfen der Freigabe.
 
-- **BAL-07: Aktives und passives Einkommen abstimmen.** — Analysiert · [Aktuelle Wirtschaftsprüfung](reports/SPIELSTANDVERSIONEN_UND_UPGRADE_OEKONOMIE.md). Fünf Kaufstrategien, Idle und zusätzliche Ressourcenquellen sind verglichen. Eine neue Gesamtkurve ist nicht freigegeben.
+- **BAL-07: Aktives und passives Einkommen abstimmen.** — Analysiert · [Aktuelle Wirtschaftsprüfung](reports/SPIELSTAND_UND_PROGRESSIONSZIELE.md). Fünf Kaufstrategien, Idle und zusätzliche Ressourcenquellen sind verglichen. Eine neue Gesamtkurve ist nicht freigegeben.
 
-- **BAL-08: Fortschrittsdauer und frühe Rumpfprogression.** — Teilweise umgesetzt · [Aktuelle Vergleichsläufe und Vorschlag](reports/SPIELSTANDVERSIONEN_UND_UPGRADE_OEKONOMIE.md). Frühe Kaufserien bleiben schnell. Eine gezielte Anpassung steht zur Entscheidung aus.
+- **BAL-08: Fortschrittsdauer und frühe Rumpfprogression.** — Teilweise umgesetzt · [Vergleichsläufe und Zieltermine](reports/SPIELSTAND_UND_PROGRESSIONSZIELE.md). Die neue Preiskurve und verbleibende Zielkonflikte stehen zur Entscheidung aus. Produktive Preise sind unverändert.
 
 - **BAL-09: Kampagnenabschluss mit Rumpfstufe 8–10.** — Teilweise umgesetzt · [Nachweis oder Bezug](reports/BAL_06_08_UMSETZUNG.md). R8 wurde bei 30 Hz einmal und bei 10 Hz mit drei Seeds erreicht. Die Modellgrenzen und Wiederholungen bleiben relevant.
 

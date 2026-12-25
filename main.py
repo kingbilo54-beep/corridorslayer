@@ -3927,7 +3927,7 @@ class Game(EnergyUI, InteriorOpsUI):
                 raise ValueError("Modulspielstand fehlt oder ist ungültig.")
             is_v2 = "skilltree_state" in raw
             profile = live_profile.load_state(raw["skilltree_state"]) if is_v2 else None
-            if not is_v2 or skill_path.exists():
+            if not is_v2:
                 legacy, _ = _read(skill_path)
                 if not isinstance(legacy, dict) or not isinstance(legacy.get("levels"), dict):
                     raise ValueError("Legacy-Skilldatei fehlt oder ist ungültig. Der Slot wurde nicht verändert.")

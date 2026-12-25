@@ -117,6 +117,24 @@ class SlotGameTests(unittest.TestCase):
         game._fire(f"slot_choose_{slot}")
         self.assertEqual(game.active_slot, slot, game._slot_error)
 
+    def test_v2_ignores_invalid_unused_legacy_skill_file(self):
+        game = self.game()
+        self.new(game, 1)
+        self.assertTrue(game._return_to_title())
+        module_path, skill_path = game.save_slots.paths(1)
+        skill_path.write_bytes(b"not valid json")
+        self.load(game, 1)
+        self.assertIsNotNone(game.skill_v2_profile)
+        self.assertTrue(game._return_to_title())
+        self.assertEqual(skill_path.read_bytes(), b"not valid json")
+
+        # A legacy profile still requires its own valid skill data.
+        raw = read_json(module_path)
+        raw.pop("skilltree_state")
+        write_json(module_path, raw)
+        self.assertFalse(game._activate_slot(1))
+        self.assertEqual(skill_path.read_bytes(), b"not valid json")
+
     def test_new_switch_autosave_restart_and_skill_isolation(self):
         game = self.game()
         self.assertEqual(game.state, game.TITLE)
@@ -195,12 +213,12 @@ class SlotGameTests(unittest.TestCase):
         self.assertEqual(game.state, game.CONFIRM)
         game._fire("slot_cancel")
         game._fire("slot_back")
-        game.save_slots.paths(1)[1].write_text("{broken", encoding="utf-8")
+        game.save_slots.paths(1)[0].write_text("{broken", encoding="utf-8")
         game._fire("slot_load")
         game._fire("slot_choose_1")
         self.assertIsNone(game.active_slot)
         self.assertEqual(game.state, game.SLOTS)
-        self.assertEqual(original, game.save_slots.paths(1)[0].read_bytes())
+        self.assertEqual(b"{broken", game.save_slots.paths(1)[0].read_bytes())
 
     def test_save_screens_render_with_buttons_inside_landscape(self):
         game = self.game()
