@@ -36,7 +36,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 | --- | --- |
 | Kampagne | 15 Sektoren mit 225 Missionen und chronologischer Bosseinführung in [Kampagnenkatalog](campaign_system.py) und [BAL-03-Bericht](artifacts/BAL03_BOSSCHRONOLOGIE.md). Weitere Spielmodi bleiben offen. |
 | Bossphasen | Getrennte Lebenspools, Transformation und Tod in [boss_phases.py](boss_phases.py). [Animationstests](tests/test_boss_v3_art.py) prüfen die Formauswahl. Die manuelle Sichtprüfung bleibt gesondert. |
-| Nexus v2 | [Katalog und Stat-System](skilltree_v2/catalog.json) mit sechs Bäumen, Profilverwaltung und Editor. [Profilverwaltung](skilltree_v2/live_profile.py) schützt Migrationen. Die Synergiebalance bleibt offen. |
+| Nexus v2 | [Katalog und Stat-System](skilltree_v2/catalog.json) mit sechs Bäumen, Profilverwaltung und Editor. [Profilverwaltung](skilltree_v2/live_profile.py) schützt Migrationen. Die Synergiebalance bleibt offen. [Versions- und Migrationskonzept](reports/SPIELSTANDVERSIONEN_UND_UPGRADE_OEKONOMIE.md) dokumentiert die getrennten Laufzeitpfade. Eine allgemeine Umschaltung ist noch nicht freigegeben. |
 | Spielstände | Drei unabhängige Slots in [save_slots.py](save_slots.py), geprüft durch [Slot-Tests](tests/test_save_slots.py). |
 | Upgrade-Freischaltungen | [Zentrale Voraussetzungen](upgrade_unlocks.py) und [Tests](tests/test_upgrade_unlocks.py) für Werftkäufe. |
 | Idle-System | [Gemeinsames Zeitbudget](idle_economy.py) und [Tests](tests/test_idle_economy.py) für Live- und Offline-Vergütung. |
@@ -86,11 +86,11 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **BAL-05: HP-Entwicklung aller zwölf Rumpfstufen.** — Analysiert · [Nachweis oder Bezug](hull_progression.py). Zwölf Rümpfe und Grenznutzen sind berechnet. Einzelne Bonusvorschläge des älteren Berichts sind keine Freigabe.
 
-- **BAL-06: Upgrade-Kosten und Einnahmen abstimmen.** — Abgeschlossen · [Nachweis oder Bezug](reports/BAL_06_08_UMSETZUNG.md). Rumpf- und Modulpreise wurden gezielt angepasst und mit Kaufprüfungen validiert.
+- **BAL-06: Upgrade-Kosten und Einnahmen abstimmen.** — Abgeschlossen · [Bisherige Umsetzung](reports/BAL_06_08_UMSETZUNG.md). [Aktuelle Kostenprüfung](reports/SPIELSTANDVERSIONEN_UND_UPGRADE_OEKONOMIE.md) enthält alle Modulpreise und Pflichtpfade. Weitere Preisänderungen bedürfen der Freigabe.
 
-- **BAL-07: Aktives und passives Einkommen abstimmen.** — Analysiert · [Nachweis oder Bezug](reports/BAL_06_08_UMSETZUNG.md). Einnahmen einschließlich Offline-Anteil wurden in fünf Strategien verglichen. Idle und Belohnungen blieben unverändert.
+- **BAL-07: Aktives und passives Einkommen abstimmen.** — Analysiert · [Aktuelle Wirtschaftsprüfung](reports/SPIELSTANDVERSIONEN_UND_UPGRADE_OEKONOMIE.md). Fünf Kaufstrategien, Idle und zusätzliche Ressourcenquellen sind verglichen. Eine neue Gesamtkurve ist nicht freigegeben.
 
-- **BAL-08: Fortschrittsdauer und frühe Rumpfprogression.** — Teilweise umgesetzt · [Nachweis oder Bezug](reports/BAL_06_08_UMSETZUNG.md). Preise und Dauer wurden verglichen. Rumpf 3 erreicht die Orientierung von drei bis vier Tagen weiterhin nicht.
+- **BAL-08: Fortschrittsdauer und frühe Rumpfprogression.** — Teilweise umgesetzt · [Aktuelle Vergleichsläufe und Vorschlag](reports/SPIELSTANDVERSIONEN_UND_UPGRADE_OEKONOMIE.md). Frühe Kaufserien bleiben schnell. Eine gezielte Anpassung steht zur Entscheidung aus.
 
 - **BAL-09: Kampagnenabschluss mit Rumpfstufe 8–10.** — Teilweise umgesetzt · [Nachweis oder Bezug](reports/BAL_06_08_UMSETZUNG.md). R8 wurde bei 30 Hz einmal und bei 10 Hz mit drei Seeds erreicht. Die Modellgrenzen und Wiederholungen bleiben relevant.
 
