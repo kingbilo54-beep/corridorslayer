@@ -4444,6 +4444,8 @@ class Game(EnergyUI, InteriorOpsUI):
             groups = {p: {k: v for k, v in ranks.items() if k.startswith(p)} for p in "ADBUKL"}
             loadout = self._v2_loadout()
         for combat in (self.idle_combat, self.pve):
+            if new_round and combat is self.pve:
+                combat.champion_actions.clear()
             combat.dmg_level = kan_l
             combat.speed_level = self.modules.get("antrieb").level
             combat.tactical_abilities_enabled = bool(
@@ -4469,8 +4471,10 @@ class Game(EnergyUI, InteriorOpsUI):
             # AUFTRAG 8: Champion-Faehigkeiten ans Gefecht. Laufende
             # Abklingzeiten bleiben erhalten, solange dieselbe Zahl von
             # Faehigkeiten aktiv ist (kein CD-Reset durch Mid-Fight-Sync).
-            if len(getattr(combat, "champ_skills", [])) != len(sk_defs):
-                combat.champ_cd = [0.0] * len(sk_defs)
+            old_cds = {sk.get("key"): combat.champ_cd[i]
+                       for i, sk in enumerate(combat.champ_skills)
+                       if i < len(combat.champ_cd)}
+            combat.champ_cd = [old_cds.get(sk.get("key"), 0.0) for sk in sk_defs]
             combat.champ_skills = sk_defs
             if v2:
                 continue
@@ -10132,6 +10136,10 @@ class Game(EnergyUI, InteriorOpsUI):
                 sub.set_alpha(int(235 * fade))
                 SCREEN.blit(sub, sub.get_rect(center=(int(bx), int(by) + int(fs(26)))))
 
+        if not self.idle_mode:
+            from champion_combat_visuals import draw_actions
+            draw_actions(SCREEN, getattr(combat, "champion_actions", ()),
+                         (ship_x, ship_y), T, s)
         for dn in getattr(combat, "damage_numbers", []):
             alpha = max(0, min(255, int(255 * dn.life / max(0.001, dn.max_life))))
             dx, dy = T(dn.x, dn.y)

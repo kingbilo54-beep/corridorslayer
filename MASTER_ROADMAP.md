@@ -185,9 +185,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **CHM-03: Erste vollständige Champion-Auswahl.** — Teilweise umgesetzt · [Katalog](champions/catalog.json). Sechs Identitäten definiert, drei produktiv. Werte und Seltenheiten der übrigen drei benötigen Freigabe. Alte Grafiken sind im [Archiv](asset_archive/legacy_champions/manifest.json) erhalten.
 - **CHM-04: Champion-Sprites und Animationen.** — Teilweise umgesetzt · [Laufzeitatlanten](reports/CHM05_ASSET_INTEGRATION.md). Alle sechs Pakete sind zellgenau verfügbar. Kampfereignisse und visuelle Endabnahme folgen.
-- **CHM-05: Aktive und passive Fähigkeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](summon_system.py). Aktive Fähigkeiten und passive Sammlungsboni bestehen. Die Abdeckung aller geplanten Champion-Rollen fehlt. Die künftige Rolle aktiver und passiver Champion-Fähigkeiten wird gesondert entschieden.
-  - [Produktionsstandard](reports/CHAMPION_ASSET_VORBEREITUNG.md#produktionsvorgaben) · Die Animation folgt dem tatsächlichen Fähigkeitsereignis. Feld-Reparatur, Ziel-Overlay und Plasmastoß getrennt abnehmen. Visuelle Phasen dürfen weder Wirkung noch Timing der Mechanik verändern.
-
+- **CHM-05: Aktive und passive Fähigkeiten.** — Teilweise umgesetzt · [Kampfereignisse](reports/CHM06_KAMPFANIMATIONEN.md). Bestehende Fähigkeiten sind synchronisiert. Drei neue Rollen warten auf Wertefreigabe.
 - **CHM-06: Nexus-Synergien.** — Teilweise umgesetzt · [Nachweis oder Bezug](tests/test_commander_v2.py). Nexus und Champion-Boni werden berücksichtigt. Eine vollständige Synergieabnahme fehlt. Die spätere Verbindung von Champions mit Nexus und weiteren Systemen bleibt konzeptionell offen.
 
 - **CHM-07: Summon- und Championprogression ausbalancieren.** — Analysiert · [Nachweis oder Bezug](tests/test_stage10_comparison.py). Vergleichswerkzeuge decken Skillbäume ab. Eine eigenständige vollständige Summon-Balance ist nicht dokumentiert.

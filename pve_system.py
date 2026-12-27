@@ -1535,6 +1535,7 @@ class PvECombat:
         # champ_cd[i] = Rest-Abklingzeit von Slot i (Sekunden).
         self.champ_skills: list = []
         self.champ_cd: list = []
+        self.champion_actions = []
         self.crit_buff_t = 0.0        # LYRA ZIEL-OVERLAY: Restzeit
         self.crit_buff_pct = 0.0      # LYRA ZIEL-OVERLAY: Krit-Bonus
         self.idle_kill_counter = 0    # NEU PAKET 4: Idle liefert Data Cores
@@ -2375,6 +2376,62 @@ class PvECombat:
         return applied
 
     def activate_champ_skill(self, idx: int) -> bool:
+        """Activate once; Nova's damage resolves at the animated contact."""
+        from champion_combat_visuals import ChampionAction
+        if self.is_idle or not (0 <= int(idx) < len(self.champ_skills)):
+            return False
+        i = int(idx)
+        if i >= len(self.champ_cd) or self.champ_cd[i] > 0:
+            return False
+        sk = self.champ_skills[i]
+        key = sk.get("key")
+        if key == "nova":
+            target = self.manual_target if (
+                self.manual_target in self.enemies and self.manual_target.is_boss
+                and self.manual_target.enemy_type == "spire_walker"
+                and self._in_player_range(self.manual_target)) else None
+            if target is None:
+                target = min((e for e in self.enemies if e.hp > 0 and self._in_player_range(e)),
+                             key=lambda e: e.x, default=None)
+            if target is None:
+                return False
+            module = (self.manual_module if self.manual_target is target
+                      and self.manual_module is not None
+                      and not self.manual_module.destroyed else None)
+            self.champion_actions.append(ChampionAction(key, target, module))
+            c = self.commander_runtime
+            base = float(sk.get("cd", 10.0))
+            self.champ_cd[i] = c.stats.champion_cd(base) if c else base
+            if c:
+                c.metrics["champion_activations"] += 1
+                c.metrics["champion_cooldown_total"] += self.champ_cd[i]
+            return True
+        if not self._resolve_champ_skill(i):
+            return False
+        if key in ("ingenieur", "lyra"):
+            target = self.manual_target or min(
+                (e for e in self.enemies if e.hp > 0), key=lambda e: e.x, default=None)
+            self.champion_actions.append(ChampionAction(key, target, resolved=True))
+        return True
+
+    def advance_champion_actions(self, dt):
+        if self.is_defeated or self.stage_cleared:
+            self.champion_actions.clear()
+            return
+        from champion_combat_visuals import NOVA_CONTACT
+        for action in self.champion_actions:
+            action.age += max(0.0, float(dt))
+            if action.key == "nova" and not action.resolved and action.age >= NOVA_CONTACT:
+                action.resolved = True
+                idx = next((i for i, sk in enumerate(self.champ_skills)
+                            if sk.get("key") == action.key), None)
+                if (idx is not None and action.target in self.enemies
+                        and action.target.hp > 0 and not phase_locked(action.target)):
+                    self._resolve_champ_skill(idx, scheduled=True, target=action.target,
+                                              module=action.module)
+        self.champion_actions[:] = [a for a in self.champion_actions if a.age < a.duration]
+
+    def _resolve_champ_skill(self, idx: int, scheduled=False, target=None, module=None) -> bool:
         """AUFTRAG 8: Aktive Faehigkeit eines ausgeruesteten Champions.
         idx = Index in champ_skills (Reihenfolge der HUD-Buttons). Wirkt
         nur im aktiven Gefecht (is_idle -> False). Liefert True, wenn die
@@ -2385,7 +2442,7 @@ class PvECombat:
             return False
         i = int(idx)
         sk = self.champ_skills[i]
-        if self.champ_cd[i] > 0.0:
+        if not scheduled and self.champ_cd[i] > 0.0:
             return False
         key = sk.get("key")
 
@@ -2398,6 +2455,8 @@ class PvECombat:
                     and self.manual_target.is_boss
                     and self.manual_target.enemy_type == "spire_walker"
                     and self._in_player_range(self.manual_target) else None)
+            if scheduled:
+                ziel = target
             if ziel is None:
                 for e in self.enemies:
                     if (e.hp > 0 and self._in_player_range(e)
@@ -2407,9 +2466,12 @@ class PvECombat:
                 return False
             dmg = self.support_cannon_damage * float(sk.get("mult", 4.0))
             pre_defense_dmg = dmg
-            module = (self.manual_module if self.manual_target is ziel
-                      and self.manual_module is not None
-                      and not self.manual_module.destroyed else None)
+            if not scheduled:
+                module = (self.manual_module if self.manual_target is ziel
+                          and self.manual_module is not None
+                          and not self.manual_module.destroyed else None)
+            elif module is not None and (module.destroyed or not module.attackable):
+                module = None
             dmg = self._apply_enemy_damage(ziel, pre_defense_dmg, "champion",
                                            module=module)
             ziel.hit_flash = 0.15
@@ -2453,6 +2515,8 @@ class PvECombat:
         else:
             return False
 
+        if scheduled:
+            return True
         base_cd = float(sk.get("cd", 10.0))
         c = self.commander_runtime
         self.champ_cd[i] = c.stats.champion_cd(base_cd) if c else base_cd
@@ -4857,6 +4921,8 @@ class PvECombat:
             if c.assist:
                 self._commander_assist((float(base_cx), float(base_cy)), targets)
         self.combat_time += dt
+        if not self.is_idle:
+            self.advance_champion_actions(dt)
         if self.crew_room and not self.is_idle:
             self.crew_room.advance(dt)
         if self.energy_room and not self.is_idle:

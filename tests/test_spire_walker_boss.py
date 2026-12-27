@@ -88,6 +88,8 @@ class SpireWalkerTests(unittest.TestCase):
         module_hp = module.hp
         body_hp = self.boss.hp
         self.assertTrue(self.combat.activate_champ_skill(0))
+        self.assertEqual(module.hp, module_hp)
+        self.combat.advance_champion_actions(4.0625)
         self.assertLess(module.hp, module_hp)
         self.assertEqual(self.boss.hp, body_hp)
 

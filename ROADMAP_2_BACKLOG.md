@@ -30,3 +30,5 @@ Die drei noch nicht freigegebenen Champion-Identitäten benötigen eine Entschei
 Champion-Bestandsschutz: Unbekannte historische IDs erst nach belegter Zuordnung umwandeln.
 
 Die Laufzeitatlanten sind vorbereitet. Individuelle Übergänge und manuelle Sichtprüfung bleiben offen.
+
+Die individuelle Kampfchoreografie der drei neuen Rollen bleibt bis zur Wertefreigabe isoliert.

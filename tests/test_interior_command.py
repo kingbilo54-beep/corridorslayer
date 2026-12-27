@@ -311,6 +311,8 @@ class CommandPvE(unittest.TestCase):
         c.champ_cd = [0.]
         with patch.object(c, "_apply_enemy_damage", wraps=c._apply_enemy_damage) as damage:
             self.assertTrue(c.activate_champ_skill(0))
+            self.assertIsNone(damage.call_args)
+            c.advance_champion_actions(4.0625)
         self.assertEqual(damage.call_args.args[2], "champion")
         self.assertFalse(damage.call_args.kwargs.get("command_direct", False))
 
