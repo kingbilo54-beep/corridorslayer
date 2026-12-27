@@ -8,6 +8,8 @@ Diese Datei ist die zentrale, verbindliche Entwicklungsroadmap. Die bisherige [R
 
 Das [Endless-Konzept](reports/MOD_01_ENDLESS_KONZEPT.md) enthält die beschlossenen Anforderungen an unbegrenzte Schwierigkeit, Erstabschluss-Juwelen und sichere Belohnungen. Die früheren [PvE-Proben](reports/MOD_01_PROBEMESSUNG.csv) beziehen sich auf den begrenzten Vorentwurf. Die Umsetzung von **MOD-01** steht aus. Die sichtbaren Außenmodule nach **INT-03, INT-07 und INT-16** sowie die abschließende Gesamtbalance bleiben zurückgestellt. MOD-02/04/05 bleiben offen.
 
+Die Champion-Etappen haben sechs geprüfte Bildpakete, neue Beschwörungsdarstellung, sichere Slot-Sicherungen und synchronisierte Kampfvisualisierung für die drei produktiven Champions geliefert. Die [Gesamtprüfung](reports/CHM09_GESAMTPRUEFUNG.md) umfasst 878 Tests. Als nächster Schritt stehen die [Werteentscheidung](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) für Kuroi, Lunara und Solaris und die manuelle Sichtabnahme aus. Bis zur Freigabe bleiben die drei Rollen Vorschauen und die CHM-Aufgaben entsprechend teilweise umgesetzt.
+
 ## Status und Zählung
 
 Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der verbindlichen Einträge.

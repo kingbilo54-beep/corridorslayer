@@ -39,3 +39,5 @@ Pygame-Aufnahmen der neuen Sammlung und des HUD liegen vor. Manuelle Sichtabnahm
 
 
 Die [Champion-Gesamtprüfung](reports/CHM09_GESAMTPRUEFUNG.md) enthält gerenderte Beschwörungen, Testchoreografien und Performancewerte. Offen bleiben manuelle Sichtabnahme, Kurois Choreografie-Feinschliff, individuelle kosmetische Animationen sowie Damage-Taken- und Defeat-Animationen bei einer späteren Entscheidung über eigene Champion-HP.
+
+Die [Abschlussübersicht](reports/CHM10_ABSCHLUSS.md) trennt produktive Champions, Testvorschauen und offene Freigaben. Der nächste Schritt ist die Entscheidung über die drei neuen Rollen und die manuelle Sichtabnahme.
