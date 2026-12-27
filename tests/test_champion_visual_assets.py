@@ -15,7 +15,7 @@ class ChampionVisualAssetTests(unittest.TestCase):
         registry = json.loads((ROOT / "champions/registry.json").read_text(encoding="utf-8"))
         self.ids = [entry["id"] for entry in registry["champions"]]
         self.manifests = {
-            key: json.loads((ROOT / "champions" / key / "new_asset/metadata.json")
+            key: json.loads((ROOT / "asset_archive/legacy_champions/champions" / key / "new_asset/metadata.json")
                             .read_text(encoding="utf-8")) for key in self.ids
         }
 
@@ -24,7 +24,7 @@ class ChampionVisualAssetTests(unittest.TestCase):
         for key, data in self.manifests.items():
             with self.subTest(champion=key):
                 self.assertEqual(validate_metadata(data, key), [])
-                self.assertTrue((ROOT / "champions" / key / "new_asset/effects").is_dir())
+                self.assertTrue((ROOT / "asset_archive/legacy_champions/champions" / key / "new_asset/effects").is_dir())
                 self.assertEqual(data["assets"]["idle"]["loop"], True)
                 self.assertEqual(data["assets"]["ability"]["loop"], False)
 

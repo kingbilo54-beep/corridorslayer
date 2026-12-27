@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "champions": [
+    {
+      "id": "ingenieur",
+      "name": "Ingenieur",
+      "role": "Reparatur und technischer Support",
+      "sequences": [
+        "ability",
+        "repair_beam",
+        "repair_drone",
+        "repair_impact"
+      ],
+      "balance": "existing"
+    },
+    {
+      "id": "lyra",
+      "name": "Lyra",
+      "role": "Offensive Unterstützung und Zielerfassung",
+      "sequences": [
+        "ability",
+        "targeting_overlay",
+        "critical_buff",
+        "targeting_pulse"
+      ],
+      "balance": "existing"
+    },
+    {
+      "id": "nova",
+      "name": "Nova",
+      "role": "Schwere offensive Feuerkraft",
+      "sequences": [
+        "ascend",
+        "airborne_attack",
+        "attack_projectile",
+        "attack_impact",
+        "descend"
+      ],
+      "balance": "existing"
+    },
+    {
+      "id": "kuroi",
+      "name": "Kuroi",
+      "role": "Mobiler Einzelziel-Assassine",
+      "sequences": [
+        "aura_effect",
+        "dash_forward",
+        "attack_combo",
+        "finishing_strike",
+        "dash_return"
+      ],
+      "balance": "pending"
+    },
+    {
+      "id": "lunara",
+      "name": "Lunara",
+      "role": "Mondmagie und Gegnerkontrolle",
+      "sequences": [
+        "lunar_crescent_cast",
+        "eclipse_cast",
+        "moonfall_cast"
+      ],
+      "balance": "pending"
+    },
+    {
+      "id": "solaris",
+      "name": "Solaris",
+      "role": "Sonnenmagie und Flächenschaden",
+      "sequences": [
+        "solar_judgment_cast",
+        "divine_radiance_cast",
+        "heavens_arsenal_cast"
+      ],
+      "balance": "pending"
+    }
+  ]
+}

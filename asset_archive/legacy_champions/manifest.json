@@ -1,0 +1,242 @@
+[
+  {
+    "original": "champions/ingenieur/attack.jpg",
+    "archive": "asset_archive/legacy_champions/champions/ingenieur/attack.jpg",
+    "sha256": "4e188a4676158f90615cd2c7f408203b965fa21f7fddb0081ef2f0138d966dfe",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/ingenieur/figure.png",
+    "archive": "asset_archive/legacy_champions/champions/ingenieur/figure.png",
+    "sha256": "7cebc0cde7411e6bf7f608c7f36e21330754907a9ee51d4b925f7a6b38246937",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/ingenieur/new_asset/effects/README.md",
+    "archive": "asset_archive/legacy_champions/champions/ingenieur/new_asset/effects/README.md",
+    "sha256": "b2a0a2a3899171c9ecb2422e34f6c1650b4e53b64c6d87e7e4d4f3dfb9389637",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/ingenieur/new_asset/metadata.json",
+    "archive": "asset_archive/legacy_champions/champions/ingenieur/new_asset/metadata.json",
+    "sha256": "a1c77a383252f0c0ce67332551330573786c55b07e181abecf799731784bc68c",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/ingenieur/portrait.jpg",
+    "archive": "asset_archive/legacy_champions/champions/ingenieur/portrait.jpg",
+    "sha256": "96ed961b160cbdbc40e9f4aa0d56f8e7b31f1f7d09c7b10bb5586ac3e8f102d0",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/ingenieur/skill_icon.png",
+    "archive": "asset_archive/legacy_champions/champions/ingenieur/skill_icon.png",
+    "sha256": "617313d6384a6e43511114fd3a4a6ebfad9b80460e74f8a67edd888e810e64bb",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/kuroi/aegis_of_the_damned_3rd_skill.jpg",
+    "archive": "asset_archive/legacy_champions/champions/kuroi/aegis_of_the_damned_3rd_skill.jpg",
+    "sha256": "032bab0523de3effa3899a85e177fc15338bc511552b9020c1024aaa5c8ded70",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/kuroi/attack_stance.jpg",
+    "archive": "asset_archive/legacy_champions/champions/kuroi/attack_stance.jpg",
+    "sha256": "670f4ed7a9490c8a85d2799f76293193e6f65482cde13fe39ed947d9f154e558",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/kuroi/characteristic_pose.jpg",
+    "archive": "asset_archive/legacy_champions/champions/kuroi/characteristic_pose.jpg",
+    "sha256": "5a97839505c6d9a0aaffbcb48d8bb7c1847feeb6adc3835d67c879459ade2fb1",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/kuroi/icon.jpg",
+    "archive": "asset_archive/legacy_champions/champions/kuroi/icon.jpg",
+    "sha256": "4edabc97a731ca322a4c6ff651226c6d2adae92eb7a9e1745e99b74108b5cdf6",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/kuroi/normal_stance.jpg",
+    "archive": "asset_archive/legacy_champions/champions/kuroi/normal_stance.jpg",
+    "sha256": "94747f04b965a0e1c9b4d5653664007f6289818055bb221dc2cadd5762fd461b",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/kuroi/shadow_step_1st_skill.jpg",
+    "archive": "asset_archive/legacy_champions/champions/kuroi/shadow_step_1st_skill.jpg",
+    "sha256": "b6ac62ed5100178413c82d18a9a91fb588d7d4dcd483fe97fcb73a6e4af95d21",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/kuroi/supernova_4th_skill.jpg",
+    "archive": "asset_archive/legacy_champions/champions/kuroi/supernova_4th_skill.jpg",
+    "sha256": "567de5e7b6643fe39a3ab7916d9a6c896999b49dad90dabead1dddd36e43321f",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/kuroi/void_strike_2n_skill.jpg",
+    "archive": "asset_archive/legacy_champions/champions/kuroi/void_strike_2n_skill.jpg",
+    "sha256": "8efe5fbc169fd958c5a86005dd503b22c2ff76ebec290db46cd0fb6281803dff",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/luna/characterstic_pose.jpg",
+    "archive": "asset_archive/legacy_champions/champions/luna/characterstic_pose.jpg",
+    "sha256": "854ab0527127467f03298fb024e5f05a431fe1d40b6cb243304dddcd042727cf",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/luna/combat_ready_pose.jpg",
+    "archive": "asset_archive/legacy_champions/champions/luna/combat_ready_pose.jpg",
+    "sha256": "a61fcde3e83f6bf95bd91d35fe3b0bdb1947b9d561d6f9cb34f0f2c8eb9b4af8",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/luna/icon.jpg",
+    "archive": "asset_archive/legacy_champions/champions/luna/icon.jpg",
+    "sha256": "46b0b4d868160d2196a3ee2a3c285d2d274c7a242e59dd99f1e750451744f9b8",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/luna/lunar_aegis_2nd_skill.jpg",
+    "archive": "asset_archive/legacy_champions/champions/luna/lunar_aegis_2nd_skill.jpg",
+    "sha256": "445536b1ee8481e3d319f6e770f3b4d6d570550aa439dc47e69b0323d564cbda",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/luna/moon_shot_1st_skill.jpg",
+    "archive": "asset_archive/legacy_champions/champions/luna/moon_shot_1st_skill.jpg",
+    "sha256": "8e236ee5ec94d0c7a26dd2d112a21ab57383526fd6f323c6aedd8727a6d43f10",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/luna/moonfall_ult.jpg",
+    "archive": "asset_archive/legacy_champions/champions/luna/moonfall_ult.jpg",
+    "sha256": "68fd0943932667536452da37eb9e9657cfc781af865131219a5b838c548594d4",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/luna/normal_stance.jpg",
+    "archive": "asset_archive/legacy_champions/champions/luna/normal_stance.jpg",
+    "sha256": "e2a95f993388a0b377d1c024beb1bd5c71d02ecd9dd544f4b9fdcbd223e5bcea",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/lyra/figure.png",
+    "archive": "asset_archive/legacy_champions/champions/lyra/figure.png",
+    "sha256": "25583644c0947c0401e28e4dc31214be75c4dd286221dac6ec3835563de55015",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/lyra/new_asset/effects/README.md",
+    "archive": "asset_archive/legacy_champions/champions/lyra/new_asset/effects/README.md",
+    "sha256": "55dfff199ea1c721fbc2e73b549c62d8c90cfa9bbe7f473b1f3f5b59d59587c7",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/lyra/new_asset/metadata.json",
+    "archive": "asset_archive/legacy_champions/champions/lyra/new_asset/metadata.json",
+    "sha256": "3e32be3824a73cdfe5c796bdbf2ab5bc43303a8ea73d2b8fe1cb630bd5cc205f",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/lyra/portrait.jpg",
+    "archive": "asset_archive/legacy_champions/champions/lyra/portrait.jpg",
+    "sha256": "bdda656af8b869560a33d27e0846bb0dc81a6607df5207007d7f1f4fc458c982",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/nova/attack.png",
+    "archive": "asset_archive/legacy_champions/champions/nova/attack.png",
+    "sha256": "0b9c0f9ca38e9d0a003481b5396bb7aa697923e81fc402fa600db6ae3cb421dd",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/nova/figure.png",
+    "archive": "asset_archive/legacy_champions/champions/nova/figure.png",
+    "sha256": "d4b561b30d03cf88a4c3b330d8e607bd56fd523a359d621344249834badbce1b",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/nova/new_asset/effects/README.md",
+    "archive": "asset_archive/legacy_champions/champions/nova/new_asset/effects/README.md",
+    "sha256": "0825849a0acd68da8c018f6614a044a77b3ea249898a535eba73e823577ba524",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/nova/new_asset/metadata.json",
+    "archive": "asset_archive/legacy_champions/champions/nova/new_asset/metadata.json",
+    "sha256": "497ce3a1bb05e54e4771c4e1fd28fe5b7489f1da400f2f6e9c364e61408c6845",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/nova/portrait.jpg",
+    "archive": "asset_archive/legacy_champions/champions/nova/portrait.jpg",
+    "sha256": "8ffad2ccf2bd3361f25762e9e39936fb7a2da9c520ce0e903101fb2487ea8d9c",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/nova/skill_icon.png",
+    "archive": "asset_archive/legacy_champions/champions/nova/skill_icon.png",
+    "sha256": "95821ca55f1c0a329f3e6851cdef593544bfc334bc6548afa2f3fe747209ad89",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/nova/special.png",
+    "archive": "asset_archive/legacy_champions/champions/nova/special.png",
+    "sha256": "135239ec6347a55b8d91a9428df7b0db3acbdcf60881211e415b134287222bd5",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/solaris/characteristic_pose.jpg",
+    "archive": "asset_archive/legacy_champions/champions/solaris/characteristic_pose.jpg",
+    "sha256": "67d3286dbf2cab29d665098b16955f4acf8c53a700e4d70eb4abc8fa31024115",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/solaris/combat_ready_pose.jpg",
+    "archive": "asset_archive/legacy_champions/champions/solaris/combat_ready_pose.jpg",
+    "sha256": "6e45edd2555f610e4599053d9fd221089256173abfd45221c29d61a6c7582aeb",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/solaris/icon.jpg",
+    "archive": "asset_archive/legacy_champions/champions/solaris/icon.jpg",
+    "sha256": "6b7421e74401167ed41f24208869f363f5e91a239932b7b50cc9ebded7fde16a",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/solaris/normal_stance.jpg",
+    "archive": "asset_archive/legacy_champions/champions/solaris/normal_stance.jpg",
+    "sha256": "e93a96a5a40bae0534f35f3753038a495064c6e3583a3cabfcd528d705cf5af8",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/solaris/solar_blessing_2nd_skill.jpg",
+    "archive": "asset_archive/legacy_champions/champions/solaris/solar_blessing_2nd_skill.jpg",
+    "sha256": "8f4a5d4ba6f56effb568208e8eb2d088a9b5f4766ce9c93cd5205b2b52f1aa12",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/solaris/solar_lance_1st_skilljpg.jpg",
+    "archive": "asset_archive/legacy_champions/champions/solaris/solar_lance_1st_skilljpg.jpg",
+    "sha256": "197063e1efaa6ffaa75cc735172610564866528feea8a7f6602339201f8dfcde",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/solaris/supernova_ult.jpg",
+    "archive": "asset_archive/legacy_champions/champions/solaris/supernova_ult.jpg",
+    "sha256": "03b9e8bb3da07a1e4867d8df65d5e4e483c9a40a407e1b8742b626f2ef28e64b",
+    "source_commit": "116c707"
+  },
+  {
+    "original": "champions/nova/idle.png",
+    "archive": "asset_archive/legacy_champions/champions/nova/idle.png",
+    "sha256": "4e07899c5dfaa7b125a2bd768442ab749cd126a3c4e0a51b45394c00d0771ef9",
+    "source_commit": "116c707"
+  }
+]

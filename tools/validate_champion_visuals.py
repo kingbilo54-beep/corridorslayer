@@ -114,7 +114,7 @@ def main():
         if not re.fullmatch(r"[a-z][a-z0-9_]*", key):
             errors.append(f"invalid registry id: {key!r}")
             continue
-        folder = ROOT / "champions" / key / "new_asset"
+        folder = ROOT / "asset_archive/legacy_champions/champions" / key / "new_asset"
         try:
             data = json.loads((folder / "metadata.json").read_text(encoding="utf-8"))
             issues = validate_metadata(data, key)
