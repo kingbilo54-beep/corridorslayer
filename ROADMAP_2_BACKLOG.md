@@ -32,3 +32,5 @@ Champion-Bestandsschutz: Unbekannte historische IDs erst nach belegter Zuordnung
 Die Laufzeitatlanten sind vorbereitet. Individuelle Übergänge und manuelle Sichtprüfung bleiben offen.
 
 Die individuelle Kampfchoreografie der drei neuen Rollen bleibt bis zur Wertefreigabe isoliert.
+
+Pygame-Aufnahmen der neuen Sammlung und des HUD liegen vor. Manuelle Sichtabnahme bleibt offen.

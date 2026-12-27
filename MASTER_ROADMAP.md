@@ -190,7 +190,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **CHM-07: Summon- und Championprogression ausbalancieren.** — Analysiert · [Nachweis oder Bezug](tests/test_stage10_comparison.py). Vergleichswerkzeuge decken Skillbäume ab. Eine eigenständige vollständige Summon-Balance ist nicht dokumentiert.
 
-- **CHM-08: Champion- und Summon-Oberfläche überarbeiten.** — Teilweise umgesetzt · [Beschwörungsphasen](reports/CHM02_SUMMONING_FX.md) sind gerendert geprüft. Sammlung und Kampf-HUD folgen.
+- **CHM-08: Champion- und Summon-Oberfläche überarbeiten.** — Teilweise umgesetzt · [Pygame-Aufnahmen](reports/CHM07_OBERFLAECHEN.md). Sammlung, Auswahl, HUD und Beschwörung sind gerendert geprüft. Manuelle Spielabnahme steht aus.
 - **QST-01: Daily Quests überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](quest_system.py). Tagesrotation und Fortschritt sind implementiert. Die geforderte Überarbeitung ist nicht separat abgenommen.
 
 - **QST-02: Weekly Quests überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](quest_system.py). Wochenrotation und Fortschritt sind implementiert. Die geforderte Überarbeitung ist nicht separat abgenommen.

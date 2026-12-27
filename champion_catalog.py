@@ -24,3 +24,16 @@ def production_ids():
 def preview_entries():
     active = production_ids()
     return [dict(entry, playable=key in active) for key, entry in catalog().items()]
+
+
+def collection_rows(summon):
+    import rpg_config
+    rows = []
+    for entry in preview_entries():
+        key = entry["id"]
+        live = rpg_config.UNITS_BY_KEY.get(key)
+        rows.append({"key": key, "name": entry["name"], "role": entry["role"],
+                     "playable": entry["playable"],
+                     "owned": bool(entry["playable"] and summon.owned.get(key, 0)),
+                     "unit": live})
+    return rows

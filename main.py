@@ -3971,6 +3971,7 @@ class Game(EnergyUI, InteriorOpsUI):
         self._upgrade_panel = None
         self._summon_result = self._ceremony = None
         self._summon_tab = "summon"
+        self._champion_selected = None
         self._kill_seen = {"active": {"normal": 0, "elite": 0, "boss": 0},
                            "idle": {"normal": 0, "elite": 0, "boss": 0}}
         self._fortress_nav_stack = ["ship"]
@@ -5228,7 +5229,7 @@ class Game(EnergyUI, InteriorOpsUI):
             # Helden-Karte hochkommt (Release-Bestaetigung wie ueberall).
             if self.state == self.SUMMON and self._summon_tab == "collection" \
                     and self._collection_hero_hit(pos) == p["id"]:
-                self._toggle_equip(p["id"])
+                self._champion_selected = p["id"]
             return
         b = self._ui.get(p["id"])
         if b and b.hit(pos):
@@ -5772,6 +5773,10 @@ class Game(EnergyUI, InteriorOpsUI):
                 self._do_summon("single" if bid == "sm_pull1" else "multi")
             elif bid == "sm_close":
                 self._summon_result = None
+            elif bid == "sm_equip":
+                key = getattr(self, "_champion_selected", None)
+                if key in rpg_config.CHAMPION_SKILLS and key in self.summon.owned:
+                    self._toggle_equip(key)
             return
 
         if st == self.RESEARCH:
@@ -6972,7 +6977,8 @@ class Game(EnergyUI, InteriorOpsUI):
                     f"hud_champ{ci}",
                     pygame.Rect(x, bar.y + (bar.h - isz) // 2, bw_c, isz),
                     _kurz.get(sk.get("key"), sk.get("hero", "?")[:5]),
-                    sk.get("name", ""), AMBER, enabled=(cd0 <= 0))
+                    (f"CD {cd0:.1f}s" if cd0 > 0 else sk.get("name", "BEREIT")),
+                    AMBER, enabled=(cd0 <= 0))
                 x += bw_c + u(6)
         if getattr(self, "_hangar_tech_open", False) and not self.idle_mode:
             for i, (mode, label) in enumerate((("shield", "SCHILDWARTUNG"),
@@ -9353,7 +9359,15 @@ class Game(EnergyUI, InteriorOpsUI):
             _cds = getattr(self.pve, "champ_cd", [])
             for ci in range(rpg_config.CHAMPION_HUD_BUTTONS):
                 b = self._ui.get(f"hud_champ{ci}")
-                if b is None or ci >= len(_cds) or _cds[ci] <= 0.0:
+                if b is None or ci >= len(_sks):
+                    continue
+                from champion_presentation import frame
+                key = _sks[ci].get("key")
+                if key in ("ingenieur", "lyra", "nova"):
+                    icon = frame(key, "portrait", 0, u(14))
+                    if icon:
+                        SCREEN.blit(icon, (b.rect.x+u(2), b.rect.y+u(2)))
+                if ci >= len(_cds) or _cds[ci] <= 0.0:
                     continue
                 total = max(0.1, float(_sks[ci].get("cd", 10.0))) \
                     if ci < len(_sks) else 1.0
@@ -10795,6 +10809,10 @@ class Game(EnergyUI, InteriorOpsUI):
             ui["sm_pull10"] = Btn("sm_pull10", pygame.Rect(W - m - bw2, H - u(66), bw2, u(40)),
                                   f"BESCHWOEREN 10x", f"{summon_system.SummonSystem.cost('multi')} CORES",
                                   VIOLET)
+        if self._summon_tab == "collection":
+            ui["sm_equip"] = Btn("sm_equip", pygame.Rect(m, H-u(52),
+                                      min(int(W*.30), u(200)), u(38)),
+                                 "TEAM", "Ausrüsten", AMBER)
         if self._summon_result:
             ui["sm_close"] = Btn("sm_close", pygame.Rect(W - m - u(34), u(100), u(34), u(34)),
                                  icon="close", accent=RED)
@@ -10882,7 +10900,8 @@ class Game(EnergyUI, InteriorOpsUI):
 
     def _collection_max_scroll(self, area=None):
         area = area or self._collection_viewport()
-        count = len(self.summon.collection())
+        from champion_catalog import collection_rows
+        count = len(collection_rows(self.summon))
         cols = max(2, area.w // u(190))
         rows = (count + cols - 1) // cols
         card_h = min(u(116), area.h)
@@ -10892,13 +10911,8 @@ class Game(EnergyUI, InteriorOpsUI):
     def _collection_card_rects(self):
         """Fixed-height cards in a clipped, scrollable collection viewport."""
         area = self._collection_viewport()
-        col = self.summon.collection()
-        rarity_order = {key: i for i, key in enumerate(rpg_config.RARITY_ORDER)}
-        col.sort(key=lambda entry: (
-            not (entry["owned"] and bool(entry["unit"].get("hero"))),
-            not entry["owned"],
-            -rarity_order.get(entry["unit"].get("rarity"), 0),
-            entry["unit"].get("name", "")))
+        from champion_catalog import collection_rows
+        col = collection_rows(self.summon)
         cols = max(2, area.w // u(190))
         cw = (area.w - u(8) * (cols - 1)) // cols
         ch = min(u(116), area.h)
@@ -10916,9 +10930,8 @@ class Game(EnergyUI, InteriorOpsUI):
         Ziele."""
         area = self._collection_viewport()
         for entry, rect in self._collection_card_rects():
-            unit = entry["unit"]
-            if area.collidepoint(pos) and rect.collidepoint(pos) and entry["owned"] and unit.get("hero"):
-                return unit["key"]
+            if area.collidepoint(pos) and rect.collidepoint(pos):
+                return entry["key"]
         return None
 
     def _draw_champion_team_strip(self):
@@ -10958,59 +10971,53 @@ class Game(EnergyUI, InteriorOpsUI):
                  rarity.get("color", CYAN), (label_x, y + u(19)))
 
     def _draw_champion_spotlight(self):
-        W, H = ui_kit.W, ui_kit.H
-        rect = pygame.Rect(margin(), u(202), self._collection_viewport().x - margin() - u(10),
-                           max(1, H - u(218)))
-        if rect.w <= u(120):
+        from champion_catalog import collection_rows
+        from champion_presentation import frame
+        rows = collection_rows(self.summon)
+        selected = getattr(self, "_champion_selected", None)
+        row = next((r for r in rows if r["key"] == selected),
+                   next((r for r in rows if r["owned"]), rows[0]))
+        self._champion_selected = row["key"]
+        rect = pygame.Rect(margin(), u(202), self._collection_viewport().x-margin()-u(10),
+                           max(1, ui_kit.H-u(264)))
+        if rect.w <= 0:
             return
-        panel = pygame.Surface(rect.size, pygame.SRCALPHA)
-        panel.fill((4, 12, 24, 178))
-        SCREEN.blit(panel, rect.topleft)
-        pygame.draw.line(SCREEN, (168, 126, 255, 170),
-                         (rect.x + u(14), rect.y + u(2)),
-                         (rect.right - u(18), rect.y + u(2)), max(1, u(2)))
-        heroes = [(entry["unit"], entry["count"]) for entry in self.summon.collection()
-                  if entry["owned"] and entry["unit"].get("hero")]
-        if not heroes:
-            neon_text(SCREEN, "CHAMPION-KADER", F(12), AMBER,
-                      (rect.centerx, rect.y + u(14)), "midtop", 1)
-            text(SCREEN, "NOCH KEIN CHAMPION", F(9), MUTED,
-                 (rect.centerx, rect.centery), "center")
-            text(SCREEN, "BESCHWÖRE EINEN HELDEN, UM IHN HIER ZU SEHEN",
-                 fit_font("BESCHWÖRE EINEN HELDEN, UM IHN HIER ZU SEHEN", 8, rect.w - u(24)),
-                 DIM, (rect.centerx, rect.centery + u(20)), "center")
-            return
-        unit, _count = next(((unit, count) for unit, count in heroes
-                             if unit["key"] in self.summon.equipped), heroes[0])
-        key = unit["key"]
-        rarity = rpg_config.RARITY_INFO[unit["rarity"]]
-        portrait = summon_system.SummonSystem.portrait(key, min(u(250), rect.w - u(18)))
-        if portrait is None:
-            portrait = self.summon.sprite(key, min(u(220), rect.w - u(18)))
-        if portrait is not None:
-            max_h = max(u(80), int(rect.h * .55))
-            scale = min((rect.w - u(20)) / portrait.get_width(), max_h / portrait.get_height())
-            pw, ph = max(2, int(portrait.get_width() * scale)), max(2, int(portrait.get_height() * scale))
-            portrait = pygame.transform.smoothscale(portrait, (pw, ph))
-            glow = radial_glow_k(rarity["color"], max(u(38), pw // 2), 0.16)
-            SCREEN.blit(glow, glow.get_rect(center=(rect.centerx, rect.y + ph // 2 + u(12))),
-                        special_flags=pygame.BLEND_ADD)
-            SCREEN.blit(portrait, portrait.get_rect(midtop=(rect.centerx, rect.y + u(8))))
-        name_y = rect.y + int(rect.h * .58)
-        text(SCREEN, unit["name"], fit_font(unit["name"], 16, rect.w - u(20)),
-             rarity["color"], (rect.centerx, name_y), "center")
-        rank = int(self.summon.champion_levels.get(key, 1))
-        xp = int(self.summon.champion_xp.get(key, 0))
-        need = rpg_config.champion_xp_for_level(rank)
-        progress = "MAX RANG" if need is None else f"RANG {rank}  ·  {xp}/{need} XP"
-        text(SCREEN, progress, F(9), CYAN, (rect.centerx, name_y + u(20)), "center")
-        skill = rpg_config.CHAMPION_SKILLS.get(key, {})
-        skill_name = skill.get("name", "KAMPFCHAMPION")
-        text(SCREEN, skill_name, fit_font(skill_name, 9, rect.w - u(20)), WHITE,
-             (rect.centerx, name_y + u(41)), "center")
-        stat_line = summon_system.SummonSystem.champion_stats_text(unit)
-        text(SCREEN, stat_line, fit_font(stat_line, 8, rect.w - u(20)), GREEN,
-             (rect.centerx, name_y + u(58)), "center")
+        glass_panel(SCREEN, rect, accent=VIOLET, radius=u(10), alpha=140, width=1)
+        size = max(16, min(rect.w-u(12), int(rect.h*.55)))
+        art = frame(row["key"], "idle", pygame.time.get_ticks()/1000, size)
+        if art:
+            SCREEN.blit(art, art.get_rect(center=(rect.centerx, rect.y+size//2+u(4))))
+        y = rect.y+size+u(9)
+        for label, color, fs in [(row["name"].upper(), WHITE, 13),
+                                 (row["role"], CYAN, 9)]:
+            text(SCREEN, label, fit_font(label, fs, rect.w-u(12)), color,
+                 (rect.centerx, y), "center")
+            y += u(19)
+        if row["playable"]:
+            skill = rpg_config.CHAMPION_SKILLS[row["key"]]
+            label = skill["name"]
+            text(SCREEN, label, fit_font(label, 9, rect.w-u(12)), WHITE,
+                 (rect.centerx, y), "center")
+            y += u(17)
+            if row["owned"]:
+                rank = self.summon.champion_levels.get(row["key"], 1)
+                xp = self.summon.champion_xp.get(row["key"], 0)
+                need = rpg_config.champion_xp_for_level(rank)
+                progress = f"RANG {rank} · " + (f"{xp}/{need} XP" if need else "MAX")
+                text(SCREEN, progress, fit_font(progress, 8, rect.w-u(12)), CYAN,
+                     (rect.centerx, y), "center")
+                y += u(16)
+            state = "AUSGERÜSTET" if row["key"] in self.summon.equipped else (
+                "IM BESITZ" if row["owned"] else "NOCH NICHT BESITZT")
+        else:
+            state = "WERTEDESIGN OFFEN"
+        text(SCREEN, state, fit_font(state, 8, rect.w-u(12)), AMBER,
+             (rect.centerx, y), "center")
+        if row["playable"]:
+            stats = summon_system.SummonSystem.champion_stats_text(row["unit"])
+            if y+u(16) < rect.bottom:
+                text(SCREEN, stats, fit_font(stats, 8, rect.w-u(12)), GREEN,
+                     (rect.centerx, y+u(16)), "center")
 
     def _toggle_equip(self, key):
         """AUFTRAG 8: Helden an-/ablegen (Tap auf die Sammlungs-Karte).
@@ -11144,105 +11151,42 @@ class Game(EnergyUI, InteriorOpsUI):
                         "single" if bid == "sm_pull1" else "multi")
                     ui_kit.draw_mini_btn(SCREEN, b, pressed=self._pressed(bid))
         else:
-            # Sammlung
-            col = self.summon.collection()
-            owned_unique = self.summon.unique_owned()
-            text(SCREEN, f"SAMMLUNG: {owned_unique}/{len(rpg_config.ALL_PULLABLE)} EINHEITEN"
-                         f"  ·  {self.summon.total_owned()} GEZOGEN",
-                 F(10), WHITE, (W // 2, u(96)), "center")
+            from champion_presentation import frame
+            from champion_catalog import collection_rows
+            rows = collection_rows(self.summon)
+            text(SCREEN, f"CHAMPIONS  ·  {sum(r['owned'] for r in rows)}/{len(rows)}",
+                 F(10), WHITE, (W//2, u(96)), "center")
             self._draw_champion_team_strip()
             self._draw_champion_spotlight()
-            # AUFTRAG 8: Kartengeometrie geteilt mit der Tap-Auswertung
-            # (_collection_card_rects) - Zeichnen und Ausruesten rechnen
-            # identisch.
-            collection_area = self._collection_viewport()
+            area = self._collection_viewport()
             old_clip = SCREEN.get_clip()
-            SCREEN.set_clip(collection_area)
+            SCREEN.set_clip(area)
             for entry, card in self._collection_card_rects():
-                if not card.colliderect(collection_area):
+                if not card.colliderect(area):
                     continue
-                unit, count = entry["unit"], entry["count"]
-                rar = rpg_config.RARITY_INFO[unit["rarity"]]
-                glass_panel(SCREEN, card, accent=rar["color"] if entry["owned"] else DIM,
-                            radius=u(6), alpha=170 if entry["owned"] else 80, width=1)
-                # AUFTRAG 8: Helden-Karten - Status und Ausruestung sichtbar
-                ist_held = bool(unit.get("hero")) and entry["owned"]
-                slot_nr = (self.summon.equipped.index(unit["key"]) + 1
-                           if unit["key"] in self.summon.equipped else 0)
-                if ist_held and slot_nr:
-                    pygame.draw.rect(SCREEN, AMBER, card, 2, border_radius=u(6))
-                spr = self.summon.sprite(unit["key"], u(44))
-                if spr:
-                    img = spr
-                    if not entry["owned"]:
-                        img = spr.copy()
-                        img.set_alpha(60)   # dunkle Silhouette (unbekannt)
-                    SCREEN.blit(img, img.get_rect(center=(card.centerx, card.y + u(28))))
-                    if not entry["owned"]:
-                        text(SCREEN, "?", F(14), MUTED, (card.centerx, card.y + u(28)), "center")
-                nf = fit_font(unit["name"], 9, card.w - u(8))
-                text(SCREEN, unit["name"] if entry["owned"] else "UNBEKANNT", nf,
-                     rar["color"] if entry["owned"] else MUTED,
-                     (card.centerx, card.y + u(54)), "center")
-                if ist_held:
-                    # AUFTRAG 8: Seltenheitszeile zeigt die Faehigkeit
-                    _sk = rpg_config.CHAMPION_SKILLS.get(unit["key"])
-                    _lab = (f'{rar["label"]} · {_sk["name"]}'
-                            if _sk else rar["label"])
-                    _f = fit_font(_lab, 8, card.w - u(6))
-                    text(SCREEN, _lab, _f, rar["color"],
-                         (card.centerx, card.y + u(66)), "center")
-                else:
-                    text(SCREEN, rar["label"], F(8),
-                         rar["color"] if entry["owned"] else DIM,
-                         (card.centerx, card.y + u(66)), "center")
-                # SCHRITT 2: Passiv-Bonus je Karte (auch bei unbekannten
-                # Einheiten sichtbar - die Seltenheit ist ja sichtbar).
-                # AUFTRAG 8: Helden zeigen stattdessen ihre aktiven Stats.
-                _zeile = (summon_system.SummonSystem.champion_stats_text(unit)
-                          if ist_held
-                          else summon_system.SummonSystem.passiv_label(unit["rarity"]))
-                pf = fit_font(_zeile, 8, card.w - u(6))
-                if ist_held:
-                    rank = max(1, int(self.summon.champion_levels.get(unit["key"], 1)))
-                    xp = max(0, int(self.summon.champion_xp.get(unit["key"], 0)))
-                    needed = rpg_config.champion_xp_for_level(rank)
-                    rank_text = (f"RANG L{rank} · MAX" if needed is None
-                                 else f"RANG L{rank} · {xp}/{needed} XP")
-                    text(SCREEN, rank_text, fit_font(rank_text, 8, card.w - u(6)), CYAN,
-                         (card.centerx, card.y + u(78)), "center")
-                    text(SCREEN, _zeile, pf, GREEN, (card.centerx, card.y + u(89)), "center")
-                    if needed is not None and card.h >= u(108):
-                        xpbar = pygame.Rect(card.x + u(10), card.y + u(98),
-                                            card.w - u(20), u(3))
-                        pygame.draw.rect(SCREEN, DIM, xpbar, border_radius=2)
-                        xpfill = pygame.Rect(xpbar.x, xpbar.y,
-                                             int(xpbar.w * min(1.0, xp / needed)), xpbar.h)
-                        if xpfill.w:
-                            pygame.draw.rect(SCREEN, CYAN, xpfill, border_radius=2)
-                else:
-                    text(SCREEN, _zeile, pf,
-                         GREEN if entry["owned"] else DIM,
-                         (card.centerx, card.y + u(78)), "center")
-                if ist_held and slot_nr:
-                    _bl = f"SLOT {slot_nr} · AKTIV"
-                    _bf = fit_font(_bl, 8, card.w - u(6))
-                    text(SCREEN, _bl, _bf, AMBER,
-                         (card.centerx, card.bottom - u(9)), "center")
-                elif ist_held:
-                    _bl = "TIPPEN = AUSRÜSTEN"
-                    _bf = fit_font(_bl, 8, card.w - u(6))
-                    text(SCREEN, _bl, _bf, MUTED,
-                         (card.centerx, card.bottom - u(9)), "center")
-                elif entry["owned"]:
-                    text(SCREEN, f"x{count}", F(9), WHITE,
-                         (card.centerx, card.bottom - u(9)), "center")
+                selected = entry["key"] == getattr(self, "_champion_selected", None)
+                color = AMBER if selected else (CYAN if entry["owned"] else MUTED)
+                glass_panel(SCREEN, card, accent=color, radius=u(8),
+                            alpha=175 if selected else 110, width=2 if selected else 1)
+                portrait = frame(entry["key"], "portrait", 0, u(48))
+                if portrait:
+                    SCREEN.blit(portrait, portrait.get_rect(center=(card.centerx, card.y+u(28))))
+                name = entry["name"].upper()
+                text(SCREEN, name, fit_font(name, 10, card.w-u(8)), color,
+                     (card.centerx, card.y+u(58)), "center")
+                status = ("AKTIV" if entry["key"] in self.summon.equipped else
+                          "BESITZT" if entry["owned"] else
+                          "NICHT BESITZT" if entry["playable"] else "VORSCHAU")
+                text(SCREEN, status, fit_font(status, 8, card.w-u(8)), color,
+                     (card.centerx, card.y+u(78)), "center")
             SCREEN.set_clip(old_clip)
-        cb = self._ui.get("sm_close")
-        if cb is not None:
-            draw_compact_icon_btn(SCREEN, cb, pressed=self._pressed("sm_close"))
-        for bid in ("sm_back", "snd_s"):
-            draw_compact_icon_btn(SCREEN, self._ui[bid], pressed=self._pressed(bid))
+            button = self._ui.get("sm_equip")
+            if button:
+                key = getattr(self, "_champion_selected", None)
+                button.enabled = key in rpg_config.CHAMPION_SKILLS and key in self.summon.owned
+                button.sub = "Ablegen" if key in self.summon.equipped else "Ausrüsten"
+                ui_kit.draw_mini_btn(SCREEN, button, pressed=self._pressed("sm_equip"))
+
 
     def draw_intro(self):
         W, H = ui_kit.W, ui_kit.H
