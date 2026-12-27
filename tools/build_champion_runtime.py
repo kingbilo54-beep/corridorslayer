@@ -22,6 +22,8 @@ def build(core=False):
         for clip, spec in load_sheets(key).items():
             if core and clip not in {"idle", "summon_effect"}:
                 continue
+            if clip in manifest.get(key, {}) and (target / (clip + ".png")).is_file():
+                continue
             limit = 512 if clip == "master" else 384 if clip == "portrait" else 256 if clip in BODY else 160
             ratio = limit / max(spec.cell)
             cell = tuple(max(1, round(d * ratio)) for d in spec.cell)

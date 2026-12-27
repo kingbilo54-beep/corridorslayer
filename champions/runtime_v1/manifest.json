@@ -21,6 +21,72 @@
         8,
         6
       ]
+    },
+    "master": {
+      "file": "ingenieur/master.png",
+      "cell": [
+        512,
+        512
+      ],
+      "grid": [
+        1,
+        1
+      ]
+    },
+    "portrait": {
+      "file": "ingenieur/portrait.png",
+      "cell": [
+        384,
+        384
+      ],
+      "grid": [
+        1,
+        1
+      ]
+    },
+    "ability": {
+      "file": "ingenieur/ability.png",
+      "cell": [
+        256,
+        256
+      ],
+      "grid": [
+        8,
+        4
+      ]
+    },
+    "repair_beam": {
+      "file": "ingenieur/repair_beam.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        6,
+        4
+      ]
+    },
+    "repair_drone": {
+      "file": "ingenieur/repair_drone.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        6,
+        4
+      ]
+    },
+    "repair_impact": {
+      "file": "ingenieur/repair_impact.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        6,
+        4
+      ]
     }
   },
   "lyra": {
@@ -44,6 +110,72 @@
       "grid": [
         8,
         6
+      ]
+    },
+    "master": {
+      "file": "lyra/master.png",
+      "cell": [
+        512,
+        512
+      ],
+      "grid": [
+        1,
+        1
+      ]
+    },
+    "portrait": {
+      "file": "lyra/portrait.png",
+      "cell": [
+        384,
+        384
+      ],
+      "grid": [
+        1,
+        1
+      ]
+    },
+    "ability": {
+      "file": "lyra/ability.png",
+      "cell": [
+        256,
+        256
+      ],
+      "grid": [
+        8,
+        4
+      ]
+    },
+    "targeting_overlay": {
+      "file": "lyra/targeting_overlay.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        6,
+        4
+      ]
+    },
+    "critical_buff": {
+      "file": "lyra/critical_buff.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        6,
+        4
+      ]
+    },
+    "targeting_pulse": {
+      "file": "lyra/targeting_pulse.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        6,
+        4
       ]
     }
   },
@@ -69,6 +201,83 @@
         8,
         6
       ]
+    },
+    "master": {
+      "file": "nova/master.png",
+      "cell": [
+        512,
+        512
+      ],
+      "grid": [
+        1,
+        1
+      ]
+    },
+    "portrait": {
+      "file": "nova/portrait.png",
+      "cell": [
+        384,
+        384
+      ],
+      "grid": [
+        1,
+        1
+      ]
+    },
+    "ascend": {
+      "file": "nova/ascend.png",
+      "cell": [
+        256,
+        256
+      ],
+      "grid": [
+        6,
+        4
+      ]
+    },
+    "airborne_attack": {
+      "file": "nova/airborne_attack.png",
+      "cell": [
+        256,
+        256
+      ],
+      "grid": [
+        8,
+        4
+      ]
+    },
+    "descend": {
+      "file": "nova/descend.png",
+      "cell": [
+        256,
+        256
+      ],
+      "grid": [
+        6,
+        4
+      ]
+    },
+    "attack_projectile": {
+      "file": "nova/attack_projectile.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        6,
+        4
+      ]
+    },
+    "attack_impact": {
+      "file": "nova/attack_impact.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        6,
+        4
+      ]
     }
   },
   "kuroi": {
@@ -92,6 +301,138 @@
       "grid": [
         8,
         6
+      ]
+    },
+    "master": {
+      "file": "kuroi/master.png",
+      "cell": [
+        512,
+        512
+      ],
+      "grid": [
+        1,
+        1
+      ]
+    },
+    "portrait": {
+      "file": "kuroi/portrait.png",
+      "cell": [
+        384,
+        384
+      ],
+      "grid": [
+        1,
+        1
+      ]
+    },
+    "ascend": {
+      "file": "kuroi/ascend.png",
+      "cell": [
+        256,
+        256
+      ],
+      "grid": [
+        6,
+        4
+      ]
+    },
+    "dash_forward": {
+      "file": "kuroi/dash_forward.png",
+      "cell": [
+        256,
+        256
+      ],
+      "grid": [
+        6,
+        4
+      ]
+    },
+    "attack_combo": {
+      "file": "kuroi/attack_combo.png",
+      "cell": [
+        256,
+        256
+      ],
+      "grid": [
+        8,
+        6
+      ]
+    },
+    "finishing_strike": {
+      "file": "kuroi/finishing_strike.png",
+      "cell": [
+        256,
+        256
+      ],
+      "grid": [
+        8,
+        4
+      ]
+    },
+    "dash_return": {
+      "file": "kuroi/dash_return.png",
+      "cell": [
+        256,
+        256
+      ],
+      "grid": [
+        6,
+        4
+      ]
+    },
+    "descend": {
+      "file": "kuroi/descend.png",
+      "cell": [
+        256,
+        256
+      ],
+      "grid": [
+        6,
+        4
+      ]
+    },
+    "slash_effect": {
+      "file": "kuroi/slash_effect.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        6,
+        4
+      ]
+    },
+    "execution_effect": {
+      "file": "kuroi/execution_effect.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        8,
+        4
+      ]
+    },
+    "attack_impact": {
+      "file": "kuroi/attack_impact.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        6,
+        4
+      ]
+    },
+    "aura_effect": {
+      "file": "kuroi/aura_effect.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        8,
+        4
       ]
     }
   },
@@ -117,6 +458,149 @@
         8,
         6
       ]
+    },
+    "master": {
+      "file": "lunara/master.png",
+      "cell": [
+        512,
+        512
+      ],
+      "grid": [
+        1,
+        1
+      ]
+    },
+    "portrait": {
+      "file": "lunara/portrait.png",
+      "cell": [
+        384,
+        384
+      ],
+      "grid": [
+        1,
+        1
+      ]
+    },
+    "lunar_crescent_cast": {
+      "file": "lunara/lunar_crescent_cast.png",
+      "cell": [
+        256,
+        256
+      ],
+      "grid": [
+        8,
+        4
+      ]
+    },
+    "eclipse_cast": {
+      "file": "lunara/eclipse_cast.png",
+      "cell": [
+        256,
+        256
+      ],
+      "grid": [
+        8,
+        4
+      ]
+    },
+    "moonfall_cast": {
+      "file": "lunara/moonfall_cast.png",
+      "cell": [
+        256,
+        256
+      ],
+      "grid": [
+        8,
+        4
+      ]
+    },
+    "lunar_crescent_projectile": {
+      "file": "lunara/lunar_crescent_projectile.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        8,
+        3
+      ]
+    },
+    "lunar_crescent_impact": {
+      "file": "lunara/lunar_crescent_impact.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        8,
+        3
+      ]
+    },
+    "eclipse_sphere": {
+      "file": "lunara/eclipse_sphere.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        8,
+        4
+      ]
+    },
+    "eclipse_implosion": {
+      "file": "lunara/eclipse_implosion.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        8,
+        4
+      ]
+    },
+    "moonfall_circle": {
+      "file": "lunara/moonfall_circle.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        8,
+        4
+      ]
+    },
+    "moonfall_projectile": {
+      "file": "lunara/moonfall_projectile.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        8,
+        3
+      ]
+    },
+    "moonfall_impact": {
+      "file": "lunara/moonfall_impact.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        8,
+        3
+      ]
+    },
+    "lunar_aura": {
+      "file": "lunara/lunar_aura.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        8,
+        4
+      ]
     }
   },
   "solaris": {
@@ -140,6 +624,182 @@
       "grid": [
         8,
         6
+      ]
+    },
+    "master": {
+      "file": "solaris/master.png",
+      "cell": [
+        512,
+        512
+      ],
+      "grid": [
+        1,
+        1
+      ]
+    },
+    "portrait": {
+      "file": "solaris/portrait.png",
+      "cell": [
+        384,
+        384
+      ],
+      "grid": [
+        1,
+        1
+      ]
+    },
+    "solar_judgment_cast": {
+      "file": "solaris/solar_judgment_cast.png",
+      "cell": [
+        256,
+        256
+      ],
+      "grid": [
+        8,
+        4
+      ]
+    },
+    "divine_radiance_cast": {
+      "file": "solaris/divine_radiance_cast.png",
+      "cell": [
+        256,
+        256
+      ],
+      "grid": [
+        8,
+        4
+      ]
+    },
+    "heavens_arsenal_cast": {
+      "file": "solaris/heavens_arsenal_cast.png",
+      "cell": [
+        256,
+        256
+      ],
+      "grid": [
+        8,
+        4
+      ]
+    },
+    "solar_sphere_charge": {
+      "file": "solaris/solar_sphere_charge.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        8,
+        4
+      ]
+    },
+    "solar_sphere_projectile": {
+      "file": "solaris/solar_sphere_projectile.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        8,
+        3
+      ]
+    },
+    "solar_explosion": {
+      "file": "solaris/solar_explosion.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        8,
+        4
+      ]
+    },
+    "divine_radiance_rings": {
+      "file": "solaris/divine_radiance_rings.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        8,
+        3
+      ]
+    },
+    "divine_radiance_beam": {
+      "file": "solaris/divine_radiance_beam.png",
+      "cell": [
+        160,
+        46
+      ],
+      "grid": [
+        4,
+        8
+      ]
+    },
+    "divine_radiance_impact": {
+      "file": "solaris/divine_radiance_impact.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        8,
+        3
+      ]
+    },
+    "heavens_arsenal_formation": {
+      "file": "solaris/heavens_arsenal_formation.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        4,
+        8
+      ]
+    },
+    "celestial_spear_projectile": {
+      "file": "solaris/celestial_spear_projectile.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        8,
+        3
+      ]
+    },
+    "celestial_spear_impact": {
+      "file": "solaris/celestial_spear_impact.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        8,
+        3
+      ]
+    },
+    "heavens_arsenal_final_burst": {
+      "file": "solaris/heavens_arsenal_final_burst.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        8,
+        4
+      ]
+    },
+    "solar_aura": {
+      "file": "solaris/solar_aura.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        8,
+        4
       ]
     }
   }

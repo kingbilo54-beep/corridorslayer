@@ -390,12 +390,9 @@ class SummonSystem:
             return _portrait_cache[ck]
         img = None
         try:
-            path = os.path.join(_BASE_DIR, unit.get("portrait", unit["dir"] + "/portrait.jpg"))
-            img = pygame.image.load(path).convert()
-            if height:
-                w = max(1, int(img.get_width() * height / img.get_height()))
-                img = pygame.transform.smoothscale(img, (w, height))
-        except Exception:
+            from champion_presentation import frame
+            img = frame(key, "portrait", 0, height or 384)
+        except (OSError, pygame.error, KeyError):
             img = SummonSystem.sprite(key, height)
         _portrait_cache[ck] = img
         return img
@@ -405,19 +402,12 @@ class SummonSystem:
 # Helden-Sprites + Beschoerungs-Zeremonie (PAKET 8.5)
 # ----------------------------------------------------------------------
 def _hero_sprite(unit, size=None):
-    """figure.png eines Helden, proportional in das size-Quadrat passt
-    (keine Verzerrung der schmalen Charakter-Formate)."""
+    """Use the same bounded runtime atlases as the summoning renderer."""
     try:
-        path = os.path.join(_BASE_DIR, unit.get("sprite", unit["dir"] + "/figure.png"))
-        img = pygame.image.load(path).convert_alpha()
-    except Exception:
+        from champion_presentation import frame
+        return frame(unit["key"], "master", 0, size or 384)
+    except (OSError, pygame.error, KeyError):
         return None
-    if size:
-        w0, h0 = img.get_size()
-        s = size / max(1, max(w0, h0))
-        img = pygame.transform.smoothscale(
-            img, (max(1, int(w0 * s)), max(1, int(h0 * s))))
-    return img
 
 
 def ceremony_assets(tier, size):

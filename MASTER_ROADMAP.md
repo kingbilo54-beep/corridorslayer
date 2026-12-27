@@ -184,7 +184,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
   - [Produktionsstandard](reports/CHAMPION_ASSET_VORBEREITUNG.md#produktionsvorgaben) · Für jede Fähigkeit die passende Sequenz planen. Support zeigt Aktivierung, Übertragung und Wirkung am Spielerschiff. Offensive zeigt Vorbereitung, Aufstieg, Luftangriff, Projektil oder Direktwirkung, Einschlag und Rückkehr mit Landung.
 
 - **CHM-03: Erste vollständige Champion-Auswahl.** — Teilweise umgesetzt · [Katalog](champions/catalog.json). Sechs Identitäten definiert, drei produktiv. Werte und Seltenheiten der übrigen drei benötigen Freigabe. Alte Grafiken sind im [Archiv](asset_archive/legacy_champions/manifest.json) erhalten.
-- **CHM-04: Champion-Sprites und Animationen.** — Teilweise umgesetzt · [Asset-Prüfung](reports/CHM01_BESTAND.md). Sechs Bildpakete geprüft, produktive Werte für drei weitere Champions noch offen.
+- **CHM-04: Champion-Sprites und Animationen.** — Teilweise umgesetzt · [Laufzeitatlanten](reports/CHM05_ASSET_INTEGRATION.md). Alle sechs Pakete sind zellgenau verfügbar. Kampfereignisse und visuelle Endabnahme folgen.
 - **CHM-05: Aktive und passive Fähigkeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](summon_system.py). Aktive Fähigkeiten und passive Sammlungsboni bestehen. Die Abdeckung aller geplanten Champion-Rollen fehlt. Die künftige Rolle aktiver und passiver Champion-Fähigkeiten wird gesondert entschieden.
   - [Produktionsstandard](reports/CHAMPION_ASSET_VORBEREITUNG.md#produktionsvorgaben) · Die Animation folgt dem tatsächlichen Fähigkeitsereignis. Feld-Reparatur, Ziel-Overlay und Plasmastoß getrennt abnehmen. Visuelle Phasen dürfen weder Wirkung noch Timing der Mechanik verändern.
 
