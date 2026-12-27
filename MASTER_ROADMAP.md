@@ -179,9 +179,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 ### CHM – Champions und Summons
 
-- **CHM-01: Gesamtkonzept für Champions und Summons.** — Teilweise umgesetzt · [Asset-Bestandsaufnahme](reports/CHAMPION_ASSET_VORBEREITUNG.md). Registry und Beschwörung sind dokumentiert. Die spätere Rolle der Champions in Kampagne, Statuswerten und weiteren Systemen bleibt eine offene Konzeptentscheidung.
-  - [Produktionsstandard](reports/CHAMPION_ASSET_VORBEREITUNG.md#produktionsvorgaben) · Für alle bestehenden und künftigen Champions gilt das freigegebene Lyra-Masterbild als Stilreferenz. Erst nach visueller Freigabe des jeweiligen Masterbilds beginnt die vollständige Produktion.
-
+- **CHM-01: Gesamtkonzept für Champions und Summons.** — Teilweise umgesetzt · [Etappenstand](reports/CHM02_SUMMONING_FX.md). Asset-Inventar und neue Beschwörungsdarstellung liegen vor; Werte für drei neue Champions sind offen.
 - **CHM-02: Individuelle Klassen und Fähigkeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](champions/registry.json). Drei Champions besitzen unterschiedliche Werte und Fähigkeiten. Ein vollständiger Klassenkatalog ist nicht belegt.
   - [Produktionsstandard](reports/CHAMPION_ASSET_VORBEREITUNG.md#produktionsvorgaben) · Für jede Fähigkeit die passende Sequenz planen. Support zeigt Aktivierung, Übertragung und Wirkung am Spielerschiff. Offensive zeigt Vorbereitung, Aufstieg, Luftangriff, Projektil oder Direktwirkung, Einschlag und Rückkehr mit Landung.
 
@@ -194,11 +192,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **CHM-07: Summon- und Championprogression ausbalancieren.** — Analysiert · [Nachweis oder Bezug](tests/test_stage10_comparison.py). Vergleichswerkzeuge decken Skillbäume ab. Eine eigenständige vollständige Summon-Balance ist nicht dokumentiert.
 
-- **CHM-08: Champion- und Summon-Oberfläche überarbeiten.** — Teilweise umgesetzt · [Pygame-Prüfung und Rendererbedarf](reports/CHAMPION_ASSET_VORBEREITUNG.md). Beschwörung, Sammlung und Auswahl wurden mit vorhandenen Bildern gerendert geprüft. Die Anbindung der künftigen Animationspakete und die visuelle Endabnahme stehen aus.
-  - [Produktionsstandard](reports/CHAMPION_ASSET_VORBEREITUNG.md#produktionsvorgaben) · Porträt und Silhouette in Zielgröße prüfen, individuelle Beschwörung in Normalgeschwindigkeit abnehmen. Sheets nur bei Bedarf laden, Animationscaches begrenzen und bestehende Fallbacks erhalten.
-
-### QST – Quests und Langzeitmotivation
-
+- **CHM-08: Champion- und Summon-Oberfläche überarbeiten.** — Teilweise umgesetzt · [Beschwörungsphasen](reports/CHM02_SUMMONING_FX.md) sind gerendert geprüft. Sammlung und Kampf-HUD folgen.
 - **QST-01: Daily Quests überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](quest_system.py). Tagesrotation und Fortschritt sind implementiert. Die geforderte Überarbeitung ist nicht separat abgenommen.
 
 - **QST-02: Weekly Quests überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](quest_system.py). Wochenrotation und Fortschritt sind implementiert. Die geforderte Überarbeitung ist nicht separat abgenommen.

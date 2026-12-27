@@ -22,3 +22,5 @@ Siehe [MOD-01-Konzept](reports/MOD_01_ENDLESS_KONZEPT.md) und QST-03 in der Mast
 - Grafische Feinoptimierung aller Champions, bessere Übergänge und zusätzliche kosmetische Animationen.
 - Damage-Taken- und Defeat-Animationen nach Entscheidung über eigene Champion-Lebenspunkte entwickeln.
 - Abschließende manuelle visuelle Qualitätskontrolle durchführen.
+
+Die sechs Beschwörungsphasen sind als Pygame-Vorschau vorhanden. Übergänge und manuelle Sichtabnahme bleiben im Feinschliff.

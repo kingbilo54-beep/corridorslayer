@@ -1,0 +1,146 @@
+{
+  "ingenieur": {
+    "idle": {
+      "file": "ingenieur/idle.png",
+      "cell": [
+        256,
+        256
+      ],
+      "grid": [
+        8,
+        4
+      ]
+    },
+    "summon_effect": {
+      "file": "ingenieur/summon_effect.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        8,
+        6
+      ]
+    }
+  },
+  "lyra": {
+    "idle": {
+      "file": "lyra/idle.png",
+      "cell": [
+        256,
+        256
+      ],
+      "grid": [
+        8,
+        4
+      ]
+    },
+    "summon_effect": {
+      "file": "lyra/summon_effect.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        8,
+        6
+      ]
+    }
+  },
+  "nova": {
+    "idle": {
+      "file": "nova/idle.png",
+      "cell": [
+        256,
+        256
+      ],
+      "grid": [
+        8,
+        4
+      ]
+    },
+    "summon_effect": {
+      "file": "nova/summon_effect.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        8,
+        6
+      ]
+    }
+  },
+  "kuroi": {
+    "idle": {
+      "file": "kuroi/idle.png",
+      "cell": [
+        256,
+        256
+      ],
+      "grid": [
+        8,
+        4
+      ]
+    },
+    "summon_effect": {
+      "file": "kuroi/summon_effect.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        8,
+        6
+      ]
+    }
+  },
+  "lunara": {
+    "idle": {
+      "file": "lunara/idle.png",
+      "cell": [
+        256,
+        256
+      ],
+      "grid": [
+        8,
+        4
+      ]
+    },
+    "summon_effect": {
+      "file": "lunara/summon_effect.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        8,
+        6
+      ]
+    }
+  },
+  "solaris": {
+    "idle": {
+      "file": "solaris/idle.png",
+      "cell": [
+        256,
+        256
+      ],
+      "grid": [
+        8,
+        4
+      ]
+    },
+    "summon_effect": {
+      "file": "solaris/summon_effect.png",
+      "cell": [
+        160,
+        160
+      ],
+      "grid": [
+        8,
+        6
+      ]
+    }
+  }
+}
