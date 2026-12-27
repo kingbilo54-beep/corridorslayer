@@ -1,0 +1,1255 @@
+{
+  "sheets": 72,
+  "frames": 1844,
+  "opaque_sheets": [],
+  "empty_cells": 7,
+  "edge_cells": 4,
+  "sheets_detail": [
+    {
+      "champion": "ingenieur",
+      "clip": "master",
+      "frames": 1,
+      "fps": 0.0,
+      "loop": false,
+      "anchor": [
+        0.515625,
+        0.8359375
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "ingenieur",
+      "clip": "portrait",
+      "frames": 1,
+      "fps": 0.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": [
+        0
+      ]
+    },
+    {
+      "champion": "ingenieur",
+      "clip": "idle",
+      "frames": 32,
+      "fps": 12.0,
+      "loop": true,
+      "anchor": [
+        0.5026041666666666,
+        0.8359375
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "ingenieur",
+      "clip": "ability",
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5026041666666666,
+        0.8359375
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "ingenieur",
+      "clip": "repair_beam",
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.09375,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [
+        23
+      ],
+      "edge_frames": []
+    },
+    {
+      "champion": "ingenieur",
+      "clip": "repair_drone",
+      "frames": 24,
+      "fps": 12.0,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "ingenieur",
+      "clip": "repair_impact",
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [
+        23
+      ],
+      "edge_frames": []
+    },
+    {
+      "champion": "ingenieur",
+      "clip": "summon_effect",
+      "frames": 48,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [
+        47
+      ],
+      "edge_frames": []
+    },
+    {
+      "champion": "lyra",
+      "clip": "master",
+      "frames": 1,
+      "fps": 0.0,
+      "loop": false,
+      "anchor": [
+        0.5638020833333334,
+        0.8580729166666666
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "lyra",
+      "clip": "portrait",
+      "frames": 1,
+      "fps": 0.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": [
+        0
+      ]
+    },
+    {
+      "champion": "lyra",
+      "clip": "idle",
+      "frames": 32,
+      "fps": 12.0,
+      "loop": true,
+      "anchor": [
+        0.5638020833333334,
+        0.8580729166666666
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "lyra",
+      "clip": "ability",
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5638020833333334,
+        0.8580729166666666
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "lyra",
+      "clip": "targeting_overlay",
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "lyra",
+      "clip": "critical_buff",
+      "frames": 24,
+      "fps": 16.0,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "lyra",
+      "clip": "targeting_pulse",
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [
+        23
+      ],
+      "edge_frames": []
+    },
+    {
+      "champion": "lyra",
+      "clip": "summon_effect",
+      "frames": 48,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [
+        47
+      ],
+      "edge_frames": []
+    },
+    {
+      "champion": "nova",
+      "clip": "master",
+      "frames": 1,
+      "fps": 0.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8385416666666666
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "nova",
+      "clip": "portrait",
+      "frames": 1,
+      "fps": 0.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": [
+        0
+      ]
+    },
+    {
+      "champion": "nova",
+      "clip": "idle",
+      "frames": 32,
+      "fps": 12.0,
+      "loop": true,
+      "anchor": [
+        0.5494791666666666,
+        0.8515625
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "nova",
+      "clip": "ascend",
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5494791666666666,
+        0.8515625
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "nova",
+      "clip": "airborne_attack",
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5494791666666666,
+        0.8515625
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "nova",
+      "clip": "descend",
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5494791666666666,
+        0.8515625
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "nova",
+      "clip": "attack_projectile",
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.6848958333333334,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "nova",
+      "clip": "attack_impact",
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [
+        23
+      ],
+      "edge_frames": []
+    },
+    {
+      "champion": "nova",
+      "clip": "summon_effect",
+      "frames": 48,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [
+        47
+      ],
+      "edge_frames": []
+    },
+    {
+      "champion": "kuroi",
+      "clip": "master",
+      "frames": 1,
+      "fps": 0.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "kuroi",
+      "clip": "portrait",
+      "frames": 1,
+      "fps": 0.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": [
+        0
+      ]
+    },
+    {
+      "champion": "kuroi",
+      "clip": "idle",
+      "frames": 32,
+      "fps": 12.0,
+      "loop": true,
+      "anchor": [
+        0.4296875,
+        0.5421875
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "kuroi",
+      "clip": "ascend",
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.4296875,
+        0.5421875
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "kuroi",
+      "clip": "dash_forward",
+      "frames": 24,
+      "fps": 24.0,
+      "loop": false,
+      "anchor": [
+        0.4296875,
+        0.5421875
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "kuroi",
+      "clip": "attack_combo",
+      "frames": 48,
+      "fps": 24.0,
+      "loop": false,
+      "anchor": [
+        0.4296875,
+        0.5421875
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "kuroi",
+      "clip": "finishing_strike",
+      "frames": 32,
+      "fps": 24.0,
+      "loop": false,
+      "anchor": [
+        0.4296875,
+        0.5421875
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "kuroi",
+      "clip": "dash_return",
+      "frames": 24,
+      "fps": 24.0,
+      "loop": false,
+      "anchor": [
+        0.4296875,
+        0.5421875
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "kuroi",
+      "clip": "descend",
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.4296875,
+        0.5421875
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "kuroi",
+      "clip": "slash_effect",
+      "frames": 24,
+      "fps": 24.0,
+      "loop": false,
+      "anchor": [
+        0.78125,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "kuroi",
+      "clip": "execution_effect",
+      "frames": 32,
+      "fps": 24.0,
+      "loop": false,
+      "anchor": [
+        0.78125,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "kuroi",
+      "clip": "attack_impact",
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "kuroi",
+      "clip": "summon_effect",
+      "frames": 48,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "kuroi",
+      "clip": "aura_effect",
+      "frames": 32,
+      "fps": 12.0,
+      "loop": true,
+      "anchor": [
+        0.4296875,
+        0.5421875
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "lunara",
+      "clip": "master",
+      "frames": 1,
+      "fps": 0.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "lunara",
+      "clip": "portrait",
+      "frames": 1,
+      "fps": 0.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "lunara",
+      "clip": "idle",
+      "frames": 32,
+      "fps": 12.0,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "lunara",
+      "clip": "lunar_crescent_cast",
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "lunara",
+      "clip": "eclipse_cast",
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "lunara",
+      "clip": "moonfall_cast",
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "lunara",
+      "clip": "lunar_crescent_projectile",
+      "frames": 24,
+      "fps": 16.0,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "lunara",
+      "clip": "lunar_crescent_impact",
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "lunara",
+      "clip": "eclipse_sphere",
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "lunara",
+      "clip": "eclipse_implosion",
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "lunara",
+      "clip": "moonfall_circle",
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "lunara",
+      "clip": "moonfall_projectile",
+      "frames": 24,
+      "fps": 16.0,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "lunara",
+      "clip": "moonfall_impact",
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "lunara",
+      "clip": "lunar_aura",
+      "frames": 32,
+      "fps": 12.0,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "lunara",
+      "clip": "summon_effect",
+      "frames": 48,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "solaris",
+      "clip": "master",
+      "frames": 1,
+      "fps": 0.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "solaris",
+      "clip": "portrait",
+      "frames": 1,
+      "fps": 0.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "solaris",
+      "clip": "idle",
+      "frames": 32,
+      "fps": 12.0,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "solaris",
+      "clip": "solar_judgment_cast",
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "solaris",
+      "clip": "divine_radiance_cast",
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "solaris",
+      "clip": "heavens_arsenal_cast",
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "solaris",
+      "clip": "solar_sphere_charge",
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "solaris",
+      "clip": "solar_sphere_projectile",
+      "frames": 24,
+      "fps": 16.0,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "solaris",
+      "clip": "solar_explosion",
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "solaris",
+      "clip": "divine_radiance_rings",
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "solaris",
+      "clip": "divine_radiance_beam",
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "solaris",
+      "clip": "divine_radiance_impact",
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "solaris",
+      "clip": "heavens_arsenal_formation",
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "solaris",
+      "clip": "celestial_spear_projectile",
+      "frames": 24,
+      "fps": 16.0,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "solaris",
+      "clip": "celestial_spear_impact",
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "solaris",
+      "clip": "heavens_arsenal_final_burst",
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "solaris",
+      "clip": "solar_aura",
+      "frames": 32,
+      "fps": 12.0,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    },
+    {
+      "champion": "solaris",
+      "clip": "summon_effect",
+      "frames": 48,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "alpha_range": [
+        0,
+        255
+      ],
+      "empty_frames": [],
+      "edge_frames": []
+    }
+  ]
+}

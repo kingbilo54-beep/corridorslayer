@@ -60,3 +60,11 @@ Vorerst bleiben 4/34 Cores und die bestehende XP-Kurve die Referenz. Zehn Einzel
 
 Freizugeben sind Rollenwerte, Fähigkeiten und deren Auswahl, Seltenheits-/Garantiepolitik und die Behandlung künftiger historischer Drohnenziehungen. Die produktive Registry bleibt bis dahin unverändert. Die Proben ersetzen keine manuelle Sichtabnahme oder vollständige Balanceprüfung im regulären PvE.
 
+
+## Passive Wirkung und wirtschaftliche Vergleichsrechnung
+
+Die drei produktiven Champions besitzen derzeit keine separate, ausgelöste passive Fähigkeit. Ihre ausgerüsteten Statuswerte wirken dauerhaft, und der einmalige Sammlungsbesitz liefert den gemeinsamen Drohnenbonus. Die neue Rolle soll zunächst ebenfalls ohne zusätzliche dauerhafte Multiplikatoren auskommen. Kurois einmaliger Salvenimpuls und Lunaras begrenzte Kontrolle sind vorgeschlagene, bedingte Wirkungen. Solaris' Stärke entsteht aus Zielzahl und Strahldauer. Diese Wirkungen sind in den obigen Fähigkeitstests beschrieben.
+
+Mit allen drei bisherigen Champions beträgt der additive Schadensfaktor ohne weitere Boni 1 + 0,15 + 0,55 + 0,70 = 2,40. Der Ratenfaktor beträgt 1,05 × 1,15 × 1,20 = 1,449. Das Produkt 3,478 ist ein theoretischer Beitrag zur Feuerleistung vor anderen Systemen und Trefferverlusten. Es ist kein gemessener DPS-Wert. Auf Stufe 20 kommen pro Champion 0,228 zum Schadensfaktor hinzu, und jeder Ratenfaktor wird mit 1,057 multipliziert.
+
+Unter der vorgeschlagenen reinen Champion-Verteilung liegt die Chance für einen bestimmten seltenen Champion bei 25 %, für einen bestimmten epischen bei 13,33 % und für Solaris bei 10 %. Ohne Garantien ergeben sich im Mittel 4, 7,5 beziehungsweise 10 Einzelziehungen bis zum ersten gewünschten Treffer. Bei 4 Cores je Einzelziehung sind das rechnerisch 16, 30 beziehungsweise 40 Cores. Zehnerpakete und Garantien verändern diese Erwartungswerte. Die Zahlen sind keine Änderung der produktiven Ziehung.

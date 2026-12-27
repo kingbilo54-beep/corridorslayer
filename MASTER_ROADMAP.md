@@ -28,7 +28,7 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 
 **Bewertung** Abgeschlossen setzt einen konkreten Nachweis für den genannten Umfang voraus. Teilweise umgesetzt kennzeichnet vorhandene Teile mit offenen Anforderungen. Prüfung ausstehend kennzeichnet vorhandene Ansätze ohne ausreichende Abnahme. Analysiert bezeichnet eine vorliegende Untersuchung mit offenen Entscheidungen. Offen kennzeichnet fehlende Umsetzung oder fehlenden Nachweis. Die Statusbezeichnungen werden wie in den jeweiligen Einträgen gezählt.
 
-Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_tests.log) dokumentieren 674 bestandene Tests. Der frühere [SHP-07-Lauf](artifacts/SHP07_FINAL/suite/suite_summary.json) umfasste 707 Tests. Die aktuelle Suite bestand mit 852 Tests. Die [Abschlussprüfung](reports/MOD03_INTERIOR_ABSCHLUSS.md) beschreibt den Lauf für MOD-03 und Interior.
+Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_tests.log) dokumentieren 674 bestandene Tests. Der frühere [SHP-07-Lauf](artifacts/SHP07_FINAL/suite/suite_summary.json) umfasste 707 Tests. Die aktuelle Suite bestand mit 878 Tests in 90 isolierten Modulen. Die [Champion-Gesamtprüfung](reports/CHM09_GESAMTPRUEFUNG.md) dokumentiert Vorschauen und Messwerte. Die [Abschlussprüfung](reports/MOD03_INTERIOR_ABSCHLUSS.md) beschreibt den Lauf für MOD-03 und Interior.
 
 ## Bereits erreichte Meilensteine
 
@@ -180,13 +180,13 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 ### CHM – Champions und Summons
 
 - **CHM-01: Gesamtkonzept für Champions und Summons.** — Teilweise umgesetzt · [Etappenstand](reports/CHM02_SUMMONING_FX.md). Asset-Inventar und Beschwörungsdarstellung liegen vor. [Werteentscheidung](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) für drei neue Champions steht aus.
-- **CHM-02: Individuelle Klassen und Fähigkeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](champions/registry.json). Drei Champions besitzen unterschiedliche Werte und Fähigkeiten. Ein vollständiger Klassenkatalog ist nicht belegt.
+- **CHM-02: Individuelle Klassen und Fähigkeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](champions/registry.json). Drei Champions besitzen unterschiedliche Werte und Fähigkeiten. Der [Katalog](champions/catalog.json) enthält sechs Identitäten. Drei weitere benötigen Wertefreigabe.
   - [Produktionsstandard](reports/CHAMPION_ASSET_VORBEREITUNG.md#produktionsvorgaben) · Für jede Fähigkeit die passende Sequenz planen. Support zeigt Aktivierung, Übertragung und Wirkung am Spielerschiff. Offensive zeigt Vorbereitung, Aufstieg, Luftangriff, Projektil oder Direktwirkung, Einschlag und Rückkehr mit Landung.
 
 - **CHM-03: Erste vollständige Champion-Auswahl.** — Teilweise umgesetzt · [Katalog](champions/catalog.json). Sechs Identitäten definiert, drei produktiv. Werte und Seltenheiten der übrigen drei benötigen Freigabe. Alte Grafiken sind im [Archiv](asset_archive/legacy_champions/manifest.json) erhalten.
-- **CHM-04: Champion-Sprites und Animationen.** — Teilweise umgesetzt · [Laufzeitatlanten](reports/CHM05_ASSET_INTEGRATION.md). Alle sechs Pakete sind zellgenau verfügbar. Kampfereignisse und visuelle Endabnahme folgen.
+- **CHM-04: Champion-Sprites und Animationen.** — Teilweise umgesetzt · [Laufzeitatlanten](reports/CHM05_ASSET_INTEGRATION.md). Alle sechs Pakete sind zellgenau verfügbar. Kampfereignisse der drei produktiven Champions sind angebunden. Manuelle Sichtabnahme bleibt offen.
 - **CHM-05: Aktive und passive Fähigkeiten.** — Teilweise umgesetzt · [Kampfereignisse](reports/CHM06_KAMPFANIMATIONEN.md). Bestehende Fähigkeiten sind synchronisiert. Drei neue Rollen warten auf Wertefreigabe.
-- **CHM-06: Nexus-Synergien.** — Teilweise umgesetzt · [Nachweis oder Bezug](tests/test_commander_v2.py). Nexus und Champion-Boni werden berücksichtigt. Eine vollständige Synergieabnahme fehlt. Die spätere Verbindung von Champions mit Nexus und weiteren Systemen bleibt konzeptionell offen.
+- **CHM-06: Nexus-Synergien.** — Teilweise umgesetzt · [Nachweis oder Bezug](tests/test_commander_v2.py). Nexus und Champion-Boni werden berücksichtigt. Die vorhandenen Nexus- und Raumverbindungen sind dokumentiert. Die Gesamtbalance der drei neuen Rollen bleibt offen.
 
 - **CHM-07: Summon- und Championprogression ausbalancieren.** — Analysiert · [Entscheidungsvorlage](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md). Referenzwerte und isolierte Testvorschläge liegen vor. Freigabe der neuen Werte und gemeinsame PvE-Balance stehen aus.
 

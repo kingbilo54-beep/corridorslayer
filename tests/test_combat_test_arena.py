@@ -79,6 +79,10 @@ class CombatTestArenaTests(unittest.TestCase):
         boss.x = 440.0
         before_hp = boss.hp
         self.assertTrue(self.arena.fire_champion_skill(0))
+        self.assertEqual(self.arena.combat.arena_metrics["champion_damage"], 0)
+        self.assertEqual(boss.hp, before_hp)
+        from champion_combat_visuals import NOVA_CONTACT
+        self.arena.combat.advance_champion_actions(NOVA_CONTACT)
         self.assertGreater(self.arena.combat.arena_metrics["champion_damage"], 0)
         self.assertLess(boss.hp, before_hp)
 

@@ -93,13 +93,14 @@ class ConfirmedRepairTests(unittest.TestCase):
         game = object.__new__(main.Game)
         items = [{"unit": {"key": f"unit_{i}", "hero": False}, "count": 1, "owned": True}
                  for i in range(25)]
-        game.summon = SimpleNamespace(collection=lambda: items)
+        game.summon = SimpleNamespace(owned={})
         game._collection_scroll = 0
         try:
-            rects = main.Game._collection_card_rects(game)
-            self.assertEqual(len(rects), 25)
-            self.assertEqual(len({r.h for _, r in rects}), 1)
-            self.assertGreater(main.Game._collection_max_scroll(game), 0)
+            with mock.patch("champion_catalog.collection_rows", return_value=items):
+                rects = main.Game._collection_card_rects(game)
+                self.assertEqual(len(rects), 25)
+                self.assertEqual(len({r.h for _, r in rects}), 1)
+                self.assertGreater(main.Game._collection_max_scroll(game), 0)
         finally:
             ui_kit.set_screen(*old_size)
 

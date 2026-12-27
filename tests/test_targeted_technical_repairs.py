@@ -451,22 +451,15 @@ class VisualIntegrationTests(unittest.TestCase):
         self.assertIsNone(campaign_system.planet_background_path(0, 1))
         self.assertIsNone(campaign_system.planet_background_path(1, 16))
 
-    def test_collection_places_owned_champions_before_unit_roster(self):
+    def test_collection_shows_only_six_champions_and_owned_status(self):
         game = BackdropCallTests.game
-        entries = [
-            {"unit": {"key": "drone", "name": "Drone", "rarity": "common"},
-             "owned": True, "count": 2},
-            {"unit": {"key": "lyra", "name": "Lyra", "rarity": "epic",
-                      "hero": True}, "owned": True, "count": 1},
-            {"unit": {"key": "nova", "name": "Nova", "rarity": "epic",
-                      "hero": True}, "owned": True, "count": 1},
-            {"unit": {"key": "unknown", "name": "Unknown", "rarity": "legendary",
-                      "hero": True}, "owned": False, "count": 0},
-        ]
-        with mock.patch.object(game.summon, "collection", return_value=entries):
+        with mock.patch.object(game.summon, "owned", {"lyra": 1, "nova": 1, "skimmer": 2}):
             cards = game._collection_card_rects()
-        self.assertEqual([entry["unit"]["key"] for entry, _ in cards[:2]],
-                         ["lyra", "nova"])
+        entries = [entry for entry, _ in cards]
+        self.assertEqual({e["key"] for e in entries},
+                         {"ingenieur", "lyra", "nova", "kuroi", "lunara", "solaris"})
+        self.assertEqual({e["key"] for e in entries if e["owned"]}, {"lyra", "nova"})
+        self.assertTrue(all(not e["owned"] for e in entries if not e["playable"]))
 
     def test_main_menu_has_prominent_campaign_action(self):
         game = BackdropCallTests.game

@@ -37,3 +37,5 @@ Pygame-Aufnahmen der neuen Sammlung und des HUD liegen vor. Manuelle Sichtabnahm
 
 [CHM-08 Entscheidungsvorlage](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) und [isolierte Proben](tools/champion_balance_sandbox.py) halten die offenen Werte der drei neuen Champions getrennt von der produktiven Registry. Kurois Grafikfeinschliff und die manuelle Abnahme bleiben zurückgestellt.
 
+
+Die [Champion-Gesamtprüfung](reports/CHM09_GESAMTPRUEFUNG.md) enthält gerenderte Beschwörungen, Testchoreografien und Performancewerte. Offen bleiben manuelle Sichtabnahme, Kurois Choreografie-Feinschliff, individuelle kosmetische Animationen sowie Damage-Taken- und Defeat-Animationen bei einer späteren Entscheidung über eigene Champion-HP.
