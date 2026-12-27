@@ -179,7 +179,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 ### CHM – Champions und Summons
 
-- **CHM-01: Gesamtkonzept für Champions und Summons.** — Teilweise umgesetzt · [Etappenstand](reports/CHM02_SUMMONING_FX.md). Asset-Inventar und neue Beschwörungsdarstellung liegen vor; Werte für drei neue Champions sind offen.
+- **CHM-01: Gesamtkonzept für Champions und Summons.** — Teilweise umgesetzt · [Etappenstand](reports/CHM02_SUMMONING_FX.md). Asset-Inventar und Beschwörungsdarstellung liegen vor. [Werteentscheidung](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) für drei neue Champions steht aus.
 - **CHM-02: Individuelle Klassen und Fähigkeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](champions/registry.json). Drei Champions besitzen unterschiedliche Werte und Fähigkeiten. Ein vollständiger Klassenkatalog ist nicht belegt.
   - [Produktionsstandard](reports/CHAMPION_ASSET_VORBEREITUNG.md#produktionsvorgaben) · Für jede Fähigkeit die passende Sequenz planen. Support zeigt Aktivierung, Übertragung und Wirkung am Spielerschiff. Offensive zeigt Vorbereitung, Aufstieg, Luftangriff, Projektil oder Direktwirkung, Einschlag und Rückkehr mit Landung.
 
@@ -188,7 +188,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 - **CHM-05: Aktive und passive Fähigkeiten.** — Teilweise umgesetzt · [Kampfereignisse](reports/CHM06_KAMPFANIMATIONEN.md). Bestehende Fähigkeiten sind synchronisiert. Drei neue Rollen warten auf Wertefreigabe.
 - **CHM-06: Nexus-Synergien.** — Teilweise umgesetzt · [Nachweis oder Bezug](tests/test_commander_v2.py). Nexus und Champion-Boni werden berücksichtigt. Eine vollständige Synergieabnahme fehlt. Die spätere Verbindung von Champions mit Nexus und weiteren Systemen bleibt konzeptionell offen.
 
-- **CHM-07: Summon- und Championprogression ausbalancieren.** — Analysiert · [Nachweis oder Bezug](tests/test_stage10_comparison.py). Vergleichswerkzeuge decken Skillbäume ab. Eine eigenständige vollständige Summon-Balance ist nicht dokumentiert.
+- **CHM-07: Summon- und Championprogression ausbalancieren.** — Analysiert · [Entscheidungsvorlage](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md). Referenzwerte und isolierte Testvorschläge liegen vor. Freigabe der neuen Werte und gemeinsame PvE-Balance stehen aus.
 
 - **CHM-08: Champion- und Summon-Oberfläche überarbeiten.** — Teilweise umgesetzt · [Pygame-Aufnahmen](reports/CHM07_OBERFLAECHEN.md). Sammlung, Auswahl, HUD und Beschwörung sind gerendert geprüft. Manuelle Spielabnahme steht aus.
 - **QST-01: Daily Quests überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](quest_system.py). Tagesrotation und Fortschritt sind implementiert. Die geforderte Überarbeitung ist nicht separat abgenommen.
@@ -319,3 +319,4 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 - Abgeschlossene Aufgaben mit konkreten Nachweisen verknüpfen.
 - Zurückgestellte Aufgaben einschließlich ihrer Restprobleme erhalten.
 - Aktuellen und nächsten Entwicklungsschritt eindeutig benennen.
+

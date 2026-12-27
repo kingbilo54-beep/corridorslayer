@@ -34,3 +34,6 @@ Die Laufzeitatlanten sind vorbereitet. Individuelle Übergänge und manuelle Sic
 Die individuelle Kampfchoreografie der drei neuen Rollen bleibt bis zur Wertefreigabe isoliert.
 
 Pygame-Aufnahmen der neuen Sammlung und des HUD liegen vor. Manuelle Sichtabnahme bleibt offen.
+
+[CHM-08 Entscheidungsvorlage](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) und [isolierte Proben](tools/champion_balance_sandbox.py) halten die offenen Werte der drei neuen Champions getrennt von der produktiven Registry. Kurois Grafikfeinschliff und die manuelle Abnahme bleiben zurückgestellt.
+
