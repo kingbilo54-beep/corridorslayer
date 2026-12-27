@@ -50,6 +50,7 @@ def _clean_count(value, maximum, minimum=0):
 class SummonSystem:
 
     def __init__(self):
+        self.legacy_snapshot = None
         self.owned = {}          # unit_key -> Anzahl gezogen
         # AUFTRAG 8: drei ausruestbare Champion-Slots (Champion-Key oder None).
         # Ausgeruestete Helden wirken mit ihren Stats + Faehigkeit im
@@ -264,16 +265,30 @@ class SummonSystem:
 
     # ---------------- Persistenz ----------------
     def serialize(self):
-        return {"owned": {k: int(v) for k, v in self.owned.items()},
+        result = {"champion_schema": 2, "owned": {k: int(v) for k, v in self.owned.items()},
                 "equipped": list(self.equipped),
                 "pity_epic": int(self.pity_epic),
                 "pity_legendary": int(self.pity_legendary),
                 "champion_levels": dict(self.champion_levels),
                 "champion_xp": dict(self.champion_xp)}
+        if self.legacy_snapshot is not None:
+            result["legacy_snapshot"] = self.legacy_snapshot
+        return result
 
     def restore(self, data):
         if not isinstance(data, dict):
             return
+        import copy
+        self.legacy_snapshot = copy.deepcopy(data.get("legacy_snapshot"))
+        referenced = set()
+        for field in ("owned", "champion_levels", "champion_xp"):
+            values = data.get(field)
+            if isinstance(values, dict):
+                referenced.update(values)
+        if isinstance(data.get("equipped"), list):
+            referenced.update(k for k in data["equipped"] if isinstance(k, str))
+        if self.legacy_snapshot is None and any(k not in rcfg.UNITS_BY_KEY for k in referenced):
+            self.legacy_snapshot = copy.deepcopy(data)
         raw = data.get("owned", {})
         if isinstance(raw, dict):
             known = rcfg.UNITS_BY_KEY

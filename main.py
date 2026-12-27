@@ -3925,6 +3925,9 @@ class Game(EnergyUI, InteriorOpsUI):
             raw, _ = _read(module_path)
             if not isinstance(raw, dict):
                 raise ValueError("Modulspielstand fehlt oder ist ungültig.")
+            from champion_migration import needs_backup, backup_slot
+            if needs_backup(raw):
+                backup_slot(module_path.parent, self.save_slots.root / ".champion_backups")
             is_v2 = "skilltree_state" in raw
             profile = live_profile.load_state(raw["skilltree_state"]) if is_v2 else None
             if not is_v2:

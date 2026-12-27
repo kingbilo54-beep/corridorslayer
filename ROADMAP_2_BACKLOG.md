@@ -26,3 +26,5 @@ Siehe [MOD-01-Konzept](reports/MOD_01_ENDLESS_KONZEPT.md) und QST-03 in der Mast
 Die sechs Beschwörungsphasen sind als Pygame-Vorschau vorhanden. Übergänge und manuelle Sichtabnahme bleiben im Feinschliff.
 
 Die drei noch nicht freigegebenen Champion-Identitäten benötigen eine Entscheidung zu Seltenheit und Werten.
+
+Champion-Bestandsschutz: Unbekannte historische IDs erst nach belegter Zuordnung umwandeln.
