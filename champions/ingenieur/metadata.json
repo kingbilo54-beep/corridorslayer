@@ -1,0 +1,456 @@
+{
+  "champion_id": "engineer",
+  "schema_version": 1,
+  "coordinates": "normalized_from_frame_top_left",
+  "facing": "right",
+  "preview_playback": "all GIFs repeat for inspection",
+  "production_status": "validated_exports",
+  "artwork_view": "three_quarter_front",
+  "frame_order": "row_major_left_to_right_top_to_bottom",
+  "grid_order": [
+    "columns",
+    "rows"
+  ],
+  "preview_background": "#101928",
+  "assets": {
+    "master": {
+      "file": "master.png",
+      "size_px": [
+        1536,
+        1536
+      ],
+      "frame_size_px": [
+        1536,
+        1536
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0.515625,
+        0.8359375
+      ],
+      "minimum_padding_px": 250,
+      "fps": 0,
+      "loop": false,
+      "behavior": "static",
+      "frame_duration_ms": null
+    },
+    "portrait": {
+      "file": "portrait.png",
+      "size_px": [
+        768,
+        768
+      ],
+      "frame_size_px": [
+        768,
+        768
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "minimum_padding_px": 0,
+      "fps": 0,
+      "loop": false,
+      "behavior": "static",
+      "frame_duration_ms": null
+    },
+    "idle": {
+      "file": "idle.png",
+      "size_px": [
+        6144,
+        3072
+      ],
+      "frame_size_px": [
+        768,
+        768
+      ],
+      "grid": [
+        8,
+        4
+      ],
+      "frame_count": 32,
+      "anchor": [
+        0.5026041666666666,
+        0.8359375
+      ],
+      "minimum_padding_px": 117,
+      "fps": 12,
+      "loop": true,
+      "preview": "previews/idle.gif",
+      "behavior": "loop",
+      "frame_duration_ms": 83.33333333333333,
+      "duration_ms": 2666.6666666666665,
+      "frame_order": "row_major_left_to_right_top_to_bottom",
+      "gif_frame_durations_ms": [
+        80,
+        90,
+        80,
+        80,
+        90,
+        80,
+        80,
+        90,
+        80,
+        80,
+        90,
+        80,
+        80,
+        90,
+        80,
+        80,
+        90,
+        80,
+        80,
+        90,
+        80,
+        80,
+        90,
+        80,
+        80,
+        90,
+        80,
+        80,
+        90,
+        80,
+        80,
+        90
+      ]
+    },
+    "ability": {
+      "file": "ability.png",
+      "size_px": [
+        6144,
+        3072
+      ],
+      "frame_size_px": [
+        768,
+        768
+      ],
+      "grid": [
+        8,
+        4
+      ],
+      "frame_count": 32,
+      "anchor": [
+        0.5026041666666666,
+        0.8359375
+      ],
+      "minimum_padding_px": 93,
+      "fps": 16,
+      "loop": false,
+      "preview": "previews/ability.gif",
+      "behavior": "one_shot",
+      "frame_duration_ms": 62.5,
+      "duration_ms": 2000,
+      "frame_order": "row_major_left_to_right_top_to_bottom",
+      "phases_1_based": {
+        "activation": [
+          1,
+          7
+        ],
+        "deployment": [
+          8,
+          13
+        ],
+        "field_repair": [
+          14,
+          23
+        ],
+        "recovery": [
+          24,
+          32
+        ]
+      },
+      "gif_frame_durations_ms": [
+        60,
+        70,
+        60,
+        60,
+        60,
+        70,
+        60,
+        60,
+        60,
+        70,
+        60,
+        60,
+        60,
+        70,
+        60,
+        60,
+        60,
+        70,
+        60,
+        60,
+        60,
+        70,
+        60,
+        60,
+        60,
+        70,
+        60,
+        60,
+        60,
+        70,
+        60,
+        60
+      ]
+    },
+    "repair_beam": {
+      "file": "repair_beam.png",
+      "size_px": [
+        2304,
+        1536
+      ],
+      "frame_size_px": [
+        384,
+        384
+      ],
+      "grid": [
+        6,
+        4
+      ],
+      "frame_count": 24,
+      "anchor": [
+        0.09375,
+        0.5
+      ],
+      "target_anchor": [
+        0.90625,
+        0.5
+      ],
+      "minimum_padding_px": 13,
+      "fps": 16,
+      "loop": false,
+      "preview": "previews/repair_beam.gif",
+      "behavior": "one_shot",
+      "frame_duration_ms": 62.5,
+      "duration_ms": 1500,
+      "frame_order": "row_major_left_to_right_top_to_bottom",
+      "transparent_last_frame": true,
+      "gif_frame_durations_ms": [
+        60,
+        70,
+        60,
+        60,
+        60,
+        70,
+        60,
+        60,
+        60,
+        70,
+        60,
+        60,
+        60,
+        70,
+        60,
+        60,
+        60,
+        70,
+        60,
+        60,
+        60,
+        70,
+        60,
+        60
+      ]
+    },
+    "repair_drone": {
+      "file": "repair_drone.png",
+      "size_px": [
+        2304,
+        1536
+      ],
+      "frame_size_px": [
+        384,
+        384
+      ],
+      "grid": [
+        6,
+        4
+      ],
+      "frame_count": 24,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "minimum_padding_px": 32,
+      "fps": 12,
+      "loop": true,
+      "preview": "previews/repair_drone.gif",
+      "behavior": "loop",
+      "frame_duration_ms": 83.33333333333333,
+      "duration_ms": 2000,
+      "frame_order": "row_major_left_to_right_top_to_bottom",
+      "gif_frame_durations_ms": [
+        80,
+        90,
+        80,
+        80,
+        90,
+        80,
+        80,
+        90,
+        80,
+        80,
+        90,
+        80,
+        80,
+        90,
+        80,
+        80,
+        90,
+        80,
+        80,
+        90,
+        80,
+        80,
+        90,
+        80
+      ]
+    },
+    "repair_impact": {
+      "file": "repair_impact.png",
+      "size_px": [
+        2304,
+        1536
+      ],
+      "frame_size_px": [
+        384,
+        384
+      ],
+      "grid": [
+        6,
+        4
+      ],
+      "frame_count": 24,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "minimum_padding_px": 25,
+      "fps": 16,
+      "loop": false,
+      "preview": "previews/repair_impact.gif",
+      "behavior": "one_shot",
+      "frame_duration_ms": 62.5,
+      "duration_ms": 1500,
+      "frame_order": "row_major_left_to_right_top_to_bottom",
+      "transparent_last_frame": true,
+      "gif_frame_durations_ms": [
+        60,
+        70,
+        60,
+        60,
+        60,
+        70,
+        60,
+        60,
+        60,
+        70,
+        60,
+        60,
+        60,
+        70,
+        60,
+        60,
+        60,
+        70,
+        60,
+        60,
+        60,
+        70,
+        60,
+        60
+      ]
+    },
+    "summon_effect": {
+      "file": "summon_effect.png",
+      "size_px": [
+        3072,
+        2304
+      ],
+      "frame_size_px": [
+        384,
+        384
+      ],
+      "grid": [
+        8,
+        6
+      ],
+      "frame_count": 48,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "minimum_padding_px": 14,
+      "fps": 16,
+      "loop": false,
+      "preview": "previews/summon_effect.gif",
+      "behavior": "one_shot",
+      "frame_duration_ms": 62.5,
+      "duration_ms": 3000,
+      "frame_order": "row_major_left_to_right_top_to_bottom",
+      "transparent_last_frame": true,
+      "gif_frame_durations_ms": [
+        60,
+        70,
+        60,
+        60,
+        60,
+        70,
+        60,
+        60,
+        60,
+        70,
+        60,
+        60,
+        60,
+        70,
+        60,
+        60,
+        60,
+        70,
+        60,
+        60,
+        60,
+        70,
+        60,
+        60,
+        60,
+        70,
+        60,
+        60,
+        60,
+        70,
+        60,
+        60,
+        60,
+        70,
+        60,
+        60,
+        60,
+        70,
+        60,
+        60,
+        60,
+        70,
+        60,
+        60,
+        60,
+        70,
+        60,
+        60
+      ]
+    }
+  }
+}

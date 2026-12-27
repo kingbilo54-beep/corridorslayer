@@ -1,0 +1,1598 @@
+{
+  "ingenieur": {
+    "master": {
+      "file": "champions/ingenieur/master.png",
+      "size": [
+        1536,
+        1536
+      ],
+      "cell": [
+        1536,
+        1536
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "frames": 1,
+      "fps": 0.0,
+      "loop": false,
+      "anchor": [
+        0.515625,
+        0.8359375
+      ]
+    },
+    "portrait": {
+      "file": "champions/ingenieur/portrait.png",
+      "size": [
+        768,
+        768
+      ],
+      "cell": [
+        768,
+        768
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "frames": 1,
+      "fps": 0.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "idle": {
+      "file": "champions/ingenieur/idle.png",
+      "size": [
+        6144,
+        3072
+      ],
+      "cell": [
+        768,
+        768
+      ],
+      "grid": [
+        8,
+        4
+      ],
+      "frames": 32,
+      "fps": 12.0,
+      "loop": true,
+      "anchor": [
+        0.5026041666666666,
+        0.8359375
+      ]
+    },
+    "ability": {
+      "file": "champions/ingenieur/ability.png",
+      "size": [
+        6144,
+        3072
+      ],
+      "cell": [
+        768,
+        768
+      ],
+      "grid": [
+        8,
+        4
+      ],
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5026041666666666,
+        0.8359375
+      ]
+    },
+    "repair_beam": {
+      "file": "champions/ingenieur/repair_beam.png",
+      "size": [
+        2304,
+        1536
+      ],
+      "cell": [
+        384,
+        384
+      ],
+      "grid": [
+        6,
+        4
+      ],
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.09375,
+        0.5
+      ]
+    },
+    "repair_drone": {
+      "file": "champions/ingenieur/repair_drone.png",
+      "size": [
+        2304,
+        1536
+      ],
+      "cell": [
+        384,
+        384
+      ],
+      "grid": [
+        6,
+        4
+      ],
+      "frames": 24,
+      "fps": 12.0,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "repair_impact": {
+      "file": "champions/ingenieur/repair_impact.png",
+      "size": [
+        2304,
+        1536
+      ],
+      "cell": [
+        384,
+        384
+      ],
+      "grid": [
+        6,
+        4
+      ],
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "summon_effect": {
+      "file": "champions/ingenieur/summon_effect.png",
+      "size": [
+        3072,
+        2304
+      ],
+      "cell": [
+        384,
+        384
+      ],
+      "grid": [
+        8,
+        6
+      ],
+      "frames": 48,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "lyra": {
+    "master": {
+      "file": "champions/lyra/master.png",
+      "size": [
+        1536,
+        1536
+      ],
+      "cell": [
+        1536,
+        1536
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "frames": 1,
+      "fps": 0.0,
+      "loop": false,
+      "anchor": [
+        0.5638020833333334,
+        0.8580729166666666
+      ]
+    },
+    "portrait": {
+      "file": "champions/lyra/portrait.png",
+      "size": [
+        768,
+        768
+      ],
+      "cell": [
+        768,
+        768
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "frames": 1,
+      "fps": 0.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "idle": {
+      "file": "champions/lyra/idle.png",
+      "size": [
+        6144,
+        3072
+      ],
+      "cell": [
+        768,
+        768
+      ],
+      "grid": [
+        8,
+        4
+      ],
+      "frames": 32,
+      "fps": 12.0,
+      "loop": true,
+      "anchor": [
+        0.5638020833333334,
+        0.8580729166666666
+      ]
+    },
+    "ability": {
+      "file": "champions/lyra/ability.png",
+      "size": [
+        6144,
+        3072
+      ],
+      "cell": [
+        768,
+        768
+      ],
+      "grid": [
+        8,
+        4
+      ],
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5638020833333334,
+        0.8580729166666666
+      ]
+    },
+    "targeting_overlay": {
+      "file": "champions/lyra/targeting_overlay.png",
+      "size": [
+        2304,
+        1536
+      ],
+      "cell": [
+        384,
+        384
+      ],
+      "grid": [
+        6,
+        4
+      ],
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "critical_buff": {
+      "file": "champions/lyra/critical_buff.png",
+      "size": [
+        2304,
+        1536
+      ],
+      "cell": [
+        384,
+        384
+      ],
+      "grid": [
+        6,
+        4
+      ],
+      "frames": 24,
+      "fps": 16.0,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "targeting_pulse": {
+      "file": "champions/lyra/targeting_pulse.png",
+      "size": [
+        2304,
+        1536
+      ],
+      "cell": [
+        384,
+        384
+      ],
+      "grid": [
+        6,
+        4
+      ],
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "summon_effect": {
+      "file": "champions/lyra/summon_effect.png",
+      "size": [
+        3072,
+        2304
+      ],
+      "cell": [
+        384,
+        384
+      ],
+      "grid": [
+        8,
+        6
+      ],
+      "frames": 48,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "nova": {
+    "master": {
+      "file": "champions/nova/master.png",
+      "size": [
+        1536,
+        1536
+      ],
+      "cell": [
+        1536,
+        1536
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "frames": 1,
+      "fps": 0.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.8385416666666666
+      ]
+    },
+    "portrait": {
+      "file": "champions/nova/portrait.png",
+      "size": [
+        768,
+        768
+      ],
+      "cell": [
+        768,
+        768
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "frames": 1,
+      "fps": 0.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "idle": {
+      "file": "champions/nova/idle.png",
+      "size": [
+        6144,
+        3072
+      ],
+      "cell": [
+        768,
+        768
+      ],
+      "grid": [
+        8,
+        4
+      ],
+      "frames": 32,
+      "fps": 12.0,
+      "loop": true,
+      "anchor": [
+        0.5494791666666666,
+        0.8515625
+      ]
+    },
+    "ascend": {
+      "file": "champions/nova/ascend.png",
+      "size": [
+        4608,
+        3072
+      ],
+      "cell": [
+        768,
+        768
+      ],
+      "grid": [
+        6,
+        4
+      ],
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5494791666666666,
+        0.8515625
+      ]
+    },
+    "airborne_attack": {
+      "file": "champions/nova/airborne_attack.png",
+      "size": [
+        6144,
+        3072
+      ],
+      "cell": [
+        768,
+        768
+      ],
+      "grid": [
+        8,
+        4
+      ],
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5494791666666666,
+        0.8515625
+      ]
+    },
+    "descend": {
+      "file": "champions/nova/descend.png",
+      "size": [
+        4608,
+        3072
+      ],
+      "cell": [
+        768,
+        768
+      ],
+      "grid": [
+        6,
+        4
+      ],
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5494791666666666,
+        0.8515625
+      ]
+    },
+    "attack_projectile": {
+      "file": "champions/nova/attack_projectile.png",
+      "size": [
+        2304,
+        1536
+      ],
+      "cell": [
+        384,
+        384
+      ],
+      "grid": [
+        6,
+        4
+      ],
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.6848958333333334,
+        0.5
+      ]
+    },
+    "attack_impact": {
+      "file": "champions/nova/attack_impact.png",
+      "size": [
+        2304,
+        1536
+      ],
+      "cell": [
+        384,
+        384
+      ],
+      "grid": [
+        6,
+        4
+      ],
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "summon_effect": {
+      "file": "champions/nova/summon_effect.png",
+      "size": [
+        3072,
+        2304
+      ],
+      "cell": [
+        384,
+        384
+      ],
+      "grid": [
+        8,
+        6
+      ],
+      "frames": 48,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "kuroi": {
+    "master": {
+      "file": "champions/kuroi/master.png",
+      "size": [
+        1536,
+        1536
+      ],
+      "cell": [
+        1536,
+        1536
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "frames": 1,
+      "fps": 0.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "portrait": {
+      "file": "champions/kuroi/portrait.png",
+      "size": [
+        768,
+        768
+      ],
+      "cell": [
+        768,
+        768
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "frames": 1,
+      "fps": 0.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "idle": {
+      "file": "champions/kuroi/idle.png",
+      "size": [
+        5120,
+        2560
+      ],
+      "cell": [
+        640,
+        640
+      ],
+      "grid": [
+        8,
+        4
+      ],
+      "frames": 32,
+      "fps": 12.0,
+      "loop": true,
+      "anchor": [
+        0.4296875,
+        0.5421875
+      ]
+    },
+    "ascend": {
+      "file": "champions/kuroi/ascend.png",
+      "size": [
+        3840,
+        2560
+      ],
+      "cell": [
+        640,
+        640
+      ],
+      "grid": [
+        6,
+        4
+      ],
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.4296875,
+        0.5421875
+      ]
+    },
+    "dash_forward": {
+      "file": "champions/kuroi/dash_forward.png",
+      "size": [
+        3840,
+        2560
+      ],
+      "cell": [
+        640,
+        640
+      ],
+      "grid": [
+        6,
+        4
+      ],
+      "frames": 24,
+      "fps": 24.0,
+      "loop": false,
+      "anchor": [
+        0.4296875,
+        0.5421875
+      ]
+    },
+    "attack_combo": {
+      "file": "champions/kuroi/attack_combo.png",
+      "size": [
+        5120,
+        3840
+      ],
+      "cell": [
+        640,
+        640
+      ],
+      "grid": [
+        8,
+        6
+      ],
+      "frames": 48,
+      "fps": 24.0,
+      "loop": false,
+      "anchor": [
+        0.4296875,
+        0.5421875
+      ]
+    },
+    "finishing_strike": {
+      "file": "champions/kuroi/finishing_strike.png",
+      "size": [
+        5120,
+        2560
+      ],
+      "cell": [
+        640,
+        640
+      ],
+      "grid": [
+        8,
+        4
+      ],
+      "frames": 32,
+      "fps": 24.0,
+      "loop": false,
+      "anchor": [
+        0.4296875,
+        0.5421875
+      ]
+    },
+    "dash_return": {
+      "file": "champions/kuroi/dash_return.png",
+      "size": [
+        3840,
+        2560
+      ],
+      "cell": [
+        640,
+        640
+      ],
+      "grid": [
+        6,
+        4
+      ],
+      "frames": 24,
+      "fps": 24.0,
+      "loop": false,
+      "anchor": [
+        0.4296875,
+        0.5421875
+      ]
+    },
+    "descend": {
+      "file": "champions/kuroi/descend.png",
+      "size": [
+        3840,
+        2560
+      ],
+      "cell": [
+        640,
+        640
+      ],
+      "grid": [
+        6,
+        4
+      ],
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.4296875,
+        0.5421875
+      ]
+    },
+    "slash_effect": {
+      "file": "champions/kuroi/slash_effect.png",
+      "size": [
+        2304,
+        1536
+      ],
+      "cell": [
+        384,
+        384
+      ],
+      "grid": [
+        6,
+        4
+      ],
+      "frames": 24,
+      "fps": 24.0,
+      "loop": false,
+      "anchor": [
+        0.78125,
+        0.5
+      ]
+    },
+    "execution_effect": {
+      "file": "champions/kuroi/execution_effect.png",
+      "size": [
+        3072,
+        1536
+      ],
+      "cell": [
+        384,
+        384
+      ],
+      "grid": [
+        8,
+        4
+      ],
+      "frames": 32,
+      "fps": 24.0,
+      "loop": false,
+      "anchor": [
+        0.78125,
+        0.5
+      ]
+    },
+    "attack_impact": {
+      "file": "champions/kuroi/attack_impact.png",
+      "size": [
+        2304,
+        1536
+      ],
+      "cell": [
+        384,
+        384
+      ],
+      "grid": [
+        6,
+        4
+      ],
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "summon_effect": {
+      "file": "champions/kuroi/summon_effect.png",
+      "size": [
+        3072,
+        2304
+      ],
+      "cell": [
+        384,
+        384
+      ],
+      "grid": [
+        8,
+        6
+      ],
+      "frames": 48,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "aura_effect": {
+      "file": "champions/kuroi/aura_effect.png",
+      "size": [
+        5120,
+        2560
+      ],
+      "cell": [
+        640,
+        640
+      ],
+      "grid": [
+        8,
+        4
+      ],
+      "frames": 32,
+      "fps": 12.0,
+      "loop": true,
+      "anchor": [
+        0.4296875,
+        0.5421875
+      ]
+    }
+  },
+  "lunara": {
+    "master": {
+      "file": "champions/luna/master.png",
+      "size": [
+        1400,
+        1400
+      ],
+      "cell": [
+        1400,
+        1400
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "frames": 1,
+      "fps": 0.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "portrait": {
+      "file": "champions/luna/portrait.png",
+      "size": [
+        768,
+        768
+      ],
+      "cell": [
+        768,
+        768
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "frames": 1,
+      "fps": 0.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "idle": {
+      "file": "champions/luna/idle.png",
+      "size": [
+        4096,
+        2048
+      ],
+      "cell": [
+        512,
+        512
+      ],
+      "grid": [
+        8,
+        4
+      ],
+      "frames": 32,
+      "fps": 12.0,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "lunar_crescent_cast": {
+      "file": "champions/luna/lunar_crescent_cast.png",
+      "size": [
+        4096,
+        2048
+      ],
+      "cell": [
+        512,
+        512
+      ],
+      "grid": [
+        8,
+        4
+      ],
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "eclipse_cast": {
+      "file": "champions/luna/eclipse_cast.png",
+      "size": [
+        4096,
+        2048
+      ],
+      "cell": [
+        512,
+        512
+      ],
+      "grid": [
+        8,
+        4
+      ],
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "moonfall_cast": {
+      "file": "champions/luna/moonfall_cast.png",
+      "size": [
+        4096,
+        2048
+      ],
+      "cell": [
+        512,
+        512
+      ],
+      "grid": [
+        8,
+        4
+      ],
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "lunar_crescent_projectile": {
+      "file": "champions/luna/lunar_crescent_projectile.png",
+      "size": [
+        3456,
+        1296
+      ],
+      "cell": [
+        432,
+        432
+      ],
+      "grid": [
+        8,
+        3
+      ],
+      "frames": 24,
+      "fps": 16.0,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "lunar_crescent_impact": {
+      "file": "champions/luna/lunar_crescent_impact.png",
+      "size": [
+        3456,
+        1296
+      ],
+      "cell": [
+        432,
+        432
+      ],
+      "grid": [
+        8,
+        3
+      ],
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "eclipse_sphere": {
+      "file": "champions/luna/eclipse_sphere.png",
+      "size": [
+        3456,
+        1728
+      ],
+      "cell": [
+        432,
+        432
+      ],
+      "grid": [
+        8,
+        4
+      ],
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "eclipse_implosion": {
+      "file": "champions/luna/eclipse_implosion.png",
+      "size": [
+        3456,
+        1728
+      ],
+      "cell": [
+        432,
+        432
+      ],
+      "grid": [
+        8,
+        4
+      ],
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "moonfall_circle": {
+      "file": "champions/luna/moonfall_circle.png",
+      "size": [
+        3456,
+        1728
+      ],
+      "cell": [
+        432,
+        432
+      ],
+      "grid": [
+        8,
+        4
+      ],
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "moonfall_projectile": {
+      "file": "champions/luna/moonfall_projectile.png",
+      "size": [
+        3456,
+        1296
+      ],
+      "cell": [
+        432,
+        432
+      ],
+      "grid": [
+        8,
+        3
+      ],
+      "frames": 24,
+      "fps": 16.0,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "moonfall_impact": {
+      "file": "champions/luna/moonfall_impact.png",
+      "size": [
+        3456,
+        1296
+      ],
+      "cell": [
+        432,
+        432
+      ],
+      "grid": [
+        8,
+        3
+      ],
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "lunar_aura": {
+      "file": "champions/luna/lunar_aura.png",
+      "size": [
+        3456,
+        1728
+      ],
+      "cell": [
+        432,
+        432
+      ],
+      "grid": [
+        8,
+        4
+      ],
+      "frames": 32,
+      "fps": 12.0,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "summon_effect": {
+      "file": "champions/luna/summon_effect.png",
+      "size": [
+        3456,
+        2592
+      ],
+      "cell": [
+        432,
+        432
+      ],
+      "grid": [
+        8,
+        6
+      ],
+      "frames": 48,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "solaris": {
+    "master": {
+      "file": "champions/solaris/master.png",
+      "size": [
+        1560,
+        1560
+      ],
+      "cell": [
+        1560,
+        1560
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "frames": 1,
+      "fps": 0.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "portrait": {
+      "file": "champions/solaris/portrait.png",
+      "size": [
+        768,
+        768
+      ],
+      "cell": [
+        768,
+        768
+      ],
+      "grid": [
+        1,
+        1
+      ],
+      "frames": 1,
+      "fps": 0.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "idle": {
+      "file": "champions/solaris/idle.png",
+      "size": [
+        4096,
+        2048
+      ],
+      "cell": [
+        512,
+        512
+      ],
+      "grid": [
+        8,
+        4
+      ],
+      "frames": 32,
+      "fps": 12.0,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "solar_judgment_cast": {
+      "file": "champions/solaris/solar_judgment_cast.png",
+      "size": [
+        4096,
+        2048
+      ],
+      "cell": [
+        512,
+        512
+      ],
+      "grid": [
+        8,
+        4
+      ],
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "divine_radiance_cast": {
+      "file": "champions/solaris/divine_radiance_cast.png",
+      "size": [
+        4096,
+        2048
+      ],
+      "cell": [
+        512,
+        512
+      ],
+      "grid": [
+        8,
+        4
+      ],
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "heavens_arsenal_cast": {
+      "file": "champions/solaris/heavens_arsenal_cast.png",
+      "size": [
+        4096,
+        2048
+      ],
+      "cell": [
+        512,
+        512
+      ],
+      "grid": [
+        8,
+        4
+      ],
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "solar_sphere_charge": {
+      "file": "champions/solaris/solar_sphere_charge.png",
+      "size": [
+        3456,
+        1728
+      ],
+      "cell": [
+        432,
+        432
+      ],
+      "grid": [
+        8,
+        4
+      ],
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "solar_sphere_projectile": {
+      "file": "champions/solaris/solar_sphere_projectile.png",
+      "size": [
+        3456,
+        1296
+      ],
+      "cell": [
+        432,
+        432
+      ],
+      "grid": [
+        8,
+        3
+      ],
+      "frames": 24,
+      "fps": 16.0,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "solar_explosion": {
+      "file": "champions/solaris/solar_explosion.png",
+      "size": [
+        3456,
+        1728
+      ],
+      "cell": [
+        432,
+        432
+      ],
+      "grid": [
+        8,
+        4
+      ],
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "divine_radiance_rings": {
+      "file": "champions/solaris/divine_radiance_rings.png",
+      "size": [
+        3456,
+        1296
+      ],
+      "cell": [
+        432,
+        432
+      ],
+      "grid": [
+        8,
+        3
+      ],
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "divine_radiance_beam": {
+      "file": "champions/solaris/divine_radiance_beam.png",
+      "size": [
+        3584,
+        2048
+      ],
+      "cell": [
+        896,
+        256
+      ],
+      "grid": [
+        4,
+        8
+      ],
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "divine_radiance_impact": {
+      "file": "champions/solaris/divine_radiance_impact.png",
+      "size": [
+        3456,
+        1296
+      ],
+      "cell": [
+        432,
+        432
+      ],
+      "grid": [
+        8,
+        3
+      ],
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "heavens_arsenal_formation": {
+      "file": "champions/solaris/heavens_arsenal_formation.png",
+      "size": [
+        2560,
+        5120
+      ],
+      "cell": [
+        640,
+        640
+      ],
+      "grid": [
+        4,
+        8
+      ],
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "celestial_spear_projectile": {
+      "file": "champions/solaris/celestial_spear_projectile.png",
+      "size": [
+        3456,
+        1296
+      ],
+      "cell": [
+        432,
+        432
+      ],
+      "grid": [
+        8,
+        3
+      ],
+      "frames": 24,
+      "fps": 16.0,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "celestial_spear_impact": {
+      "file": "champions/solaris/celestial_spear_impact.png",
+      "size": [
+        3456,
+        1296
+      ],
+      "cell": [
+        432,
+        432
+      ],
+      "grid": [
+        8,
+        3
+      ],
+      "frames": 24,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "heavens_arsenal_final_burst": {
+      "file": "champions/solaris/heavens_arsenal_final_burst.png",
+      "size": [
+        3456,
+        1728
+      ],
+      "cell": [
+        432,
+        432
+      ],
+      "grid": [
+        8,
+        4
+      ],
+      "frames": 32,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "solar_aura": {
+      "file": "champions/solaris/solar_aura.png",
+      "size": [
+        3456,
+        1728
+      ],
+      "cell": [
+        432,
+        432
+      ],
+      "grid": [
+        8,
+        4
+      ],
+      "frames": 32,
+      "fps": 12.0,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "summon_effect": {
+      "file": "champions/solaris/summon_effect.png",
+      "size": [
+        3456,
+        2592
+      ],
+      "cell": [
+        432,
+        432
+      ],
+      "grid": [
+        8,
+        6
+      ],
+      "frames": 48,
+      "fps": 16.0,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    }
+  }
+}

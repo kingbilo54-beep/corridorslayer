@@ -15,3 +15,10 @@ Zurückgestellte Verbesserungen für eine spätere Etappe. Die bestehenden Funkt
 - Reguläre Meilensteine können Juwelen vergeben. Einmalige Abholung und bestehende Belege bleiben erhalten. Mengen und Preise bleiben offen.
 
 Siehe [MOD-01-Konzept](reports/MOD_01_ENDLESS_KONZEPT.md) und QST-03 in der Master-Roadmap. Die Oberfläche bleibt eine spätere Aufgabe.
+
+## Champion-Feinschliff
+
+- Kurois Choreografie vollständig überarbeiten.
+- Grafische Feinoptimierung aller Champions, bessere Übergänge und zusätzliche kosmetische Animationen.
+- Damage-Taken- und Defeat-Animationen nach Entscheidung über eigene Champion-Lebenspunkte entwickeln.
+- Abschließende manuelle visuelle Qualitätskontrolle durchführen.

@@ -1,0 +1,923 @@
+{
+  "character": "Lunara",
+  "format": "PNG RGBA8 straight alpha",
+  "origin": "top left; positive y down; normalized anchors within cell",
+  "order": "row-major left to right, zero based",
+  "assets": {
+    "master.png": {
+      "width": 1400,
+      "height": 1400,
+      "columns": 1,
+      "rows": 1,
+      "cell_width": 1400,
+      "cell_height": 1400,
+      "frames": 1,
+      "fps": null,
+      "frame_ms": null,
+      "duration_s": null,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "portrait.png": {
+      "width": 768,
+      "height": 768,
+      "columns": 1,
+      "rows": 1,
+      "cell_width": 768,
+      "cell_height": 768,
+      "frames": 1,
+      "fps": null,
+      "frame_ms": null,
+      "duration_s": null,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "idle.png": {
+      "width": 4096,
+      "height": 2048,
+      "columns": 8,
+      "rows": 4,
+      "cell_width": 512,
+      "cell_height": 512,
+      "frames": 32,
+      "fps": 12,
+      "frame_ms": 83.33333333333333,
+      "duration_s": 2.6666666666666665,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_px": 63,
+      "preview_gif_delays_cs": [
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9
+      ]
+    },
+    "lunar_crescent_cast.png": {
+      "width": 4096,
+      "height": 2048,
+      "columns": 8,
+      "rows": 4,
+      "cell_width": 512,
+      "cell_height": 512,
+      "frames": 32,
+      "fps": 16,
+      "frame_ms": 62.5,
+      "duration_s": 2,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_px": 65,
+      "preview_gif_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ]
+    },
+    "eclipse_cast.png": {
+      "width": 4096,
+      "height": 2048,
+      "columns": 8,
+      "rows": 4,
+      "cell_width": 512,
+      "cell_height": 512,
+      "frames": 32,
+      "fps": 16,
+      "frame_ms": 62.5,
+      "duration_s": 2,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_px": 56,
+      "preview_gif_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ]
+    },
+    "moonfall_cast.png": {
+      "width": 4096,
+      "height": 2048,
+      "columns": 8,
+      "rows": 4,
+      "cell_width": 512,
+      "cell_height": 512,
+      "frames": 32,
+      "fps": 16,
+      "frame_ms": 62.5,
+      "duration_s": 2,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_px": 65,
+      "preview_gif_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ]
+    },
+    "lunar_crescent_projectile.png": {
+      "width": 3456,
+      "height": 1296,
+      "columns": 8,
+      "rows": 3,
+      "cell_width": 432,
+      "cell_height": 432,
+      "frames": 24,
+      "fps": 16,
+      "frame_ms": 62.5,
+      "duration_s": 1.5,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_px": 59,
+      "preview_gif_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ]
+    },
+    "lunar_crescent_impact.png": {
+      "width": 3456,
+      "height": 1296,
+      "columns": 8,
+      "rows": 3,
+      "cell_width": 432,
+      "cell_height": 432,
+      "frames": 24,
+      "fps": 16,
+      "frame_ms": 62.5,
+      "duration_s": 1.5,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_px": 67,
+      "preview_gif_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ]
+    },
+    "eclipse_sphere.png": {
+      "width": 3456,
+      "height": 1728,
+      "columns": 8,
+      "rows": 4,
+      "cell_width": 432,
+      "cell_height": 432,
+      "frames": 32,
+      "fps": 16,
+      "frame_ms": 62.5,
+      "duration_s": 2,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_px": 44,
+      "preview_gif_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ]
+    },
+    "eclipse_implosion.png": {
+      "width": 3456,
+      "height": 1728,
+      "columns": 8,
+      "rows": 4,
+      "cell_width": 432,
+      "cell_height": 432,
+      "frames": 32,
+      "fps": 16,
+      "frame_ms": 62.5,
+      "duration_s": 2,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_px": 59,
+      "preview_gif_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ]
+    },
+    "moonfall_circle.png": {
+      "width": 3456,
+      "height": 1728,
+      "columns": 8,
+      "rows": 4,
+      "cell_width": 432,
+      "cell_height": 432,
+      "frames": 32,
+      "fps": 16,
+      "frame_ms": 62.5,
+      "duration_s": 2,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_px": 53,
+      "preview_gif_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ]
+    },
+    "moonfall_projectile.png": {
+      "width": 3456,
+      "height": 1296,
+      "columns": 8,
+      "rows": 3,
+      "cell_width": 432,
+      "cell_height": 432,
+      "frames": 24,
+      "fps": 16,
+      "frame_ms": 62.5,
+      "duration_s": 1.5,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_px": 64,
+      "preview_gif_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ]
+    },
+    "moonfall_impact.png": {
+      "width": 3456,
+      "height": 1296,
+      "columns": 8,
+      "rows": 3,
+      "cell_width": 432,
+      "cell_height": 432,
+      "frames": 24,
+      "fps": 16,
+      "frame_ms": 62.5,
+      "duration_s": 1.5,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_px": 67,
+      "preview_gif_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ]
+    },
+    "lunar_aura.png": {
+      "width": 3456,
+      "height": 1728,
+      "columns": 8,
+      "rows": 4,
+      "cell_width": 432,
+      "cell_height": 432,
+      "frames": 32,
+      "fps": 12,
+      "frame_ms": 83.33333333333333,
+      "duration_s": 2.6666666666666665,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_px": 55,
+      "preview_gif_delays_cs": [
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9
+      ]
+    },
+    "summon_effect.png": {
+      "width": 3456,
+      "height": 2592,
+      "columns": 8,
+      "rows": 6,
+      "cell_width": 432,
+      "cell_height": 432,
+      "frames": 48,
+      "fps": 16,
+      "frame_ms": 62.5,
+      "duration_s": 3,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_px": 45,
+      "preview_gif_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ]
+    }
+  },
+  "synchronization": {
+    "coordinates": "Preview pixels at 960 x 550; translate caster and target groups separately in engine. Anchor at center of each image. All times zero-based ticks at 16 Hz from cast start, including events after frame 31. Impact is first frame of hit effect.",
+    "body_center": [
+      242,
+      272
+    ],
+    "body_size": 512,
+    "body_transition": "Begin cast at idle phase 0. Play frames 0..31, then enter idle at frame 0, 12 fps. Halo and small hand moon are costume ornaments. Aura is separate.",
+    "lunar_crescent": {
+      "cast_release_frames": [
+        11,
+        13,
+        15,
+        17,
+        19
+      ],
+      "shots": [
+        {
+          "appear": 1,
+          "release": 11,
+          "spawn": [
+            215,
+            459
+          ],
+          "impact": 21,
+          "target": [
+            704,
+            214
+          ],
+          "curve_y": 95
+        },
+        {
+          "appear": 2,
+          "release": 13,
+          "spawn": [
+            115,
+            389
+          ],
+          "impact": 23,
+          "target": [
+            724,
+            278
+          ],
+          "curve_y": 135
+        },
+        {
+          "appear": 3,
+          "release": 15,
+          "spawn": [
+            73,
+            271
+          ],
+          "impact": 25,
+          "target": [
+            701,
+            171
+          ],
+          "curve_y": -144
+        },
+        {
+          "appear": 4,
+          "release": 17,
+          "spawn": [
+            105,
+            150
+          ],
+          "impact": 27,
+          "target": [
+            746,
+            242
+          ],
+          "curve_y": -105
+        },
+        {
+          "appear": 5,
+          "release": 19,
+          "spawn": [
+            199,
+            72
+          ],
+          "impact": 29,
+          "target": [
+            718,
+            313
+          ],
+          "curve_y": -50
+        }
+      ],
+      "trajectory": "Spawn behind caster, rotate into alignment over 8 ticks. Interpolate center to target using smoothstep((elapsed / flight_duration)^1.25); add curve_y * sin(pi * progress).",
+      "projectile_size": 164.25,
+      "projectile_fps": 16,
+      "impact_size": 245.25,
+      "impact_fps": 16
+    },
+    "eclipse": {
+      "cast_release_frame": 0,
+      "center": [
+        716,
+        272
+      ],
+      "sphere_start": 0,
+      "sphere_size": 416.25,
+      "sphere_fps": 16,
+      "implosion_frame": 30,
+      "implosion_size": 564.75,
+      "implosion_fps": 16,
+      "distortion": "Apply swirl to enemy layer during sphere expansion, maximum 0.48 radians at center."
+    },
+    "moonfall": {
+      "cast_release_frame": 6,
+      "circle_start": 6,
+      "circle_center": [
+        700,
+        116
+      ],
+      "circle_size": 515.25,
+      "circle_fps": 16,
+      "blades": [
+        {
+          "release": 12,
+          "spawn": [
+            705,
+            116
+          ],
+          "impact": 18,
+          "target": [
+            705,
+            288
+          ]
+        },
+        {
+          "release": 14,
+          "spawn": [
+            582,
+            116
+          ],
+          "impact": 20,
+          "target": [
+            582,
+            358
+          ]
+        },
+        {
+          "release": 16,
+          "spawn": [
+            822,
+            116
+          ],
+          "impact": 22,
+          "target": [
+            822,
+            347
+          ]
+        },
+        {
+          "release": 18,
+          "spawn": [
+            646,
+            116
+          ],
+          "impact": 24,
+          "target": [
+            646,
+            306
+          ]
+        },
+        {
+          "release": 20,
+          "spawn": [
+            768,
+            116
+          ],
+          "impact": 26,
+          "target": [
+            768,
+            321
+          ]
+        },
+        {
+          "release": 22,
+          "spawn": [
+            696,
+            116
+          ],
+          "impact": 28,
+          "target": [
+            696,
+            353
+          ]
+        },
+        {
+          "release": 24,
+          "spawn": [
+            585,
+            116
+          ],
+          "impact": 30,
+          "target": [
+            585,
+            316
+          ]
+        }
+      ],
+      "trajectory": "Vertical smoothstep((elapsed / flight_duration)^1.35). Projectile bottom point precedes its center by 56 px. Align tip to target at impact.",
+      "projectile_size": 184.5,
+      "projectile_fps": 16,
+      "impact_size": 225,
+      "impact_fps": 16
+    },
+    "blend": "Source over for character, portrait, sphere. Additive weighted by alpha for light FX.",
+    "placement": "Sizes specify full drawn cell in pixels, including transparent padding. Centered on listed positions.",
+    "aura": {
+      "center": [
+        259,
+        254
+      ],
+      "size": 568.125,
+      "fps": 12
+    }
+  },
+  "combined_previews": "Cast at 16 FPS for 2s then 32 idle frames at 12 FPS. GIF delays rounded cumulatively to 10ms."
+}

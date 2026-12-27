@@ -1,0 +1,1679 @@
+{
+  "character": "Solaris",
+  "format": "PNG RGBA8 straight alpha",
+  "origin": "Top left; positive y down. Anchors are normalized to the frame. All frames zero based, row-major from left.",
+  "assets": {
+    "master.png": {
+      "width": 1560,
+      "height": 1560,
+      "columns": 1,
+      "rows": 1,
+      "cell_width": 1560,
+      "cell_height": 1560,
+      "frames": 1,
+      "fps": null,
+      "frame_ms": null,
+      "duration_s": null,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "portrait.png": {
+      "width": 768,
+      "height": 768,
+      "columns": 1,
+      "rows": 1,
+      "cell_width": 768,
+      "cell_height": 768,
+      "frames": 1,
+      "fps": null,
+      "frame_ms": null,
+      "duration_s": null,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    },
+    "idle.png": {
+      "width": 4096,
+      "height": 2048,
+      "columns": 8,
+      "rows": 4,
+      "cell_width": 512,
+      "cell_height": 512,
+      "frames": 32,
+      "fps": 12,
+      "frame_ms": 83.33333333333333,
+      "duration_s": 2.6666666666666665,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_fraction": 0.119140625,
+      "preview_gif_delays_cs": [
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9
+      ],
+      "palm_px": [
+        [
+          334,
+          148
+        ],
+        [
+          334,
+          147
+        ],
+        [
+          335,
+          147
+        ],
+        [
+          335,
+          146
+        ],
+        [
+          335,
+          146
+        ],
+        [
+          336,
+          145
+        ],
+        [
+          336,
+          145
+        ],
+        [
+          336,
+          145
+        ],
+        [
+          336,
+          145
+        ],
+        [
+          336,
+          145
+        ],
+        [
+          336,
+          146
+        ],
+        [
+          336,
+          146
+        ],
+        [
+          336,
+          147
+        ],
+        [
+          336,
+          147
+        ],
+        [
+          336,
+          148
+        ],
+        [
+          335,
+          149
+        ],
+        [
+          335,
+          150
+        ],
+        [
+          335,
+          150
+        ],
+        [
+          334,
+          151
+        ],
+        [
+          334,
+          151
+        ],
+        [
+          334,
+          152
+        ],
+        [
+          333,
+          152
+        ],
+        [
+          333,
+          152
+        ],
+        [
+          333,
+          153
+        ],
+        [
+          333,
+          152
+        ],
+        [
+          332,
+          152
+        ],
+        [
+          332,
+          152
+        ],
+        [
+          332,
+          151
+        ],
+        [
+          333,
+          151
+        ],
+        [
+          333,
+          150
+        ],
+        [
+          333,
+          149
+        ],
+        [
+          333,
+          149
+        ]
+      ]
+    },
+    "solar_judgment_cast.png": {
+      "width": 4096,
+      "height": 2048,
+      "columns": 8,
+      "rows": 4,
+      "cell_width": 512,
+      "cell_height": 512,
+      "frames": 32,
+      "fps": 16,
+      "frame_ms": 62.5,
+      "duration_s": 2,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_fraction": 0.11328125,
+      "preview_gif_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ],
+      "palm_px": [
+        [
+          334,
+          148
+        ],
+        [
+          335,
+          146
+        ],
+        [
+          336,
+          143
+        ],
+        [
+          338,
+          140
+        ],
+        [
+          340,
+          136
+        ],
+        [
+          341,
+          133
+        ],
+        [
+          342,
+          130
+        ],
+        [
+          342,
+          128
+        ],
+        [
+          342,
+          127
+        ],
+        [
+          341,
+          127
+        ],
+        [
+          342,
+          127
+        ],
+        [
+          342,
+          127
+        ],
+        [
+          341,
+          127
+        ],
+        [
+          341,
+          128
+        ],
+        [
+          346,
+          129
+        ],
+        [
+          355,
+          134
+        ],
+        [
+          362,
+          142
+        ],
+        [
+          363,
+          151
+        ],
+        [
+          360,
+          155
+        ],
+        [
+          358,
+          156
+        ],
+        [
+          359,
+          156
+        ],
+        [
+          360,
+          155
+        ],
+        [
+          361,
+          155
+        ],
+        [
+          361,
+          154
+        ],
+        [
+          361,
+          153
+        ],
+        [
+          360,
+          152
+        ],
+        [
+          357,
+          151
+        ],
+        [
+          353,
+          150
+        ],
+        [
+          348,
+          149
+        ],
+        [
+          343,
+          149
+        ],
+        [
+          338,
+          149
+        ],
+        [
+          335,
+          149
+        ]
+      ]
+    },
+    "divine_radiance_cast.png": {
+      "width": 4096,
+      "height": 2048,
+      "columns": 8,
+      "rows": 4,
+      "cell_width": 512,
+      "cell_height": 512,
+      "frames": 32,
+      "fps": 16,
+      "frame_ms": 62.5,
+      "duration_s": 2,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_fraction": 0.11328125,
+      "preview_gif_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ],
+      "palm_px": [
+        [
+          334,
+          148
+        ],
+        [
+          333,
+          147
+        ],
+        [
+          331,
+          145
+        ],
+        [
+          328,
+          143
+        ],
+        [
+          323,
+          141
+        ],
+        [
+          319,
+          140
+        ],
+        [
+          314,
+          139
+        ],
+        [
+          310,
+          138
+        ],
+        [
+          307,
+          138
+        ],
+        [
+          306,
+          138
+        ],
+        [
+          306,
+          138
+        ],
+        [
+          306,
+          139
+        ],
+        [
+          306,
+          139
+        ],
+        [
+          306,
+          140
+        ],
+        [
+          315,
+          140
+        ],
+        [
+          334,
+          142
+        ],
+        [
+          349,
+          147
+        ],
+        [
+          355,
+          153
+        ],
+        [
+          354,
+          156
+        ],
+        [
+          352,
+          157
+        ],
+        [
+          353,
+          157
+        ],
+        [
+          354,
+          157
+        ],
+        [
+          355,
+          157
+        ],
+        [
+          355,
+          157
+        ],
+        [
+          355,
+          157
+        ],
+        [
+          355,
+          156
+        ],
+        [
+          355,
+          155
+        ],
+        [
+          354,
+          153
+        ],
+        [
+          350,
+          152
+        ],
+        [
+          345,
+          150
+        ],
+        [
+          340,
+          149
+        ],
+        [
+          335,
+          149
+        ]
+      ]
+    },
+    "heavens_arsenal_cast.png": {
+      "width": 4096,
+      "height": 2048,
+      "columns": 8,
+      "rows": 4,
+      "cell_width": 512,
+      "cell_height": 512,
+      "frames": 32,
+      "fps": 16,
+      "frame_ms": 62.5,
+      "duration_s": 2,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_fraction": 0.11328125,
+      "preview_gif_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ],
+      "palm_px": [
+        [
+          334,
+          148
+        ],
+        [
+          334,
+          145
+        ],
+        [
+          335,
+          139
+        ],
+        [
+          334,
+          129
+        ],
+        [
+          332,
+          118
+        ],
+        [
+          327,
+          107
+        ],
+        [
+          321,
+          97
+        ],
+        [
+          314,
+          90
+        ],
+        [
+          309,
+          85
+        ],
+        [
+          307,
+          84
+        ],
+        [
+          307,
+          84
+        ],
+        [
+          307,
+          85
+        ],
+        [
+          306,
+          86
+        ],
+        [
+          305,
+          86
+        ],
+        [
+          315,
+          90
+        ],
+        [
+          337,
+          104
+        ],
+        [
+          356,
+          130
+        ],
+        [
+          364,
+          155
+        ],
+        [
+          363,
+          167
+        ],
+        [
+          361,
+          168
+        ],
+        [
+          362,
+          168
+        ],
+        [
+          363,
+          168
+        ],
+        [
+          364,
+          167
+        ],
+        [
+          365,
+          165
+        ],
+        [
+          365,
+          162
+        ],
+        [
+          364,
+          159
+        ],
+        [
+          361,
+          156
+        ],
+        [
+          357,
+          153
+        ],
+        [
+          351,
+          151
+        ],
+        [
+          345,
+          150
+        ],
+        [
+          339,
+          149
+        ],
+        [
+          335,
+          149
+        ]
+      ]
+    },
+    "solar_sphere_charge.png": {
+      "width": 3456,
+      "height": 1728,
+      "columns": 8,
+      "rows": 4,
+      "cell_width": 432,
+      "cell_height": 432,
+      "frames": 32,
+      "fps": 16,
+      "frame_ms": 62.5,
+      "duration_s": 2,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_fraction": 0.10416666666666667,
+      "preview_gif_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ]
+    },
+    "solar_sphere_projectile.png": {
+      "width": 3456,
+      "height": 1296,
+      "columns": 8,
+      "rows": 3,
+      "cell_width": 432,
+      "cell_height": 432,
+      "frames": 24,
+      "fps": 16,
+      "frame_ms": 62.5,
+      "duration_s": 1.5,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_fraction": 0.10416666666666667,
+      "preview_gif_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ]
+    },
+    "solar_explosion.png": {
+      "width": 3456,
+      "height": 1728,
+      "columns": 8,
+      "rows": 4,
+      "cell_width": 432,
+      "cell_height": 432,
+      "frames": 32,
+      "fps": 16,
+      "frame_ms": 62.5,
+      "duration_s": 2,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_fraction": 0.1111111111111111,
+      "preview_gif_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ]
+    },
+    "divine_radiance_rings.png": {
+      "width": 3456,
+      "height": 1296,
+      "columns": 8,
+      "rows": 3,
+      "cell_width": 432,
+      "cell_height": 432,
+      "frames": 24,
+      "fps": 16,
+      "frame_ms": 62.5,
+      "duration_s": 1.5,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_fraction": 0.10185185185185185,
+      "preview_gif_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ]
+    },
+    "divine_radiance_beam.png": {
+      "width": 3584,
+      "height": 2048,
+      "columns": 4,
+      "rows": 8,
+      "cell_width": 896,
+      "cell_height": 256,
+      "frames": 32,
+      "fps": 16,
+      "frame_ms": 62.5,
+      "duration_s": 2,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_fraction": 0.10491071428571429,
+      "preview_gif_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ]
+    },
+    "divine_radiance_impact.png": {
+      "width": 3456,
+      "height": 1296,
+      "columns": 8,
+      "rows": 3,
+      "cell_width": 432,
+      "cell_height": 432,
+      "frames": 24,
+      "fps": 16,
+      "frame_ms": 62.5,
+      "duration_s": 1.5,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_fraction": 0.14583333333333334,
+      "preview_gif_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ]
+    },
+    "heavens_arsenal_formation.png": {
+      "width": 2560,
+      "height": 5120,
+      "columns": 4,
+      "rows": 8,
+      "cell_width": 640,
+      "cell_height": 640,
+      "frames": 32,
+      "fps": 16,
+      "frame_ms": 62.5,
+      "duration_s": 2,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_fraction": 0.1015625,
+      "preview_gif_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ]
+    },
+    "celestial_spear_projectile.png": {
+      "width": 3456,
+      "height": 1296,
+      "columns": 8,
+      "rows": 3,
+      "cell_width": 432,
+      "cell_height": 432,
+      "frames": 24,
+      "fps": 16,
+      "frame_ms": 62.5,
+      "duration_s": 1.5,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_fraction": 0.11805555555555555,
+      "preview_gif_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ]
+    },
+    "celestial_spear_impact.png": {
+      "width": 3456,
+      "height": 1296,
+      "columns": 8,
+      "rows": 3,
+      "cell_width": 432,
+      "cell_height": 432,
+      "frames": 24,
+      "fps": 16,
+      "frame_ms": 62.5,
+      "duration_s": 1.5,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_fraction": 0.14583333333333334,
+      "preview_gif_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ]
+    },
+    "heavens_arsenal_final_burst.png": {
+      "width": 3456,
+      "height": 1728,
+      "columns": 8,
+      "rows": 4,
+      "cell_width": 432,
+      "cell_height": 432,
+      "frames": 32,
+      "fps": 16,
+      "frame_ms": 62.5,
+      "duration_s": 2,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_fraction": 0.1111111111111111,
+      "preview_gif_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ]
+    },
+    "solar_aura.png": {
+      "width": 3456,
+      "height": 1728,
+      "columns": 8,
+      "rows": 4,
+      "cell_width": 432,
+      "cell_height": 432,
+      "frames": 32,
+      "fps": 12,
+      "frame_ms": 83.33333333333333,
+      "duration_s": 2.6666666666666665,
+      "loop": true,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_fraction": 0.10185185185185185,
+      "preview_gif_delays_cs": [
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9
+      ]
+    },
+    "summon_effect.png": {
+      "width": 3456,
+      "height": 2592,
+      "columns": 8,
+      "rows": 6,
+      "cell_width": 432,
+      "cell_height": 432,
+      "frames": 48,
+      "fps": 16,
+      "frame_ms": 62.5,
+      "duration_s": 3,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "min_padding_fraction": 0.10185185185185185,
+      "preview_gif_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ]
+    }
+  },
+  "synchronization": {
+    "units": "World example 1024 x 640 pixels, x right y down. Times in 16 Hz ticks from cast start, inclusive release and first impact. Sizes are full cell widths including padding. Apply positions relative to caster and enemy centers.",
+    "body_center": [
+      282,
+      347
+    ],
+    "body_size": 512,
+    "target_center": [
+      776,
+      312
+    ],
+    "transitions": "Match idle phase 0 at cast entry. Play all 32 cast frames at 16 fps, resume idle at frame 0 on tick 32 at 12 fps. Effects finish independently. GIFs loop for review.",
+    "blend": "Straight alpha for character and portrait, alpha-weighted additive for FX. Sphere may use source over for a solid core.",
+    "aura": {
+      "center": [
+        285,
+        322
+      ],
+      "size": 584,
+      "opacity": "0.18 + 0.15 * sin(pi * min(1,tick/32))"
+    },
+    "solar_judgment": {
+      "charge_start": 2,
+      "charge_centers": [
+        [
+          374,
+          210
+        ],
+        [
+          376,
+          206
+        ],
+        [
+          378,
+          201
+        ],
+        [
+          379,
+          196
+        ],
+        [
+          380,
+          189
+        ],
+        [
+          380,
+          184
+        ],
+        [
+          380,
+          179
+        ],
+        [
+          379,
+          175
+        ],
+        [
+          380,
+          171
+        ],
+        [
+          380,
+          167
+        ],
+        [
+          379,
+          164
+        ],
+        [
+          379,
+          161
+        ],
+        [
+          384,
+          160
+        ],
+        [
+          400,
+          164
+        ],
+        [
+          421,
+          171
+        ],
+        [
+          429,
+          180
+        ]
+      ],
+      "charge_fps": 32,
+      "charge_size": 246,
+      "release": 18,
+      "spawn": [
+        429,
+        180
+      ],
+      "projectile_fps": 16,
+      "projectile_size": 246,
+      "trajectory": "lerp(spawn,target,progress^1.38); until impact",
+      "target": [
+        764,
+        285
+      ],
+      "impact": 26,
+      "explosion_size": 543,
+      "explosion_fps": 16
+    },
+    "divine_radiance": {
+      "rings_start": 5,
+      "rings_fps": 16,
+      "rings_center": [
+        535,
+        248
+      ],
+      "rings_size": 382,
+      "release": 15,
+      "beam_start": "Caster center plus current palm_px minus [256,256]",
+      "beam_end": [
+        761,
+        248
+      ],
+      "beam_cell_width": "distance(start,end)/0.786, centered at midpoint, rotate along vector",
+      "beam_fps": 32,
+      "beam_end_exclusive": 31,
+      "impact": 17,
+      "impact_size": 291,
+      "impact_fps": 16,
+      "beam_attachment_uv": [
+        [
+          0.107,
+          0.5
+        ],
+        [
+          0.893,
+          0.5
+        ]
+      ]
+    },
+    "heavens_arsenal": {
+      "formation_center": [
+        282,
+        320
+      ],
+      "formation_start": 0,
+      "formation_fps": 16,
+      "formation_size": 640,
+      "release": 16,
+      "shots": [
+        {
+          "release": 16,
+          "spawn": [
+            306,
+            520
+          ],
+          "impact": 25,
+          "target": [
+            791,
+            292
+          ]
+        },
+        {
+          "release": 17,
+          "spawn": [
+            240,
+            517
+          ],
+          "impact": 26,
+          "target": [
+            723,
+            351
+          ]
+        },
+        {
+          "release": 18,
+          "spawn": [
+            178,
+            492
+          ],
+          "impact": 27,
+          "target": [
+            755,
+            205
+          ]
+        },
+        {
+          "release": 19,
+          "spawn": [
+            128,
+            449
+          ],
+          "impact": 28,
+          "target": [
+            776,
+            361
+          ]
+        },
+        {
+          "release": 20,
+          "spawn": [
+            94,
+            392
+          ],
+          "impact": 29,
+          "target": [
+            714,
+            277
+          ]
+        },
+        {
+          "release": 21,
+          "spawn": [
+            81,
+            327
+          ],
+          "impact": 30,
+          "target": [
+            785,
+            245
+          ]
+        },
+        {
+          "release": 22,
+          "spawn": [
+            90,
+            261
+          ],
+          "impact": 31,
+          "target": [
+            742,
+            376
+          ]
+        },
+        {
+          "release": 23,
+          "spawn": [
+            119,
+            202
+          ],
+          "impact": 32,
+          "target": [
+            734,
+            215
+          ]
+        },
+        {
+          "release": 24,
+          "spawn": [
+            167,
+            155
+          ],
+          "impact": 33,
+          "target": [
+            789,
+            322
+          ]
+        },
+        {
+          "release": 25,
+          "spawn": [
+            227,
+            127
+          ],
+          "impact": 34,
+          "target": [
+            716,
+            325
+          ]
+        },
+        {
+          "release": 26,
+          "spawn": [
+            293,
+            119
+          ],
+          "impact": 35,
+          "target": [
+            769,
+            213
+          ]
+        },
+        {
+          "release": 27,
+          "spawn": [
+            357,
+            134
+          ],
+          "impact": 36,
+          "target": [
+            764,
+            375
+          ]
+        }
+      ],
+      "projectile_size": 147,
+      "projectile_fps": 16,
+      "trajectory": "Turn from horizontal to target in first third of flight. Center travels with progress^1.38 to 51 pixels short of target so tip contacts first.",
+      "impact_opacity": "0.72 * smoothstep((15-age)/10)",
+      "draw_order": "Formation and projectiles behind caster, impacts in front",
+      "impact_size": 192,
+      "impact_fps": 16,
+      "final_burst_frame": 37,
+      "final_burst_center": [
+        767,
+        287
+      ],
+      "final_burst_size": 527,
+      "final_burst_fps": 16
+    }
+  },
+  "combined_previews": "72 frames at 16 fps, 4.5s, GIF delays rounded cumulatively to 10ms."
+}

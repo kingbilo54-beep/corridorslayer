@@ -1,0 +1,1075 @@
+{
+  "champion": "Kuroi",
+  "ability": "Void Execution",
+  "format": "8-bit RGBA PNG, straight alpha",
+  "frame_order": "row-major, left to right then top to bottom",
+  "frame_index_base": 0,
+  "coordinates": "Normalized XY from top left. The character and aura share a pelvis pivot. Effects pivot at contact or center.",
+  "static_assets": {
+    "master": {
+      "file": "master.png",
+      "width": 1536,
+      "height": 1536,
+      "frames": 1,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "usage": "Approved artwork with original aura. Use idle for independent aura control."
+    },
+    "portrait": {
+      "file": "portrait.png",
+      "width": 768,
+      "height": 768,
+      "frames": 1,
+      "anchor": [
+        0.5,
+        0.5
+      ]
+    }
+  },
+  "animations": {
+    "idle": {
+      "file": "idle.png",
+      "width": 5120,
+      "height": 2560,
+      "frame_width": 640,
+      "frame_height": 640,
+      "columns": 8,
+      "rows": 4,
+      "frames": 32,
+      "fps": 12,
+      "duration_ms": 2666.6666666666665,
+      "frame_duration_ms": 83.33333333333333,
+      "loop": true,
+      "anchor": [
+        0.4296875,
+        0.5421875
+      ],
+      "minimum_padding_px_LTRB": [
+        137,
+        226,
+        182,
+        131
+      ],
+      "preview": "previews/idle.gif",
+      "gif_frame_delays_cs": [
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9
+      ]
+    },
+    "ascend": {
+      "file": "ascend.png",
+      "width": 3840,
+      "height": 2560,
+      "frame_width": 640,
+      "frame_height": 640,
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "fps": 16,
+      "duration_ms": 1500,
+      "frame_duration_ms": 62.5,
+      "loop": false,
+      "anchor": [
+        0.4296875,
+        0.5421875
+      ],
+      "minimum_padding_px_LTRB": [
+        141,
+        228,
+        158,
+        121
+      ],
+      "preview": "previews/ascend.gif",
+      "gif_frame_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ],
+      "phases": {
+        "load": 0,
+        "compression": 8,
+        "launch": 12,
+        "airborne": 17
+      }
+    },
+    "dash_forward": {
+      "file": "dash_forward.png",
+      "width": 3840,
+      "height": 2560,
+      "frame_width": 640,
+      "frame_height": 640,
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "fps": 24,
+      "duration_ms": 1000,
+      "frame_duration_ms": 41.666666666666664,
+      "loop": false,
+      "anchor": [
+        0.4296875,
+        0.5421875
+      ],
+      "minimum_padding_px_LTRB": [
+        117,
+        117,
+        186,
+        111
+      ],
+      "preview": "previews/dash_forward.gif",
+      "gif_frame_delays_cs": [
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        4
+      ]
+    },
+    "attack_combo": {
+      "file": "attack_combo.png",
+      "width": 5120,
+      "height": 3840,
+      "frame_width": 640,
+      "frame_height": 640,
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 24,
+      "duration_ms": 2000,
+      "frame_duration_ms": 41.666666666666664,
+      "loop": false,
+      "anchor": [
+        0.4296875,
+        0.5421875
+      ],
+      "minimum_padding_px_LTRB": [
+        112,
+        87,
+        76,
+        102
+      ],
+      "preview": "previews/attack_combo.gif",
+      "gif_frame_delays_cs": [
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        4
+      ],
+      "strikes": [
+        {
+          "name": "Descending diagonal cut",
+          "prepare": 0,
+          "release": 5,
+          "contact": 8,
+          "follow_through": 11
+        },
+        {
+          "name": "Rising countercut",
+          "prepare": 12,
+          "release": 16,
+          "contact": 18,
+          "follow_through": 21
+        },
+        {
+          "name": "Straight thrust",
+          "prepare": 22,
+          "release": 28,
+          "contact": 30,
+          "follow_through": 32
+        },
+        {
+          "name": "Cross-body draw cut",
+          "prepare": 33,
+          "release": 38,
+          "contact": 40,
+          "follow_through": 43,
+          "recover": 47
+        }
+      ]
+    },
+    "finishing_strike": {
+      "file": "finishing_strike.png",
+      "width": 5120,
+      "height": 2560,
+      "frame_width": 640,
+      "frame_height": 640,
+      "columns": 8,
+      "rows": 4,
+      "frames": 32,
+      "fps": 24,
+      "duration_ms": 1333.3333333333333,
+      "frame_duration_ms": 41.666666666666664,
+      "loop": false,
+      "anchor": [
+        0.4296875,
+        0.5421875
+      ],
+      "minimum_padding_px_LTRB": [
+        126,
+        108,
+        91,
+        80
+      ],
+      "preview": "previews/finishing_strike.gif",
+      "gif_frame_delays_cs": [
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "strikes": [
+        {
+          "name": "Two-handed overhead plunge",
+          "prepare": 0,
+          "grip": 5,
+          "apex": 16,
+          "release": 18,
+          "contact": 22,
+          "follow_through": 25,
+          "recover": 31
+        }
+      ]
+    },
+    "dash_return": {
+      "file": "dash_return.png",
+      "width": 3840,
+      "height": 2560,
+      "frame_width": 640,
+      "frame_height": 640,
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "fps": 24,
+      "duration_ms": 1000,
+      "frame_duration_ms": 41.666666666666664,
+      "loop": false,
+      "anchor": [
+        0.4296875,
+        0.5421875
+      ],
+      "minimum_padding_px_LTRB": [
+        131,
+        221,
+        140,
+        115
+      ],
+      "preview": "previews/dash_return.gif",
+      "gif_frame_delays_cs": [
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        4
+      ]
+    },
+    "descend": {
+      "file": "descend.png",
+      "width": 3840,
+      "height": 2560,
+      "frame_width": 640,
+      "frame_height": 640,
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "fps": 16,
+      "duration_ms": 1500,
+      "frame_duration_ms": 62.5,
+      "loop": false,
+      "anchor": [
+        0.4296875,
+        0.5421875
+      ],
+      "minimum_padding_px_LTRB": [
+        106,
+        227,
+        122,
+        124
+      ],
+      "preview": "previews/descend.gif",
+      "gif_frame_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ],
+      "phases": {
+        "approach": 0,
+        "ground_contact": 9,
+        "compression": 12,
+        "settle": 19
+      }
+    },
+    "slash_effect": {
+      "file": "slash_effect.png",
+      "width": 2304,
+      "height": 1536,
+      "frame_width": 384,
+      "frame_height": 384,
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "fps": 24,
+      "duration_ms": 1000,
+      "frame_duration_ms": 41.666666666666664,
+      "loop": false,
+      "anchor": [
+        0.78125,
+        0.5
+      ],
+      "minimum_padding_px_LTRB": [
+        164,
+        34,
+        58,
+        31
+      ],
+      "preview": "previews/slash_effect.gif",
+      "gif_frame_delays_cs": [
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        4
+      ]
+    },
+    "execution_effect": {
+      "file": "execution_effect.png",
+      "width": 3072,
+      "height": 1536,
+      "frame_width": 384,
+      "frame_height": 384,
+      "columns": 8,
+      "rows": 4,
+      "frames": 32,
+      "fps": 24,
+      "duration_ms": 1333.3333333333333,
+      "frame_duration_ms": 41.666666666666664,
+      "loop": false,
+      "anchor": [
+        0.78125,
+        0.5
+      ],
+      "minimum_padding_px_LTRB": [
+        153,
+        26,
+        58,
+        23
+      ],
+      "preview": "previews/execution_effect.gif",
+      "gif_frame_delays_cs": [
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "attack_impact": {
+      "file": "attack_impact.png",
+      "width": 2304,
+      "height": 1536,
+      "frame_width": 384,
+      "frame_height": 384,
+      "columns": 6,
+      "rows": 4,
+      "frames": 24,
+      "fps": 16,
+      "duration_ms": 1500,
+      "frame_duration_ms": 62.5,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "minimum_padding_px_LTRB": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "preview": "previews/attack_impact.gif",
+      "gif_frame_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ]
+    },
+    "summon_effect": {
+      "file": "summon_effect.png",
+      "width": 3072,
+      "height": 2304,
+      "frame_width": 384,
+      "frame_height": 384,
+      "columns": 8,
+      "rows": 6,
+      "frames": 48,
+      "fps": 16,
+      "duration_ms": 3000,
+      "frame_duration_ms": 62.5,
+      "loop": false,
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "minimum_padding_px_LTRB": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "preview": "previews/summon_effect.gif",
+      "gif_frame_delays_cs": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6,
+        6,
+        7,
+        6,
+        6
+      ]
+    },
+    "aura_effect": {
+      "file": "aura_effect.png",
+      "width": 5120,
+      "height": 2560,
+      "frame_width": 640,
+      "frame_height": 640,
+      "columns": 8,
+      "rows": 4,
+      "frames": 32,
+      "fps": 12,
+      "duration_ms": 2666.6666666666665,
+      "frame_duration_ms": 83.33333333333333,
+      "loop": true,
+      "anchor": [
+        0.4296875,
+        0.5421875
+      ],
+      "minimum_padding_px_LTRB": [
+        101,
+        140,
+        193,
+        101
+      ],
+      "preview": "previews/aura_effect.gif",
+      "gif_frame_delays_cs": [
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9,
+        8,
+        8,
+        9
+      ]
+    }
+  },
+  "sequence": [
+    "idle",
+    "ascend",
+    "dash_forward",
+    "attack_combo",
+    "finishing_strike",
+    "dash_return",
+    "descend",
+    "idle"
+  ],
+  "movement": "Engine controls world travel. Shared nominal pelvis pivot with local weight transfer. Start world lift at ascend frame 12. Advance across dash_forward and return across dash_return. Ground contact on descend frame 9. Idle sole baseline at y=509/640.",
+  "render_order": [
+    "aura_effect",
+    "slash_effect or execution_effect",
+    "attack_impact",
+    "character"
+  ],
+  "aura": {
+    "playback": "Continuous 12 fps loop. Preserve phase at clip boundaries. Apply smooth opacity ramps behind the body.",
+    "opacity": {
+      "idle": 0.23,
+      "ascend": [
+        0.23,
+        0.73
+      ],
+      "dash_forward": 0.73,
+      "attack_combo": 0.78,
+      "finishing_strike": [
+        0.78,
+        1
+      ],
+      "dash_return": [
+        1,
+        0.48
+      ],
+      "descend": [
+        0.48,
+        0.23
+      ]
+    }
+  },
+  "contacts": [
+    {
+      "clip": "attack_combo",
+      "frame": 8,
+      "frame_one_based": 9,
+      "time_in_clip_ms": 333.3333333333333,
+      "direction": "down",
+      "effect": "slash_effect",
+      "start_effect_at_frame": 0,
+      "mirror_effect_y": false,
+      "on_contact": "attack_impact",
+      "finisher": false,
+      "strike": "Descending diagonal cut"
+    },
+    {
+      "clip": "attack_combo",
+      "frame": 18,
+      "frame_one_based": 19,
+      "time_in_clip_ms": 750,
+      "direction": "up",
+      "effect": "slash_effect",
+      "start_effect_at_frame": 10,
+      "mirror_effect_y": true,
+      "on_contact": "attack_impact",
+      "finisher": false,
+      "strike": "Rising countercut"
+    },
+    {
+      "clip": "attack_combo",
+      "frame": 30,
+      "frame_one_based": 31,
+      "time_in_clip_ms": 1250,
+      "direction": "thrust",
+      "effect": null,
+      "start_effect_at_frame": null,
+      "mirror_effect_y": false,
+      "on_contact": "attack_impact",
+      "finisher": false,
+      "strike": "Straight thrust"
+    },
+    {
+      "clip": "attack_combo",
+      "frame": 40,
+      "frame_one_based": 41,
+      "time_in_clip_ms": 1666.6666666666667,
+      "direction": "draw",
+      "effect": "slash_effect",
+      "start_effect_at_frame": 32,
+      "mirror_effect_y": false,
+      "on_contact": "attack_impact",
+      "finisher": false,
+      "strike": "Cross-body draw cut"
+    },
+    {
+      "clip": "finishing_strike",
+      "frame": 22,
+      "frame_one_based": 23,
+      "time_in_clip_ms": 916.6666666666666,
+      "direction": "down",
+      "effect": "execution_effect",
+      "start_effect_at_frame": 9,
+      "mirror_effect_y": false,
+      "on_contact": "attack_impact",
+      "finisher": true,
+      "strike": "Two-handed overhead plunge"
+    }
+  ],
+  "preview_notes": "Dark matte for viewing only. Combined GIF simulates engine travel and uses a target marker. GIF delays round cumulative presentation time to centiseconds. Use sheet fps for runtime. The thrust uses the impact alone. Isolated body GIFs have no added aura or VFX.",
+  "combined_preview": {
+    "file": "previews/offensive_sequence.gif",
+    "duration_s": 10.333333,
+    "frames": 200,
+    "timeline": [
+      {
+        "clip": "idle",
+        "start_s": 0,
+        "first_frame": 20,
+        "frames": 12,
+        "rate": 12
+      },
+      {
+        "clip": "ascend",
+        "start_s": 1,
+        "first_frame": 0,
+        "frames": 24,
+        "rate": 16
+      },
+      {
+        "clip": "dash_forward",
+        "start_s": 2.5,
+        "first_frame": 0,
+        "frames": 24,
+        "rate": 24
+      },
+      {
+        "clip": "attack_combo",
+        "start_s": 3.5,
+        "first_frame": 0,
+        "frames": 48,
+        "rate": 24
+      },
+      {
+        "clip": "finishing_strike",
+        "start_s": 5.5,
+        "first_frame": 0,
+        "frames": 32,
+        "rate": 24
+      },
+      {
+        "clip": "dash_return",
+        "start_s": 6.833333,
+        "first_frame": 0,
+        "frames": 24,
+        "rate": 24
+      },
+      {
+        "clip": "descend",
+        "start_s": 7.833333,
+        "first_frame": 0,
+        "frames": 24,
+        "rate": 16
+      },
+      {
+        "clip": "idle",
+        "start_s": 9.333333,
+        "first_frame": 0,
+        "frames": 12,
+        "rate": 12
+      }
+    ],
+    "hits": [
+      {
+        "frame": 8,
+        "direction": "down",
+        "seconds": 3.8333333333333335
+      },
+      {
+        "frame": 18,
+        "direction": "up",
+        "seconds": 4.25
+      },
+      {
+        "frame": 30,
+        "direction": "thrust",
+        "seconds": 4.75
+      },
+      {
+        "frame": 40,
+        "direction": "draw",
+        "seconds": 5.166666666666667
+      },
+      {
+        "frame": 22,
+        "direction": "down",
+        "seconds": 6.416666666666667,
+        "finisher": true
+      }
+    ]
+  },
+  "version": "2.0",
+  "body_preview": {
+    "file": "previews/body_sequence.gif",
+    "duration_s": 10.333333,
+    "frames": 200,
+    "timeline": [
+      {
+        "clip": "idle",
+        "start_s": 0,
+        "first_frame": 20,
+        "frames": 12,
+        "rate": 12
+      },
+      {
+        "clip": "ascend",
+        "start_s": 1,
+        "first_frame": 0,
+        "frames": 24,
+        "rate": 16
+      },
+      {
+        "clip": "dash_forward",
+        "start_s": 2.5,
+        "first_frame": 0,
+        "frames": 24,
+        "rate": 24
+      },
+      {
+        "clip": "attack_combo",
+        "start_s": 3.5,
+        "first_frame": 0,
+        "frames": 48,
+        "rate": 24
+      },
+      {
+        "clip": "finishing_strike",
+        "start_s": 5.5,
+        "first_frame": 0,
+        "frames": 32,
+        "rate": 24
+      },
+      {
+        "clip": "dash_return",
+        "start_s": 6.833333,
+        "first_frame": 0,
+        "frames": 24,
+        "rate": 24
+      },
+      {
+        "clip": "descend",
+        "start_s": 7.833333,
+        "first_frame": 0,
+        "frames": 24,
+        "rate": 16
+      },
+      {
+        "clip": "idle",
+        "start_s": 9.333333,
+        "first_frame": 0,
+        "frames": 12,
+        "rate": 12
+      }
+    ],
+    "hits": [
+      {
+        "frame": 8,
+        "direction": "down",
+        "seconds": 3.8333333333333335
+      },
+      {
+        "frame": 18,
+        "direction": "up",
+        "seconds": 4.25
+      },
+      {
+        "frame": 30,
+        "direction": "thrust",
+        "seconds": 4.75
+      },
+      {
+        "frame": 40,
+        "direction": "draw",
+        "seconds": 5.166666666666667
+      },
+      {
+        "frame": 22,
+        "direction": "down",
+        "seconds": 6.416666666666667,
+        "finisher": true
+      }
+    ],
+    "effects": false,
+    "target": false,
+    "note": "Only the body layer is drawn. Both sequence previews share the timeline and simulated travel."
+  }
+}
