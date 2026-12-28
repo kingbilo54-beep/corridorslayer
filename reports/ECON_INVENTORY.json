@@ -1,0 +1,4073 @@
+{
+  "hulls": [
+    {
+      "target": 2,
+      "credits": 300,
+      "gate": {
+        "player": 2,
+        "stages": 3,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": [
+          [
+            "antrieb",
+            2
+          ],
+          [
+            "schild",
+            2
+          ],
+          [
+            "huelle",
+            2
+          ],
+          [
+            "reaktor",
+            2
+          ],
+          [
+            "hangar",
+            2
+          ],
+          [
+            "radar",
+            2
+          ],
+          [
+            "reparatur",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "target": 3,
+      "credits": 1200,
+      "gate": {
+        "player": 4,
+        "stages": 6,
+        "sectors": 0,
+        "modules": [
+          [
+            "kanonen",
+            2
+          ]
+        ],
+        "cores": 0,
+        "alternatives": [
+          [
+            "antrieb",
+            2
+          ],
+          [
+            "schild",
+            2
+          ],
+          [
+            "huelle",
+            3
+          ],
+          [
+            "reaktor",
+            2
+          ],
+          [
+            "hangar",
+            2
+          ],
+          [
+            "radar",
+            2
+          ],
+          [
+            "reparatur",
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "target": 4,
+      "credits": 2500,
+      "gate": {
+        "player": 6,
+        "stages": 9,
+        "sectors": 0,
+        "modules": [
+          [
+            "kanonen",
+            3
+          ]
+        ],
+        "cores": 0,
+        "alternatives": [
+          [
+            "antrieb",
+            3
+          ],
+          [
+            "schild",
+            3
+          ],
+          [
+            "huelle",
+            4
+          ],
+          [
+            "reaktor",
+            3
+          ],
+          [
+            "hangar",
+            3
+          ],
+          [
+            "radar",
+            3
+          ],
+          [
+            "reparatur",
+            3
+          ]
+        ]
+      }
+    },
+    {
+      "target": 5,
+      "credits": 5200,
+      "gate": {
+        "player": 9,
+        "stages": 17,
+        "sectors": 1,
+        "modules": [
+          [
+            "kanonen",
+            4
+          ]
+        ],
+        "cores": 0,
+        "alternatives": [
+          [
+            "antrieb",
+            4
+          ],
+          [
+            "schild",
+            4
+          ],
+          [
+            "huelle",
+            5
+          ],
+          [
+            "reaktor",
+            4
+          ],
+          [
+            "hangar",
+            4
+          ],
+          [
+            "radar",
+            4
+          ],
+          [
+            "reparatur",
+            4
+          ]
+        ]
+      }
+    },
+    {
+      "target": 6,
+      "credits": 9500,
+      "gate": {
+        "player": 12,
+        "stages": 45,
+        "sectors": 3,
+        "modules": [
+          [
+            "kanonen",
+            5
+          ]
+        ],
+        "cores": 1,
+        "alternatives": [
+          [
+            "antrieb",
+            5
+          ],
+          [
+            "schild",
+            5
+          ],
+          [
+            "huelle",
+            6
+          ],
+          [
+            "reaktor",
+            5
+          ],
+          [
+            "hangar",
+            4
+          ],
+          [
+            "radar",
+            5
+          ],
+          [
+            "reparatur",
+            5
+          ]
+        ]
+      }
+    },
+    {
+      "target": 7,
+      "credits": 15500,
+      "gate": {
+        "player": 15,
+        "stages": 60,
+        "sectors": 4,
+        "modules": [
+          [
+            "kanonen",
+            5
+          ]
+        ],
+        "cores": 1,
+        "alternatives": [
+          [
+            "antrieb",
+            6
+          ],
+          [
+            "schild",
+            6
+          ],
+          [
+            "huelle",
+            7
+          ],
+          [
+            "reaktor",
+            6
+          ],
+          [
+            "hangar",
+            5
+          ],
+          [
+            "radar",
+            6
+          ],
+          [
+            "reparatur",
+            6
+          ]
+        ]
+      }
+    },
+    {
+      "target": 8,
+      "credits": 26000,
+      "gate": {
+        "player": 18,
+        "stages": 75,
+        "sectors": 5,
+        "modules": [
+          [
+            "kanonen",
+            6
+          ]
+        ],
+        "cores": 1,
+        "alternatives": [
+          [
+            "antrieb",
+            7
+          ],
+          [
+            "schild",
+            7
+          ],
+          [
+            "huelle",
+            8
+          ],
+          [
+            "reaktor",
+            7
+          ],
+          [
+            "hangar",
+            6
+          ],
+          [
+            "radar",
+            7
+          ],
+          [
+            "reparatur",
+            7
+          ]
+        ]
+      }
+    },
+    {
+      "target": 9,
+      "credits": 42000,
+      "gate": {
+        "player": 21,
+        "stages": 90,
+        "sectors": 6,
+        "modules": [
+          [
+            "kanonen",
+            7
+          ]
+        ],
+        "cores": 2,
+        "alternatives": [
+          [
+            "antrieb",
+            8
+          ],
+          [
+            "schild",
+            8
+          ],
+          [
+            "huelle",
+            9
+          ],
+          [
+            "reaktor",
+            8
+          ],
+          [
+            "hangar",
+            7
+          ],
+          [
+            "radar",
+            8
+          ],
+          [
+            "reparatur",
+            8
+          ]
+        ]
+      }
+    },
+    {
+      "target": 10,
+      "credits": 65000,
+      "gate": {
+        "player": 24,
+        "stages": 110,
+        "sectors": 7,
+        "modules": [
+          [
+            "kanonen",
+            8
+          ]
+        ],
+        "cores": 2,
+        "alternatives": [
+          [
+            "antrieb",
+            9
+          ],
+          [
+            "schild",
+            9
+          ],
+          [
+            "huelle",
+            10
+          ],
+          [
+            "reaktor",
+            9
+          ],
+          [
+            "hangar",
+            8
+          ],
+          [
+            "radar",
+            9
+          ],
+          [
+            "reparatur",
+            9
+          ]
+        ]
+      }
+    },
+    {
+      "target": 11,
+      "credits": 350000,
+      "gate": {
+        "player": 27,
+        "stages": 130,
+        "sectors": 8,
+        "modules": [
+          [
+            "kanonen",
+            10
+          ]
+        ],
+        "cores": 3,
+        "alternatives": [
+          [
+            "antrieb",
+            11
+          ],
+          [
+            "schild",
+            11
+          ],
+          [
+            "huelle",
+            13
+          ],
+          [
+            "reaktor",
+            11
+          ],
+          [
+            "hangar",
+            10
+          ],
+          [
+            "radar",
+            11
+          ],
+          [
+            "reparatur",
+            11
+          ]
+        ]
+      }
+    },
+    {
+      "target": 12,
+      "credits": 900000,
+      "gate": {
+        "player": 30,
+        "stages": 150,
+        "sectors": 10,
+        "modules": [
+          [
+            "kanonen",
+            12
+          ]
+        ],
+        "cores": 4,
+        "alternatives": [
+          [
+            "antrieb",
+            13
+          ],
+          [
+            "schild",
+            13
+          ],
+          [
+            "huelle",
+            16
+          ],
+          [
+            "reaktor",
+            13
+          ],
+          [
+            "hangar",
+            12
+          ],
+          [
+            "radar",
+            13
+          ],
+          [
+            "reparatur",
+            13
+          ]
+        ]
+      }
+    }
+  ],
+  "modules": [
+    {
+      "key": "kanonen",
+      "target": 2,
+      "credits": 189,
+      "cores": 0,
+      "hull": 2,
+      "gate": {
+        "player": 1,
+        "stages": 1,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "kanonen",
+      "target": 3,
+      "credits": 511,
+      "cores": 0,
+      "hull": 2,
+      "gate": {
+        "player": 2,
+        "stages": 4,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "kanonen",
+      "target": 4,
+      "credits": 765,
+      "cores": 0,
+      "hull": 3,
+      "gate": {
+        "player": 3,
+        "stages": 6,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "kanonen",
+      "target": 5,
+      "credits": 1480,
+      "cores": 0,
+      "hull": 4,
+      "gate": {
+        "player": 4,
+        "stages": 7,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "kanonen",
+      "target": 6,
+      "credits": 3934,
+      "cores": 0,
+      "hull": 5,
+      "gate": {
+        "player": 5,
+        "stages": 9,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "kanonen",
+      "target": 7,
+      "credits": 10371,
+      "cores": 0,
+      "hull": 6,
+      "gate": {
+        "player": 7,
+        "stages": 12,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "kanonen",
+      "target": 8,
+      "credits": 17631,
+      "cores": 0,
+      "hull": 7,
+      "gate": {
+        "player": 9,
+        "stages": 20,
+        "sectors": 1,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "kanonen",
+      "target": 9,
+      "credits": 29973,
+      "cores": 0,
+      "hull": 8,
+      "gate": {
+        "player": 11,
+        "stages": 35,
+        "sectors": 2,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "kanonen",
+      "target": 10,
+      "credits": 50955,
+      "cores": 0,
+      "hull": 9,
+      "gate": {
+        "player": 13,
+        "stages": 50,
+        "sectors": 3,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "kanonen",
+      "target": 11,
+      "credits": 86623,
+      "cores": 0,
+      "hull": 10,
+      "gate": {
+        "player": 16,
+        "stages": 65,
+        "sectors": 4,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "kanonen",
+      "target": 12,
+      "credits": 125604,
+      "cores": 0,
+      "hull": 11,
+      "gate": {
+        "player": 19,
+        "stages": 90,
+        "sectors": 6,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "kanonen",
+      "target": 13,
+      "credits": 188405,
+      "cores": 0,
+      "hull": 11,
+      "gate": {
+        "player": 23,
+        "stages": 110,
+        "sectors": 7,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "kanonen",
+      "target": 14,
+      "credits": 235507,
+      "cores": 0,
+      "hull": 12,
+      "gate": {
+        "player": 27,
+        "stages": 135,
+        "sectors": 9,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "kanonen",
+      "target": 15,
+      "credits": 294383,
+      "cores": 0,
+      "hull": 12,
+      "gate": {
+        "player": 32,
+        "stages": 160,
+        "sectors": 10,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "schild",
+      "target": 2,
+      "credits": 472,
+      "cores": 0,
+      "hull": 1,
+      "gate": {
+        "player": 1,
+        "stages": 1,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "schild",
+      "target": 3,
+      "credits": 850,
+      "cores": 0,
+      "hull": 2,
+      "gate": {
+        "player": 2,
+        "stages": 4,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "schild",
+      "target": 4,
+      "credits": 1276,
+      "cores": 0,
+      "hull": 3,
+      "gate": {
+        "player": 3,
+        "stages": 6,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "schild",
+      "target": 5,
+      "credits": 2466,
+      "cores": 0,
+      "hull": 4,
+      "gate": {
+        "player": 4,
+        "stages": 7,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "schild",
+      "target": 6,
+      "credits": 6557,
+      "cores": 0,
+      "hull": 4,
+      "gate": {
+        "player": 5,
+        "stages": 9,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "schild",
+      "target": 7,
+      "credits": 17286,
+      "cores": 0,
+      "hull": 5,
+      "gate": {
+        "player": 7,
+        "stages": 12,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "schild",
+      "target": 8,
+      "credits": 29386,
+      "cores": 0,
+      "hull": 6,
+      "gate": {
+        "player": 9,
+        "stages": 20,
+        "sectors": 1,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "schild",
+      "target": 9,
+      "credits": 49956,
+      "cores": 0,
+      "hull": 7,
+      "gate": {
+        "player": 11,
+        "stages": 35,
+        "sectors": 2,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "schild",
+      "target": 10,
+      "credits": 84925,
+      "cores": 0,
+      "hull": 8,
+      "gate": {
+        "player": 13,
+        "stages": 50,
+        "sectors": 3,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "schild",
+      "target": 11,
+      "credits": 144372,
+      "cores": 0,
+      "hull": 9,
+      "gate": {
+        "player": 16,
+        "stages": 65,
+        "sectors": 4,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "schild",
+      "target": 12,
+      "credits": 209339,
+      "cores": 0,
+      "hull": 10,
+      "gate": {
+        "player": 19,
+        "stages": 90,
+        "sectors": 6,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "schild",
+      "target": 13,
+      "credits": 314009,
+      "cores": 0,
+      "hull": 11,
+      "gate": {
+        "player": 23,
+        "stages": 110,
+        "sectors": 7,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "schild",
+      "target": 14,
+      "credits": 392511,
+      "cores": 0,
+      "hull": 11,
+      "gate": {
+        "player": 27,
+        "stages": 135,
+        "sectors": 9,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "schild",
+      "target": 15,
+      "credits": 490639,
+      "cores": 0,
+      "hull": 12,
+      "gate": {
+        "player": 32,
+        "stages": 160,
+        "sectors": 10,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "huelle",
+      "target": 2,
+      "credits": 416,
+      "cores": 0,
+      "hull": 1,
+      "gate": {
+        "player": 1,
+        "stages": 1,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "huelle",
+      "target": 3,
+      "credits": 749,
+      "cores": 0,
+      "hull": 2,
+      "gate": {
+        "player": 2,
+        "stages": 4,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "huelle",
+      "target": 4,
+      "credits": 1123,
+      "cores": 0,
+      "hull": 2,
+      "gate": {
+        "player": 3,
+        "stages": 6,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "huelle",
+      "target": 5,
+      "credits": 2171,
+      "cores": 0,
+      "hull": 3,
+      "gate": {
+        "player": 4,
+        "stages": 7,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "huelle",
+      "target": 6,
+      "credits": 5770,
+      "cores": 0,
+      "hull": 3,
+      "gate": {
+        "player": 5,
+        "stages": 9,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "huelle",
+      "target": 7,
+      "credits": 15211,
+      "cores": 0,
+      "hull": 4,
+      "gate": {
+        "player": 7,
+        "stages": 12,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "huelle",
+      "target": 8,
+      "credits": 25859,
+      "cores": 0,
+      "hull": 4,
+      "gate": {
+        "player": 9,
+        "stages": 20,
+        "sectors": 1,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "huelle",
+      "target": 9,
+      "credits": 43961,
+      "cores": 0,
+      "hull": 5,
+      "gate": {
+        "player": 11,
+        "stages": 35,
+        "sectors": 2,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "huelle",
+      "target": 10,
+      "credits": 74734,
+      "cores": 0,
+      "hull": 5,
+      "gate": {
+        "player": 13,
+        "stages": 50,
+        "sectors": 3,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "huelle",
+      "target": 11,
+      "credits": 127047,
+      "cores": 0,
+      "hull": 6,
+      "gate": {
+        "player": 16,
+        "stages": 65,
+        "sectors": 4,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "huelle",
+      "target": 12,
+      "credits": 184219,
+      "cores": 0,
+      "hull": 7,
+      "gate": {
+        "player": 19,
+        "stages": 90,
+        "sectors": 6,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "huelle",
+      "target": 13,
+      "credits": 276328,
+      "cores": 0,
+      "hull": 8,
+      "gate": {
+        "player": 23,
+        "stages": 110,
+        "sectors": 7,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "huelle",
+      "target": 14,
+      "credits": 345410,
+      "cores": 0,
+      "hull": 9,
+      "gate": {
+        "player": 27,
+        "stages": 135,
+        "sectors": 9,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "huelle",
+      "target": 15,
+      "credits": 431762,
+      "cores": 0,
+      "hull": 10,
+      "gate": {
+        "player": 32,
+        "stages": 160,
+        "sectors": 10,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "huelle",
+      "target": 16,
+      "credits": 444715,
+      "cores": 0,
+      "hull": 10,
+      "gate": {
+        "player": 32,
+        "stages": 160,
+        "sectors": 10,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "huelle",
+      "target": 17,
+      "credits": 458056,
+      "cores": 0,
+      "hull": 10,
+      "gate": {
+        "player": 32,
+        "stages": 160,
+        "sectors": 10,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "huelle",
+      "target": 18,
+      "credits": 471798,
+      "cores": 0,
+      "hull": 10,
+      "gate": {
+        "player": 32,
+        "stages": 160,
+        "sectors": 10,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "huelle",
+      "target": 19,
+      "credits": 485952,
+      "cores": 0,
+      "hull": 11,
+      "gate": {
+        "player": 32,
+        "stages": 160,
+        "sectors": 10,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "huelle",
+      "target": 20,
+      "credits": 500530,
+      "cores": 0,
+      "hull": 11,
+      "gate": {
+        "player": 32,
+        "stages": 160,
+        "sectors": 10,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "huelle",
+      "target": 21,
+      "credits": 515546,
+      "cores": 0,
+      "hull": 11,
+      "gate": {
+        "player": 32,
+        "stages": 160,
+        "sectors": 10,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "huelle",
+      "target": 22,
+      "credits": 531013,
+      "cores": 0,
+      "hull": 11,
+      "gate": {
+        "player": 32,
+        "stages": 160,
+        "sectors": 10,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "huelle",
+      "target": 23,
+      "credits": 546943,
+      "cores": 0,
+      "hull": 11,
+      "gate": {
+        "player": 32,
+        "stages": 160,
+        "sectors": 10,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "huelle",
+      "target": 24,
+      "credits": 563351,
+      "cores": 0,
+      "hull": 12,
+      "gate": {
+        "player": 32,
+        "stages": 160,
+        "sectors": 10,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "huelle",
+      "target": 25,
+      "credits": 580252,
+      "cores": 0,
+      "hull": 12,
+      "gate": {
+        "player": 32,
+        "stages": 160,
+        "sectors": 10,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "huelle",
+      "target": 26,
+      "credits": 597660,
+      "cores": 0,
+      "hull": 12,
+      "gate": {
+        "player": 32,
+        "stages": 160,
+        "sectors": 10,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "huelle",
+      "target": 27,
+      "credits": 615589,
+      "cores": 0,
+      "hull": 12,
+      "gate": {
+        "player": 32,
+        "stages": 160,
+        "sectors": 10,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "reaktor",
+      "target": 2,
+      "credits": 340,
+      "cores": 0,
+      "hull": 1,
+      "gate": {
+        "player": 1,
+        "stages": 1,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "reaktor",
+      "target": 3,
+      "credits": 612,
+      "cores": 0,
+      "hull": 2,
+      "gate": {
+        "player": 2,
+        "stages": 4,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "reaktor",
+      "target": 4,
+      "credits": 918,
+      "cores": 0,
+      "hull": 3,
+      "gate": {
+        "player": 3,
+        "stages": 6,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "reaktor",
+      "target": 5,
+      "credits": 1776,
+      "cores": 0,
+      "hull": 4,
+      "gate": {
+        "player": 4,
+        "stages": 7,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "reaktor",
+      "target": 6,
+      "credits": 4721,
+      "cores": 0,
+      "hull": 5,
+      "gate": {
+        "player": 5,
+        "stages": 9,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "reaktor",
+      "target": 7,
+      "credits": 12446,
+      "cores": 0,
+      "hull": 6,
+      "gate": {
+        "player": 7,
+        "stages": 12,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "reaktor",
+      "target": 8,
+      "credits": 21158,
+      "cores": 0,
+      "hull": 7,
+      "gate": {
+        "player": 9,
+        "stages": 20,
+        "sectors": 1,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "reaktor",
+      "target": 9,
+      "credits": 35968,
+      "cores": 0,
+      "hull": 8,
+      "gate": {
+        "player": 11,
+        "stages": 35,
+        "sectors": 2,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "reaktor",
+      "target": 10,
+      "credits": 61146,
+      "cores": 0,
+      "hull": 9,
+      "gate": {
+        "player": 13,
+        "stages": 50,
+        "sectors": 3,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "reaktor",
+      "target": 11,
+      "credits": 103948,
+      "cores": 0,
+      "hull": 10,
+      "gate": {
+        "player": 16,
+        "stages": 65,
+        "sectors": 4,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "reaktor",
+      "target": 12,
+      "credits": 150724,
+      "cores": 0,
+      "hull": 11,
+      "gate": {
+        "player": 19,
+        "stages": 90,
+        "sectors": 6,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "reaktor",
+      "target": 13,
+      "credits": 226086,
+      "cores": 0,
+      "hull": 11,
+      "gate": {
+        "player": 23,
+        "stages": 110,
+        "sectors": 7,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "reaktor",
+      "target": 14,
+      "credits": 282608,
+      "cores": 0,
+      "hull": 12,
+      "gate": {
+        "player": 27,
+        "stages": 135,
+        "sectors": 9,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "reaktor",
+      "target": 15,
+      "credits": 353260,
+      "cores": 0,
+      "hull": 12,
+      "gate": {
+        "player": 32,
+        "stages": 160,
+        "sectors": 10,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "antrieb",
+      "target": 2,
+      "credits": 340,
+      "cores": 0,
+      "hull": 1,
+      "gate": {
+        "player": 1,
+        "stages": 1,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "antrieb",
+      "target": 3,
+      "credits": 612,
+      "cores": 0,
+      "hull": 2,
+      "gate": {
+        "player": 2,
+        "stages": 4,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "antrieb",
+      "target": 4,
+      "credits": 918,
+      "cores": 0,
+      "hull": 2,
+      "gate": {
+        "player": 3,
+        "stages": 6,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "antrieb",
+      "target": 5,
+      "credits": 1776,
+      "cores": 0,
+      "hull": 3,
+      "gate": {
+        "player": 4,
+        "stages": 7,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "antrieb",
+      "target": 6,
+      "credits": 4721,
+      "cores": 0,
+      "hull": 4,
+      "gate": {
+        "player": 5,
+        "stages": 9,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "antrieb",
+      "target": 7,
+      "credits": 12446,
+      "cores": 0,
+      "hull": 5,
+      "gate": {
+        "player": 7,
+        "stages": 12,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "antrieb",
+      "target": 8,
+      "credits": 21158,
+      "cores": 0,
+      "hull": 6,
+      "gate": {
+        "player": 9,
+        "stages": 20,
+        "sectors": 1,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "antrieb",
+      "target": 9,
+      "credits": 35968,
+      "cores": 0,
+      "hull": 7,
+      "gate": {
+        "player": 11,
+        "stages": 35,
+        "sectors": 2,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "antrieb",
+      "target": 10,
+      "credits": 61146,
+      "cores": 0,
+      "hull": 8,
+      "gate": {
+        "player": 13,
+        "stages": 50,
+        "sectors": 3,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "antrieb",
+      "target": 11,
+      "credits": 103948,
+      "cores": 0,
+      "hull": 9,
+      "gate": {
+        "player": 16,
+        "stages": 65,
+        "sectors": 4,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "antrieb",
+      "target": 12,
+      "credits": 150724,
+      "cores": 0,
+      "hull": 10,
+      "gate": {
+        "player": 19,
+        "stages": 90,
+        "sectors": 6,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "antrieb",
+      "target": 13,
+      "credits": 226086,
+      "cores": 0,
+      "hull": 11,
+      "gate": {
+        "player": 23,
+        "stages": 110,
+        "sectors": 7,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "antrieb",
+      "target": 14,
+      "credits": 282608,
+      "cores": 0,
+      "hull": 11,
+      "gate": {
+        "player": 27,
+        "stages": 135,
+        "sectors": 9,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "antrieb",
+      "target": 15,
+      "credits": 353260,
+      "cores": 0,
+      "hull": 12,
+      "gate": {
+        "player": 32,
+        "stages": 160,
+        "sectors": 10,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "hangar",
+      "target": 2,
+      "credits": 378,
+      "cores": 0,
+      "hull": 1,
+      "gate": {
+        "player": 1,
+        "stages": 1,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "hangar",
+      "target": 3,
+      "credits": 680,
+      "cores": 0,
+      "hull": 2,
+      "gate": {
+        "player": 2,
+        "stages": 4,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "hangar",
+      "target": 4,
+      "credits": 1021,
+      "cores": 0,
+      "hull": 3,
+      "gate": {
+        "player": 3,
+        "stages": 6,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "hangar",
+      "target": 5,
+      "credits": 1973,
+      "cores": 0,
+      "hull": 4,
+      "gate": {
+        "player": 4,
+        "stages": 7,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "hangar",
+      "target": 6,
+      "credits": 5245,
+      "cores": 0,
+      "hull": 4,
+      "gate": {
+        "player": 5,
+        "stages": 9,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "hangar",
+      "target": 7,
+      "credits": 13829,
+      "cores": 0,
+      "hull": 5,
+      "gate": {
+        "player": 7,
+        "stages": 12,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "hangar",
+      "target": 8,
+      "credits": 23509,
+      "cores": 0,
+      "hull": 6,
+      "gate": {
+        "player": 9,
+        "stages": 20,
+        "sectors": 1,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "hangar",
+      "target": 9,
+      "credits": 39965,
+      "cores": 0,
+      "hull": 7,
+      "gate": {
+        "player": 11,
+        "stages": 35,
+        "sectors": 2,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "hangar",
+      "target": 10,
+      "credits": 67940,
+      "cores": 0,
+      "hull": 8,
+      "gate": {
+        "player": 13,
+        "stages": 50,
+        "sectors": 3,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "hangar",
+      "target": 11,
+      "credits": 115498,
+      "cores": 0,
+      "hull": 9,
+      "gate": {
+        "player": 16,
+        "stages": 65,
+        "sectors": 4,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "hangar",
+      "target": 12,
+      "credits": 167471,
+      "cores": 0,
+      "hull": 10,
+      "gate": {
+        "player": 19,
+        "stages": 90,
+        "sectors": 6,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "hangar",
+      "target": 13,
+      "credits": 251207,
+      "cores": 0,
+      "hull": 11,
+      "gate": {
+        "player": 23,
+        "stages": 110,
+        "sectors": 7,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "hangar",
+      "target": 14,
+      "credits": 314009,
+      "cores": 0,
+      "hull": 11,
+      "gate": {
+        "player": 27,
+        "stages": 135,
+        "sectors": 9,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "hangar",
+      "target": 15,
+      "credits": 392511,
+      "cores": 0,
+      "hull": 12,
+      "gate": {
+        "player": 32,
+        "stages": 160,
+        "sectors": 10,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "radar",
+      "target": 2,
+      "credits": 226,
+      "cores": 0,
+      "hull": 1,
+      "gate": {
+        "player": 1,
+        "stages": 1,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "radar",
+      "target": 3,
+      "credits": 409,
+      "cores": 0,
+      "hull": 2,
+      "gate": {
+        "player": 2,
+        "stages": 4,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "radar",
+      "target": 4,
+      "credits": 612,
+      "cores": 0,
+      "hull": 2,
+      "gate": {
+        "player": 3,
+        "stages": 6,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "radar",
+      "target": 5,
+      "credits": 1184,
+      "cores": 0,
+      "hull": 3,
+      "gate": {
+        "player": 4,
+        "stages": 7,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "radar",
+      "target": 6,
+      "credits": 3147,
+      "cores": 0,
+      "hull": 4,
+      "gate": {
+        "player": 5,
+        "stages": 9,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "radar",
+      "target": 7,
+      "credits": 8297,
+      "cores": 0,
+      "hull": 5,
+      "gate": {
+        "player": 7,
+        "stages": 12,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "radar",
+      "target": 8,
+      "credits": 14105,
+      "cores": 0,
+      "hull": 6,
+      "gate": {
+        "player": 9,
+        "stages": 20,
+        "sectors": 1,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "radar",
+      "target": 9,
+      "credits": 23979,
+      "cores": 0,
+      "hull": 7,
+      "gate": {
+        "player": 11,
+        "stages": 35,
+        "sectors": 2,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "radar",
+      "target": 10,
+      "credits": 40764,
+      "cores": 0,
+      "hull": 8,
+      "gate": {
+        "player": 13,
+        "stages": 50,
+        "sectors": 3,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "radar",
+      "target": 11,
+      "credits": 69299,
+      "cores": 0,
+      "hull": 9,
+      "gate": {
+        "player": 16,
+        "stages": 65,
+        "sectors": 4,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "radar",
+      "target": 12,
+      "credits": 100483,
+      "cores": 0,
+      "hull": 10,
+      "gate": {
+        "player": 19,
+        "stages": 90,
+        "sectors": 6,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "radar",
+      "target": 13,
+      "credits": 150724,
+      "cores": 0,
+      "hull": 11,
+      "gate": {
+        "player": 23,
+        "stages": 110,
+        "sectors": 7,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "radar",
+      "target": 14,
+      "credits": 188405,
+      "cores": 0,
+      "hull": 11,
+      "gate": {
+        "player": 27,
+        "stages": 135,
+        "sectors": 9,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "radar",
+      "target": 15,
+      "credits": 235507,
+      "cores": 0,
+      "hull": 12,
+      "gate": {
+        "player": 32,
+        "stages": 160,
+        "sectors": 10,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "reparatur",
+      "target": 2,
+      "credits": 303,
+      "cores": 0,
+      "hull": 1,
+      "gate": {
+        "player": 1,
+        "stages": 1,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "reparatur",
+      "target": 3,
+      "credits": 544,
+      "cores": 0,
+      "hull": 2,
+      "gate": {
+        "player": 2,
+        "stages": 4,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "reparatur",
+      "target": 4,
+      "credits": 817,
+      "cores": 0,
+      "hull": 2,
+      "gate": {
+        "player": 3,
+        "stages": 6,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "reparatur",
+      "target": 5,
+      "credits": 1578,
+      "cores": 0,
+      "hull": 3,
+      "gate": {
+        "player": 4,
+        "stages": 7,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "reparatur",
+      "target": 6,
+      "credits": 4196,
+      "cores": 0,
+      "hull": 3,
+      "gate": {
+        "player": 5,
+        "stages": 9,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "reparatur",
+      "target": 7,
+      "credits": 11063,
+      "cores": 0,
+      "hull": 4,
+      "gate": {
+        "player": 7,
+        "stages": 12,
+        "sectors": 0,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "reparatur",
+      "target": 8,
+      "credits": 18807,
+      "cores": 0,
+      "hull": 5,
+      "gate": {
+        "player": 9,
+        "stages": 20,
+        "sectors": 1,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "reparatur",
+      "target": 9,
+      "credits": 31972,
+      "cores": 0,
+      "hull": 6,
+      "gate": {
+        "player": 11,
+        "stages": 35,
+        "sectors": 2,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "reparatur",
+      "target": 10,
+      "credits": 54352,
+      "cores": 0,
+      "hull": 7,
+      "gate": {
+        "player": 13,
+        "stages": 50,
+        "sectors": 3,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "reparatur",
+      "target": 11,
+      "credits": 92398,
+      "cores": 0,
+      "hull": 8,
+      "gate": {
+        "player": 16,
+        "stages": 65,
+        "sectors": 4,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "reparatur",
+      "target": 12,
+      "credits": 133977,
+      "cores": 0,
+      "hull": 9,
+      "gate": {
+        "player": 19,
+        "stages": 90,
+        "sectors": 6,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "reparatur",
+      "target": 13,
+      "credits": 200966,
+      "cores": 0,
+      "hull": 10,
+      "gate": {
+        "player": 23,
+        "stages": 110,
+        "sectors": 7,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "reparatur",
+      "target": 14,
+      "credits": 251207,
+      "cores": 0,
+      "hull": 11,
+      "gate": {
+        "player": 27,
+        "stages": 135,
+        "sectors": 9,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    },
+    {
+      "key": "reparatur",
+      "target": 15,
+      "credits": 314009,
+      "cores": 0,
+      "hull": 12,
+      "gate": {
+        "player": 32,
+        "stages": 160,
+        "sectors": 10,
+        "modules": [],
+        "cores": 0,
+        "alternatives": []
+      }
+    }
+  ],
+  "minimum_hull_paths": [
+    {
+      "hull": 2,
+      "modules": {
+        "kanonen": 1,
+        "antrieb": 1,
+        "schild": 1,
+        "huelle": 1,
+        "reaktor": 1,
+        "hangar": 1,
+        "radar": 2,
+        "reparatur": 1
+      },
+      "module_credits": 226,
+      "hull_credits": 300,
+      "hull_cores": 0
+    },
+    {
+      "hull": 3,
+      "modules": {
+        "kanonen": 2,
+        "antrieb": 1,
+        "schild": 1,
+        "huelle": 1,
+        "reaktor": 1,
+        "hangar": 1,
+        "radar": 2,
+        "reparatur": 1
+      },
+      "module_credits": 415,
+      "hull_credits": 1500,
+      "hull_cores": 0
+    },
+    {
+      "hull": 4,
+      "modules": {
+        "kanonen": 3,
+        "antrieb": 1,
+        "schild": 1,
+        "huelle": 1,
+        "reaktor": 1,
+        "hangar": 1,
+        "radar": 3,
+        "reparatur": 1
+      },
+      "module_credits": 1335,
+      "hull_credits": 4000,
+      "hull_cores": 0
+    },
+    {
+      "hull": 5,
+      "modules": {
+        "kanonen": 4,
+        "antrieb": 1,
+        "schild": 1,
+        "huelle": 1,
+        "reaktor": 1,
+        "hangar": 1,
+        "radar": 4,
+        "reparatur": 1
+      },
+      "module_credits": 2712,
+      "hull_credits": 9200,
+      "hull_cores": 0
+    },
+    {
+      "hull": 6,
+      "modules": {
+        "kanonen": 5,
+        "antrieb": 1,
+        "schild": 1,
+        "huelle": 1,
+        "reaktor": 1,
+        "hangar": 4,
+        "radar": 1,
+        "reparatur": 1
+      },
+      "module_credits": 5024,
+      "hull_credits": 18700,
+      "hull_cores": 1
+    },
+    {
+      "hull": 7,
+      "modules": {
+        "kanonen": 5,
+        "antrieb": 1,
+        "schild": 1,
+        "huelle": 1,
+        "reaktor": 1,
+        "hangar": 5,
+        "radar": 1,
+        "reparatur": 1
+      },
+      "module_credits": 6997,
+      "hull_credits": 34200,
+      "hull_cores": 2
+    },
+    {
+      "hull": 8,
+      "modules": {
+        "kanonen": 6,
+        "antrieb": 1,
+        "schild": 1,
+        "huelle": 1,
+        "reaktor": 1,
+        "hangar": 6,
+        "radar": 1,
+        "reparatur": 1
+      },
+      "module_credits": 16176,
+      "hull_credits": 60200,
+      "hull_cores": 3
+    },
+    {
+      "hull": 9,
+      "modules": {
+        "kanonen": 7,
+        "antrieb": 1,
+        "schild": 1,
+        "huelle": 1,
+        "reaktor": 1,
+        "hangar": 7,
+        "radar": 1,
+        "reparatur": 1
+      },
+      "module_credits": 40376,
+      "hull_credits": 102200,
+      "hull_cores": 5
+    },
+    {
+      "hull": 10,
+      "modules": {
+        "kanonen": 8,
+        "antrieb": 1,
+        "schild": 1,
+        "huelle": 1,
+        "reaktor": 1,
+        "hangar": 8,
+        "radar": 1,
+        "reparatur": 1
+      },
+      "module_credits": 81516,
+      "hull_credits": 167200,
+      "hull_cores": 7
+    },
+    {
+      "hull": 11,
+      "modules": {
+        "kanonen": 10,
+        "antrieb": 1,
+        "schild": 1,
+        "huelle": 1,
+        "reaktor": 1,
+        "hangar": 10,
+        "radar": 1,
+        "reparatur": 1
+      },
+      "module_credits": 270349,
+      "hull_credits": 517200,
+      "hull_cores": 10
+    },
+    {
+      "hull": 12,
+      "modules": {
+        "kanonen": 12,
+        "antrieb": 1,
+        "schild": 1,
+        "huelle": 1,
+        "reaktor": 1,
+        "hangar": 1,
+        "radar": 13,
+        "reparatur": 1
+      },
+      "module_credits": 741265,
+      "hull_credits": 1417200,
+      "hull_cores": 14
+    }
+  ],
+  "rooms": [
+    {
+      "key": "navigation_center",
+      "rank": 1,
+      "credits": 12000,
+      "cores": 4,
+      "hull": 9,
+      "campaign": 2
+    },
+    {
+      "key": "navigation_center",
+      "rank": 2,
+      "credits": 38000,
+      "cores": 10,
+      "hull": 10,
+      "campaign": 3
+    },
+    {
+      "key": "navigation_center",
+      "rank": 3,
+      "credits": 95000,
+      "cores": 20,
+      "hull": 11,
+      "campaign": 4
+    },
+    {
+      "key": "navigation_center",
+      "rank": 4,
+      "credits": 220000,
+      "cores": 40,
+      "hull": 12,
+      "campaign": 5
+    },
+    {
+      "key": "crew_quarters",
+      "rank": 1,
+      "credits": 70000,
+      "cores": 16,
+      "hull": 11,
+      "campaign": 3
+    },
+    {
+      "key": "crew_quarters",
+      "rank": 2,
+      "credits": 180000,
+      "cores": 36,
+      "hull": 12,
+      "campaign": 4
+    },
+    {
+      "key": "reactor_chamber",
+      "rank": 1,
+      "credits": 90000,
+      "cores": 20,
+      "hull": 11,
+      "campaign": 3
+    },
+    {
+      "key": "reactor_chamber",
+      "rank": 2,
+      "credits": 220000,
+      "cores": 42,
+      "hull": 12,
+      "campaign": 4
+    },
+    {
+      "key": "defense_center",
+      "rank": 1,
+      "credits": 28000,
+      "cores": 8,
+      "hull": 10,
+      "campaign": 2
+    },
+    {
+      "key": "defense_center",
+      "rank": 2,
+      "credits": 75000,
+      "cores": 17,
+      "hull": 11,
+      "campaign": 3
+    },
+    {
+      "key": "defense_center",
+      "rank": 3,
+      "credits": 180000,
+      "cores": 34,
+      "hull": 12,
+      "campaign": 4
+    },
+    {
+      "key": "command",
+      "rank": 1,
+      "credits": 0,
+      "cores": 0,
+      "hull": 8,
+      "campaign": 1
+    },
+    {
+      "key": "command",
+      "rank": 2,
+      "credits": 12000,
+      "cores": 4,
+      "hull": 9,
+      "campaign": 1
+    },
+    {
+      "key": "command",
+      "rank": 3,
+      "credits": 38000,
+      "cores": 10,
+      "hull": 10,
+      "campaign": 1
+    },
+    {
+      "key": "command",
+      "rank": 4,
+      "credits": 100000,
+      "cores": 22,
+      "hull": 11,
+      "campaign": 1
+    },
+    {
+      "key": "command",
+      "rank": 5,
+      "credits": 250000,
+      "cores": 44,
+      "hull": 12,
+      "campaign": 1
+    },
+    {
+      "key": "lab",
+      "rank": 1,
+      "credits": 650,
+      "cores": 3,
+      "hull": 1,
+      "campaign": 1
+    },
+    {
+      "key": "lab",
+      "rank": 2,
+      "credits": 2400,
+      "cores": 9,
+      "hull": 3,
+      "campaign": 2
+    },
+    {
+      "key": "lab",
+      "rank": 3,
+      "credits": 6800,
+      "cores": 22,
+      "hull": 6,
+      "campaign": 4
+    },
+    {
+      "key": "production",
+      "rank": 1,
+      "credits": 400,
+      "cores": 2,
+      "hull": 1,
+      "campaign": 1
+    },
+    {
+      "key": "production",
+      "rank": 2,
+      "credits": 1500,
+      "cores": 6,
+      "hull": 3,
+      "campaign": 2
+    },
+    {
+      "key": "production",
+      "rank": 3,
+      "credits": 4200,
+      "cores": 14,
+      "hull": 6,
+      "campaign": 4
+    },
+    {
+      "key": "hangar",
+      "rank": 1,
+      "credits": 0,
+      "cores": 0,
+      "hull": 8,
+      "campaign": null
+    },
+    {
+      "key": "hangar",
+      "rank": 2,
+      "credits": 15000,
+      "cores": 5,
+      "hull": 9,
+      "campaign": null
+    },
+    {
+      "key": "hangar",
+      "rank": 3,
+      "credits": 45000,
+      "cores": 12,
+      "hull": 10,
+      "campaign": null
+    },
+    {
+      "key": "hangar",
+      "rank": 4,
+      "credits": 120000,
+      "cores": 25,
+      "hull": 11,
+      "campaign": null
+    },
+    {
+      "key": "hangar",
+      "rank": 5,
+      "credits": 300000,
+      "cores": 50,
+      "hull": 12,
+      "campaign": null
+    }
+  ],
+  "technologies": {
+    "F01": {
+      "name": "Druckkanone",
+      "tier": 1,
+      "credits": 2500,
+      "cores": 2,
+      "minutes": 12,
+      "slot": "weapon",
+      "effect": "1,55× Treffer · 1,65× Intervall · 0,8× Flugtempo",
+      "dependencies": [],
+      "rooms": [],
+      "ingredients": [],
+      "craft_credits": 1200,
+      "craft_cores": 2,
+      "deferred": false
+    },
+    "F02": {
+      "name": "Thermallanze",
+      "tier": 1,
+      "credits": 3000,
+      "cores": 2,
+      "minutes": 15,
+      "slot": "weapon",
+      "effect": "0,90× kontinuierlicher Haupt-DPS · ohne Mehrfachlauf, Durchschlag, Sprengspitze, Salventakt",
+      "dependencies": [],
+      "rooms": [],
+      "ingredients": [],
+      "craft_credits": 1500,
+      "craft_cores": 2,
+      "deferred": false
+    },
+    "F03": {
+      "name": "Haftkassette",
+      "tier": 2,
+      "credits": 6500,
+      "cores": 4,
+      "minutes": 20,
+      "slot": "ammo",
+      "effect": "3 Haftschüsse · 0,65× sofort + 1,25× nach 1 s · 10 s Sperre",
+      "dependencies": [
+        "F01"
+      ],
+      "rooms": [],
+      "ingredients": [],
+      "craft_credits": 900,
+      "craft_cores": 1,
+      "deferred": false
+    },
+    "F04": {
+      "name": "Strahlrelais",
+      "tier": 2,
+      "credits": 8000,
+      "cores": 4,
+      "minutes": 25,
+      "slot": "aux",
+      "effect": "3 Einsätze · 1,5 s Kontakt · 4 s Aufteilung 60/40 · 10 s Sperre",
+      "dependencies": [
+        "F02"
+      ],
+      "rooms": [
+        [
+          "hangar",
+          2
+        ]
+      ],
+      "ingredients": [],
+      "craft_credits": 2000,
+      "craft_cores": 2,
+      "deferred": false
+    },
+    "F05": {
+      "name": "Frontfeldgerät",
+      "tier": 2,
+      "credits": 7500,
+      "cores": 5,
+      "minutes": 25,
+      "slot": "aux",
+      "effect": "2 Einsätze · 2 s · Front ±45° · bis 8 % Hülle · 18 s Sperre",
+      "dependencies": [],
+      "rooms": [
+        [
+          "production",
+          1
+        ]
+      ],
+      "ingredients": [],
+      "craft_credits": 1800,
+      "craft_cores": 2,
+      "deferred": false
+    },
+    "F06": {
+      "name": "Abprallkassette",
+      "tier": 3,
+      "credits": 18000,
+      "cores": 8,
+      "minutes": 35,
+      "slot": "ammo",
+      "effect": "3 Schüsse · ein Abpraller 0,60× in 130 Einheiten · 10 s Sperre",
+      "dependencies": [
+        "F01"
+      ],
+      "rooms": [],
+      "ingredients": [],
+      "craft_credits": 1100,
+      "craft_cores": 1,
+      "deferred": false
+    },
+    "F07": {
+      "name": "Bomberminenrack",
+      "tier": 3,
+      "credits": 22000,
+      "cores": 9,
+      "minutes": 40,
+      "slot": "aux",
+      "effect": "2 Minen · Radius 70 · 20 s Sperre · ersetzt einen Bomber-Schuss",
+      "dependencies": [
+        "F02"
+      ],
+      "rooms": [
+        [
+          "hangar",
+          1
+        ]
+      ],
+      "ingredients": [],
+      "craft_credits": 2800,
+      "craft_cores": 3,
+      "deferred": false
+    },
+    "F08": {
+      "name": "Reservefeldgerät",
+      "tier": 3,
+      "credits": 28000,
+      "cores": 12,
+      "minutes": 50,
+      "slot": "aux",
+      "effect": "Frontfeld mit einzelner Reaktorreserve",
+      "dependencies": [
+        "F05"
+      ],
+      "rooms": [
+        [
+          "reactor_chamber",
+          1
+        ],
+        [
+          "defense_center",
+          1
+        ]
+      ],
+      "ingredients": [
+        "F05"
+      ],
+      "craft_credits": 4500,
+      "craft_cores": 4,
+      "deferred": false
+    },
+    "F09": {
+      "name": "Verbundmagazin",
+      "tier": 4,
+      "credits": 45000,
+      "cores": 18,
+      "minutes": 70,
+      "slot": "ammo",
+      "effect": "4 gemeinsame Ladungen · Haft, Abprall oder Verbund · 10 s Sperre",
+      "dependencies": [
+        "F03",
+        "F06"
+      ],
+      "rooms": [],
+      "ingredients": [
+        "F03",
+        "F06"
+      ],
+      "craft_credits": 8500,
+      "craft_cores": 7,
+      "deferred": false
+    },
+    "F10": {
+      "name": "Staffelgerät",
+      "tier": 4,
+      "credits": 55000,
+      "cores": 22,
+      "minutes": 80,
+      "slot": "aux",
+      "effect": "3 gemeinsame Ladungen · Relais und Mine · Verbund kostet 2",
+      "dependencies": [
+        "F04",
+        "F07"
+      ],
+      "rooms": [],
+      "ingredients": [
+        "F04",
+        "F07"
+      ],
+      "craft_credits": 10000,
+      "craft_cores": 9,
+      "deferred": false
+    },
+    "F11": {
+      "name": "Verbundkern",
+      "tier": 4,
+      "credits": 65000,
+      "cores": 26,
+      "minutes": 90,
+      "slot": "aux",
+      "effect": "Einzelreserve für Feld oder Kommando",
+      "dependencies": [
+        "F08"
+      ],
+      "rooms": [
+        [
+          "command",
+          1
+        ],
+        [
+          "reactor_chamber",
+          2
+        ],
+        [
+          "defense_center",
+          2
+        ]
+      ],
+      "ingredients": [
+        "F08"
+      ],
+      "craft_credits": 15000,
+      "craft_cores": 12,
+      "deferred": false
+    }
+  },
+  "daily": [
+    {
+      "id": "schlachtfeld",
+      "name": "SCHLACHTFELD",
+      "metric": "stages",
+      "desc": "3 Kampagnenlevel abschliessen",
+      "goal": 3,
+      "rewards": {
+        "xp": 250,
+        "credits": 160
+      }
+    },
+    {
+      "id": "vernichtung",
+      "name": "VERNICHTUNG",
+      "metric": "kills",
+      "desc": "40 Gegner besiegen",
+      "goal": 40,
+      "rewards": {
+        "xp": 200,
+        "credits": 140
+      }
+    },
+    {
+      "id": "elitejaeger_d",
+      "name": "ELITEJAEGER",
+      "metric": "elite_kills",
+      "desc": "2 Elitegegner besiegen",
+      "goal": 2,
+      "rewards": {
+        "xp": 220,
+        "credits": 120,
+        "quantum": 2
+      }
+    },
+    {
+      "id": "ingenieur_d",
+      "name": "INGENIEUR",
+      "metric": "module_upgrades",
+      "desc": "1 Modul verbessern",
+      "goal": 1,
+      "rewards": {
+        "xp": 180,
+        "credits": 100
+      }
+    },
+    {
+      "id": "einsatzbereit",
+      "name": "EINSATZBEREIT",
+      "metric": "mission_clean",
+      "desc": "1 Mission abschliessen, ohne zu verlieren",
+      "goal": 1,
+      "rewards": {
+        "xp": 260,
+        "credits": 180
+      }
+    },
+    {
+      "id": "sammler",
+      "name": "SAMMLER",
+      "metric": "cores_earned",
+      "desc": "3 Data Cores erhalten",
+      "goal": 3,
+      "rewards": {
+        "xp": 150,
+        "cores": 2
+      }
+    },
+    {
+      "id": "ausdauer",
+      "name": "AUSDAUER",
+      "metric": "stages",
+      "desc": "6 Kampagnenlevel abschliessen",
+      "goal": 6,
+      "rewards": {
+        "xp": 420,
+        "credits": 280,
+        "quantum": 2
+      }
+    }
+  ],
+  "weekly": [
+    {
+      "id": "kriegsveteran",
+      "name": "KRIEGSVETERAN",
+      "metric": "stages",
+      "desc": "25 Kampagnenlevel abschliessen",
+      "goal": 25,
+      "rewards": {
+        "xp": 3000,
+        "credits": 1500
+      }
+    },
+    {
+      "id": "flottenzerstoerer",
+      "name": "FLOTTENZERSTOERER",
+      "metric": "kills",
+      "desc": "300 Gegner besiegen",
+      "goal": 300,
+      "rewards": {
+        "xp": 2500,
+        "credits": 1200,
+        "quantum": 10
+      }
+    },
+    {
+      "id": "elitejaeger_w",
+      "name": "ELITEJAEGER",
+      "metric": "elite_kills",
+      "desc": "10 Elitegegner besiegen",
+      "goal": 10,
+      "rewards": {
+        "xp": 2200,
+        "credits": 1000,
+        "quantum": 8
+      }
+    },
+    {
+      "id": "sektorbezwinger",
+      "name": "SEKTORBEZWINGER",
+      "metric": "boss_kills",
+      "desc": "1 Boss besiegen",
+      "goal": 1,
+      "rewards": {
+        "xp": 2800,
+        "credits": 1400,
+        "quantum": 12,
+        "cores": 1
+      }
+    },
+    {
+      "id": "ingenieur_w",
+      "name": "INGENIEUR",
+      "metric": "module_upgrades",
+      "desc": "10 Modul-Upgrades durchfuehren",
+      "goal": 10,
+      "rewards": {
+        "xp": 2000,
+        "credits": 900,
+        "quantum": 6
+      }
+    },
+    {
+      "id": "eisern",
+      "name": "EISERN",
+      "metric": "mission_clean",
+      "desc": "5 Missionen ohne Niederlage abschliessen",
+      "goal": 5,
+      "rewards": {
+        "xp": 2600,
+        "credits": 1100,
+        "quantum": 8
+      }
+    }
+  ],
+  "daily_bonus": {
+    "xp": 400,
+    "credits": 240,
+    "quantum": 3,
+    "cores": 1
+  },
+  "weekly_bonus": {
+    "xp": 5000,
+    "credits": 2500,
+    "quantum": 40,
+    "cores": 2
+  },
+  "milestones": [
+    {
+      "id": "level_5",
+      "metric": "level",
+      "goal": 5,
+      "name": "ERSTER SCHRITT",
+      "desc": "Spielerlevel 5 erreichen",
+      "rewards": {
+        "credits": 500,
+        "cores": 2,
+        "xp": 100
+      }
+    },
+    {
+      "id": "level_15",
+      "metric": "level",
+      "goal": 15,
+      "name": "KAMPFERPROBT",
+      "desc": "Spielerlevel 15 erreichen",
+      "rewards": {
+        "credits": 1800,
+        "cores": 4,
+        "xp": 300
+      }
+    },
+    {
+      "id": "level_30",
+      "metric": "level",
+      "goal": 30,
+      "name": "VETERAN",
+      "desc": "Spielerlevel 30 erreichen",
+      "rewards": {
+        "credits": 6000,
+        "cores": 8,
+        "quantum": 2
+      }
+    },
+    {
+      "id": "level_60",
+      "metric": "level",
+      "goal": 60,
+      "name": "LEGENDE",
+      "desc": "Maximales Spielerlevel erreichen",
+      "rewards": {
+        "credits": 18000,
+        "cores": 20,
+        "quantum": 8
+      }
+    },
+    {
+      "id": "clears_15",
+      "metric": "stage_clears",
+      "goal": 15,
+      "name": "SEKTOR-PATROUILLE",
+      "desc": "15 Missionen abschliessen",
+      "rewards": {
+        "credits": 1200,
+        "cores": 3,
+        "xp": 180
+      }
+    },
+    {
+      "id": "clears_75",
+      "metric": "stage_clears",
+      "goal": 75,
+      "name": "FLOTTE IM EINSATZ",
+      "desc": "75 Missionen abschliessen",
+      "rewards": {
+        "credits": 7500,
+        "cores": 10,
+        "quantum": 3
+      }
+    },
+    {
+      "id": "clears_225",
+      "metric": "stage_clears",
+      "goal": 225,
+      "name": "GALAXIEBEZWINGER",
+      "desc": "Alle 225 Missionen abschliessen",
+      "rewards": {
+        "credits": 30000,
+        "cores": 30,
+        "quantum": 12
+      }
+    },
+    {
+      "id": "kills_100",
+      "metric": "kills",
+      "goal": 100,
+      "name": "ERSTER ABSCHUSS",
+      "desc": "100 Gegner aktiv besiegen",
+      "rewards": {
+        "credits": 500,
+        "xp": 120
+      }
+    },
+    {
+      "id": "kills_1000",
+      "metric": "kills",
+      "goal": 1000,
+      "name": "GEFAECHTSERPROBT",
+      "desc": "1.000 Gegner aktiv besiegen",
+      "rewards": {
+        "credits": 4000,
+        "cores": 6,
+        "xp": 400
+      }
+    },
+    {
+      "id": "bosses_5",
+      "metric": "boss_kills",
+      "goal": 5,
+      "name": "BOSSJAEGER",
+      "desc": "5 Bosse aktiv besiegen",
+      "rewards": {
+        "credits": 5000,
+        "cores": 8,
+        "quantum": 2
+      }
+    },
+    {
+      "id": "summons_10",
+      "metric": "summons",
+      "goal": 10,
+      "name": "VERSTAERKUNG",
+      "desc": "10 Einheiten beschwoeren",
+      "rewards": {
+        "credits": 1200,
+        "cores": 3
+      }
+    },
+    {
+      "id": "summons_50",
+      "metric": "summons",
+      "goal": 50,
+      "name": "FLOTTENAUFBAU",
+      "desc": "50 Einheiten beschwoeren",
+      "rewards": {
+        "credits": 6000,
+        "cores": 10,
+        "quantum": 3
+      }
+    },
+    {
+      "id": "upgrades_10",
+      "metric": "upgrades",
+      "goal": 10,
+      "name": "WERFT-INGENIEUR",
+      "desc": "10 Verbesserungen kaufen",
+      "rewards": {
+        "credits": 1600,
+        "cores": 4
+      }
+    },
+    {
+      "id": "upgrades_50",
+      "metric": "upgrades",
+      "goal": 50,
+      "name": "FLOTTE AUFGERUESTET",
+      "desc": "50 Verbesserungen kaufen",
+      "rewards": {
+        "credits": 10000,
+        "cores": 12,
+        "quantum": 4
+      }
+    },
+    {
+      "id": "champion_ranks_10",
+      "metric": "champion_ranks",
+      "goal": 10,
+      "name": "CHAMPION-ELITE",
+      "desc": "10 Champion-Rangaufstiege erzielen",
+      "rewards": {
+        "credits": 5000,
+        "cores": 8,
+        "quantum": 3
+      }
+    }
+  ],
+  "idle": [
+    {
+      "sector": 1,
+      "hull": 1,
+      "stage": 8,
+      "variant": "current",
+      "hours": 1,
+      "credits": 0,
+      "cores": 0,
+      "paid_hours": 0.0
+    },
+    {
+      "sector": 1,
+      "hull": 1,
+      "stage": 8,
+      "variant": "current",
+      "hours": 4,
+      "credits": 1033,
+      "cores": 5,
+      "paid_hours": 2.0
+    },
+    {
+      "sector": 1,
+      "hull": 1,
+      "stage": 8,
+      "variant": "current",
+      "hours": 8,
+      "credits": 1944,
+      "cores": 5,
+      "paid_hours": 6.0
+    },
+    {
+      "sector": 1,
+      "hull": 1,
+      "stage": 8,
+      "variant": "current",
+      "hours": 12,
+      "credits": 2309,
+      "cores": 5,
+      "paid_hours": 8.0
+    },
+    {
+      "sector": 1,
+      "hull": 1,
+      "stage": 8,
+      "variant": "current",
+      "hours": 24,
+      "credits": 2309,
+      "cores": 5,
+      "paid_hours": 8.0
+    },
+    {
+      "sector": 1,
+      "hull": 1,
+      "stage": 8,
+      "variant": "current",
+      "hours": 48,
+      "credits": 4618,
+      "cores": 10,
+      "paid_hours": 8.0
+    },
+    {
+      "sector": 1,
+      "hull": 1,
+      "stage": 8,
+      "variant": "short",
+      "hours": 1,
+      "credits": 0,
+      "cores": 0,
+      "paid_hours": 0.0
+    },
+    {
+      "sector": 1,
+      "hull": 1,
+      "stage": 8,
+      "variant": "short",
+      "hours": 4,
+      "credits": 2445,
+      "cores": 3,
+      "paid_hours": 3.0
+    },
+    {
+      "sector": 1,
+      "hull": 1,
+      "stage": 8,
+      "variant": "short",
+      "hours": 8,
+      "credits": 2764,
+      "cores": 3,
+      "paid_hours": 4.0
+    },
+    {
+      "sector": 1,
+      "hull": 1,
+      "stage": 8,
+      "variant": "short",
+      "hours": 12,
+      "credits": 2764,
+      "cores": 3,
+      "paid_hours": 4.0
+    },
+    {
+      "sector": 1,
+      "hull": 1,
+      "stage": 8,
+      "variant": "short",
+      "hours": 24,
+      "credits": 2764,
+      "cores": 3,
+      "paid_hours": 4.0
+    },
+    {
+      "sector": 1,
+      "hull": 1,
+      "stage": 8,
+      "variant": "short",
+      "hours": 48,
+      "credits": 5528,
+      "cores": 6,
+      "paid_hours": 4.0
+    },
+    {
+      "sector": 1,
+      "hull": 1,
+      "stage": 8,
+      "variant": "long",
+      "hours": 1,
+      "credits": 0,
+      "cores": 0,
+      "paid_hours": 0.0
+    },
+    {
+      "sector": 1,
+      "hull": 1,
+      "stage": 8,
+      "variant": "long",
+      "hours": 4,
+      "credits": 501,
+      "cores": 3,
+      "paid_hours": 1.0
+    },
+    {
+      "sector": 1,
+      "hull": 1,
+      "stage": 8,
+      "variant": "long",
+      "hours": 8,
+      "credits": 1321,
+      "cores": 5,
+      "paid_hours": 5.0
+    },
+    {
+      "sector": 1,
+      "hull": 1,
+      "stage": 8,
+      "variant": "long",
+      "hours": 12,
+      "credits": 1731,
+      "cores": 5,
+      "paid_hours": 8.0
+    },
+    {
+      "sector": 1,
+      "hull": 1,
+      "stage": 8,
+      "variant": "long",
+      "hours": 24,
+      "credits": 1731,
+      "cores": 5,
+      "paid_hours": 8.0
+    },
+    {
+      "sector": 1,
+      "hull": 1,
+      "stage": 8,
+      "variant": "long",
+      "hours": 48,
+      "credits": 3462,
+      "cores": 10,
+      "paid_hours": 8.0
+    },
+    {
+      "sector": 5,
+      "hull": 5,
+      "stage": 8,
+      "variant": "current",
+      "hours": 1,
+      "credits": 0,
+      "cores": 0,
+      "paid_hours": 0.0
+    },
+    {
+      "sector": 5,
+      "hull": 5,
+      "stage": 8,
+      "variant": "current",
+      "hours": 4,
+      "credits": 2365,
+      "cores": 5,
+      "paid_hours": 2.0
+    },
+    {
+      "sector": 5,
+      "hull": 5,
+      "stage": 8,
+      "variant": "current",
+      "hours": 8,
+      "credits": 4453,
+      "cores": 5,
+      "paid_hours": 6.0
+    },
+    {
+      "sector": 5,
+      "hull": 5,
+      "stage": 8,
+      "variant": "current",
+      "hours": 12,
+      "credits": 5288,
+      "cores": 5,
+      "paid_hours": 8.0
+    },
+    {
+      "sector": 5,
+      "hull": 5,
+      "stage": 8,
+      "variant": "current",
+      "hours": 24,
+      "credits": 5288,
+      "cores": 5,
+      "paid_hours": 8.0
+    },
+    {
+      "sector": 5,
+      "hull": 5,
+      "stage": 8,
+      "variant": "current",
+      "hours": 48,
+      "credits": 10576,
+      "cores": 10,
+      "paid_hours": 8.0
+    },
+    {
+      "sector": 5,
+      "hull": 5,
+      "stage": 8,
+      "variant": "short",
+      "hours": 1,
+      "credits": 0,
+      "cores": 0,
+      "paid_hours": 0.0
+    },
+    {
+      "sector": 5,
+      "hull": 5,
+      "stage": 8,
+      "variant": "short",
+      "hours": 4,
+      "credits": 5601,
+      "cores": 3,
+      "paid_hours": 3.0
+    },
+    {
+      "sector": 5,
+      "hull": 5,
+      "stage": 8,
+      "variant": "short",
+      "hours": 8,
+      "credits": 6332,
+      "cores": 3,
+      "paid_hours": 4.0
+    },
+    {
+      "sector": 5,
+      "hull": 5,
+      "stage": 8,
+      "variant": "short",
+      "hours": 12,
+      "credits": 6332,
+      "cores": 3,
+      "paid_hours": 4.0
+    },
+    {
+      "sector": 5,
+      "hull": 5,
+      "stage": 8,
+      "variant": "short",
+      "hours": 24,
+      "credits": 6332,
+      "cores": 3,
+      "paid_hours": 4.0
+    },
+    {
+      "sector": 5,
+      "hull": 5,
+      "stage": 8,
+      "variant": "short",
+      "hours": 48,
+      "credits": 12664,
+      "cores": 6,
+      "paid_hours": 4.0
+    },
+    {
+      "sector": 5,
+      "hull": 5,
+      "stage": 8,
+      "variant": "long",
+      "hours": 1,
+      "credits": 0,
+      "cores": 0,
+      "paid_hours": 0.0
+    },
+    {
+      "sector": 5,
+      "hull": 5,
+      "stage": 8,
+      "variant": "long",
+      "hours": 4,
+      "credits": 1148,
+      "cores": 3,
+      "paid_hours": 1.0
+    },
+    {
+      "sector": 5,
+      "hull": 5,
+      "stage": 8,
+      "variant": "long",
+      "hours": 8,
+      "credits": 3027,
+      "cores": 5,
+      "paid_hours": 5.0
+    },
+    {
+      "sector": 5,
+      "hull": 5,
+      "stage": 8,
+      "variant": "long",
+      "hours": 12,
+      "credits": 3966,
+      "cores": 5,
+      "paid_hours": 8.0
+    },
+    {
+      "sector": 5,
+      "hull": 5,
+      "stage": 8,
+      "variant": "long",
+      "hours": 24,
+      "credits": 3966,
+      "cores": 5,
+      "paid_hours": 8.0
+    },
+    {
+      "sector": 5,
+      "hull": 5,
+      "stage": 8,
+      "variant": "long",
+      "hours": 48,
+      "credits": 7932,
+      "cores": 10,
+      "paid_hours": 8.0
+    },
+    {
+      "sector": 10,
+      "hull": 8,
+      "stage": 8,
+      "variant": "current",
+      "hours": 1,
+      "credits": 0,
+      "cores": 0,
+      "paid_hours": 0.0
+    },
+    {
+      "sector": 10,
+      "hull": 8,
+      "stage": 8,
+      "variant": "current",
+      "hours": 4,
+      "credits": 7464,
+      "cores": 5,
+      "paid_hours": 2.0
+    },
+    {
+      "sector": 10,
+      "hull": 8,
+      "stage": 8,
+      "variant": "current",
+      "hours": 8,
+      "credits": 14050,
+      "cores": 5,
+      "paid_hours": 6.0
+    },
+    {
+      "sector": 10,
+      "hull": 8,
+      "stage": 8,
+      "variant": "current",
+      "hours": 12,
+      "credits": 16685,
+      "cores": 5,
+      "paid_hours": 8.0
+    },
+    {
+      "sector": 10,
+      "hull": 8,
+      "stage": 8,
+      "variant": "current",
+      "hours": 24,
+      "credits": 16685,
+      "cores": 5,
+      "paid_hours": 8.0
+    },
+    {
+      "sector": 10,
+      "hull": 8,
+      "stage": 8,
+      "variant": "current",
+      "hours": 48,
+      "credits": 33370,
+      "cores": 10,
+      "paid_hours": 8.0
+    },
+    {
+      "sector": 10,
+      "hull": 8,
+      "stage": 8,
+      "variant": "short",
+      "hours": 1,
+      "credits": 0,
+      "cores": 0,
+      "paid_hours": 0.0
+    },
+    {
+      "sector": 10,
+      "hull": 8,
+      "stage": 8,
+      "variant": "short",
+      "hours": 4,
+      "credits": 17673,
+      "cores": 3,
+      "paid_hours": 3.0
+    },
+    {
+      "sector": 10,
+      "hull": 8,
+      "stage": 8,
+      "variant": "short",
+      "hours": 8,
+      "credits": 19978,
+      "cores": 3,
+      "paid_hours": 4.0
+    },
+    {
+      "sector": 10,
+      "hull": 8,
+      "stage": 8,
+      "variant": "short",
+      "hours": 12,
+      "credits": 19978,
+      "cores": 3,
+      "paid_hours": 4.0
+    },
+    {
+      "sector": 10,
+      "hull": 8,
+      "stage": 8,
+      "variant": "short",
+      "hours": 24,
+      "credits": 19978,
+      "cores": 3,
+      "paid_hours": 4.0
+    },
+    {
+      "sector": 10,
+      "hull": 8,
+      "stage": 8,
+      "variant": "short",
+      "hours": 48,
+      "credits": 39956,
+      "cores": 6,
+      "paid_hours": 4.0
+    },
+    {
+      "sector": 10,
+      "hull": 8,
+      "stage": 8,
+      "variant": "long",
+      "hours": 1,
+      "credits": 0,
+      "cores": 0,
+      "paid_hours": 0.0
+    },
+    {
+      "sector": 10,
+      "hull": 8,
+      "stage": 8,
+      "variant": "long",
+      "hours": 4,
+      "credits": 3622,
+      "cores": 3,
+      "paid_hours": 1.0
+    },
+    {
+      "sector": 10,
+      "hull": 8,
+      "stage": 8,
+      "variant": "long",
+      "hours": 8,
+      "credits": 9550,
+      "cores": 5,
+      "paid_hours": 5.0
+    },
+    {
+      "sector": 10,
+      "hull": 8,
+      "stage": 8,
+      "variant": "long",
+      "hours": 12,
+      "credits": 12513,
+      "cores": 5,
+      "paid_hours": 8.0
+    },
+    {
+      "sector": 10,
+      "hull": 8,
+      "stage": 8,
+      "variant": "long",
+      "hours": 24,
+      "credits": 12513,
+      "cores": 5,
+      "paid_hours": 8.0
+    },
+    {
+      "sector": 10,
+      "hull": 8,
+      "stage": 8,
+      "variant": "long",
+      "hours": 48,
+      "credits": 25026,
+      "cores": 10,
+      "paid_hours": 8.0
+    },
+    {
+      "sector": 15,
+      "hull": 12,
+      "stage": 8,
+      "variant": "current",
+      "hours": 1,
+      "credits": 0,
+      "cores": 0,
+      "paid_hours": 0.0
+    },
+    {
+      "sector": 15,
+      "hull": 12,
+      "stage": 8,
+      "variant": "current",
+      "hours": 4,
+      "credits": 24759,
+      "cores": 5,
+      "paid_hours": 2.0
+    },
+    {
+      "sector": 15,
+      "hull": 12,
+      "stage": 8,
+      "variant": "current",
+      "hours": 8,
+      "credits": 38199,
+      "cores": 5,
+      "paid_hours": 6.0
+    },
+    {
+      "sector": 15,
+      "hull": 12,
+      "stage": 8,
+      "variant": "current",
+      "hours": 12,
+      "credits": 38199,
+      "cores": 5,
+      "paid_hours": 8.0
+    },
+    {
+      "sector": 15,
+      "hull": 12,
+      "stage": 8,
+      "variant": "current",
+      "hours": 24,
+      "credits": 38199,
+      "cores": 5,
+      "paid_hours": 8.0
+    },
+    {
+      "sector": 15,
+      "hull": 12,
+      "stage": 8,
+      "variant": "current",
+      "hours": 48,
+      "credits": 76398,
+      "cores": 10,
+      "paid_hours": 8.0
+    },
+    {
+      "sector": 15,
+      "hull": 12,
+      "stage": 8,
+      "variant": "short",
+      "hours": 1,
+      "credits": 0,
+      "cores": 0,
+      "paid_hours": 0.0
+    },
+    {
+      "sector": 15,
+      "hull": 12,
+      "stage": 8,
+      "variant": "short",
+      "hours": 4,
+      "credits": 58621,
+      "cores": 3,
+      "paid_hours": 3.0
+    },
+    {
+      "sector": 15,
+      "hull": 12,
+      "stage": 8,
+      "variant": "short",
+      "hours": 8,
+      "credits": 66267,
+      "cores": 3,
+      "paid_hours": 4.0
+    },
+    {
+      "sector": 15,
+      "hull": 12,
+      "stage": 8,
+      "variant": "short",
+      "hours": 12,
+      "credits": 66267,
+      "cores": 3,
+      "paid_hours": 4.0
+    },
+    {
+      "sector": 15,
+      "hull": 12,
+      "stage": 8,
+      "variant": "short",
+      "hours": 24,
+      "credits": 66267,
+      "cores": 3,
+      "paid_hours": 4.0
+    },
+    {
+      "sector": 15,
+      "hull": 12,
+      "stage": 8,
+      "variant": "short",
+      "hours": 48,
+      "credits": 132534,
+      "cores": 6,
+      "paid_hours": 4.0
+    },
+    {
+      "sector": 15,
+      "hull": 12,
+      "stage": 8,
+      "variant": "long",
+      "hours": 1,
+      "credits": 0,
+      "cores": 0,
+      "paid_hours": 0.0
+    },
+    {
+      "sector": 15,
+      "hull": 12,
+      "stage": 8,
+      "variant": "long",
+      "hours": 4,
+      "credits": 12015,
+      "cores": 3,
+      "paid_hours": 1.0
+    },
+    {
+      "sector": 15,
+      "hull": 12,
+      "stage": 8,
+      "variant": "long",
+      "hours": 8,
+      "credits": 28649,
+      "cores": 5,
+      "paid_hours": 5.0
+    },
+    {
+      "sector": 15,
+      "hull": 12,
+      "stage": 8,
+      "variant": "long",
+      "hours": 12,
+      "credits": 28649,
+      "cores": 5,
+      "paid_hours": 8.0
+    },
+    {
+      "sector": 15,
+      "hull": 12,
+      "stage": 8,
+      "variant": "long",
+      "hours": 24,
+      "credits": 28649,
+      "cores": 5,
+      "paid_hours": 8.0
+    },
+    {
+      "sector": 15,
+      "hull": 12,
+      "stage": 8,
+      "variant": "long",
+      "hours": 48,
+      "credits": 57298,
+      "cores": 10,
+      "paid_hours": 8.0
+    }
+  ],
+  "constants": {
+    "live_summon_single": 4,
+    "live_summon_multi": 34,
+    "repair_cell_credits": 320,
+    "repair_cell_cores": 1,
+    "idle_grace": 7200,
+    "idle_paid_limit": 28800,
+    "idle_credit_scale": 0.2,
+    "idle_core_limit": 5
+  }
+}

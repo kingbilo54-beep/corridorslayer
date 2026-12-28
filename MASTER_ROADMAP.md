@@ -90,11 +90,11 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **BAL-05: HP-Entwicklung aller zwölf Rumpfstufen.** — Analysiert · [Nachweis oder Bezug](hull_progression.py). Zwölf Rümpfe und Grenznutzen sind berechnet. Einzelne Bonusvorschläge des älteren Berichts sind keine Freigabe.
 
-- **BAL-06: Upgrade-Kosten und Einnahmen abstimmen.** — Analysiert · [Bisherige Umsetzung](reports/BAL_06_08_UMSETZUNG.md). [Neue Entscheidungsvorlage](reports/SPIELSTAND_UND_PROGRESSIONSZIELE.md) vergleicht Listenpreise und Pflichtpfade. Weitere Preisänderungen bedürfen der Freigabe.
+- **BAL-06: Upgrade-Kosten und Einnahmen abstimmen.** — Analysiert · [Wirtschaft V3](reports/ECONOMY_V3.md) vergleicht Iststand und Varianten A/B/C einschließlich Pflichtpfaden und konkurrierender Käufe. Produktionspreise bleiben bis zur Freigabe unverändert.
 
-- **BAL-07: Aktives und passives Einkommen abstimmen.** — Analysiert · [Aktuelle Wirtschaftsprüfung](reports/SPIELSTAND_UND_PROGRESSIONSZIELE.md). Fünf Kaufstrategien, Idle und zusätzliche Ressourcenquellen sind verglichen. Eine neue Gesamtkurve ist nicht freigegeben.
+- **BAL-07: Aktives und passives Einkommen abstimmen.** — Analysiert · [Wirtschaft V3](reports/ECONOMY_V3.md) dokumentiert Idle-Grenzen, Ressourcenquellen und drei alternative Offline-Regeln. Die kombinierte Variante ist ein Vorschlag.
 
-- **BAL-08: Fortschrittsdauer und frühe Rumpfprogression.** — Teilweise umgesetzt · [Vergleichsläufe und Zieltermine](reports/SPIELSTAND_UND_PROGRESSIONSZIELE.md). Die neue Preiskurve und verbleibende Zielkonflikte stehen zur Entscheidung aus. Produktive Preise sind unverändert.
+- **BAL-08: Fortschrittsdauer und frühe Rumpfprogression.** — Teilweise umgesetzt · [Vergleich und 30-Hz-Piloten](reports/ECONOMY_V3.md) zeigen R8 um Tag 7 für C/C2. R10 an Tag 14 ist nur im Langzeitmodell erreicht und bleibt im echten PvE zu prüfen. Preisfreigabe steht aus.
 
 - **BAL-09: Kampagnenabschluss mit Rumpfstufe 8–10.** — Teilweise umgesetzt · [Nachweis oder Bezug](reports/BAL_06_08_UMSETZUNG.md). R8 wurde bei 30 Hz einmal und bei 10 Hz mit drei Seeds erreicht. Die Modellgrenzen und Wiederholungen bleiben relevant.
 
@@ -192,7 +192,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 - **CHM-05: Aktive und passive Fähigkeiten.** — Teilweise umgesetzt · [V2-Fähigkeiten](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) enthalten aktive und passive Regeln sowie Sterne. Die produktive Anbindung steht aus.
 - **CHM-06: Nexus-Synergien.** — Teilweise umgesetzt · [V2-Wechselwirkungen](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) mit getrennten Schadensquellen, Kapitänsboni und Kontaktregeln sind überarbeitet. Gemeinsame PvE-Validierung steht aus.
 
-- **CHM-07: Summon- und Championprogression ausbalancieren.** — Analysiert · Die [abschließende Konzeptprüfung](reports/CHM08_V2_ABSCHLUSSPRUEFUNG.md) und [Messwerttabellen](reports/CHM08_V2_MESSTABELLEN.md) vergleichen drei Verteilungen, Shard-Pfade und EXP-Modelle mit realen PvE-Ausgaben. Die Zielzeiten hängen stark von der freiwilligen Budgetnutzung ab. Freigabe und produktive Umsetzung stehen aus.
+- **CHM-07: Summon- und Championprogression ausbalancieren.** — Analysiert · [Wirtschaft V3](reports/ECONOMY_V3.md) und [Monte Carlo](reports/ECON_CHAMPION_MC.csv) vergleichen gezielte und vollständige Teams ohne festes Beschwörungsbudget. Zielzeiten sind nicht für alle Seltenheiten abgesichert. Produktive Freigabe steht aus.
 
 - **CHM-08: Champion- und Summon-Oberfläche überarbeiten.** — Teilweise umgesetzt · [Pygame-Aufnahmen](reports/CHM07_OBERFLAECHEN.md) belegen den bisherigen Stand. [V2-Oberflächen](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) und mobile Bedienung sind konzipiert und noch umzusetzen.
 - **QST-01: Daily Quests überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](quest_system.py). Tagesrotation und Fortschritt sind implementiert. Die geforderte Überarbeitung ist nicht separat abgenommen.
