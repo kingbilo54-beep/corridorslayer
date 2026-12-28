@@ -1,213 +1,234 @@
-# Champion-System V2 · Entscheidungsvorlage
+# Champion-System V2 · Überarbeitete Entscheidungsvorlage
 
-**Status** Konzept zur Freigabe. Die produktive Registry, Kämpfe, Assets und Spielstände bleiben unverändert. Dieses Dokument ersetzt die Werte- und Poolvorschläge der früheren CHM-08-Vorlage sowie die darauf bezogenen Sandbox-Annahmen. Historische Nachweise CHM-01 bis CHM-10 beschreiben weiterhin den damaligen Stand. Eine produktive Umsetzung erfordert eine gesonderte Freigabe.
+**Status** Konzept zur Freigabe. Die produktive Registry, Kampfwerte, Assets und Spielstände bleiben unverändert. Diese Revision ersetzt die vorherigen CHM-08-Werte, Seltenheiten, XP-Kurve und Zeitannahmen. Die [alte Simulation](CHM08_V2_SIMULATION.json) und der [vorherige Modellcode](../tools/champion_v2_model.py) bleiben als historische Vergleichsbasis erhalten. Die [neue Simulation](CHM08_V2_BALANCE_REVISION.json) ist eine mathematische Modellrechnung ohne PvE-Kampfrenderer.
 
-## 1. Bestand und Übergang
+## 1. Rollen und Mannschaft
 
-Die [Registry](../champions/registry.json) enthält Ingenieur, Lyra und Nova. [Katalog](../champions/catalog.json) und [Asset-Manifest](../champions/runtime_v1/manifest.json) enthalten sechs Identitäten. Kuroi, Lunara und Solaris sind bisher Vorschauen. [Beschwörung](../summon_system.py) und [RPG-Konfiguration](../rpg_config.py) verwenden drei Kampfplätze, 4/34 Cores, 60/27/10/3 % für C/R/E/L, zusätzliche Garantien bei 20/60 und einen gemischten Pool mit zwölf historischen Einheiten. Duplikate geben bisher 25 Champion-XP. Die alte Kurve endet bei Level 20. Ausgerüstete Schadensboni addieren sich, Ratenfaktoren multiplizieren sich, HP erhöhen die Schiffshülle. Einmaliger Sammlungsbesitz kann Drohnenschaden erhöhen. Dies kann große Dauerboni erzeugen.
+Ein Kapitän und vier unterschiedliche Kampf-Champions sind maximal einsetzbar. Nur Lunara und Solaris dürfen Kapitän sein. Beide können alternativ Kampfplatz belegen. Kein Champion belegt gleichzeitig zwei Plätze oder einen Offiziersdienstposten. Leere Plätze gewähren keine Boni. Pro Champion ist genau eine aktive Fähigkeit auswählbar. Im Kampf gibt es höchstens fünf manuelle Champion-Tasten. Passive wirken unabhängig von der gewählten aktiven Fähigkeit, sobald sie durch Sterne freigeschaltet sind.
 
-Die Sammlung und Beschwörung nutzen Master und Porträts; der Kampf zeigt die drei aktiven Champions über Ereignisanimationen. Die übrigen Pakete sind für Vorschauen nutzbar. [Bestand](CHM01_BESTAND.md), [Animationen](CHM06_KAMPFANIMATIONEN.md), [Oberflächen](CHM07_OBERFLAECHEN.md) und [Gesamtprüfung](CHM09_GESAMTPRUEFUNG.md) enthalten die bisherigen Prüfungen. Die alte Vorschau ist keine Freigabe der folgenden Werte.
+Es gibt keine eigenen Champion-HP und keine Respawns. Champions materialisieren sich beim Einsatz und verschwinden nach ihrer Sequenz. Treffer werden nach Aktivierungs-ID und Trefferindex einmal gezählt. Bei ungültigem Ziel, Phasenimmunität oder Kampfabbruch entfallen offene Treffer. Transformation löscht laufende Treffer und Buff-Auslöser. Die Abklingzeit beginnt nach der Körperanimation. Ein abgebrochener Einsatz verbraucht seine volle Abklingzeit. Effekte lösen keine weiteren Champion-Aktivierungen aus.
 
-| Identität | Seltenheit im Vorschlag | Aufgabe | Aktive Auswahl |
+| Champion | Alt | Neu | Rolle und aktive Auswahl |
 | --- | --- | --- | --- |
-| Ingenieur | R | Hüllenreparatur | Feldreparatur |
-| Lyra | E | gezieltes Hauptwaffenfenster | Ziel-Overlay |
-| Nova | E | schwerer Einzelziel- und Modultreffer | Plasmastoß |
-| Kuroi | R | schnelle Einzelzielfolge mit Salvenanschluss | Klingenfolge |
-| Lunara | L | Kontrolle, Flächenwahl, defensives Kommando | Mondsichel, Eklipse, Mondfall |
-| Solaris | L | Flächendruck und offensives Kommando | Sonnenurteil, Göttliche Strahlung, Himmelsarsenal |
+| Ingenieur | R | R | Feldreparatur, begrenzte Hüllenheilung |
+| Lyra | E | E | Ziel-Overlay, zeitweilig mehr Hauptwaffen-Krit |
+| Nova | E | E | Plasmastoß, gezielter Einzelziel- und Modultreffer |
+| Kuroi | R | L | Klingenfolge, isolierte Ziele und Anschluss-Salve |
+| Lunara | L | L | Mondsichel, Eklipse, Mondfall. Defensives Kommando |
+| Solaris | L | L | Sonnenurteil, Göttliche Strahlung, Himmelsarsenal. Offensives Kommando |
 
-Nur diese sechs Identitäten werden neu gezogen. Historische Einheiten, unbekannte IDs und bisherige Sammlungsrechte bleiben separat erhalten. Bestehende Belohnungen, Cores und Ausrüstung werden nicht gekürzt. Die historische Sammlung darf nach einer späteren Migration ihre belegten Altboni höchstens einmal erhalten; für neue V2-Figuren entstehen keine zusätzlichen globalen Sammlungsboni. Alt- und V2-Statboni dürfen nie gleichzeitig angewendet werden.
+Nur Lunara und Solaris erhalten auf dem Kapitänsplatz besondere Boni. Alle sechs Identitäten bleiben im Katalog. Historische Drohnen, unbekannte IDs und belegte Altboni bleiben bei einer späteren Migration erhalten. Alt- und V2-Statboni dürfen nie doppelt wirken.
 
-## 2. Mannschaft und Kampfregeln
+## 2. Kapitäne und Individualwerte
 
-Maximal ein Kapitän und vier unterschiedliche Kampf-Champions. Nur Lunara oder Solaris dürfen Kapitän sein. Beide dürfen alternativ Kampfplatz belegen, jedoch nie gleichzeitig auf zwei Plätzen stehen. Ein leerer Platz erzeugt keinen Ersatzbonus. Ein Offizier auf Dienstposten bleibt für Kampfplätze gesperrt. Die Auswahl erfolgt außerhalb des Kampfes. Jeder eingesetzte Champion hat genau eine gewählte aktive Fähigkeit und seine eigene passive Fähigkeit. Es gibt höchstens fünf manuelle Kampftasten. Leere oder gesperrte Plätze belegen keine Taste.
+**Lunara** erhöht die maximale Schiffshülle um 12 % nach den übrigen Hüllenboni. Gegen normale Gegner verlangsamt der erste gültige direkte Hauptwaffen- oder Drohnentreffer alle 10 s ein Ziel um 25 % für 3 s. Gegen Bosse ersetzt ein Schutzimpuls die Verlangsamung. Der erste positive direkte HP-Schaden eines Bossangriffs je 20 s wird nach bestehendem Schutz um 20 % reduziert, höchstens um 4 % der maximalen Hülle. Schäden über Zeit lösen ihn nicht aus. Bei 1.120 Maximalhülle und 80 eingehendem Schaden nach Schutz verhindert ein Impuls 16 HP. Drei passende Treffer in 60 s verhindern höchstens 48 HP. Keine Unverwundbarkeit und keine Stapelung mit Lunaras eigenem Slow.
 
-Es gibt keine eigenen Champion-HP, kein Sterben und keinen Respawn. Der Kapitän gewährt nur seinen definierten permanenten Bonus und seinen charakteristischen situativen Buff. Die alten globalen Schaden-/Rate-/HP-Pakete der Kampfplätze entfallen im V2-Entwurf. Normale Hauptwaffe, Drohnen und Champion-Effekte bleiben getrennte Schadensquellen.
+**Solaris** erhöht ausschließlich direkten Hauptwaffenschaden nach dessen bisheriger Bonusauflösung einmal um Faktor 1,12. Alle 10 s ist eine Hauptsalve um weitere 25 Prozentpunkte direkten Salvenbonus verstärkt. Der Impuls startet nach 10 s, speichert bei Feuerpause keine Ladungen und wirkt einmal pro Salven-ID. Kurois 15 % und Solaris' 25 % addieren sich für dieselbe Salve zu 40 %, sie erzeugen keine zweite Salve. Bei zwei gleich großen Salven/s beträgt die ideale Dauerwirkung 1,12 × (1 + 0,25/20) = 1,134, also rund 13,4 % mehr direkten Hauptwaffenschaden. Drohnen, Fähigkeiten, Flächen- und Zusatzschaden erhalten diesen Kapitänsfaktor nicht.
 
-Aktivierung beginnt mit Materialisierung, dann folgen Cast und eindeutig terminierte Ereignisse, anschließend Dematerialisierung. Der Cooldown beginnt nach dem Cast. Effektlaufzeiten können danach weiterlaufen. Ziele werden bei jedem Kontakt erneut geprüft. Bei Tod, Phasenimmunität, ungültigem Ziel oder Kampfabbruch entfällt der jeweilige Treffer. Es entstehen keine Ersatztreffer. Aktionen werden über Aktivierungs-ID und Trefferindex dedupliziert. Kein Effekt löst selbst weitere Champion-Aktivierungen aus. Während einer Transformation werden laufende Treffer und Buff-Auslöser beendet, Cooldowns laufen weiter. Bei Neustart werden alle flüchtigen Zustände verworfen.
+| Kapitän | Bisheriger Entwurf | Neuer Vorschlag |
+| --- | --- | --- |
+| Lunara | +6 % Hülle, 15 % Slow für 2 s / 12 s, kein Boss-Schutz | +12 % Hülle, 25 % Slow für 3 s / 10 s, begrenzter Boss-Schutz |
+| Solaris | +6 Prozentpunkte im Hauptwaffenpool, +12 % eine Salve / 12 s | ×1,12 direkter Hauptschaden, +25 % eine Salve / 10 s |
 
-### Kapitäne
+Der erhöhte Hüllenwert ist keine sofortige Vollheilung. Beim Wechsel außerhalb des Kampfes bleibt das Hüllenverhältnis erhalten. Lunara hilft gegen Druck und schwere einzelne Bossangriffe. Solaris hilft beim direkten Feuer. Die Wahl hängt von Ziel und Waffenanteil ab. Die angegebenen Werte sind noch nicht in einem echten V2-PvE-Kampf getestet.
 
-- **Lunara** erhöht die maximale Schiffshülle um 6 % des vor dem Kapitänsbonus berechneten Werts. Der erste gültige direkte Hauptwaffen- oder Drohnentreffer pro 12 s verlangsamt einen normalen Gegner um 15 % für 2 s. Kein Boss-Slow, keine Stapelung mit Lunaras passiver oder aktiver Kontrolle. Vorteil bei Gegnergruppen und defensivem Spiel. Der Hüllenbonus heilt beim Wechsel nur den zusätzlichen Maximalwert im gleichen Verhältnis der bisherigen Hülle.
-- **Solaris** erhöht den Hauptwaffenschadensbonus additiv um 6 Prozentpunkte im Hauptwaffen-Bonuspool. Alle 12 s erhält die nächste gültig abgefeuerte Hauptsalve einmalig +12 % direkten Schaden auf ihre Projektile. Ein Schuss zählt einmal pro Salven-ID. Der Impuls gilt ausschließlich für direkten Hauptwaffenschaden und verstärkt keine Sprengspitze, Drohne oder Champion-Fähigkeit. Erste Bereitschaft nach 12 s, kein Vorrat während einer Feuerpause. Vorteil gegen einzelne Ziele und bei gezieltem Feuer.
+## 3. Sterne, Level und Fähigkeiten
 
-Die 6 % von Solaris sind im bestehenden additiven Bonuspool häufig weniger als 6 % effektiver Mehrschaden. Bei zwei Hauptsalven/s und gleich großen Salven ist der Impuls ohne verpasste Ziele höchstens 0,12 / (2 × 12) = 0,5 % zusätzlicher direkter Hauptwaffenschaden vor anderen Modifikatoren. Lunaras Kontrolle hat keinen Nutzen gegen kontrollimmune Bosse. Die Wahl hängt von Hülle, Zieltyp und Ausrüstung ab.
+| Sterne | Levelgrenze | Gesamtkosten an Shards | Freischaltung |
+| ---: | ---: | ---: | --- |
+| 0 | 40 | 30 | Fusion, Grundfähigkeit |
+| 1 | 50 | 60 | individuelle Passive |
+| 2 | 60 | 90 | zweite Fähigkeit für Lunara/Solaris, sonst Stärkung |
+| 3 | 70 | 120 | Stärkung der gewählten Fähigkeit |
+| 4 | 75 | 150 | dritte Fähigkeit für Lunara/Solaris, sonst Stärkung |
+| 5 | 80 | 180 | letzte Stärkung, alle Fähigkeiten verfügbar |
 
-## 3. Level und Sterne
+Eine Fusion und jeder der fünf Sterne kosten je 30 individuelle Shards. Vollständiger Champion und Duplikat entsprechen jeweils 30 Shards dieses Champions. Es gibt keine doppelte Gutschrift. Sternkosten und Levelgrenzen bleiben gegenüber dem ersten Entwurf unverändert. Ein Champion hat keine fünf gleichzeitig nutzbaren aktiven Fähigkeiten.
 
-| Sterne | Levelgrenze | Gesamt-XP ab Level 1 | Kumulierte Shards |
-| ---: | ---: | ---: | ---: |
-| 0 | 40 | 12.056 | 30 |
-| 1 | 50 | 19.933 | 60 |
-| 2 | 60 | 30.550 | 90 |
-| 3 | 70 | 44.307 | 120 |
-| 4 | 75 | 52.488 | 150 |
-| 5 | 80 | 61.604 | 180 |
+B bezeichnet den normalen Kanonenbasiswert vor Hülle, Spielerlevel, Nexus, Kapitän, Krit und Zielabwehr. Direkter Fähigkeitsschaden ist B × Koeffizient × (1 + 0,006 × (L−1)) × (1 + 0,08 × Sterne). Auf Level 80 mit fünf Sternen ergibt das 2,0636 × den Koeffizienten. Zielabwehr wird einmal im zentralen Schadenspfad angewendet. Krit, Sprengspitze und Durchschlag der Hauptwaffe wirken nicht auf diese Treffer.
 
-Für Level L von 1 bis 79 kostet der nächste Level 60 + 8 × (L−1) + floor((L−1)² / 5) XP. Gesamt-XP ist die Summe der Übergangskosten. XP und Sterne sind unabhängig. Überschüssige XP bleiben gespeichert, bis der nächste Stern den Deckel öffnet. Ein Stern verbraucht 30 individuelle Shards. Die erste Fusion verbraucht 30. Ein vollständiger neuer Champion und jedes Duplikat entsprechen jeweils 30 Shards dieses Champions. Insgesamt sechs Exemplare beziehungsweise 180 Shards bis fünf Sterne. Keine doppelte Gutschrift von Volltreffer und Shards.
-
-Vorgeschlagene Missions-XP je eingesetztem Champion sind 80 + 12 × (Sektor−1) + 4 × (Stufe−1); Stufe 15 erhält ×1,5, Wiederholungen ×0,5 mit Abrundung. Die fünf eingesetzten Champions erhalten jeweils denselben Betrag, ohne Aufteilung. Nur erfolgreiche Abschlüsse zahlen einmal, keine XP bei Abbruch oder Niederlage. Ein EXP-Item gibt 250 XP an einen gewählten Champion. Beschwörungs-Items landen im Inventar. Gegner-Drops bleiben einer eigenen späteren Lootentscheidung vorbehalten. Keine XP durch bloße Offline-Zeit.
-
-Beispiele ohne Items und ohne Sternblockade bis zum jeweiligen Ziel. Level 80 benötigt bei 1/1 mit 80 XP 771 Siege, bei 8/15 mit 330 XP 187 und bei 15/15 mit 456 XP 136. Bei angenommenen 3, 5 und 8 Minuten je Mission sind das rund 38,6, 15,6 und 18,1 aktive Stunden. Dies sind konstante Modellmissionen, keine gemessenen Kampagnenzeiten. Der volle Bedarf entspricht 247 Items à 250 XP. Ein Item kann jeweils nur einem Champion zugutekommen. Missionen geben jedem eingesetzten Champion XP, Items nur einem.
-
-## 4. Fähigkeiten und individuelle Entwicklung
-
-B ist der Basiswert eines normalen Hauptprojektils aus der Kanonenkurve vor Hülle, Spielerlevel, Nexus, Kapitän, kritischen Treffern und Zielabwehr. Für alle direkten Champion-Treffer gilt B × Fähigkeitskoeffizient × (1 + 0,006 × (L−1)) × (1 + 0,08 × Sterne). Zielpanzerung wird anschließend genau einmal im zentralen Schadenspfad angewendet. Keine zusätzliche Skalierung durch Hauptwaffenrate, Drohnenboni oder kritische Treffer. B folgt der vorhandenen Kanonengrundkurve und kann daher auch ohne neue Champion-Level steigen. Level 80 / fünf Sterne ergibt 2,0636 × den Basis-Koeffizienten. Heilung und Kontrolle folgen eigenen Regeln.
-
-| Champion | Aktiv auf 0 Sternen | Passiv ab Fusion | Weitere Sterne |
+| Champion | Grundfähigkeit und Abklingzeit nach Cast | Passive ab Stern 1 | Entwicklung |
 | --- | --- | --- | --- |
-| Ingenieur | Feldreparatur, 1 s Cast, 28 s CD, 8 % Maximalhülle | Nach erfolgreicher Heilung bis zu 2 % Maximalhülle über 2 s, 20 s interne Sperre | 1–5 erhöhen die Grundheilung mit Faktor 1 + 0,08 × Sterne; Level zusätzlich 1 + 0,002 × (L−1). Gesamtheilung je Einsatz höchstens 16 %. |
-| Lyra | Ziel-Overlay, 1 s Cast, 24 s CD, 4 s +8 Prozentpunkte Krit für Hauptwaffe | +5 Prozentpunkte Krit gegen das aktuell fokussierte Ziel | Je Stern +2 Prozentpunkte auf das aktive Overlay, bei 5 Sternen +18. Nur Hauptwaffe, keine Drohnen oder Champions. |
-| Nova | Plasmastoß, 2 s Cast, 18 s CD, 3 B auf ein Ziel | Eigener Treffer gegen ein zerstörbares Bossmodul ×1,10 | Je Stern +8 % auf den Fähigkeitskoeffizienten gemäß gemeinsamer Formel. Kein Flächenschaden. |
-| Kuroi | Klingenfolge, 2 s Cast, 20 s CD, drei Treffer à 0,5 B und Abschluss 1 B | Nach vier gültigen Treffern einmalig +8 % direkter Schaden für die nächste Hauptsalve innerhalb von 3 s | Je Stern +8 % auf die Trefferkoeffizienten. Verfehlte Treffer gewähren keinen Anschluss. |
-| Lunara | Mondsichel, 2 s Cast, 16 s CD, drei Treffer à 0,6 B auf ein Ziel | Erster eigener Treffer verlangsamt normale Gegner um 10 % für 1 s, 10 s interne Sperre | Stern 2 schaltet Eklipse frei, Stern 4 Mondfall. Jede Schadenskomponente wächst gemäß gemeinsamer Formel. |
-| Solaris | Sonnenurteil, 2 s Cast, 24 s CD, 2,8 B auf bis zu drei Ziele | Eigene Flächenfähigkeit ×1,10 je Ziel, falls mindestens zwei gültige Ziele getroffen werden | Stern 2 schaltet Göttliche Strahlung frei, Stern 4 Himmelsarsenal. Jede Schadenskomponente wächst gemäß gemeinsamer Formel. |
+| Ingenieur | Feldreparatur, 8 % Maximalhülle, 28 s | 2 % Nachheilung über 2 s nach erfolgreicher Heilung, 20 s interne Sperre | Grundheilung × (1+0,002×(L−1)) × (1+0,08×Sterne), gesamte Heilung höchstens 16 % je Einsatz |
+| Lyra | Ziel-Overlay, 6 s, +8 bis +18 Krit-Prozentpunkte, 24 s | +5 Krit-Prozentpunkte gegen fokussiertes Ziel | +2 Prozentpunkte je Stern auf das Overlay, nur Hauptwaffe bis zum bestehenden Krit-Limit |
+| Nova | Plasmastoß, 3 B auf ein Ziel, 18 s | Eigener Treffer ×1,10 gegen zerstörbare Bossmodule | Alle Schadensanteile × (1+0,08×Sterne) zusätzlich zum Level-Faktor |
+| Kuroi | Klingenfolge, 3 × 0,55 B und 1,35 B Abschluss, 18 s | Vier Kontakte auf dasselbe Ziel geben der nächsten Hauptsalve +15 % innerhalb 3 s | Isolierter Abschluss ×1,65, wenn kein weiterer Gegner im Radius 120 steht. Sonst 3 B gesamt. Stern- und Level-Faktor wie Nova |
+| Lunara | Mondsichel, 3 × 0,6 B auf ein Ziel, 16 s | Erster eigener Treffer verlangsamt normale Gegner 10 % für 1 s, 10 s interne Sperre | Stern 2 Eklipse, Stern 4 Mondfall. Alle Schadensanteile wachsen mit Sternen und Level |
+| Solaris | Sonnenurteil, 2,8 B je Ziel bis zu drei, Radius 100, 24 s | Eigene Flächenfähigkeit ×1,10 je Ziel bei mindestens zwei getroffenen Zielen | Stern 2 Göttliche Strahlung, Stern 4 Himmelsarsenal. Alle Schadensanteile wachsen mit Sternen und Level |
 
-Ingenieurs Heilung beträgt min(16 %, 8 % × (1 + 0,002 × (L−1)) × (1 + 0,08 × Sterne) + 2 %), sofern die passive Nachheilung tatsächlich auslöst. Nur fehlende Hülle zählt, keine Wiederbelebung. Ist die passive Sperre aktiv, entfällt deren Anteil. Lyra addiert Krit-Chance bis zum vorhandenen Systemlimit. Bereits vorhandene höhere Chance wird durch den neuen Buff nicht reduziert. Kurois Anschlussbonus und Solaris' Kapitänsimpuls werden pro Salve als additive direkte Bonusanteile behandelt, jeweils höchstens einmal.
+Ingenieurs Heilung wird nur auf fehlende Hülle angewendet und belebt nicht wieder. Die Nachheilung entfällt bei aktiver interner Sperre. Lyra verlängert gegenüber dem Entwurf 4 auf 6 s. Bei 2 s Cast und 24 s CD sind das maximal 6/26 = 23,1 % Uptime. Auf fünf Sternen ergeben sich ideal +18 × 6/26 + 5 = 9,15 Krit-Prozentpunkte im Mittel gegen das fokussierte Ziel. Die vorhandene Krit-Obergrenze bleibt wirksam.
 
-| Fähigkeit | Weitere Regeln |
+| Spätere Fähigkeit | Wirkung | Vorteil gegenüber Grundfähigkeit |
+| --- | --- | --- |
+| Eklipse | 1,4 B bis drei Ziele im Radius 90, 20 % Slow 1,5 s gegen normale Gegner, 22 s CD | Kontrolle und drei Ziele, 0,120 B/s je Ziel bei maximalem Ausbau |
+| Mondfall | Vier Einschläge à 1,15 B, maximal zwei je Ziel und zwei Ziele, Radius 85, 20 s CD | 2,3 B je Ziel und 0,216 B/s bei dauerhaftem Kontakt. Mondsichel erreicht 0,206 B/s mit kürzerem Zyklus |
+| Göttliche Strahlung | Drei Kontakte à 1,0 B auf ein Ziel, 20 s CD | 0,281 B/s bei freier Strahllinie. Sonnenurteil erreicht 0,222 B/s auf ein Ziel |
+| Himmelsarsenal | Sechs Speere à 1,0 B, maximal zwei je Ziel und drei Ziele, Radius 80, 24 s CD, gegen Bossmodule ×1,60 | 0,254 B/s je Modul bei zwei Treffern. Einzelziel außerhalb von Modulen schwächer als Strahl, verteilt aber über mehrere Ziele |
+
+Alle Angaben in B/s sind ideale Level-80-/Fünf-Sterne-Zyklen mit Cast plus CD, vor Zielabwehr. Sonnenurteil erreicht bei drei Zielen einschließlich Passiv 0,733 B/s zusammen. Himmelsarsenal erreicht bei drei normalen Zielen 0,524 B/s zusammen und bei drei Modulen 0,838 B/s. Mehrere Module und die Hülle desselben Bosses werden je Treffer nicht doppelt getroffen. Verfehlte Kontakte reduzieren die realen Werte.
+
+Kurois Klingenfolge erreicht bei isoliertem Ziel 0,304 B/s, ohne Isolation 0,235 B/s. Novas Plasmastoß erreicht mit Modulbonus 0,296 B/s. Der Anschlussbonus von 15 % auf eine einzelne Hauptsalve ist bei zwei Salven/s und etwa 26,33 s Zyklus maximal rund 0,285 % der Hauptsalvenleistung. Kuroi gewinnt vor allem durch Einzelziel-Burst und gezielte Isolation, nicht durch dauerhafte globale Boni.
+## 4. Animation und Freigabe
+
+Die [Metadaten](../champions/runtime_v1/manifest.json) liefern tatsächliche Bildzahl und FPS. Die folgenden Zeiten sind aus Frames/FPS der vorhandenen Körperclips abgeleitet. Effekte können parallel laufen und verlängern die Körpersequenz nicht automatisch. Vor produktiver Umsetzung sind Kontaktmarken und Übergänge visuell abzunehmen.
+
+| Champion | Körperclips und geplante Dauer | Kontakt und Grenzen |
+| --- | --- | --- |
+| Ingenieur | ability 32/16 = 2 s | Heilung am Ende, Nachheilung über 2 s |
+| Lyra | ability 32/16 = 2 s | Overlay ab 2 s, 6 s Dauer |
+| Nova | ascend 24/16 + airborne_attack 32/16 + descend 24/16 = 5 s | Projektil und Einschlag separat, Kontakt erst bei gültiger Kollision |
+| Kuroi | ascend 1,5 s, dash_forward 1 s, attack_combo 2 s, finishing_strike 32/24 s, dash_return 1 s, descend 1,5 s | Summe 8,33 s. Drei Kontakte im Combo-Clip, Abschluss im Finisher. Isolation am Abschluss prüfen |
+| Lunara | lunar_crescent_cast, eclipse_cast, moonfall_cast je 32/16 = 2 s | Projektile und Einschläge aus den jeweiligen Clips, Flugzeit getrennt |
+| Solaris | solar_judgment_cast, divine_radiance_cast, heavens_arsenal_cast je 32/16 = 2 s | Strahl, Speere und Einschlag separat, Ziele je Kontakt erneut prüfen |
+
+Die folgenden Ereignismarken sind Vorschläge innerhalb der vorhandenen Clipdauer. Sekunden zählen ab Aktivierung. Sie benötigen bei der Umsetzung eine Sichtprüfung der konkreten Pose. Projektiltreffer entstehen erst bei Kollision, auch wenn der Körpercast bereits beendet ist.
+
+| Fähigkeit | Vorgeschlagene Ereignismarken |
 | --- | --- |
-| Eklipse | 22 s CD, 2 s Cast, 1,4 B je Ziel bis drei Ziele im Radius 90; zusätzlich 20 % Slow für 1,5 s gegen normale Gegner. |
-| Mondfall | 20 s CD, 2 s Cast, vier Einschläge à 0,5 B, bis zwei Ziele, höchstens zwei Treffer je Ziel, Radius 85. |
-| Göttliche Strahlung | 20 s CD, 2 s Cast, drei Kontakte à 0,8 B auf ein Ziel; nur bei gültiger Strahllinie. |
-| Himmelsarsenal | 24 s CD, 2 s Cast, sechs Speere à 0,5 B, höchstens zwei pro Ziel und drei Ziele im Radius 80. |
+| Feldreparatur / Ziel-Overlay | Wirkung bei 2,0 s. Reparatur-Nachlauf separat über 2 s, Overlay 6 s ab Wirkung |
+| Plasmastoß | Nova hebt bis 1,5 s ab, feuert bei 2,5625 s, beendet den Angriff bei 3,5 s und landet bis 5 s. Trefferzeit folgt dem Projektilflug |
+| Klingenfolge | Aufstieg 0–1,5 s, Dash 1,5–2,5 s, Combo 2,5–4,5 s mit Kontakten bei 2,75 / 3,5 / 4,25 s, Finisher 4,5–5,833 s mit Kontakt bei 5,4 s, Rückkehr und Landung bis 8,333 s |
+| Mondsichel | Cast 0–2 s, drei Freigaben bei 0,75 / 1,15 / 1,55 s, je ein gültiger Projektilkontakt |
+| Eklipse | Cast 0–2 s, Kugel bei 1,5 s, Implosion am gültigen Ziel nach Flugzeit. Slow nur auf normale Ziele |
+| Mondfall | Cast 0–2 s, Kreis ab 1,25 s, Einschläge ab 2 s mit 0,25 s Abstand und Zielbegrenzung |
+| Sonnenurteil | Cast 0–2 s, Freigabe bei 1,5 s, Einschlag nach Flugzeit |
+| Göttliche Strahlung | Cast 0–2 s, Kontakte bei 1,25 / 1,5 / 1,75 s nur bei gültiger Strahllinie |
+| Himmelsarsenal | Cast 0–2 s, Freigaben ab 1 s im Abstand 0,15 s, Schaden erst am jeweiligen Einschlag |
 
-Vorgeschlagene Ereigniszeiten ab Aktivierung sind für Ingenieur und Lyra 1,0 s, für Nova und Solaris' Sonnenurteil 2,0 s. Kurois Kontakte liegen bei 0,5 / 0,9 / 1,3 / 1,8 s. Mondsichel und Göttliche Strahlung nutzen 0,8 / 1,3 / 1,8 s. Eklipse wirkt bei 2,0 s. Mondfall verteilt vier Einschläge auf 0,7 / 1,0 / 1,4 / 1,9 s. Himmelsarsenal verteilt drei Speerpaare auf 0,8 / 1,4 / 2,0 s. Die Werte sind Zielzeiten für die spätere Synchronisierung mit den vorhandenen Clips. Ein Abbruch verbraucht den Einsatz und startet die volle Abklingzeit. Es gibt keine automatische Wiederholung.
+Jede Fähigkeit benötigt eine eigene Aktivierungs-ID und je Kontakt einen Index. Lunaras passiver Slow und ihr Kapitäns-Slow stapeln sich nicht. Es gilt jeweils die stärkere Wirkung. Gegen Bosse wirken beide Slows nicht. Die zugrunde liegenden Effektclips bleiben unverändert. Angriffsreichweite und Zielwahl sind für jede Fähigkeit explizit zu prüfen. Der Cooldown läuft nach Ende der Körpersequenz. Bei Nova und Kuroi ist die gesamte Sequenz länger als im früheren Entwurf. Die Modellrechnung berücksichtigt diese Zeit. Bei Kuroi darf die Rückkehr keinen zusätzlichen Treffer erzeugen.
 
-Jeder Treffer darf je Boss und Puls entweder die Hülle oder ein gewähltes Modul treffen. Module geben keinen zusätzlichen kostenlosen Hüllentreffer. Solaris' Mehrzielbonus und Novas Modulbonus gelten nur für die jeweilige Fähigkeit. Kontrolle wird über das stärkste aktive Zeitfenster zusammengeführt und wirkt nie auf kontrollimmune Gegner. Ein Phasenwechsel löscht noch offene Treffer. Für Projektil- und Flächenkontakte gelten tatsächliche Position und Reichweite. Weder markierte noch bereits vernichtete Ziele werden ersetzt, außer eine Fähigkeit verteilt ausdrücklich auf andere gültige Ziele.
+## 5. Beschwörung und individuelle Shards
 
-## 5. Vorhandene Bilder
+Einzelbeschwörung 4 Cores, zehn Beschwörungen 36. Ein vollständiger Treffer entspricht 30 Shards. Der feste 70. Zug ersetzt die normale Ziehung durch einen legendären Champion oder 30 individuelle legendäre Shards, je zur Hälfte. Die drei legendären Identitäten sind gleich wahrscheinlich. Der Zähler wird durch natürliche Treffer nicht zurückgesetzt. Die Garantie gilt für irgendeinen legendären Champion.
 
-Die [Metadaten](../champion_assets.py) und der [Atlas](../champions/runtime_v1/manifest.json) liefern stabile IDs, Raster und Anker. Lunara liegt im Quellordner luna. Master und Porträts dienen Sammlung und Auswahl. Idle wird nur in der Oberfläche verwendet.
-
-| Champion | Vorhandene Aktions- und Effektclips |
-| --- | --- |
-| Ingenieur | ability, repair_beam, repair_drone, repair_impact |
-| Lyra | ability, targeting_overlay, critical_buff, targeting_pulse |
-| Nova | ascend, airborne_attack, descend, attack_projectile, attack_impact |
-| Kuroi | ascend, dash_forward, attack_combo, finishing_strike, dash_return, descend, slash_effect, execution_effect, attack_impact, aura_effect |
-| Lunara | lunar_crescent_cast/projectile/impact, eclipse_cast/sphere/implosion, moonfall_cast/circle/projectile/impact, lunar_aura |
-| Solaris | solar_judgment_cast, solar_sphere_charge/projectile, solar_explosion, divine_radiance_cast/beam/rings/impact, heavens_arsenal_cast/formation, celestial_spear_projectile/impact, heavens_arsenal_final_burst, solar_aura |
-
-Die gekürzten Namen mit Schrägstrichen bezeichnen die entsprechenden vollständigen Clipnamen aus dem Manifest. Alle sechs Pakete besitzen zusätzlich summon_effect. Die sichtbare Wirkung folgt den Kontaktmarken, nicht dem Ende einer beliebigen Datei. Die bisherigen Nova-Kontaktzeiten von 4,0625 s sind ein historischer Laufzeitwert. Der vorgeschlagene 2-s-Cast braucht eine gesonderte zeitliche Abnahme oder eine entsprechend angepasste Cast-Dauer vor Umsetzung. Keine Bilddatei wird in dieser Etappe geändert.
-
-## 6. Beschwörung und Messmodell
-
-Einzelziehung kostet 4 Cores, zehn Ziehungen kosten 36. Vorschlag für reguläre Ziehungen außerhalb der Garantie
-
-| Ergebnis | Chance | Inhalt |
-| --- | ---: | --- |
-| Vollständiger legendärer Champion | 1 % | Lunara oder Solaris gleichverteilt, je 30 individuelle Shards Gegenwert |
-| Vollständiger epischer Champion | 5 % | Lyra oder Nova gleichverteilt, je 30 Shards Gegenwert |
-| Vollständiger seltener Champion | 24 % | Ingenieur oder Kuroi gleichverteilt, je 30 Shards Gegenwert |
-| Individuelle Shards | 40 % | 10 Shards einer gleichverteilt gewählten Identität |
-| EXP-Item | 30 % | 250 XP für einen frei gewählten Champion |
-
-Die Summe ist 100 %. Jeder 70. accountweit gezählte Zug ersetzt den normalen Wurf durch einen legendären Treffer. Mit je 50 % wird ein vollständiger legendärer Champion oder ein Paket von 30 individuellen legendären Shards vergeben. Lunara und Solaris sind gleich wahrscheinlich. Der Zähler läuft bei natürlichen legendären Treffern weiter. Zehnerpakete zählen als zehn geordnete Ziehungen. Zähler und Zahlung müssen gemeinsam mit dem Ergebnis gespeichert werden. Kein Neustart oder Slotwechsel erzeugt einen neuen Wurf.
-
-Alternative ist ein Zähler, der nach jedem vollständigen legendären Treffer oder garantierten legendären Paket zurückgesetzt wird. Er garantiert spätestens den 70. Zug seit dem letzten solchen Ereignis und erfüllt damit eine andere Regel als das feste Intervall. Ohne Garantie ist die Wartezeit unbeschränkt. Für das feste Intervall ergeben sich im langen Lauf (69 × 0,01 + 1) / 70 = 2,414 % legendäre Ereignisse einschließlich der garantierten Shards. Beim zurücksetzbaren Zähler beträgt die mittlere Zeit bis zum nächsten legendären Ereignis (1−0,99^70) / 0,01 = rund 50,5 Ziehungen. Die Verteilung auf zwei legendäre Identitäten bleibt zufällig.
-
-Die Simulation nutzt 3 Seeds (1901, 2407, 5101) mit je 4.000 unabhängigen Verläufen pro Variante. Ein vollständiger Treffer zählt 30, ein Shard-Paket 10. Gesucht werden 30 und 180 Shards je konkreter Identität. Die Werte sind gezogene Gesamtzahlen, nicht auf sechs Figuren aufzuteilende Kosten. EXP und fremde Shards werden nicht in Zielshards umgewandelt. Es gibt keine kostenlosen Ereignisse, Startergeschenke oder Zielbanner. Die Perzentile verwenden den unteren Rang der sortierten Stichprobe. Die Kosten berücksichtigen die günstigere Kombination aus Einzel- und Zehnerpaketen bis zum benötigten Zug. Ein gekauftes Paket kann weitere Ergebnisse enthalten.
-
-### Festes Intervall
-
-| Champion | Erste Fusion Ø Züge | Median [P10–P90] | Ø Cores mit Paketen | 5 Sterne Ø Züge | Median [P10–P90] | Ø Cores mit Paketen |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Ingenieur | 8.05 | 6 [1–18] | 30.54 | 44.34 | 43 [26–65] | 161.45 |
-| Lyra | 24.63 | 21 [5–50] | 90.45 | 131.89 | 127 [82–188] | 476.62 |
-| Nova | 24.51 | 21 [5–49] | 90.00 | 132.31 | 128 [81–189] | 478.13 |
-| Kuroi | 7.93 | 6 [1–17] | 30.14 | 44.19 | 42 [26–64] | 160.92 |
-| Lunara | 38.00 | 35 [13–70] | 138.52 | 185.55 | 182 [133–251] | 669.39 |
-| Solaris | 37.82 | 35 [12–70] | 137.86 | 185.67 | 182 [133–250] | 669.87 |
-
-### Garantievergleich für Lunara
-
-| Variante | Erste Fusion Ø Züge | 5 Sterne Ø Züge | Median [P10–P90] bis 5 Sterne | Ø Cores mit Paketen bis 5 Sterne |
-| --- | ---: | ---: | ---: | ---: |
-| Fest alle 70 | 38.00 | 185.55 | 182 [133–251] | 669.39 |
-| Nach legendärem Ereignis zurücksetzen | 38.31 | 195.97 | 192 [138–262] | 707.23 |
-| Ohne Garantie | 38.68 | 223.18 | 219 [152–300] | 805.24 |
-
-Alle sechs gemeinsam erreichen die erste Fusion im Mittel nach 55.74 Zügen und fünf Sterne nach 221.06 Zügen. Das sind Maxima innerhalb desselben Verlaufs, keine Summe der Einzelmittel. Empfehlung ist das feste Intervall mit sichtbarem Zähler. Ein gezielter legendärer Champion ist dadurch nicht alle 70 Züge garantiert.
-
-Rohdaten [Simulation](CHM08_V2_SIMULATION.json) enthalten Einzelkosten, alle sechs Identitäten und Teamvarianten. Reproduktion mit `python -B -m tools.champion_v2_model --trials 4000 --output reports/CHM08_V2_SIMULATION.json`. Das Modell liegt außerhalb der Spiellogik und verwendet keine Spielstände.
-
-## 7. Teamvergleich und Wirtschaft
-
-Die Teamrechnung ist eine deterministische Obergrenze, kein PvE-Kampflauf. Referenz sind 60 s, B = 50, Hauptwaffe 100 DPS bei zwei Salven/s, Drohnen 40 DPS, 1.000 Hülle, 16 Rohschaden/s und 25 % Schutz. Zielabwehr 20 %, alle Kontakte treffen, alle Fähigkeiten werden sofort bereit verwendet, Level 80 und fünf Sterne. Krit ×2 mit genügend freiem Krit-Spielraum und Fokus auf ein gültiges Ziel. Die Heilung ist eine Obergrenze vor Überheilung und vollständiger Tickprüfung. Kontrolle und Schutz durch verlangsamte Gegner sind nicht als DPS oder verhinderter Schaden bewertet. Die Treffer einer Fähigkeit werden auf ihr Cast-Ende zusammengefasst. Tatsächliche Sichtlinien, Zielwechsel, Bewegung und Bedienzeit fehlen.
-
-| Kapitän | Vier Kampfplätze | Ziele | Auswahl Kapitän | DPS nach Abwehr | Heilung max. | Resthülle max. |
-| --- | --- | ---: | --- | ---: | ---: | ---: |
-| Lunara | Ingenieur, Lyra, Nova, Kuroi | 1 | Mondsichel | 151.64 | 449.09 | 789.09 |
-| Lunara | Ingenieur, Lyra, Nova, Kuroi | 3 | Mondsichel | 151.64 | 449.09 | 789.09 |
-| Lunara | Ingenieur, Lyra, Nova, Kuroi | 3 | Eklipse | 159.07 | 449.09 | 789.09 |
-| Lunara | Ingenieur, Lyra, Nova, Kuroi | 3 | Mondfall | 149.99 | 449.09 | 789.09 |
-| Solaris | Ingenieur, Lyra, Nova, Kuroi | 1 | Sonnenurteil | 158.50 | 449.09 | 729.09 |
-| Solaris | Ingenieur, Lyra, Nova, Kuroi | 3 | Sonnenurteil | 185.07 | 449.09 | 729.09 |
-| Solaris | Ingenieur, Lyra, Nova, Kuroi | 3 | Göttliche Strahlung | 156.84 | 449.09 | 729.09 |
-| Solaris | Ingenieur, Lyra, Nova, Kuroi | 3 | Himmelsarsenal | 160.56 | 449.09 | 729.09 |
-
-Alle zehn legalen Teams mit beiden Zielzahlen und drei Fähigkeitssätzen stehen in der JSON-Datei. Solaris erhöht im normierten Einzelzielvergleich die offensive Hauptwaffe, Lunara erhöht Hülle und bremst normale Gegner. Gegen kontrollimmune Bosse entfällt Lunaras Verlangsamung. Bei mehreren Zielen wirken Flächenfähigkeiten stärker. Eine Mannschaft ohne Ingenieur erzielt mehr Schaden, verliert im Modell bis zu 449,09 Heilung pro Minute. Diese Obergrenzen beweisen keine dominante Kombination. In echten Gefechten müssen Ziele, Trefferfenster, Immunität und manuelle Bedienung validiert werden.
-
-### Einordnung der Langzeitkosten
-
-Bei beispielhaft 200 erstbeendeten Gegnern je aktiver Stunde ergeben 30 % Basisdrop im Mittel 60 Cores/h vor weiteren Quellen und Ausgaben. Bei Wiederholungen sind es im normalen Kampf 10 %, bei Bossen der Stufe 15 ist ein Core garantiert. Das ist keine garantierte nachhaltige Rate. Quests, Meilensteine, Skills, Raumkäufe und andere Ausgaben verändern das Nettobudget. Idle wird hier nicht zusätzlich angerechnet. Bei 60 frei verfügbaren Cores je aktivem Tag kosten Lunaras erste Fusion im Paketmittel rund 2,31 Tage und fünf Sterne 11,16 Tage. Bei 30 bzw. 120 freien Cores/Tag sind es rund 4,62/1,16 und 22,31/5,58 Tage. Das sind reine Budgetquotienten, keine gemessenen Kalendertage.
-
-R8 nach etwa sieben Tagen und R10 nach etwa vierzehn Tagen bleiben die Zielwerte der Schiffsprogression. Das Ausgeben aller Cores für Beschwörungen kann diese Ziele gefährden. Deshalb zunächst keine zusätzlichen Pflichtkosten für Kampftauglichkeit oder Kapitän. Als gesonderte Entscheidung empfiehlt sich ein einmaliger, frei wählbarer 30-Shard-Kapitänsauftrag bei R8. Der Vorschlag ist in den obigen Ziehungen nicht enthalten und wäre keine zweite Auszahlung für Altbesitz. Vor Freigabe mit realen Kaufstrategien und den bestehenden Raum- und Nexus-Kosten prüfen. Keine täglichen Pflichtaufgaben oder bezahlte exklusive Fähigkeiten.
-
-## 8. Wechselwirkungen und Grenzen
-
-| System | Vorgesehene Wechselwirkung |
-| --- | --- |
-| Arsenal | Verbessert die Hauptwaffe. Nur Lyras Krit-Fenster und die ausdrücklich markierten einmaligen Salven greifen auf die Hauptwaffe zu. A3-Reichweite oder Sprengspitze erzeugen keine Champion-Treffer. |
-| Drohnenkommando | Formationen, Staffelschlag und Abfangen bleiben Drohnenereignisse. Lunaras Kapitänskontrolle kann auf einen direkten Drohnentreffer reagieren, höchstens einmal je 12 s. Kein zweiter Drohnenschadensbonus. |
-| Bastion | Schutz und Schildimpuls behalten ihre eigenen Grenzen. Ingenieur heilt über den zentralen Heilpfad, löst keine zusätzliche Barriere aus. |
-| Überleben | Regeneration und Heilung bleiben getrennt. Ingenieur nutzt denselben begrenzten Heilpfad; Überheilung erzeugt keine neuen Ladungen oder rekursiven Ereignisse. |
-| Kommandant | Der vorhandene Champion-Faktor und die CD-Verkürzung müssen auf V2 ausdrücklich begrenzt werden. Vorschlag bis zur Einzelprüfung ist nur CD-Faktor mindestens 0,75 auf die Grund-CD, Castzeit unverändert. Kein zweiter Schadensfaktor auf Champion-Fähigkeiten. |
-| Logistik | Ressourcen und Staffelschlag/L10 bleiben eigenständig. Keine Shards, Beschwörungen oder Champion-XP durch wiederholte Auslösung von Logistik-Effekten. |
-| Waffen und Munition | Ausgerüstete Eigenschaften wirken nur in ihrem bisherigen Pfad. Keine Übernahme von Durchschlag, Crit, Strahlrelais oder Flächeneffekten auf Champion-Treffer. B bleibt an die Grundkanone gebunden. |
-| Hangar, Reaktor und Verteidigung | Unterstützungsdrohnen behalten Plätze und Ladungen. Energieverteilung und Schutzsysteme werden einmal im zuständigen Pfad angewendet. Keine zusätzliche Energie aus Champion-Aktivierung. |
-| Kommando und Mannschaft | Befehle behalten eigene Punkte und Sperren. Ein Offizier kann nicht gleichzeitig kämpfen. Bestehende Dienstfähigkeiten bleiben erhalten und müssen für weitere Identitäten separat entworfen werden. |
-| Forschung und Expeditionen | Forschung öffnet Ausrüstung, keine Champion-Stars. XP gibt es zunächst nur für Kampagnenabschlüsse und Items. Expeditionen, Endless und andere Modi benötigen später gesonderte, begrenzte Belohnungsregeln. |
-
-Die Offiziersfunktion für bisherige Figuren kann nicht ohne neue Regeln auf alle sechs übertragen werden. Das Modell erlaubt deshalb keine Doppelbelegung. In der Praxis können die alten Commander-Regeln stärkere CD-Effekte ergeben als die obige Zielregel. Die genaue Integration erfordert eine Entscheidung über additive Reihenfolge, Krit-Grenzen, vorhandene Altboni und den Ressourcenerhalt.
-
-## 9. Oberflächen
-
-Die Sammlung zeigt Porträt, Besitz, Sterne, Level, XP und Shards. Die Teamansicht hat einen deutlich gekennzeichneten Kapitän und vier Kampfplätze. Auswahl eines Platzes öffnet die Kandidatenliste mit Rollen, Offiziersbindung und Vorschau der gewählten aktiven und passiven Fähigkeit. Sperren nennen die fehlenden Sterne. Vor dem Übernehmen werden Doppelbelegung und Konflikte angezeigt. Die Fähigkeitswahl bleibt pro Champion und Profil gespeichert.
-
-Level- und Sternaufstieg erhalten getrennte Vorschauen mit Kosten, neuen Grenzen und Restbestand. Die Shard-Ansicht zeigt Fusion und Sternkosten. Die Beschwörung zeigt Basisraten, Gruppenverteilung, Paketpreis und den Zähler bis zum nächsten garantierten legendären Ereignis. Ergebnisse benennen vollständige Figuren, Shards und Items einzeln. Im Kampf erscheinen höchstens fünf kompakte, ausreichend große Tasten mit Cooldown und gewähltem Symbol. Keine dauerhaft sichtbaren Figuren. Auf kleinen Displays zwei Zeilen oder eine aufklappbare Leiste mit mindestens 44 logischen Pixeln pro Ziel und Abstand zu Schild- und Waffenpause. Tastatur, Maus und Touch nutzen dieselben Aktionen.
-
-## 10. Technischer Plan und offene Entscheidungen
-
-1. Nach Freigabe versionierten V2-Katalog, reine Stat-Auflösung und getrennte Ereignis-IDs ergänzen. Die bisherige Registry bis zur Umschaltung unverändert lassen. Jede Quelle erhält einen eigenen Schadenspfad und eine einzige zentrale Abwehrprüfung.
-2. Eine Vorschau für alte Profile erstellen. Besitz, XP, Ausrüstung, Offizierszuordnung, historische Einheiten, Ressourcen, Pity und alte Rohdaten sichern. Alte Level dürfen nicht still gekappt werden. Eine belegbare XP-Umrechnung und der Umgang mit fehlenden Identitäten brauchen Freigabe. Alte Sammlungsboni separat erfassen und nur einmal anwenden. Unklare Fälle sperren die gesamte Umstellung. Transaktion mit Backup, Quittung und idempotentem Wiederanlauf.
-3. Kapitäns- und Kampfplätze mit Validierung und Offizierskonflikten anbinden. Cast-Zustände an vorhandene Metadaten und reale Kontaktzeiten koppeln. Transformation und Kampfabbruch entfernen offene Ereignisse. Cooldowns auf Simulationszeit führen. Mobile Bedienung und hohe Feuerrate testen.
-4. Beschwörung und XP als atomare Profiltransaktion mit festem Zähler, deterministischen Grenztests und wiederholsicherer Quittung umsetzen. Keine automatischen produktiven Umwandlungen in dieser Etappe.
-5. Mit identischen Seeds im echten PvE alle Einzelrollen, beide Kapitäne, fünf Plätze, Gruppen, Module, Immunität und die sechs Nexus-Bäume prüfen. Tatsächliche Treffer, Heilung, Schutz, Laufzeit und Ressourcenausgaben getrennt messen. Anschließend Fortschrittsziele mit konkurrierenden Käufen prüfen und mobile Sichtabnahme durchführen.
-
-Offen bleiben insbesondere die einmalige R8-Fusion, die genaue Altbesitz- und XP-Konversion, die endgültige Zuordnung weiterer Offiziersdienste, die Strahl- und Projektillaufzeiten sowie die Anpassung vorhandener Animationen an die vorgeschlagenen Cast-Zeiten. Das Modell enthält keine echte Kollisions- oder KI-Simulation. Automatische Aktivierung und EXP-Gegnerdrops bleiben in Roadmap 2 und benötigen eigene Regeln. Vor produktiver Umsetzung sind die Zahlen und die Migrationspolitik freizugeben.
-
-### Quantitative Grenzen
-
-Bei Level 80 und fünf Sternen beträgt der direkte Faktor 2,0636. Mit Castzeit im Zyklus ergeben sich gegen ein Ziel vor Abwehr höchstens 0,310 B/s für Nova, 0,235 B/s für Kuroi, 0,206 B/s für Mondsichel und 0,222 B/s für Sonnenurteil. Nova erreicht am Modul 0,341 B/s. Das sind ideale Dauerwerte bei sofortigem Einsatz. Unterbrechungen und verfehlte Kontakte senken sie. Sonnenurteil erreicht bei drei Zielen zusammen höchstens 0,733 B/s einschließlich des Mehrzielbonus. Für Lyra ergibt das 4-s-Fenster bei 25 s Zyklus maximal 16 % Zeitanteil. Mit +18 Prozentpunkten und dem passiven Fokus sind das im Mittel bis zu 7,88 zusätzliche Krit-Prozentpunkte. Kurois einmaliger Salvenimpuls beträgt bei zwei Salven/s und 22 s Zyklus höchstens etwa 0,18 % der Hauptsalvenleistung.
-
-Mit sechs besessenen Identitäten und einem Offizier können alle fünf Kampfplätze belegt sein. Zwei besetzte Offiziersstellen lassen höchstens vier Kampfplätze zu. Diese Abwägung ist beabsichtigt und muss in der Teamansicht sichtbar sein. Bei nur fünf besessenen Identitäten kostet bereits ein Offizier einen Kampfplatz.
-
-### Prüfstand
-
-Die isolierten Modelltests prüfen Grenzen, Kosten, Garantie, Reproduzierbarkeit, Sternanforderungen, Teambelegung und XP. Die bestehende Champion-Testauswahl mit temporärem Datenverzeichnis bestand mit 30 Tests. Pygame meldete eine bestehende DeprecationWarning in animated_gif.py. Es gab keinen neuen produktiven PvE-Lauf für V2, da keine Spielmechanik umgestellt wurde. Die bisherigen gerenderten Nachweise beziehen sich auf V1 und Vorschauen.
-
-### Offiziers- und Budgetprüfung vor Freigabe
-
-Die bestehende Mannschaftsverwaltung kennt für Ingenieur die einmalige 35-%-Reparatur, für Lyra zusätzliche Kommandopunkte und eine Befehlsverlängerung, für Nova einen zeitlich begrenzten Drohnenbonus gegen Bosse. Diese Dienste konkurrieren mit dem Einsatz als Kampf-Champion. Der neue V2-Entwurf vergibt sie während des Kampfeinsatzes nicht zusätzlich. Insbesondere Novas bestehender Offiziersbonus und ein Champion-Treffer dürfen nicht als dieselbe Schadensquelle doppelt gezählt werden. Weitere Offiziersdienste benötigen eigene Entwürfe.
-
-| Ziel | Ø Tage bei 60 freien Cores/Tag | Median [P10–P90] Tage |
+| Ergebnis | Bisher | Neu |
 | --- | ---: | ---: |
-| Lunara, erste Fusion | 2.31 | 2.13 [0.80–4.20] |
-| Lunara, fünf Sterne | 11.16 | 10.93 [8.00–15.07] |
-| Solaris, erste Fusion | 2.30 | 2.13 [0.73–4.20] |
-| Solaris, fünf Sterne | 11.16 | 10.93 [8.00–15.00] |
+| Vollständig selten | 24 % für 2 Identitäten | 2,5 % für Ingenieur |
+| Vollständig episch | 5 % für 2 Identitäten | 5 % für 2 Identitäten |
+| Vollständig legendär | 1 % für 2 Identitäten | 1 % für 3 Identitäten |
+| Individuelle Shards | 40 %, je 10, gleichverteilt | 30 %, je 1, nach Seltenheit |
+| EXP-Item | 30 %, 250 XP | 61,5 %, 80 XP |
 
-Diese Budgettage setzen sämtliche 60 Cores pro Tag für Beschwörungen frei. Tatsächliche Kalendertage hängen von Einkommen, Kaufprioritäten und bereits erworbenen Figuren ab. Das Modell simuliert keine Schiffs- oder Raumkäufe.
+Neue Shard-Chance je konkretem Champion ist 18 % für Ingenieur, 5 % für jeden epischen und 0,667 % für jeden legendären Champion. Die Summe ist 30 %. Der garantierte Zug kommt zusätzlich als Sonderfall anstelle des normalen Wurfs. Die hohe EXP-Item-Häufigkeit ist eine Folge der kleinen einzelnen Shard-Pakete und muss in der UI sichtbar sein.
+
+Für eine gezielte Auswahl vor einer Mission wird zusätzlich eine individuelle Shard-Chance je siegreicher Mission vorgeschlagen. Nur ein Champion ist fokussiert. Die Chance gilt für dessen Seltenheit, unabhängig von Beschwörung und Level. Bei Wahlwechsel ändern sich bereits erworbene Shards nicht.
+
+| Seltenheit | Missionsdrop | Inhalt | Erwartung bei 20 Siegen |
+| --- | ---: | ---: | ---: |
+| R | 6 % | 1 Shard | 1,2 Shards |
+| E | 3,5 % | 1 Shard | 0,7 Shards |
+| L | 1,95 % | 6 Shards | 2,34 Shards |
+
+Die seltenen größeren Pakete für L erhöhen den Ertrag pro Treffer. Das ist bewusst ein Ausgleich für die drei legendären Identitäten und die niedrige Volltrefferchance. Ohne diesen gezielten Missionspfad reicht die reine Beschwörungsökonomie für die gewünschten Zeitkorridore nicht zuverlässig aus. Ein Fokus pro Profil, kein Anspruch auf sechs gleichzeitig fokussierte Drops.
+
+## 6. EXP-Kurve
+
+Vorgeschlagen wird ein gemeinsamer, nicht verbrauchbarer Kampagnen-EXP-Fortschritt für alle sechs Identitäten. Dadurch müssen später erworbene Champions die Kampagne nicht erneut allein für XP wiederholen. Sterne und individuelle EXP-Items bleiben getrennt. Das ersetzt den früheren Vorschlag von XP ausschließlich auf ausgerüsteten Plätzen. Bei der späteren Umsetzung muss jeder erfolgreiche Missionsabschluss genau einmal zählen. XP über einem Sternlimit bleiben erhalten. Ein EXP-Item gibt 80 zusätzliche XP an genau einen gewählten Champion.
+
+Missions-XP sind 80 + 12 × (Sektor−1) + 4 × (Stufe−1). Stufe 15 erhält Faktor 1,5 mit Abrundung. Wiederholung erhält danach Faktor 0,5 mit Abrundung. Die XP-Schwellen sind kumulativ. Zwischen zwei Tabellenankern wird die Gesamt-XP linear über die Level interpoliert und auf ganze XP gerundet. Die Kosten eines Levels sind die Differenz der benachbarten Schwellen. Die vollständige Liste aller 80 Schwellen steht in der Simulationsdatei.
+
+| Zieltag bei 60 min/Tag | Ziellevel | Gesamt-XP |
+| ---: | ---: | ---: |
+
+| Zieltag bei 60 min/Tag | Ziellevel | Gesamt-XP |
+| ---: | ---: | ---: |
+| 1 | 10 | 2.243 |
+| 3 | 20 | 8.032 |
+| 7 | 30 | 23.251 |
+| 10 | 40 | 38.219 |
+| 14 | 50 | 53.865 |
+| 18 | 60 | 66.084 |
+| 23 | 70 | 81.357 |
+| 26 | 75 | 90.521 |
+| 30 | 80 | 102.740 |
+
+Die alte Formel 60 + 8 × (L−1) + floor((L−1)²/5) je Level kostete insgesamt 61.604 XP bis 80. Die neue Tabelle ersetzt sie. Kalibriert wurde mit 20 erfolgreichen Missionen je 60 Minuten, 20 für Beschwörungen verfügbaren Cores täglich und gleicher Aufteilung der 80-XP-Items auf fünf Plätze. Das sind Modellannahmen und keine gemessenen garantierten Tageserträge. Die Missionsfolge läuft einmal durch 225 Stufen und wiederholt danach S15/14 mit 150 XP. Die fünf Plätze erhalten gemeinsame Missions-XP, Items werden einzeln zugewiesen. Bei anderen Siegraten oder Item-Entscheidungen verschieben sich die Tage. Es gibt keine Tagesgrenze, Login-Serie oder Wartezeit. Die Levelziele setzen die jeweils erforderlichen Sterne voraus.
+
+## 7. Wirtschaft und Zeitmodell
+
+Die Sternkosten bleiben 30 Shards für die Fusion und je 30 für fünf Sterne. Vollständige Duplikate ergeben 30 Shards. Die Zielauswahl für Missionsshards ist ein neuer Vorschlag. Sie gilt für genau einen gewählten Champion und lässt sich auch vor seiner Fusion setzen. Das Modell nimmt an, dass die Auswahl während des gesamten Verlaufs auf derselben Identität liegt. Andere Champions erhalten weiterhin ihre normalen Beschwörungsergebnisse. Ein Fokuswechsel behält bereits verdiente Shards.
+
+Die drei neuen individuellen legendären Volltreffer ergeben zusammen 1 %, die zwei epischen 5 %. Durch die feste Garantie ist die effektive Häufigkeit legendärer Ereignisse (69 × 0,01 + 1)/70 = 2,414 % einschließlich der garantierten Shard-Pakete. Garantierte Ereignisse werden deshalb getrennt von der normalen Dropchance ausgewiesen.
+
+Im Mittel je normalem Zug erhält ein bestimmter R-Champion 0,025 × 30 + 0,18 = 0,93 Shards, ein bestimmter E-Champion 0,025 × 30 + 0,05 = 0,80 und ein bestimmter L-Champion 0,003333 × 30 + 0,006667 = 0,106667. Der garantierte Zug liefert einer bestimmten legendären Identität im Mittel 10 Shards. Über 70 Züge sind das für L rund 0,248 Shards je Zug. Die gezielte Missionschance ergänzt bei 20 Siegen täglich im Mittel 1,20 R-, 0,70 E- oder 2,34 L-Shards. Ohne gezielten Pfad ist die legendäre Entwicklung bei knappen Cores deutlich langsamer.
+
+Zehnerpakete kosten 36 Cores. Das Modell spart Restcores und kauft nur ganze Pakete. Die verfügbaren Beschwörungsbudgets von 20, 100 und 200 Cores pro Tag sind Szenarien **nach** konkurrierenden Ausgaben. Sie sind keine zugesagten Einnahmen. Die historische [Progressionsmessung](../artifacts/progression_targets/) erfasste bei 60 Minuten täglich je nach Strategie und Seed bereits vor Ausgaben am ersten Tag 94–198 Cores, Median 172. Das ist eine frühere automatisierte Modellreihe. Am siebten Tag waren nur noch 11 der 15 Läufe in der Auswertung, weil die übrigen bereits beendet waren. Diese Werte dürfen nicht als dauerhaft frei verfügbare Beschwörungsbudgets gelten.
+
+Die aktive Kernvergabe im bestehenden PvE-Pfad ist in [pve_system.py](../pve_system.py) nachvollziehbar. Pro gebuchtem Abschuss gelten bei Erstabschlüssen 30 % und bei Wiederholungen 10 %, auf Stufen 5 und 10 25 % und auf Stufe 15 ein garantierter Core. Ein unabhängiger Bonuswurf nutzt die wirksame Core-Chance, unter anderem aus Radar und Nexus. Spielerlevelaufstiege geben zusätzlich je einen Core. Quests, Meilensteine, Expeditionen und begrenztes Idle-Einkommen ergänzen die Einnahmen. Die Modellbudgets sind Nettowerte für die Beschwörung und setzen keine feste Anzahl Gegner pro Mission voraus.
+
+Die vorhandenen Innenraumränge benötigen zusammen 383 Cores, der Hangar weitere 92. Forschung und einmalige Herstellung aller verfügbaren Rezepte benötigen 112 + 45 = 157 Cores, einschließlich der später freizugebenden Projekte. Damit entstehen 632 Cores vor Schiffskäufen, Reparaturzellen und weiteren Herstellungswünschen. Die Rumpffreischaltungen benötigen zusammen 14 Cores. Nexus-V2-Skills verwenden SP, ein Reset kostet 24 + 3 × investierte SP Cores. Der tatsächliche Bedarf hängt von den gewählten Räumen, Rezepten und Resets ab. Die Simulation zieht keine konkreten Raumkäufe ab und modelliert diese Konkurrenz über das verfügbare Budget. Zusätzliche Ausgaben, fehlende Kaufmittel oder eine andere Priorisierung können die Zeiten verlängern. R8 nach sieben und R10 nach vierzehn Tagen bleiben unveränderte Schiffsziele. Diese Champion-Rechnung validiert die beiden Schiffsziele nicht erneut.
+
+## 8. Modellvergleich
+
+Die Tabellen zeigen Tage ab einem neuen Profil für **eine** fokussierte Identität. Je Zelle stehen Mittelwert und Median mit P10–P90. Es wurden drei Seeds mit je 1.000 unabhängigen Verläufen pro Szenario verwendet. Die Zahl der Siege schwankt gleichverteilt zwischen 16 und 24 pro Tag. Erstabschluss-XP folgen der Kampagnenreihenfolge, danach folgen Wiederholungen. Die Berechnung wurde mit Python 3.14.6 ausgeführt. Andere Python-Versionen können wegen der Binomial-Zufallsfunktion andere Einzelstichproben erzeugen. Die Modellrechnung verwendet keine echten Spielstände und keinen PvE-Kampfrenderer. Sie nimmt erfolgreiche Missionen an und misst keine Siegquote oder tatsächliche Spielzeit.
+
+### Vorher und nachher bei 20 verfügbaren Cores pro Tag
+
+Tage als Mittelwert · Median [P10–P90]. Die alte Zuordnung folgt der damaligen Seltenheit. Kuroi wechselt von R zu L. Die Tabellen vergleichen deshalb Seltenheitsklassen, keine unveränderte Identität. Die alte Spalte erfasst nur Shards, die letzte neue Spalte zusätzlich Level 80. Die alten XP-Regeln und die neue Kampagnen-XP sind nicht als identischer Zeitpfad zu interpretieren.
+
+| Klasse | Erste Fusion alt | Erste Fusion neu | 5 Sterne alt | 5 Sterne neu | Neu: Level 80 und 5 Sterne |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| R | 2,69 · 2 [2–4] | 7,37 · 6 [2–13] | 9,20 · 9 [6–13] | 31,34 · 30 [20–44] | 34,79 · 31 [30–44] |
+| E | 5,63 · 6 [2–9] | 8,26 · 6 [2–18] | 25,00 · 24 [17–35] | 38,65 · 36 [24–58] | 40,38 · 36 [30–58] |
+| L | 8,01 · 8 [4–13] | 11,23 · 11 [5–18] | 34,27 · 33 [26–45] | 51,66 · 51 [37–69] | 51,79 · 51 [37–69] |
+
+
+Die Zielkorridore für die Gesamtentwicklung liegen bei 30–35 Tagen für R, 35–45 für E und 45–60 für L. Im 20-Core-Szenario liegen die Mittelwerte darin. Die Streuung ist erheblich. Die Sterne bestimmen den Median weitgehend bei E und L. Bei R trägt auch Level 80 bei.
+
+### Budget- und Kampagnensensitivität
+
+| Freie Cores/Tag | R vollständig | E vollständig | L vollständig |
+| ---: | ---: | ---: | ---: |
+| 20 | 34,79 · 31 [30–44] | 40,38 · 36 [30–58] | 51,79 · 51 [37–69] |
+| 100 | 28,55 · 29 [28–29] | 28,55 · 29 [28–29] | 29,21 · 29 [28–31] |
+| 200 | 26,43 · 26 [26–27] | 26,44 · 26 [26–27] | 26,41 · 26 [26–27] |
+
+
+Bei hohen freien Budgets wird das Zeitband unterschritten. Bei 100 Cores erreichen R, E und L fünf Sterne im Mittel nach 7,80 / 9,20 / 21,57 Tagen, bei 200 nach 4,21 / 4,91 / 12,64 Tagen. Dann begrenzt meist EXP die Gesamtzeit und die gewünschte langfristige Sternbegrenzung entfällt. Diese Werte zeigen einen Zielkonflikt zwischen frei verfügbaren Cores und den Zeitbändern. Die Vorschau enthält keine künstliche Zeit- oder Tagesgrenze.
+
+Bei 100 freien Cores und nur 10 Siegen pro Stunde beträgt die Gesamtzeit im Mittel für R / E / L 52,34 / 52,31 / 52,34 Tage. Bei 50 Siegen sind es 12,33 / 12,55 / 15,92 Tage. Die Ziele sind daher Richtwerte für ein bestimmtes Spieltempo. Ohne investierte Cores erreicht E innerhalb des 180-Tage-Horizonts in keinem der 3.000 Läufe fünf Sterne. Die JSON-Datei kennzeichnet solche zensierten Verläufe.
+
+### Fähigkeiten im rechnerischen Vergleich
+
+Die folgenden Werte verwenden Level 80, fünf Sterne, vollständigen Kontakt und die Cast-Zeiten aus Abschnitt 4. B/s bezeichnet Basis-Kanonenschaden pro Sekunde vor Abwehr. Die Rechnung teilt den Schaden durch Cast plus Cooldown. Sie misst keinen tatsächlichen PvE-Schaden.
+
+| Vergleich | Bisher | Neu |
+| --- | ---: | ---: |
+| Kuroi Einzelziel isoliert | 0,235 B/s | 0,304 B/s |
+| Kuroi ohne Isolation | 0,235 B/s | 0,235 B/s |
+| Nova gegen Modul | 0,341 B/s | 0,296 B/s |
+| Lyra, ideale Krit-Prozentpunkte im Mittel gegen Fokus | 7,88 | 9,15 |
+| Lunara, Boss-Schutz im Beispiel mit drei Treffern | 0 HP | 48 HP |
+| Solaris, idealer Faktor für direkten Hauptwaffenschaden | 1,065 | 1,134 |
+
+Bei Lyra sind 5 passive Prozentpunkte und das aktive Fenster eingerechnet. Die alte Solaris-Zahl verwendet zwei Salven pro Sekunde und den alten additiven Bonus ohne weitere Bonussumme. Die neue Zahl setzt ebenfalls zwei Salven pro Sekunde voraus. Tatsächlicher Nutzen hängt von Trefferquote, Phasen, Verfügbarkeit und vorhandenen Schutzmechaniken ab. Die angegebenen Fähigkeiten sind Konzeptwerte. Novas längere Sequenz reduziert den idealen Modul-Dauerschaden um rund 13 %. Die höhere Trefferzahl von Kuroi hilft nur bei vollständig ausgeführter Kombo. Der isolierte Vorteil entfällt bei benachbarten Gegnern.
+
+## 9. Wechselwirkungen und Grenzen
+
+| System | Vorgeschlagene Regel |
+| --- | --- |
+| Arsenal | Nur Hauptwaffe und ausdrücklich markierte Salven erhalten Lyras, Kurois und Solaris' Boni. Sprengspitze und Durchschlag lösen keine Champion-Fähigkeiten aus |
+| Drohnenkommando und Hangar | Drohnen bleiben eigene Quellen. Lunara kann auf einen direkten Drohnentreffer reagieren. Keine zweite Drohnenschadensskalierung |
+| Bastion und Überleben | Ingenieur nutzt den zentralen Heilpfad, nur fehlende Hülle zählt. Lunara prüft Boss-Schutz nach bestehenden Schutzmechanismen |
+| Kommandant | Als Vorschlag nur Grund-Cooldown mit Faktor mindestens 0,75 verkürzen. Cast bleibt unverändert. Kein zweiter Schadensfaktor |
+| Logistik | Keine Shards oder Beschwörungen aus wiederholten Logistik-Auslösern |
+| Waffen, Munition und Zusatzgeräte | Keine Übernahme von Krit, Durchschlag oder Flächeneffekten auf Champion-Treffer |
+| Reaktor und Verteidigung | Energie und Schutz werden im jeweiligen zentralen Pfad genau einmal berücksichtigt |
+| Kommandozentrale und Mannschaft | Eigene Ressourcen und Sperren bleiben erhalten. Ein eingesetzter Offizier kann nicht gleichzeitig kämpfen |
+| Forschung und Expeditionen | Forschung öffnet Ausrüstung. Weitere Modi benötigen eigene begrenzte Belohnungsregeln |
+
+## 10. Oberfläche und späterer Übergang
+
+Die Sammlung zeigt Porträt, Besitz, Sterne, Level, XP und Shards. Die Teamansicht kennzeichnet Kapitän, vier Kampfplätze und Offizierskonflikte. Pro Champion ist eine aktive Fähigkeit auswählbar. Vorschau und Bestätigung zeigen Kosten und freigeschaltete Fähigkeiten. Die Beschwörung zeigt Basisraten, Seltenheitsverteilung, Paketpreis und Garantiezähler. Im Kampf bleiben höchstens fünf kompakte Champion-Tasten sichtbar. Touch-Ziele sollen mindestens 44 logische Pixel groß sein.
+
+Eine spätere Migration benötigt eine Vorschau und Sicherung von Besitz, XP, Ausrüstung, Offiziersdiensten, historischen Einheiten, Ressourcen und Garantiezähler. Unbekannte IDs und nicht eindeutig umrechenbare XP bleiben erhalten und blockieren die automatische Umstellung. Alte Sammlungsboni dürfen höchstens einmal wirken. V2 ersetzt den alten Statpfad atomar. Eine Quittung verhindert eine zweite Gutschrift. Die Umrechnung vorhandener XP und die Zuordnung historischer Figuren sind noch freizugeben.
+
+## 11. Entscheidung und offene Prüfungen
+
+Die neue Seltenheitsverteilung, Sternfreischaltung und die XP-Kurve stehen zur Entscheidung. Der 20-Core-Fall trifft die Zeitziele rechnerisch. Die verfügbaren historischen Wirtschaftsreihen belegen kein dauerhaftes Budget von 20 Cores. Vor der Freigabe müssen reale Ausgaben und die gewünschte Freiheit beim Beschwören geklärt werden. Bei hohen freien Budgets sind die Sternziele deutlich früher erreichbar. Eine Begrenzung von Volltreffern, eine andere Duplikatverwertung oder zusätzliche aktive Sternziele wären eigenständige Designentscheidungen. Sie sind hier nicht eingerechnet.
+
+Der fokussierte Missionsdrop und die gemeinsame Kampagnen-EXP sind neue Konzeptvorschläge. Ihre tatsächliche Bedienung, die Angriffsanker, alle Effekte bei Phasenwechseln und der Schutz bei hohen Schadensraten benötigen nach einer Implementierungsfreigabe echte PvE- und Sichttests. Die Animationen wurden nur anhand vorhandener Metadaten zeitlich bewertet. Es wurden keine Assets oder Spielstände verändert.
+
+Reproduktion mit python -B -m tools.champion_v2_revision --trials 1000 --output reports/CHM08_V2_BALANCE_REVISION.json und python -B -m unittest tests.test_champion_v2_revision tests.test_champion_v2_model.
+
+**Prüfung** Die Champion-Testauswahl bestand mit 37 Tests in einem isolierten Datenverzeichnis. Eine bestehende DeprecationWarning in animated_gif.py blieb sichtbar. Die neuen V2-Werte wurden ausschließlich im Modell geprüft.

@@ -8,7 +8,7 @@ Diese Datei ist die zentrale, verbindliche Entwicklungsroadmap. Die bisherige [R
 
 Das [Endless-Konzept](reports/MOD_01_ENDLESS_KONZEPT.md) enthält die beschlossenen Anforderungen an unbegrenzte Schwierigkeit, Erstabschluss-Juwelen und sichere Belohnungen. Die früheren [PvE-Proben](reports/MOD_01_PROBEMESSUNG.csv) beziehen sich auf den begrenzten Vorentwurf. Die Umsetzung von **MOD-01** steht aus. Die sichtbaren Außenmodule nach **INT-03, INT-07 und INT-16** sowie die abschließende Gesamtbalance bleiben zurückgestellt. MOD-02/04/05 bleiben offen.
 
-Die Champion-Etappen haben sechs geprüfte Bildpakete, Beschwörungsdarstellung und Kampfvisualisierung für drei produktive Champions geliefert. Die [V2-Entscheidungsvorlage](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) ersetzt die früheren Werte- und Poolvorschläge durch ein Kapitäns-, Stern- und XP-Konzept. Die [isolierte Simulation](reports/CHM08_V2_SIMULATION.json) prüft drei Garantievarianten. Die V2-Umsetzung und manuelle Sichtabnahme stehen aus. Die [historische Gesamtprüfung](reports/CHM09_GESAMTPRUEFUNG.md) umfasst 878 Tests.
+Die Champion-Etappen haben sechs geprüfte Bildpakete, Beschwörungsdarstellung und Kampfvisualisierung für drei produktive Champions geliefert. Die [V2-Entscheidungsvorlage](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) enthält die überarbeitete Seltenheits-, Stern- und XP-Progression. Die [neue Modellrechnung](reports/CHM08_V2_BALANCE_REVISION.json) zeigt auch die Abweichungen bei hohen freien Core-Budgets. Die V2-Umsetzung und manuelle Sichtabnahme stehen aus. Die [historische Gesamtprüfung](reports/CHM09_GESAMTPRUEFUNG.md) umfasst 878 Tests.
 
 ## Status und Zählung
 
@@ -188,9 +188,9 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 - **CHM-03: Erste vollständige Champion-Auswahl.** — Teilweise umgesetzt · [Katalog](champions/catalog.json) und [V2-Konzept](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md). Sechs Identitäten sind definiert. V2-Werte und Pooländerung benötigen Freigabe. Alte Grafiken bleiben im [Archiv](asset_archive/legacy_champions/manifest.json).
 - **CHM-04: Champion-Sprites und Animationen.** — Teilweise umgesetzt · [Laufzeitatlanten](reports/CHM05_ASSET_INTEGRATION.md). Alle sechs Pakete sind verfügbar. Die [V2-Kontaktregeln](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) und manuelle Sichtabnahme stehen aus.
 - **CHM-05: Aktive und passive Fähigkeiten.** — Teilweise umgesetzt · [V2-Fähigkeiten](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) enthalten aktive und passive Regeln sowie Sterne. Die produktive Anbindung steht aus.
-- **CHM-06: Nexus-Synergien.** — Teilweise umgesetzt · [V2-Wechselwirkungen](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) für alle Nexus-Bäume, Ausrüstung und Räume sind konzipiert. Gemeinsame PvE-Validierung steht aus.
+- **CHM-06: Nexus-Synergien.** — Teilweise umgesetzt · [V2-Wechselwirkungen](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) mit getrennten Schadensquellen, Kapitänsboni und Kontaktregeln sind überarbeitet. Gemeinsame PvE-Validierung steht aus.
 
-- **CHM-07: Summon- und Championprogression ausbalancieren.** — Analysiert · [V2-Modell](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) und [Messdaten](reports/CHM08_V2_SIMULATION.json) vergleichen Garantien, XP und Teams. Freigabe und produktive Umsetzung stehen aus.
+- **CHM-07: Summon- und Championprogression ausbalancieren.** — Analysiert · [V2-Modell](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) und [Messdaten](reports/CHM08_V2_BALANCE_REVISION.json) vergleichen neue Seltenheiten, XP und Core-Budgets. Hohe Budgets verkürzen die Sternentwicklung deutlich. Freigabe und produktive Umsetzung stehen aus.
 
 - **CHM-08: Champion- und Summon-Oberfläche überarbeiten.** — Teilweise umgesetzt · [Pygame-Aufnahmen](reports/CHM07_OBERFLAECHEN.md) belegen den bisherigen Stand. [V2-Oberflächen](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) und mobile Bedienung sind konzipiert und noch umzusetzen.
 - **QST-01: Daily Quests überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](quest_system.py). Tagesrotation und Fortschritt sind implementiert. Die geforderte Überarbeitung ist nicht separat abgenommen.
