@@ -8,7 +8,7 @@ Diese Datei ist die zentrale, verbindliche Entwicklungsroadmap. Die bisherige [R
 
 Das [Endless-Konzept](reports/MOD_01_ENDLESS_KONZEPT.md) enthält die beschlossenen Anforderungen an unbegrenzte Schwierigkeit, Erstabschluss-Juwelen und sichere Belohnungen. Die früheren [PvE-Proben](reports/MOD_01_PROBEMESSUNG.csv) beziehen sich auf den begrenzten Vorentwurf. Die Umsetzung von **MOD-01** steht aus. Die sichtbaren Außenmodule nach **INT-03, INT-07 und INT-16** sowie die abschließende Gesamtbalance bleiben zurückgestellt. MOD-02/04/05 bleiben offen.
 
-Die Champion-Etappen haben sechs geprüfte Bildpakete, Beschwörungsdarstellung und Kampfvisualisierung für drei produktive Champions geliefert. Die [V2-Entscheidungsvorlage](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) enthält die überarbeitete Seltenheits-, Stern- und XP-Progression. Die [neue Modellrechnung](reports/CHM08_V2_BALANCE_REVISION.json) zeigt auch die Abweichungen bei hohen freien Core-Budgets. Die V2-Umsetzung und manuelle Sichtabnahme stehen aus. Die [historische Gesamtprüfung](reports/CHM09_GESAMTPRUEFUNG.md) umfasst 878 Tests.
+Die Champion-Etappen haben sechs Bildpakete und die bisherigen Laufzeitpfade geliefert. Die [konsolidierte V2-Entscheidungsvorlage](reports/CHAMPION_V2_FINALE_ENTSCHEIDUNG.md) ersetzt frühere Konzeptrevisionen. Produktive V2-Umsetzung und manuelle Kontaktabnahme stehen aus.
 
 **Versionsbereinigung.** Der [Nachweis zur einheitlichen Nexus-V2-Laufzeit und sicheren Migration](reports/SPIELSTAND_VERSIONSBEREINIGUNG.md) dokumentiert die isolierte Prüfung. Persönliche Slots bleiben bis zur Freigabe unverändert. Unbelegte Altpreise bleiben gesperrt.
 
@@ -84,11 +84,11 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **BAL-01: Ursachen der One-Shot-Bosskämpfe untersuchen.** — Analysiert · [Nachweis oder Bezug](artifacts/BAL_02_04_05.md). Rückkehr mit R12 besiegt frühe Bosse schnell. Der Bericht belegt die Rolle der Ausrüstung.
 
-- **BAL-02: Zu geringen Gegnerschaden untersuchen.** — Zurückgestellt · [Nachweis oder Bezug](artifacts/BAL_02_04_05.md). Schadenspakete und Hüllenverlust wurden für repräsentative Bosse mit und ohne Schild verglichen. Weitere Balanceentscheidungen bleiben offen. Endgültige Balanceentscheidungen und die vorgesehene spätere Verstärkung folgen nach Champions, Interior, Forschung und Fertigung.
+- **BAL-02: Zu geringen Gegnerschaden untersuchen.** — Zurückgestellt · [Nachweis oder Bezug](artifacts/BAL_02_04_05.md). Schadenspakete und Hüllenverlust wurden für repräsentative Bosse mit und ohne Schild verglichen. Weitere Balanceentscheidungen bleiben offen. Endgültige Balanceentscheidungen und die vorgesehene spätere Verstärkung folgen nach Champions, Interior, Forschung und Fertigung. Die [separate Prüfung von Brute S11/15 und Astralkentaur S15/15](reports/ECON_V3_FINAL.md) dokumentiert hohe Niederlagenzahlen, Bot-Steuerung und Abwehrwirkung. Eine eigenständige Kampfprüfung bleibt offen.
 
 - **BAL-03: Chronologische Bossfreischaltung.** — Abgeschlossen · [Nachweis oder Bezug](artifacts/BAL03_BOSSCHRONOLOGIE.md). Einführungen, 45 Plätze, NG+ und Elitepfade wurden mit Regressionen geprüft.
 
-- **BAL-04: Schadenszahlen und numerische Progression.** — Zurückgestellt · [Nachweis oder Bezug](artifacts/BAL_02_04_05.md). Rohschaden, Panzerung, DPS und reale Schadenspakete sind verglichen. Der Bericht trennt Zahlen und Spielstärke. Die bisherigen Messungen bleiben erhalten. Die endgültige numerische Abstimmung folgt nach den weiteren Systemen. Die [separate Bossdiagnose](reports/ECON_V3_FINAL.md) dokumentiert S11/15 und S15/15 ohne Änderung der Kampfwerte.
+- **BAL-04: Schadenszahlen und numerische Progression.** — Zurückgestellt · [Nachweis oder Bezug](artifacts/BAL_02_04_05.md). Rohschaden, Panzerung, DPS und reale Schadenspakete sind verglichen. Der Bericht trennt Zahlen und Spielstärke. Die bisherigen Messungen bleiben erhalten. Die endgültige numerische Abstimmung folgt nach den weiteren Systemen. Die [separate Bossdiagnose](reports/ECON_V3_FINAL.md) dokumentiert S11/15 und S15/15 ohne Änderung der Kampfwerte. Brute und Astralkentaur sind separat auf Angriffsdruck und Abwehrfenster zu prüfen; keine Kampfwerte im Champion-Konzept geändert.
 
 - **BAL-05: HP-Entwicklung aller zwölf Rumpfstufen.** — Analysiert · [Nachweis oder Bezug](hull_progression.py). Zwölf Rümpfe und Grenznutzen sind berechnet. Einzelne Bonusvorschläge des älteren Berichts sind keine Freigabe.
 
@@ -185,18 +185,18 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 ### CHM – Champions und Summons
 
-- **CHM-01: Gesamtkonzept für Champions und Summons.** — Teilweise umgesetzt · [V2-Konzept](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md). Drei Plätze sind produktiv. Kapitän und vier Kampfplätze sind zur Freigabe ausgearbeitet.
-- **CHM-02: Individuelle Klassen und Fähigkeiten.** — Teilweise umgesetzt · [V2-Rollen](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md). Sechs individuelle Rollen sind konzipiert, drei Identitäten produktiv.
+- **CHM-01: Gesamtkonzept für Champions und Summons.** — Teilweise umgesetzt · [V2-Konzept](reports/CHAMPION_V2_FINALE_ENTSCHEIDUNG.md). Drei Plätze sind produktiv. Kapitän und vier Kampfplätze sind zur Freigabe ausgearbeitet.
+- **CHM-02: Individuelle Klassen und Fähigkeiten.** — Teilweise umgesetzt · [V2-Rollen](reports/CHAMPION_V2_FINALE_ENTSCHEIDUNG.md). Sechs individuelle Rollen sind konzipiert, drei Identitäten produktiv.
   - [Produktionsstandard](reports/CHAMPION_ASSET_VORBEREITUNG.md#produktionsvorgaben) · Für jede Fähigkeit die passende Sequenz planen. Support zeigt Aktivierung, Übertragung und Wirkung am Spielerschiff. Offensive zeigt Vorbereitung, Aufstieg, Luftangriff, Projektil oder Direktwirkung, Einschlag und Rückkehr mit Landung.
 
-- **CHM-03: Erste vollständige Champion-Auswahl.** — Teilweise umgesetzt · [Katalog](champions/catalog.json) und [V2-Konzept](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md). Sechs Identitäten sind definiert. V2-Werte und Pooländerung benötigen Freigabe. Alte Grafiken bleiben im [Archiv](asset_archive/legacy_champions/manifest.json).
-- **CHM-04: Champion-Sprites und Animationen.** — Teilweise umgesetzt · [Laufzeitatlanten](reports/CHM05_ASSET_INTEGRATION.md). Alle sechs Pakete sind verfügbar. Die [V2-Kontaktregeln](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) und manuelle Sichtabnahme stehen aus.
-- **CHM-05: Aktive und passive Fähigkeiten.** — Teilweise umgesetzt · [V2-Fähigkeiten](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) enthalten aktive und passive Regeln sowie Sterne. Die produktive Anbindung steht aus.
-- **CHM-06: Nexus-Synergien.** — Teilweise umgesetzt · [V2-Wechselwirkungen](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) mit getrennten Schadensquellen, Kapitänsboni und Kontaktregeln sind überarbeitet. Gemeinsame PvE-Validierung steht aus.
+- **CHM-03: Erste vollständige Champion-Auswahl.** — Teilweise umgesetzt · [Katalog](champions/catalog.json) und [V2-Konzept](reports/CHAMPION_V2_FINALE_ENTSCHEIDUNG.md). Sechs Identitäten sind definiert. V2-Werte und Pooländerung benötigen Freigabe. Alte Grafiken bleiben im [Archiv](asset_archive/legacy_champions/manifest.json).
+- **CHM-04: Champion-Sprites und Animationen.** — Teilweise umgesetzt · [Laufzeitatlanten](reports/CHM05_ASSET_INTEGRATION.md). Alle sechs Pakete sind verfügbar. Die [V2-Kontaktregeln](reports/CHAMPION_V2_FINALE_ENTSCHEIDUNG.md) und manuelle Sichtabnahme stehen aus.
+- **CHM-05: Aktive und passive Fähigkeiten.** — Teilweise umgesetzt · [V2-Fähigkeiten](reports/CHAMPION_V2_FINALE_ENTSCHEIDUNG.md) enthalten aktive und passive Regeln sowie Sterne. Die produktive Anbindung steht aus.
+- **CHM-06: Nexus-Synergien.** — Teilweise umgesetzt · [V2-Wechselwirkungen](reports/CHAMPION_V2_FINALE_ENTSCHEIDUNG.md) mit getrennten Schadensquellen, Kapitänsboni und Kontaktregeln sind überarbeitet. Gemeinsame PvE-Validierung steht aus.
 
-- **CHM-07: Summon- und Championprogression ausbalancieren.** — Analysiert · Das [C2-Champion-Modell](reports/ECON_V3_FINAL.md) prüft getrennte Shard-Raten und freiwillige Core-Budgets. Die V2-Umsetzung bleibt separat offen.
+- **CHM-07: Summon- und Championprogression ausbalancieren.** — Analysiert · Die [konsolidierte Entscheidungsvorlage](reports/CHAMPION_V2_FINALE_ENTSCHEIDUNG.md) nutzt Wirtschaft V3 und prüft sechs Einzelidentitäten sowie ein gemeinsames Fünferteam. Umsetzung nach Freigabe.
 
-- **CHM-08: Champion- und Summon-Oberfläche überarbeiten.** — Teilweise umgesetzt · [Pygame-Aufnahmen](reports/CHM07_OBERFLAECHEN.md) belegen den bisherigen Stand. [V2-Oberflächen](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) und mobile Bedienung sind konzipiert und noch umzusetzen.
+- **CHM-08: Champion- und Summon-Oberfläche überarbeiten.** — Teilweise umgesetzt · [Pygame-Aufnahmen](reports/CHM07_OBERFLAECHEN.md) belegen den bisherigen Stand. [V2-Oberflächen](reports/CHAMPION_V2_FINALE_ENTSCHEIDUNG.md) und mobile Bedienung sind konzipiert und noch umzusetzen.
 - **QST-01: Daily Quests überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](quest_system.py). Tagesrotation und Fortschritt sind implementiert. Die geforderte Überarbeitung ist nicht separat abgenommen.
 
 - **QST-02: Weekly Quests überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](quest_system.py). Wochenrotation und Fortschritt sind implementiert. Die geforderte Überarbeitung ist nicht separat abgenommen.

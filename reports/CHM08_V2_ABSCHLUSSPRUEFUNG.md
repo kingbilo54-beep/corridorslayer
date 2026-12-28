@@ -1,5 +1,7 @@
 # Champion V2 – Abschließende Konzeptprüfung
 
+> Historischer Konzeptstand. Verbindliche Entscheidungsvorlage ist [Champion V2 – konsolidierte Entscheidungsvorlage](CHAMPION_V2_FINALE_ENTSCHEIDUNG.md).
+
 ## Entscheidung
 
 Empfohlen wird Verteilung B mit gezielten, einmaligen Herausforderungen und Meilensteinen sowie gemeinsamer Kampagnen-EXP. Die drei Entscheidungen bleiben Vorschläge bis zur Freigabe. Die gemessenen Netto-Cores und die Modellstreuung stehen in den [Messwerttabellen](CHM08_V2_MESSTABELLEN.md). Die beschlossene Kampfgestaltung, die Kapitänsboni und die individuellen Werte aus der [Entscheidungsvorlage](CHM08_CHAMPION_ENTSCHEIDUNG.md) bleiben erhalten.

@@ -1,5 +1,7 @@
 # Champion-System V2 · Überarbeitete Entscheidungsvorlage
 
+> Historischer Konzeptstand. Verbindliche Entscheidungsvorlage ist [Champion V2 – konsolidierte Entscheidungsvorlage](CHAMPION_V2_FINALE_ENTSCHEIDUNG.md).
+
 **Status** Konzept zur Freigabe. Die produktive Registry, Kampfwerte, Assets und Spielstände bleiben unverändert. Diese Revision ersetzt die vorherigen CHM-08-Werte, Seltenheiten, XP-Kurve und Zeitannahmen. Die [alte Simulation](CHM08_V2_SIMULATION.json) und der [vorherige Modellcode](../tools/champion_v2_model.py) bleiben als historische Vergleichsbasis erhalten. Die [neue Simulation](CHM08_V2_BALANCE_REVISION.json) ist eine mathematische Modellrechnung ohne PvE-Kampfrenderer.
 
 ## 1. Rollen und Mannschaft
