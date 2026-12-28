@@ -17,3 +17,5 @@ Die Etappen wurden auf dem Entwicklungsbranch einzeln geprüft, versioniert und 
 Alle sechs Grafikpakete sind verfügbar. Ingenieur, Lyra und Nova sind produktiv. Kuroi, Lunara und Solaris bleiben bis zur Freigabe ihrer Werte und Seltenheiten in der isolierten Vorschau. Die alten Beschwörungs-Drohnen und deren erworbene Boni bleiben erhalten. Die spätere Poolentscheidung ist dokumentiert.
 
 Die Suite bestand mit 878 Tests in 90 Modulen. Pygame-Vorschauen und lokale Laufzeitmessungen liegen vor. Manuelle Spielabnahme, Kurois choreografischer Feinschliff und weitere kosmetische Übergänge bleiben offen. Damage-Taken- und Defeat-Animationen setzen eine Entscheidung über ein eigenes Champion-HP-System voraus.
+
+**Einordnung** Dieser Bericht dokumentiert den damaligen Implementierungsstand. Die neueren Designvorschläge für Mannschaft, Fähigkeiten und Beschwörung stehen in der [V2-Entscheidungsvorlage](CHM08_CHAMPION_ENTSCHEIDUNG.md). Sie sind noch nicht produktiv aktiviert.

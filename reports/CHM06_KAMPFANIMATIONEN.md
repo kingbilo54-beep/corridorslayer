@@ -5,3 +5,5 @@ Ingenieur und Lyra wirken beim Aktivieren unmittelbar. Reparaturdrohne, Strahl, 
 Der bestehende Nova-Schaden bleibt ein gezieltes Ereignis mit sichtbarer Flugbahn. Die Flugbahn folgt dem Ziel. Kuroi, Lunara und Solaris sind mangels freigegebener Werte noch nicht produktiv aktiv.
 
 Gezielte Prüfungen: 2 neue Sequenztests, 16 Spire-Walker-Tests und 26 Kommando-Tests bestanden. Die bisherigen Soforttreffer-Tests wurden auf den tatsächlichen Kontaktzeitpunkt umgestellt und prüfen den Zustand davor und danach.
+
+**Einordnung** Dieser Bericht dokumentiert den damaligen Implementierungsstand. Die neueren Designvorschläge für Mannschaft, Fähigkeiten und Beschwörung stehen in der [V2-Entscheidungsvorlage](CHM08_CHAMPION_ENTSCHEIDUNG.md). Sie sind noch nicht produktiv aktiviert.

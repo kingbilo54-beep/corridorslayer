@@ -1,0 +1,1717 @@
+{
+  "seeds": [
+    1901,
+    2407,
+    5101
+  ],
+  "trials_per_seed": 4000,
+  "policies": {
+    "fixed": {
+      "ingenieur": {
+        "first": {
+          "mean": 8.05,
+          "p10": 1,
+          "median": 6,
+          "p90": 18,
+          "single_cores": {
+            "mean": 32.18,
+            "p10": 4,
+            "median": 24,
+            "p90": 72
+          },
+          "batch_cores": {
+            "mean": 30.54,
+            "p10": 4,
+            "median": 24,
+            "p90": 68
+          }
+        },
+        "five_stars": {
+          "mean": 44.34,
+          "p10": 26,
+          "median": 43,
+          "p90": 65,
+          "single_cores": {
+            "mean": 177.37,
+            "p10": 104,
+            "median": 172,
+            "p90": 260
+          },
+          "batch_cores": {
+            "mean": 161.45,
+            "p10": 96,
+            "median": 156,
+            "p90": 236
+          }
+        }
+      },
+      "lyra": {
+        "first": {
+          "mean": 24.63,
+          "p10": 5,
+          "median": 21,
+          "p90": 50,
+          "single_cores": {
+            "mean": 98.53,
+            "p10": 20,
+            "median": 84,
+            "p90": 200
+          },
+          "batch_cores": {
+            "mean": 90.45,
+            "p10": 20,
+            "median": 76,
+            "p90": 180
+          }
+        },
+        "five_stars": {
+          "mean": 131.89,
+          "p10": 82,
+          "median": 127,
+          "p90": 188,
+          "single_cores": {
+            "mean": 527.54,
+            "p10": 328,
+            "median": 508,
+            "p90": 752
+          },
+          "batch_cores": {
+            "mean": 476.62,
+            "p10": 296,
+            "median": 460,
+            "p90": 680
+          }
+        }
+      },
+      "nova": {
+        "first": {
+          "mean": 24.51,
+          "p10": 5,
+          "median": 21,
+          "p90": 49,
+          "single_cores": {
+            "mean": 98.05,
+            "p10": 20,
+            "median": 84,
+            "p90": 196
+          },
+          "batch_cores": {
+            "mean": 90.0,
+            "p10": 20,
+            "median": 76,
+            "p90": 180
+          }
+        },
+        "five_stars": {
+          "mean": 132.31,
+          "p10": 81,
+          "median": 128,
+          "p90": 189,
+          "single_cores": {
+            "mean": 529.24,
+            "p10": 324,
+            "median": 512,
+            "p90": 756
+          },
+          "batch_cores": {
+            "mean": 478.13,
+            "p10": 292,
+            "median": 464,
+            "p90": 684
+          }
+        }
+      },
+      "kuroi": {
+        "first": {
+          "mean": 7.93,
+          "p10": 1,
+          "median": 6,
+          "p90": 17,
+          "single_cores": {
+            "mean": 31.74,
+            "p10": 4,
+            "median": 24,
+            "p90": 68
+          },
+          "batch_cores": {
+            "mean": 30.14,
+            "p10": 4,
+            "median": 24,
+            "p90": 64
+          }
+        },
+        "five_stars": {
+          "mean": 44.19,
+          "p10": 26,
+          "median": 42,
+          "p90": 64,
+          "single_cores": {
+            "mean": 176.78,
+            "p10": 104,
+            "median": 168,
+            "p90": 256
+          },
+          "batch_cores": {
+            "mean": 160.92,
+            "p10": 96,
+            "median": 152,
+            "p90": 232
+          }
+        }
+      },
+      "lunara": {
+        "first": {
+          "mean": 38.0,
+          "p10": 13,
+          "median": 35,
+          "p90": 70,
+          "single_cores": {
+            "mean": 152.0,
+            "p10": 52,
+            "median": 140,
+            "p90": 280
+          },
+          "batch_cores": {
+            "mean": 138.52,
+            "p10": 48,
+            "median": 128,
+            "p90": 252
+          }
+        },
+        "five_stars": {
+          "mean": 185.55,
+          "p10": 133,
+          "median": 182,
+          "p90": 251,
+          "single_cores": {
+            "mean": 742.19,
+            "p10": 532,
+            "median": 728,
+            "p90": 1004
+          },
+          "batch_cores": {
+            "mean": 669.39,
+            "p10": 480,
+            "median": 656,
+            "p90": 904
+          }
+        }
+      },
+      "solaris": {
+        "first": {
+          "mean": 37.82,
+          "p10": 12,
+          "median": 35,
+          "p90": 70,
+          "single_cores": {
+            "mean": 151.28,
+            "p10": 48,
+            "median": 140,
+            "p90": 280
+          },
+          "batch_cores": {
+            "mean": 137.86,
+            "p10": 44,
+            "median": 128,
+            "p90": 252
+          }
+        },
+        "five_stars": {
+          "mean": 185.67,
+          "p10": 133,
+          "median": 182,
+          "p90": 250,
+          "single_cores": {
+            "mean": 742.69,
+            "p10": 532,
+            "median": 728,
+            "p90": 1000
+          },
+          "batch_cores": {
+            "mean": 669.87,
+            "p10": 480,
+            "median": 656,
+            "p90": 900
+          }
+        }
+      },
+      "all_six": {
+        "first": {
+          "mean": 55.74,
+          "p10": 34,
+          "median": 54,
+          "p90": 77
+        },
+        "five_stars": {
+          "mean": 221.06,
+          "p10": 174,
+          "median": 211,
+          "p90": 278
+        }
+      }
+    },
+    "reset": {
+      "ingenieur": {
+        "first": {
+          "mean": 8.04,
+          "p10": 1,
+          "median": 6,
+          "p90": 18,
+          "single_cores": {
+            "mean": 32.15,
+            "p10": 4,
+            "median": 24,
+            "p90": 72
+          },
+          "batch_cores": {
+            "mean": 30.5,
+            "p10": 4,
+            "median": 24,
+            "p90": 68
+          }
+        },
+        "five_stars": {
+          "mean": 44.5,
+          "p10": 26,
+          "median": 43,
+          "p90": 65,
+          "single_cores": {
+            "mean": 178.01,
+            "p10": 104,
+            "median": 172,
+            "p90": 260
+          },
+          "batch_cores": {
+            "mean": 162.02,
+            "p10": 96,
+            "median": 156,
+            "p90": 236
+          }
+        }
+      },
+      "lyra": {
+        "first": {
+          "mean": 24.58,
+          "p10": 5,
+          "median": 21,
+          "p90": 49,
+          "single_cores": {
+            "mean": 98.32,
+            "p10": 20,
+            "median": 84,
+            "p90": 196
+          },
+          "batch_cores": {
+            "mean": 90.28,
+            "p10": 20,
+            "median": 76,
+            "p90": 180
+          }
+        },
+        "five_stars": {
+          "mean": 132.05,
+          "p10": 81,
+          "median": 128,
+          "p90": 188,
+          "single_cores": {
+            "mean": 528.19,
+            "p10": 324,
+            "median": 512,
+            "p90": 752
+          },
+          "batch_cores": {
+            "mean": 477.17,
+            "p10": 292,
+            "median": 464,
+            "p90": 680
+          }
+        }
+      },
+      "nova": {
+        "first": {
+          "mean": 24.52,
+          "p10": 5,
+          "median": 21,
+          "p90": 49,
+          "single_cores": {
+            "mean": 98.1,
+            "p10": 20,
+            "median": 84,
+            "p90": 196
+          },
+          "batch_cores": {
+            "mean": 90.04,
+            "p10": 20,
+            "median": 76,
+            "p90": 180
+          }
+        },
+        "five_stars": {
+          "mean": 131.24,
+          "p10": 81,
+          "median": 127,
+          "p90": 188,
+          "single_cores": {
+            "mean": 524.97,
+            "p10": 324,
+            "median": 508,
+            "p90": 752
+          },
+          "batch_cores": {
+            "mean": 474.28,
+            "p10": 292,
+            "median": 460,
+            "p90": 680
+          }
+        }
+      },
+      "kuroi": {
+        "first": {
+          "mean": 7.88,
+          "p10": 1,
+          "median": 6,
+          "p90": 17,
+          "single_cores": {
+            "mean": 31.53,
+            "p10": 4,
+            "median": 24,
+            "p90": 68
+          },
+          "batch_cores": {
+            "mean": 29.97,
+            "p10": 4,
+            "median": 24,
+            "p90": 64
+          }
+        },
+        "five_stars": {
+          "mean": 44.1,
+          "p10": 26,
+          "median": 42,
+          "p90": 65,
+          "single_cores": {
+            "mean": 176.38,
+            "p10": 104,
+            "median": 168,
+            "p90": 260
+          },
+          "batch_cores": {
+            "mean": 160.53,
+            "p10": 96,
+            "median": 152,
+            "p90": 236
+          }
+        }
+      },
+      "lunara": {
+        "first": {
+          "mean": 38.31,
+          "p10": 13,
+          "median": 35,
+          "p90": 70,
+          "single_cores": {
+            "mean": 153.22,
+            "p10": 52,
+            "median": 140,
+            "p90": 280
+          },
+          "batch_cores": {
+            "mean": 139.64,
+            "p10": 48,
+            "median": 128,
+            "p90": 252
+          }
+        },
+        "five_stars": {
+          "mean": 195.97,
+          "p10": 138,
+          "median": 192,
+          "p90": 262,
+          "single_cores": {
+            "mean": 783.87,
+            "p10": 552,
+            "median": 768,
+            "p90": 1048
+          },
+          "batch_cores": {
+            "mean": 707.23,
+            "p10": 500,
+            "median": 692,
+            "p90": 944
+          }
+        }
+      },
+      "solaris": {
+        "first": {
+          "mean": 38.18,
+          "p10": 12,
+          "median": 34,
+          "p90": 70,
+          "single_cores": {
+            "mean": 152.73,
+            "p10": 48,
+            "median": 136,
+            "p90": 280
+          },
+          "batch_cores": {
+            "mean": 139.2,
+            "p10": 44,
+            "median": 124,
+            "p90": 252
+          }
+        },
+        "five_stars": {
+          "mean": 195.06,
+          "p10": 137,
+          "median": 191,
+          "p90": 262,
+          "single_cores": {
+            "mean": 780.22,
+            "p10": 548,
+            "median": 764,
+            "p90": 1048
+          },
+          "batch_cores": {
+            "mean": 703.92,
+            "p10": 496,
+            "median": 688,
+            "p90": 944
+          }
+        }
+      },
+      "all_six": {
+        "first": {
+          "mean": 56.33,
+          "p10": 33,
+          "median": 54,
+          "p90": 80
+        },
+        "five_stars": {
+          "mean": 230.71,
+          "p10": 182,
+          "median": 226,
+          "p90": 284
+        }
+      }
+    },
+    "none": {
+      "ingenieur": {
+        "first": {
+          "mean": 8.07,
+          "p10": 1,
+          "median": 6,
+          "p90": 18,
+          "single_cores": {
+            "mean": 32.27,
+            "p10": 4,
+            "median": 24,
+            "p90": 72
+          },
+          "batch_cores": {
+            "mean": 30.61,
+            "p10": 4,
+            "median": 24,
+            "p90": 68
+          }
+        },
+        "five_stars": {
+          "mean": 44.36,
+          "p10": 26,
+          "median": 43,
+          "p90": 65,
+          "single_cores": {
+            "mean": 177.45,
+            "p10": 104,
+            "median": 172,
+            "p90": 260
+          },
+          "batch_cores": {
+            "mean": 161.53,
+            "p10": 96,
+            "median": 156,
+            "p90": 236
+          }
+        }
+      },
+      "lyra": {
+        "first": {
+          "mean": 24.55,
+          "p10": 5,
+          "median": 21,
+          "p90": 49,
+          "single_cores": {
+            "mean": 98.19,
+            "p10": 20,
+            "median": 84,
+            "p90": 196
+          },
+          "batch_cores": {
+            "mean": 90.13,
+            "p10": 20,
+            "median": 76,
+            "p90": 180
+          }
+        },
+        "five_stars": {
+          "mean": 130.79,
+          "p10": 81,
+          "median": 127,
+          "p90": 186,
+          "single_cores": {
+            "mean": 523.14,
+            "p10": 324,
+            "median": 508,
+            "p90": 744
+          },
+          "batch_cores": {
+            "mean": 472.62,
+            "p10": 292,
+            "median": 460,
+            "p90": 672
+          }
+        }
+      },
+      "nova": {
+        "first": {
+          "mean": 24.63,
+          "p10": 5,
+          "median": 21,
+          "p90": 49,
+          "single_cores": {
+            "mean": 98.53,
+            "p10": 20,
+            "median": 84,
+            "p90": 196
+          },
+          "batch_cores": {
+            "mean": 90.45,
+            "p10": 20,
+            "median": 76,
+            "p90": 180
+          }
+        },
+        "five_stars": {
+          "mean": 130.59,
+          "p10": 80,
+          "median": 126,
+          "p90": 186,
+          "single_cores": {
+            "mean": 522.38,
+            "p10": 320,
+            "median": 504,
+            "p90": 744
+          },
+          "batch_cores": {
+            "mean": 471.93,
+            "p10": 288,
+            "median": 456,
+            "p90": 672
+          }
+        }
+      },
+      "kuroi": {
+        "first": {
+          "mean": 7.96,
+          "p10": 1,
+          "median": 6,
+          "p90": 18,
+          "single_cores": {
+            "mean": 31.85,
+            "p10": 4,
+            "median": 24,
+            "p90": 72
+          },
+          "batch_cores": {
+            "mean": 30.24,
+            "p10": 4,
+            "median": 24,
+            "p90": 68
+          }
+        },
+        "five_stars": {
+          "mean": 44.04,
+          "p10": 26,
+          "median": 42,
+          "p90": 64,
+          "single_cores": {
+            "mean": 176.17,
+            "p10": 104,
+            "median": 168,
+            "p90": 256
+          },
+          "batch_cores": {
+            "mean": 160.35,
+            "p10": 96,
+            "median": 152,
+            "p90": 232
+          }
+        }
+      },
+      "lunara": {
+        "first": {
+          "mean": 38.68,
+          "p10": 13,
+          "median": 34,
+          "p90": 70,
+          "single_cores": {
+            "mean": 154.73,
+            "p10": 52,
+            "median": 136,
+            "p90": 280
+          },
+          "batch_cores": {
+            "mean": 141.06,
+            "p10": 48,
+            "median": 124,
+            "p90": 252
+          }
+        },
+        "five_stars": {
+          "mean": 223.18,
+          "p10": 152,
+          "median": 219,
+          "p90": 300,
+          "single_cores": {
+            "mean": 892.7,
+            "p10": 608,
+            "median": 876,
+            "p90": 1200
+          },
+          "batch_cores": {
+            "mean": 805.24,
+            "p10": 548,
+            "median": 792,
+            "p90": 1080
+          }
+        }
+      },
+      "solaris": {
+        "first": {
+          "mean": 38.8,
+          "p10": 13,
+          "median": 35,
+          "p90": 71,
+          "single_cores": {
+            "mean": 155.22,
+            "p10": 52,
+            "median": 140,
+            "p90": 284
+          },
+          "batch_cores": {
+            "mean": 141.49,
+            "p10": 48,
+            "median": 128,
+            "p90": 256
+          }
+        },
+        "five_stars": {
+          "mean": 222.22,
+          "p10": 150,
+          "median": 218,
+          "p90": 300,
+          "single_cores": {
+            "mean": 888.88,
+            "p10": 600,
+            "median": 872,
+            "p90": 1200
+          },
+          "batch_cores": {
+            "mean": 801.81,
+            "p10": 540,
+            "median": 788,
+            "p90": 1080
+          }
+        }
+      },
+      "all_six": {
+        "first": {
+          "mean": 57.32,
+          "p10": 33,
+          "median": 54,
+          "p90": 86
+        },
+        "five_stars": {
+          "mean": 258.49,
+          "p10": 199,
+          "median": 253,
+          "p90": 326
+        }
+      }
+    }
+  },
+  "xp": {
+    "40": 12056,
+    "50": 19933,
+    "60": 30550,
+    "70": 44307,
+    "75": 52488,
+    "80": 61604
+  },
+  "teams": [
+    {
+      "captain": "lunara",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "nova",
+        "kuroi"
+      ],
+      "targets": 1,
+      "choice_index": 0,
+      "damage_after_armor": 9098.69,
+      "dps": 151.64,
+      "heal_upper": 449.09,
+      "remaining_upper": 789.09,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "nova",
+        "kuroi"
+      ],
+      "targets": 1,
+      "choice_index": 1,
+      "damage_after_armor": 8851.06,
+      "dps": 147.52,
+      "heal_upper": 449.09,
+      "remaining_upper": 789.09,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "nova",
+        "kuroi"
+      ],
+      "targets": 1,
+      "choice_index": 2,
+      "damage_after_armor": 8752.01,
+      "dps": 145.87,
+      "heal_upper": 449.09,
+      "remaining_upper": 789.09,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "nova",
+        "kuroi"
+      ],
+      "targets": 3,
+      "choice_index": 0,
+      "damage_after_armor": 9098.69,
+      "dps": 151.64,
+      "heal_upper": 449.09,
+      "remaining_upper": 789.09,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "nova",
+        "kuroi"
+      ],
+      "targets": 3,
+      "choice_index": 1,
+      "damage_after_armor": 9544.43,
+      "dps": 159.07,
+      "heal_upper": 449.09,
+      "remaining_upper": 789.09,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "nova",
+        "kuroi"
+      ],
+      "targets": 3,
+      "choice_index": 2,
+      "damage_after_armor": 8999.64,
+      "dps": 149.99,
+      "heal_upper": 449.09,
+      "remaining_upper": 789.09,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "nova",
+        "solaris"
+      ],
+      "targets": 1,
+      "choice_index": 0,
+      "damage_after_armor": 9163.38,
+      "dps": 152.72,
+      "heal_upper": 449.09,
+      "remaining_upper": 789.09,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "nova",
+        "solaris"
+      ],
+      "targets": 1,
+      "choice_index": 1,
+      "damage_after_armor": 8816.7,
+      "dps": 146.94,
+      "heal_upper": 449.09,
+      "remaining_upper": 789.09,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "nova",
+        "solaris"
+      ],
+      "targets": 1,
+      "choice_index": 2,
+      "damage_after_armor": 8370.96,
+      "dps": 139.52,
+      "heal_upper": 449.09,
+      "remaining_upper": 789.09,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "nova",
+        "solaris"
+      ],
+      "targets": 3,
+      "choice_index": 0,
+      "damage_after_armor": 10758.13,
+      "dps": 179.3,
+      "heal_upper": 449.09,
+      "remaining_upper": 789.09,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "nova",
+        "solaris"
+      ],
+      "targets": 3,
+      "choice_index": 1,
+      "damage_after_armor": 9510.07,
+      "dps": 158.5,
+      "heal_upper": 449.09,
+      "remaining_upper": 789.09,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "nova",
+        "solaris"
+      ],
+      "targets": 3,
+      "choice_index": 2,
+      "damage_after_armor": 9188.15,
+      "dps": 153.14,
+      "heal_upper": 449.09,
+      "remaining_upper": 789.09,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "kuroi",
+        "solaris"
+      ],
+      "targets": 1,
+      "choice_index": 0,
+      "damage_after_armor": 9049.17,
+      "dps": 150.82,
+      "heal_upper": 449.09,
+      "remaining_upper": 789.09,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "kuroi",
+        "solaris"
+      ],
+      "targets": 1,
+      "choice_index": 1,
+      "damage_after_armor": 8702.48,
+      "dps": 145.04,
+      "heal_upper": 449.09,
+      "remaining_upper": 789.09,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "kuroi",
+        "solaris"
+      ],
+      "targets": 1,
+      "choice_index": 2,
+      "damage_after_armor": 8256.74,
+      "dps": 137.61,
+      "heal_upper": 449.09,
+      "remaining_upper": 789.09,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "kuroi",
+        "solaris"
+      ],
+      "targets": 3,
+      "choice_index": 0,
+      "damage_after_armor": 10643.92,
+      "dps": 177.4,
+      "heal_upper": 449.09,
+      "remaining_upper": 789.09,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "kuroi",
+        "solaris"
+      ],
+      "targets": 3,
+      "choice_index": 1,
+      "damage_after_armor": 9395.85,
+      "dps": 156.6,
+      "heal_upper": 449.09,
+      "remaining_upper": 789.09,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "kuroi",
+        "solaris"
+      ],
+      "targets": 3,
+      "choice_index": 2,
+      "damage_after_armor": 9073.93,
+      "dps": 151.23,
+      "heal_upper": 449.09,
+      "remaining_upper": 789.09,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "ingenieur",
+        "nova",
+        "kuroi",
+        "solaris"
+      ],
+      "targets": 1,
+      "choice_index": 0,
+      "damage_after_armor": 9379.26,
+      "dps": 156.32,
+      "heal_upper": 449.09,
+      "remaining_upper": 789.09,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "ingenieur",
+        "nova",
+        "kuroi",
+        "solaris"
+      ],
+      "targets": 1,
+      "choice_index": 1,
+      "damage_after_armor": 9032.58,
+      "dps": 150.54,
+      "heal_upper": 449.09,
+      "remaining_upper": 789.09,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "ingenieur",
+        "nova",
+        "kuroi",
+        "solaris"
+      ],
+      "targets": 1,
+      "choice_index": 2,
+      "damage_after_armor": 8586.84,
+      "dps": 143.11,
+      "heal_upper": 449.09,
+      "remaining_upper": 789.09,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "ingenieur",
+        "nova",
+        "kuroi",
+        "solaris"
+      ],
+      "targets": 3,
+      "choice_index": 0,
+      "damage_after_armor": 10974.01,
+      "dps": 182.9,
+      "heal_upper": 449.09,
+      "remaining_upper": 789.09,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "ingenieur",
+        "nova",
+        "kuroi",
+        "solaris"
+      ],
+      "targets": 3,
+      "choice_index": 1,
+      "damage_after_armor": 9725.95,
+      "dps": 162.1,
+      "heal_upper": 449.09,
+      "remaining_upper": 789.09,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "ingenieur",
+        "nova",
+        "kuroi",
+        "solaris"
+      ],
+      "targets": 3,
+      "choice_index": 2,
+      "damage_after_armor": 9404.03,
+      "dps": 156.73,
+      "heal_upper": 449.09,
+      "remaining_upper": 789.09,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "lyra",
+        "nova",
+        "kuroi",
+        "solaris"
+      ],
+      "targets": 1,
+      "choice_index": 0,
+      "damage_after_armor": 9792.06,
+      "dps": 163.2,
+      "heal_upper": 0.0,
+      "remaining_upper": 340.0,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "lyra",
+        "nova",
+        "kuroi",
+        "solaris"
+      ],
+      "targets": 1,
+      "choice_index": 1,
+      "damage_after_armor": 9445.38,
+      "dps": 157.42,
+      "heal_upper": 0.0,
+      "remaining_upper": 340.0,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "lyra",
+        "nova",
+        "kuroi",
+        "solaris"
+      ],
+      "targets": 1,
+      "choice_index": 2,
+      "damage_after_armor": 8999.64,
+      "dps": 149.99,
+      "heal_upper": 0.0,
+      "remaining_upper": 340.0,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "lyra",
+        "nova",
+        "kuroi",
+        "solaris"
+      ],
+      "targets": 3,
+      "choice_index": 0,
+      "damage_after_armor": 11386.81,
+      "dps": 189.78,
+      "heal_upper": 0.0,
+      "remaining_upper": 340.0,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "lyra",
+        "nova",
+        "kuroi",
+        "solaris"
+      ],
+      "targets": 3,
+      "choice_index": 1,
+      "damage_after_armor": 10138.75,
+      "dps": 168.98,
+      "heal_upper": 0.0,
+      "remaining_upper": 340.0,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "lunara",
+      "fighters": [
+        "lyra",
+        "nova",
+        "kuroi",
+        "solaris"
+      ],
+      "targets": 3,
+      "choice_index": 2,
+      "damage_after_armor": 9816.83,
+      "dps": 163.61,
+      "heal_upper": 0.0,
+      "remaining_upper": 340.0,
+      "max_hull": 1060.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "nova",
+        "kuroi"
+      ],
+      "targets": 1,
+      "choice_index": 0,
+      "damage_after_armor": 9509.75,
+      "dps": 158.5,
+      "heal_upper": 449.09,
+      "remaining_upper": 729.09,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "nova",
+        "kuroi"
+      ],
+      "targets": 1,
+      "choice_index": 1,
+      "damage_after_armor": 9410.69,
+      "dps": 156.84,
+      "heal_upper": 449.09,
+      "remaining_upper": 729.09,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "nova",
+        "kuroi"
+      ],
+      "targets": 1,
+      "choice_index": 2,
+      "damage_after_armor": 9064.01,
+      "dps": 151.07,
+      "heal_upper": 449.09,
+      "remaining_upper": 729.09,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "nova",
+        "kuroi"
+      ],
+      "targets": 3,
+      "choice_index": 0,
+      "damage_after_armor": 11104.5,
+      "dps": 185.07,
+      "heal_upper": 449.09,
+      "remaining_upper": 729.09,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "nova",
+        "kuroi"
+      ],
+      "targets": 3,
+      "choice_index": 1,
+      "damage_after_armor": 9410.69,
+      "dps": 156.84,
+      "heal_upper": 449.09,
+      "remaining_upper": 729.09,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "nova",
+        "kuroi"
+      ],
+      "targets": 3,
+      "choice_index": 2,
+      "damage_after_armor": 9633.56,
+      "dps": 160.56,
+      "heal_upper": 449.09,
+      "remaining_upper": 729.09,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "nova",
+        "lunara"
+      ],
+      "targets": 1,
+      "choice_index": 0,
+      "damage_after_armor": 9475.38,
+      "dps": 157.92,
+      "heal_upper": 449.09,
+      "remaining_upper": 729.09,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "nova",
+        "lunara"
+      ],
+      "targets": 1,
+      "choice_index": 1,
+      "damage_after_armor": 9128.7,
+      "dps": 152.14,
+      "heal_upper": 449.09,
+      "remaining_upper": 729.09,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "nova",
+        "lunara"
+      ],
+      "targets": 1,
+      "choice_index": 2,
+      "damage_after_armor": 8682.96,
+      "dps": 144.72,
+      "heal_upper": 449.09,
+      "remaining_upper": 729.09,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "nova",
+        "lunara"
+      ],
+      "targets": 3,
+      "choice_index": 0,
+      "damage_after_armor": 11070.13,
+      "dps": 184.5,
+      "heal_upper": 449.09,
+      "remaining_upper": 729.09,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "nova",
+        "lunara"
+      ],
+      "targets": 3,
+      "choice_index": 1,
+      "damage_after_armor": 9822.07,
+      "dps": 163.7,
+      "heal_upper": 449.09,
+      "remaining_upper": 729.09,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "nova",
+        "lunara"
+      ],
+      "targets": 3,
+      "choice_index": 2,
+      "damage_after_armor": 9500.15,
+      "dps": 158.34,
+      "heal_upper": 449.09,
+      "remaining_upper": 729.09,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "kuroi",
+        "lunara"
+      ],
+      "targets": 1,
+      "choice_index": 0,
+      "damage_after_armor": 9361.17,
+      "dps": 156.02,
+      "heal_upper": 449.09,
+      "remaining_upper": 729.09,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "kuroi",
+        "lunara"
+      ],
+      "targets": 1,
+      "choice_index": 1,
+      "damage_after_armor": 9014.48,
+      "dps": 150.24,
+      "heal_upper": 449.09,
+      "remaining_upper": 729.09,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "kuroi",
+        "lunara"
+      ],
+      "targets": 1,
+      "choice_index": 2,
+      "damage_after_armor": 8568.74,
+      "dps": 142.81,
+      "heal_upper": 449.09,
+      "remaining_upper": 729.09,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "kuroi",
+        "lunara"
+      ],
+      "targets": 3,
+      "choice_index": 0,
+      "damage_after_armor": 10955.92,
+      "dps": 182.6,
+      "heal_upper": 449.09,
+      "remaining_upper": 729.09,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "kuroi",
+        "lunara"
+      ],
+      "targets": 3,
+      "choice_index": 1,
+      "damage_after_armor": 9707.85,
+      "dps": 161.8,
+      "heal_upper": 449.09,
+      "remaining_upper": 729.09,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "ingenieur",
+        "lyra",
+        "kuroi",
+        "lunara"
+      ],
+      "targets": 3,
+      "choice_index": 2,
+      "damage_after_armor": 9385.93,
+      "dps": 156.43,
+      "heal_upper": 449.09,
+      "remaining_upper": 729.09,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "ingenieur",
+        "nova",
+        "kuroi",
+        "lunara"
+      ],
+      "targets": 1,
+      "choice_index": 0,
+      "damage_after_armor": 9691.26,
+      "dps": 161.52,
+      "heal_upper": 449.09,
+      "remaining_upper": 729.09,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "ingenieur",
+        "nova",
+        "kuroi",
+        "lunara"
+      ],
+      "targets": 1,
+      "choice_index": 1,
+      "damage_after_armor": 9344.58,
+      "dps": 155.74,
+      "heal_upper": 449.09,
+      "remaining_upper": 729.09,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "ingenieur",
+        "nova",
+        "kuroi",
+        "lunara"
+      ],
+      "targets": 1,
+      "choice_index": 2,
+      "damage_after_armor": 8898.84,
+      "dps": 148.31,
+      "heal_upper": 449.09,
+      "remaining_upper": 729.09,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "ingenieur",
+        "nova",
+        "kuroi",
+        "lunara"
+      ],
+      "targets": 3,
+      "choice_index": 0,
+      "damage_after_armor": 11286.01,
+      "dps": 188.1,
+      "heal_upper": 449.09,
+      "remaining_upper": 729.09,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "ingenieur",
+        "nova",
+        "kuroi",
+        "lunara"
+      ],
+      "targets": 3,
+      "choice_index": 1,
+      "damage_after_armor": 10037.95,
+      "dps": 167.3,
+      "heal_upper": 449.09,
+      "remaining_upper": 729.09,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "ingenieur",
+        "nova",
+        "kuroi",
+        "lunara"
+      ],
+      "targets": 3,
+      "choice_index": 2,
+      "damage_after_armor": 9716.03,
+      "dps": 161.93,
+      "heal_upper": 449.09,
+      "remaining_upper": 729.09,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "lyra",
+        "nova",
+        "kuroi",
+        "lunara"
+      ],
+      "targets": 1,
+      "choice_index": 0,
+      "damage_after_armor": 10104.06,
+      "dps": 168.4,
+      "heal_upper": 0.0,
+      "remaining_upper": 280.0,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "lyra",
+        "nova",
+        "kuroi",
+        "lunara"
+      ],
+      "targets": 1,
+      "choice_index": 1,
+      "damage_after_armor": 9757.38,
+      "dps": 162.62,
+      "heal_upper": 0.0,
+      "remaining_upper": 280.0,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "lyra",
+        "nova",
+        "kuroi",
+        "lunara"
+      ],
+      "targets": 1,
+      "choice_index": 2,
+      "damage_after_armor": 9311.64,
+      "dps": 155.19,
+      "heal_upper": 0.0,
+      "remaining_upper": 280.0,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "lyra",
+        "nova",
+        "kuroi",
+        "lunara"
+      ],
+      "targets": 3,
+      "choice_index": 0,
+      "damage_after_armor": 11698.81,
+      "dps": 194.98,
+      "heal_upper": 0.0,
+      "remaining_upper": 280.0,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "lyra",
+        "nova",
+        "kuroi",
+        "lunara"
+      ],
+      "targets": 3,
+      "choice_index": 1,
+      "damage_after_armor": 10450.75,
+      "dps": 174.18,
+      "heal_upper": 0.0,
+      "remaining_upper": 280.0,
+      "max_hull": 1000.0
+    },
+    {
+      "captain": "solaris",
+      "fighters": [
+        "lyra",
+        "nova",
+        "kuroi",
+        "lunara"
+      ],
+      "targets": 3,
+      "choice_index": 2,
+      "damage_after_armor": 10128.83,
+      "dps": 168.81,
+      "heal_upper": 0.0,
+      "remaining_upper": 280.0,
+      "max_hull": 1000.0
+    }
+  ],
+  "mission_examples": {
+    "1/1": 80,
+    "8/15": 330,
+    "15/15": 456
+  }
+}

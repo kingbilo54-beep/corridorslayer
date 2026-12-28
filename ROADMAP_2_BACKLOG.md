@@ -41,3 +41,10 @@ Pygame-Aufnahmen der neuen Sammlung und des HUD liegen vor. Manuelle Sichtabnahm
 Die [Champion-Gesamtprüfung](reports/CHM09_GESAMTPRUEFUNG.md) enthält gerenderte Beschwörungen, Testchoreografien und Performancewerte. Offen bleiben manuelle Sichtabnahme, Kurois Choreografie-Feinschliff, individuelle kosmetische Animationen sowie Damage-Taken- und Defeat-Animationen bei einer späteren Entscheidung über eigene Champion-HP.
 
 Die [Abschlussübersicht](reports/CHM10_ABSCHLUSS.md) trennt produktive Champions, Testvorschauen und offene Freigaben. Der nächste Schritt ist die Entscheidung über die drei neuen Rollen und die manuelle Sichtabnahme.
+
+## Champion-System V2 · zurückgestellte Erweiterungen
+
+- EXP-Items als Gegnerdrops mit eigenständigem Loot- und Balancing-Konzept ausarbeiten. Dropquellen, Seltenheit und Missbrauchsgrenzen vor Umsetzung prüfen.
+- Umschaltbaren Auto-Modus für Champion-Fähigkeiten entwerfen. Manuelle Auswahl bleibt erhalten. Priorität, Zielprüfung und Cooldowns müssen dieselben Regeln wie bei manueller Aktivierung nutzen.
+
+Das [V2-Konzept](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) ersetzt die früheren Werte- und Poolvorschläge. Die bisherigen Vorschauen bleiben historische Nachweise.

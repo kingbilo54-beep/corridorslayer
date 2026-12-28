@@ -7,3 +7,5 @@ Die zwölf bisherigen Nicht-Champion-Drohnen sind im bestehenden Ziehungssystem 
 Ersetzte Originaldateien sind mit SHA-256 und ursprünglichem Pfad im [Archivmanifest](../asset_archive/legacy_champions/manifest.json) erfasst. Der Renderer verwendet für die drei aktiven Champions nun die neuen Master und Porträts.
 
 Prüfung: 3 historische Manifesttests, 1 Katalogtest und 20 Progressionstests bestanden. Beim Progressionstest meldete Windows am Prozessende eine gesperrte temporäre Logdatei; die Tests selbst bestanden.
+
+**Einordnung** Dieser Bericht dokumentiert den damaligen Implementierungsstand. Die neueren Designvorschläge für Mannschaft, Fähigkeiten und Beschwörung stehen in der [V2-Entscheidungsvorlage](CHM08_CHAMPION_ENTSCHEIDUNG.md). Sie sind noch nicht produktiv aktiviert.
