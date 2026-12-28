@@ -11,14 +11,14 @@ class EconomyReviewTests(unittest.TestCase):
     def test_inventory_and_no_module_core_cost(self):
         data = build()
         self.assertEqual(len(data["hulls"]), 11)
-        self.assertEqual(sum(r["gate"]["cores"] for r in data["hulls"]), 14)
+        self.assertEqual(sum(r["gate"]["cores"] for r in data["hulls"]), 42)
         self.assertEqual(len(data["modules"]), 124)
         self.assertTrue(all(r["cores"] == 0 for r in data["modules"]))
         self.assertEqual(len(data["technologies"]), 11)
 
-    def test_proposals_are_ordered_and_do_not_change_live_prices(self):
+    def test_proposals_are_ordered_and_live_prices_use_c2(self):
         import economy_pricing
-        self.assertEqual(economy_pricing.HULL_UPGRADE_PRICES[8], 26000)
+        self.assertEqual(economy_pricing.HULL_UPGRADE_PRICES[8], 105000)
         for mode in ("B","C"):
             p = MODELS[mode]["prices"]
             self.assertEqual(sorted(p.values()),list(p.values()))

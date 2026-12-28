@@ -83,11 +83,12 @@ class ReviewSimulation(CoreSimulation):
         extra = self.model["extra"]
         def quote(modules, kind, key=None):
             q = original(modules, kind, key)
-            if not q or kind != "ship" or not extra.get(q.target):
+            if not q or kind != "ship":
                 return q
-            cores = q.cores + extra[q.target]
+            cores = q.cores - economy_pricing.HULL_EXTRA_CORES.get(q.target, 0) + extra.get(q.target, 0)
             req = tuple(r for r in q.requirements if r.label != "Data Cores")
-            req += (unlock.Requirement("Data Cores", int(modules.data_cores), cores),)
+            if cores:
+                req += (unlock.Requirement("Data Cores", int(modules.data_cores), cores),)
             return replace(q, cores=cores, requirements=req)
         with patch.object(unlock, "quote", quote):
             return super().run()

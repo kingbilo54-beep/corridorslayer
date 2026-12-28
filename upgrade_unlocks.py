@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 
 from rpg_config import CAMPAIGN_COUNT
+from economy_pricing import HULL_EXTRA_CORES
 
 STAGES_PER_SECTOR = 15
 
@@ -206,6 +207,7 @@ def quote(modules, kind, key=None):
                                 modules.ship_hull_level,
                                 required_hull if required_hull is not None else len(HULL_MODULE_LIMITS) + 1))
     rows.append(Requirement("Credits", int(modules.credits), int(price)))
-    if gate.cores:
-        rows.append(Requirement("Data Cores", int(modules.data_cores), gate.cores))
-    return UpgradeQuote(kind, key, target, int(price), gate.cores, tuple(rows))
+    cores = gate.cores + (HULL_EXTRA_CORES.get(target, 0) if kind == "ship" else 0)
+    if cores:
+        rows.append(Requirement("Data Cores", int(modules.data_cores), cores))
+    return UpgradeQuote(kind, key, target, int(price), cores, tuple(rows))

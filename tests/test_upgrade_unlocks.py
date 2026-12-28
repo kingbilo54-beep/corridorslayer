@@ -68,7 +68,7 @@ class UpgradeUnlockTests(unittest.TestCase):
         m.data_cores = 0
         with self.assertRaises(ValueError):
             m.upgrade_ship()
-        m.data_cores = 1
+        m.data_cores = m.upgrade_quote("ship").cores
         before = (m.credits, m.data_cores, m.ship_hull_level)
         with mock.patch.object(m, "save", return_value=False):
             with self.assertRaises(OSError):
@@ -111,7 +111,7 @@ class UpgradeUnlockTests(unittest.TestCase):
     def test_all_gates_reachable_in_first_campaign_without_repeats(self):
         m = self.modules
         # Isolate gating from price affordability. Check XP from actual first clears.
-        m.credits, m.data_cores = 10**12, 0
+        m.credits, m.data_cores = 10**12, 10**6
         self.assertEqual(set(HULL_GATES), set(range(2, SHIP_MAX_LEVEL + 1)))
         self.assertEqual(set(MODULE_GATES), set(range(2, 16)))
         for sector in range(1, rpg_config.CAMPAIGN_COUNT + 1):

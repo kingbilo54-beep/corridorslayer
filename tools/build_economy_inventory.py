@@ -49,13 +49,14 @@ def minimum_hull_paths():
         result.append(dict(hull=target,modules=dict(zip(keys,best)),
             module_credits=module_cost(best),
             hull_credits=sum(v for n,v in prices.HULL_UPGRADE_PRICES.items() if n<=target),
-            hull_cores=sum(g.cores for n,g in gates.HULL_GATES.items() if n<=target)))
+            hull_cores=sum(g.cores + prices.HULL_EXTRA_CORES.get(n,0) for n,g in gates.HULL_GATES.items() if n<=target)))
     return result
 
 
 def build():
     m = modules.FortressModules(persistence_enabled=False)
-    hulls = [dict(target=n,credits=prices.HULL_UPGRADE_PRICES[n],gate=asdict(g))
+    hulls = [dict(target=n,credits=prices.HULL_UPGRADE_PRICES[n],
+                  gate={**asdict(g), "cores": g.cores + prices.HULL_EXTRA_CORES.get(n,0)})
              for n,g in gates.HULL_GATES.items()]
     mods = []
     for key,mod in m.modules.items():

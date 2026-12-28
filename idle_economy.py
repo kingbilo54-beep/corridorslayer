@@ -2,12 +2,13 @@
 import math
 
 import rpg_config as cfg
+from economy_pricing import ACTIVE_CREDIT_SCALE
 
 WINDOW = 24 * 3600
 GRACE = 2 * 3600
 PAID_LIMIT = 8 * 3600
 CORE_LIMIT = 5
-CREDIT_SCALE = 0.20
+CREDIT_SCALE = 0.20 * ACTIVE_CREDIT_SCALE
 
 
 def initial_state(start=0.0, used=0.0, cores=0, credits=0):

@@ -16,7 +16,7 @@ class IdleEconomyTests(unittest.TestCase):
         self.assertEqual(idle.advance(s, self.START, self.START + 7199, 100), (0, 0))
         self.assertEqual(idle.advance(s, self.START + 7199, self.START + 7200, 100), (0, 0))
         credits, _ = idle.advance(s, self.START + 7200, self.START + 7260, 100)
-        self.assertEqual(credits, int(100 * .22 * .45 * .55 * .55 * 60 * .2))
+        self.assertEqual(credits, int(100 * .22 * .45 * .55 * .55 * 60 * idle.CREDIT_SCALE))
 
     def test_live_offline_and_restarts_share_budget(self):
         whole = idle.initial_state()
@@ -36,7 +36,7 @@ class IdleEconomyTests(unittest.TestCase):
     def test_credit_cap_scaled_and_skills_cannot_exceed_it(self):
         state = idle.initial_state()
         credits, cores = idle.advance(state, self.START, self.START + 20 * 3600, 1000, 3, 10, .5)
-        self.assertEqual(credits, int(cfg.idle_report_cap_credits(1000, .5, 3) * .2))
+        self.assertEqual(credits, int(cfg.idle_report_cap_credits(1000, .5, 3) * idle.CREDIT_SCALE))
         self.assertEqual(cores, 5)
         self.assertEqual(idle.advance(state, self.START + 20 * 3600,
                                       self.START + 23 * 3600, 1000, 3, 10, .5), (0, 0))
@@ -46,7 +46,7 @@ class IdleEconomyTests(unittest.TestCase):
         _, _ = idle.advance(state, self.START, self.START + 24 * 3600,
                             1122, 1.11, .45, 0, cap_nominal=678)
         self.assertEqual(state["credits_used"],
-                         int(cfg.idle_report_cap_credits(678, 0, 1.11) * .2))
+                         int(cfg.idle_report_cap_credits(678, 0, 1.11) * idle.CREDIT_SCALE))
 
     def test_window_rollover_splits_and_preserves_grace(self):
         state = idle.initial_state()

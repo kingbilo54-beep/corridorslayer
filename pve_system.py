@@ -1,6 +1,7 @@
 """CORRIDOR SLAYER | PvE Combat & Dynamic Upgrade Engine."""
 import math
 import random
+from economy_pricing import ACTIVE_CREDIT_SCALE, REPEAT_CREDIT_SCALE, REGULAR_CORE_DROP_SCALE
 import openpyxl
 import os
 from pathlib import Path   # SCHRITT 1c: Excel-Pfad unabhaengig vom Arbeitsordner
@@ -6043,30 +6044,23 @@ class PvECombat:
                 return
             enemy._v2_reward_booked = True
             _, total = logistics.stats.credits(enemy.reward, getattr(self, "v2_radar_level", 1))
-            reward = int(total * BAL_CREDITS)
+            raw_credit = total * BAL_CREDITS
         else:
-            gain_mult = (1.0 + self.mod("credit_pct", 0.0)) * BAL_CREDITS
-            reward = int(enemy.reward * gain_mult)
-        self.credits += reward
-        self.credits += int(self.mod("salvage_flat", 0))
-        # PAKET 7C/8.4: BALANCING DER CORE-VERGABE.
-        # Erstbeendung: 30% je Kill (vorher 100% - das
-        # flutete den Skill-Baum nach einer Kampagne).
-        # Wiederholung: 10% je Kill, Elite-Stufen (5,10)
-        # 25%, Boss 1 garantiert - Farmen lohnt nur
-        # noch marginal, First-Clear bleibt im Vorteil.
+            raw_credit = enemy.reward * (1.0 + self.mod("credit_pct", 0.0)) * BAL_CREDITS
+        reward = int(raw_credit * ACTIVE_CREDIT_SCALE) + int(self.mod("salvage_flat", 0))
         if self.is_repeat:
-            if self.stage_id == 15:
-                cores = 1
-            elif self.stage_id in (5, 10):
-                cores = 1 if random.random() < 0.25 else 0
-            else:
-                cores = 1 if random.random() < 0.10 else 0
-            if random.random() < self.mod("core_chance", 0.0):
-                cores += 1
+            reward = int(reward * REPEAT_CREDIT_SCALE)
+        self.credits += reward
+        # Unabhängige Würfe für Grundchance und Radar. Garantierte
+        # Boss-Cores bleiben von der Reduktion für normale Gegner unberührt.
+        if enemy.is_boss:
+            base = 1.0 if self.is_repeat and self.stage_id == 15 else (0.10 if self.is_repeat else 0.30)
+            bonus = max(0.0, self.mod("core_chance", 0.0))
         else:
-            cores = (1 if random.random() < 0.30 else 0) \
-                    + (1 if random.random() < self.mod("core_chance", 0.0) else 0)
+            base = (0.25 if self.stage_id in (5, 10) else 0.10) if self.is_repeat else 0.30
+            base *= REGULAR_CORE_DROP_SCALE
+            bonus = max(0.0, self.mod("core_chance", 0.0)) * REGULAR_CORE_DROP_SCALE
+        cores = int(random.random() < base) + int(random.random() < bonus)
         self.data_cores_earned += cores
         if logistics:
             before = logistics.charges

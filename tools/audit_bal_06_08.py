@@ -366,6 +366,9 @@ class Simulation:
         with patch.object(ms.FortressModules,"ship_upgrade_cost",hull_price), \
              patch.object(ms,"module_upgrade_cost",module_price), \
              patch.object(pve,"BAL_CREDITS",pve.BAL_CREDITS*rules["active_scale"]), \
+             patch.object(pve,"ACTIVE_CREDIT_SCALE",1.), \
+             patch.object(pve,"REPEAT_CREDIT_SCALE",1.), \
+             patch.object(pve,"REGULAR_CORE_DROP_SCALE",1.), \
              patch.object(idle_economy,"CREDIT_SCALE",rules["idle_scale"]), \
              patch.object(qs,"day_key",lambda *a: self.date().date().isoformat()), \
              patch.object(qs,"week_key",lambda *a: "%04d-W%02d"%self.date().isocalendar()[:2]):

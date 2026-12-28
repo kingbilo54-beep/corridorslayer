@@ -77,7 +77,7 @@ class UpgradeCostCurveTests(unittest.TestCase):
 
     def test_hull_list_prices_and_gates_remain_independent(self):
         fortress = modules.FortressModules(persistence_enabled=False)
-        expected = [300, 1200, 2500, 5200, 9500, 15500, 26000, 42000, 65000, 350000, 900000]
+        expected = [300, 2000, 4500, 10000, 21000, 50000, 105000, 140000, 175000, 350000, 900000]
         self.assertEqual([fortress.ship_upgrade_cost(i) for i in range(1, 12)], expected)
         self.assertIsNone(fortress.ship_upgrade_cost(12))
         for key in fortress.modules:

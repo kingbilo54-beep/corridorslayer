@@ -1,0 +1,349 @@
+{
+  "note": "Proposal only. Quantiles P10/median/P90; >60 means censored. Full-hit 1%/5%/1%, pity70. Shared XP, one-time targeted milestones. Budget shares voluntary.",
+  "proposal": {
+    "rare_full": 0.01,
+    "shards": [
+      0.16,
+      0.055,
+      0.15
+    ],
+    "size": [
+      4,
+      2,
+      5
+    ],
+    "xp": 0.35,
+    "item": 240
+  },
+  "milestone_shards": {
+    "R": 6,
+    "E": 7,
+    "L": 10
+  },
+  "xp80": 50021,
+  "budgets": [
+    {
+      "seed": 1901,
+      "strategy": "balanced",
+      "safe_day30": 1198,
+      "safe_day60": 2418,
+      "reserve": 7,
+      "ng_core_rate": 40.69,
+      "observed_ng_days": 2.0
+    },
+    {
+      "seed": 1902,
+      "strategy": "balanced",
+      "safe_day30": 1321,
+      "safe_day60": 2637,
+      "reserve": 7,
+      "ng_core_rate": 43.88,
+      "observed_ng_days": 2.01
+    },
+    {
+      "seed": 1903,
+      "strategy": "balanced",
+      "safe_day30": 1279,
+      "safe_day60": 2558,
+      "reserve": 7,
+      "ng_core_rate": 42.61,
+      "observed_ng_days": 3.03
+    },
+    {
+      "seed": 1901,
+      "strategy": "defense",
+      "safe_day30": 1240,
+      "safe_day60": 2512,
+      "reserve": 7,
+      "ng_core_rate": 42.4,
+      "observed_ng_days": 5.0
+    },
+    {
+      "seed": 1902,
+      "strategy": "defense",
+      "safe_day30": 1328,
+      "safe_day60": 2690,
+      "reserve": 7,
+      "ng_core_rate": 45.41,
+      "observed_ng_days": 4.01
+    },
+    {
+      "seed": 1903,
+      "strategy": "defense",
+      "safe_day30": 1265,
+      "safe_day60": 2536,
+      "reserve": 7,
+      "ng_core_rate": 42.37,
+      "observed_ng_days": 4.01
+    },
+    {
+      "seed": 1901,
+      "strategy": "offense",
+      "safe_day30": 1247,
+      "safe_day60": 2555,
+      "reserve": 61,
+      "ng_core_rate": 43.59,
+      "observed_ng_days": 3.99
+    },
+    {
+      "seed": 1902,
+      "strategy": "offense",
+      "safe_day30": 1242,
+      "safe_day60": 2548,
+      "reserve": 55,
+      "ng_core_rate": 43.53,
+      "observed_ng_days": 4.0
+    },
+    {
+      "seed": 1903,
+      "strategy": "offense",
+      "safe_day30": 1126,
+      "safe_day60": 2290,
+      "reserve": 61,
+      "ng_core_rate": 38.79,
+      "observed_ng_days": 4.0
+    }
+  ],
+  "results": [
+    {
+      "name": "Ingenieur",
+      "budget_share": 0.1,
+      "runs": 2700,
+      "first": "5/6/8",
+      "stars": ">60/>60/>60",
+      "complete": ">60/>60/>60",
+      "by60_pct": 0.85,
+      "target_pct": 0.0
+    },
+    {
+      "name": "Lyra",
+      "budget_share": 0.1,
+      "runs": 2700,
+      "first": "5/6/8",
+      "stars": ">60/>60/>60",
+      "complete": ">60/>60/>60",
+      "by60_pct": 2.3,
+      "target_pct": 0.48
+    },
+    {
+      "name": "Nova",
+      "budget_share": 0.1,
+      "runs": 2700,
+      "first": "5/6/8",
+      "stars": ">60/>60/>60",
+      "complete": ">60/>60/>60",
+      "by60_pct": 2.93,
+      "target_pct": 0.59
+    },
+    {
+      "name": "Kuroi",
+      "budget_share": 0.1,
+      "runs": 2700,
+      "first": "2/3/4",
+      "stars": ">60/>60/>60",
+      "complete": ">60/>60/>60",
+      "by60_pct": 0.33,
+      "target_pct": 0.33
+    },
+    {
+      "name": "Lunara",
+      "budget_share": 0.1,
+      "runs": 2700,
+      "first": "2/3/4",
+      "stars": ">60/>60/>60",
+      "complete": ">60/>60/>60",
+      "by60_pct": 0.0,
+      "target_pct": 0.0
+    },
+    {
+      "name": "Solaris",
+      "budget_share": 0.1,
+      "runs": 2700,
+      "first": "2/3/4",
+      "stars": ">60/>60/>60",
+      "complete": ">60/>60/>60",
+      "by60_pct": 0.07,
+      "target_pct": 0.07
+    },
+    {
+      "name": "Ingenieur",
+      "budget_share": 0.25,
+      "runs": 2700,
+      "first": "5/5/8",
+      "stars": "41/58/>60",
+      "complete": "41/58/>60",
+      "by60_pct": 52.7,
+      "target_pct": 3.67
+    },
+    {
+      "name": "Lyra",
+      "budget_share": 0.25,
+      "runs": 2700,
+      "first": "5/5/8",
+      "stars": "36/>60/>60",
+      "complete": "36/>60/>60",
+      "by60_pct": 39.93,
+      "target_pct": 11.96
+    },
+    {
+      "name": "Nova",
+      "budget_share": 0.25,
+      "runs": 2700,
+      "first": "5/5/8",
+      "stars": "35/>60/>60",
+      "complete": "35/>60/>60",
+      "by60_pct": 39.26,
+      "target_pct": 12.7
+    },
+    {
+      "name": "Kuroi",
+      "budget_share": 0.25,
+      "runs": 2700,
+      "first": "2/3/4",
+      "stars": ">60/>60/>60",
+      "complete": ">60/>60/>60",
+      "by60_pct": 7.81,
+      "target_pct": 6.3
+    },
+    {
+      "name": "Lunara",
+      "budget_share": 0.25,
+      "runs": 2700,
+      "first": "2/3/4",
+      "stars": ">60/>60/>60",
+      "complete": ">60/>60/>60",
+      "by60_pct": 8.44,
+      "target_pct": 7.63
+    },
+    {
+      "name": "Solaris",
+      "budget_share": 0.25,
+      "runs": 2700,
+      "first": "2/3/4",
+      "stars": ">60/>60/>60",
+      "complete": ">60/>60/>60",
+      "by60_pct": 9.15,
+      "target_pct": 7.89
+    },
+    {
+      "name": "Ingenieur",
+      "budget_share": 0.5,
+      "runs": 2700,
+      "first": "3/5/5",
+      "stars": "21/30/40",
+      "complete": "27/30/40",
+      "by60_pct": 99.96,
+      "target_pct": 33.41
+    },
+    {
+      "name": "Lyra",
+      "budget_share": 0.5,
+      "runs": 2700,
+      "first": "4/5/6",
+      "stars": "19/35/57",
+      "complete": "27/35/57",
+      "by60_pct": 93.07,
+      "target_pct": 27.7
+    },
+    {
+      "name": "Nova",
+      "budget_share": 0.5,
+      "runs": 2700,
+      "first": "3/5/6",
+      "stars": "19/34/58",
+      "complete": "27/34/58",
+      "by60_pct": 91.78,
+      "target_pct": 24.81
+    },
+    {
+      "name": "Kuroi",
+      "budget_share": 0.5,
+      "runs": 2700,
+      "first": "2/3/4",
+      "stars": "32/48/>60",
+      "complete": "32/48/>60",
+      "by60_pct": 77.44,
+      "target_pct": 38.67
+    },
+    {
+      "name": "Lunara",
+      "budget_share": 0.5,
+      "runs": 2700,
+      "first": "2/3/4",
+      "stars": "33/48/>60",
+      "complete": "33/48/>60",
+      "by60_pct": 79.93,
+      "target_pct": 41.74
+    },
+    {
+      "name": "Solaris",
+      "budget_share": 0.5,
+      "runs": 2700,
+      "first": "2/3/4",
+      "stars": "32/48/>60",
+      "complete": "32/48/>60",
+      "by60_pct": 78.37,
+      "target_pct": 38.52
+    },
+    {
+      "name": "Ingenieur",
+      "budget_share": 1.0,
+      "runs": 2700,
+      "first": "3/4/5",
+      "stars": "11/16/21",
+      "complete": "25/26/28",
+      "by60_pct": 100.0,
+      "target_pct": 0.0
+    },
+    {
+      "name": "Lyra",
+      "budget_share": 1.0,
+      "runs": 2700,
+      "first": "3/4/5",
+      "stars": "10/17/28",
+      "complete": "25/26/28",
+      "by60_pct": 100.0,
+      "target_pct": 2.81
+    },
+    {
+      "name": "Nova",
+      "budget_share": 1.0,
+      "runs": 2700,
+      "first": "3/4/5",
+      "stars": "10/18/29",
+      "complete": "25/27/29",
+      "by60_pct": 100.0,
+      "target_pct": 2.89
+    },
+    {
+      "name": "Kuroi",
+      "budget_share": 1.0,
+      "runs": 2700,
+      "first": "2/3/3",
+      "stars": "17/25/36",
+      "complete": "25/27/36",
+      "by60_pct": 99.96,
+      "target_pct": 1.93
+    },
+    {
+      "name": "Lunara",
+      "budget_share": 1.0,
+      "runs": 2700,
+      "first": "2/3/3",
+      "stars": "16/25/36",
+      "complete": "25/27/36",
+      "by60_pct": 99.96,
+      "target_pct": 1.26
+    },
+    {
+      "name": "Solaris",
+      "budget_share": 1.0,
+      "runs": 2700,
+      "first": "2/3/4",
+      "stars": "17/25/36",
+      "complete": "25/27/36",
+      "by60_pct": 100.0,
+      "target_pct": 1.78
+    }
+  ]
+}

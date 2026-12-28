@@ -30,7 +30,7 @@ class ChampionFinalReviewTests(unittest.TestCase):
         self.addCleanup(setattr, audit, "ORIGINAL_HULL_PRICE", audit.ORIGINAL_HULL_PRICE)
         configure_current_prices()
         ship = audit.ms.FortressModules(persistence_enabled=False)
-        self.assertEqual(audit.ORIGINAL_HULL_PRICE(ship, 7), 26000)
+        self.assertEqual(audit.ORIGINAL_HULL_PRICE(ship, 7), 105000)
         self.assertEqual(audit.ORIGINAL_MODULE_PRICE("kanonen", 2),
                          audit.ms.module_upgrade_cost("kanonen", 2))
         self.assertIsNot(audit.ORIGINAL_HULL_PRICE, audit.ms.FortressModules.legacy_ship_upgrade_cost)

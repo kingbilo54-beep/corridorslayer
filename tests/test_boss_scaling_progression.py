@@ -110,7 +110,7 @@ class BossScalingProgressionTests(unittest.TestCase):
         self.assertTrue(combat.stage_cleared)
         self.assertEqual(combat.kill_stats["boss"], 1)
         self.assertEqual(combat.credits - before_credits,
-                         int(boss.reward * pve.BAL_CREDITS))
+                         int(boss.reward * pve.BAL_CREDITS * pve.ACTIVE_CREDIT_SCALE))
 
     def test_final_boss_requires_both_pools_before_rewards(self):
         combat, _ = self._spawn_boss(campaign=8, stage=15)

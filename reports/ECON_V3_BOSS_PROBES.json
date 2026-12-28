@@ -1,0 +1,3134 @@
+[
+  {
+    "seed": 1901,
+    "strategy": "balanced",
+    "sector": 11,
+    "build": "first_loss",
+    "control": "no_guard",
+    "hull": 5,
+    "modules": {
+      "kanonen": 6,
+      "schild": 6,
+      "huelle": 7,
+      "reaktor": 6,
+      "antrieb": 7,
+      "hangar": 6,
+      "radar": 7,
+      "reparatur": 7
+    },
+    "level": 41,
+    "original_won": false,
+    "original_seconds": 35.07,
+    "won": false,
+    "seconds": 31.1,
+    "hp": 0.0,
+    "damage": {
+      "raw": 7576.59836382723,
+      "applied": 6430,
+      "events": 23
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "balanced",
+    "sector": 11,
+    "build": "first_loss",
+    "control": "reactive",
+    "hull": 5,
+    "modules": {
+      "kanonen": 6,
+      "schild": 6,
+      "huelle": 7,
+      "reaktor": 6,
+      "antrieb": 7,
+      "hangar": 6,
+      "radar": 7,
+      "reparatur": 7
+    },
+    "level": 41,
+    "original_won": false,
+    "original_seconds": 35.07,
+    "won": false,
+    "seconds": 35.07,
+    "hp": 0.0,
+    "damage": {
+      "raw": 8616.22600778795,
+      "applied": 6336,
+      "events": 25
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "balanced",
+    "sector": 11,
+    "build": "first_loss",
+    "control": "early_guard",
+    "hull": 5,
+    "modules": {
+      "kanonen": 6,
+      "schild": 6,
+      "huelle": 7,
+      "reaktor": 6,
+      "antrieb": 7,
+      "hangar": 6,
+      "radar": 7,
+      "reparatur": 7
+    },
+    "level": 41,
+    "original_won": false,
+    "original_seconds": 35.07,
+    "won": false,
+    "seconds": 38.83,
+    "hp": 0.0,
+    "damage": {
+      "raw": 9877.881269603376,
+      "applied": 6677,
+      "events": 29
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "balanced",
+    "sector": 11,
+    "build": "first_win",
+    "control": "no_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 8,
+      "reaktor": 7,
+      "antrieb": 8,
+      "hangar": 8,
+      "radar": 8,
+      "reparatur": 8
+    },
+    "level": 44,
+    "original_won": true,
+    "original_seconds": 27.43,
+    "won": true,
+    "seconds": 27.43,
+    "hp": 1657.9,
+    "damage": {
+      "raw": 11244.59406537648,
+      "applied": 8869,
+      "events": 26
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "balanced",
+    "sector": 11,
+    "build": "first_win",
+    "control": "reactive",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 8,
+      "reaktor": 7,
+      "antrieb": 8,
+      "hangar": 8,
+      "radar": 8,
+      "reparatur": 8
+    },
+    "level": 44,
+    "original_won": true,
+    "original_seconds": 27.43,
+    "won": true,
+    "seconds": 27.43,
+    "hp": 3015.9,
+    "damage": {
+      "raw": 11244.59406537648,
+      "applied": 7511,
+      "events": 26
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "balanced",
+    "sector": 11,
+    "build": "first_win",
+    "control": "early_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 8,
+      "reaktor": 7,
+      "antrieb": 8,
+      "hangar": 8,
+      "radar": 8,
+      "reparatur": 8
+    },
+    "level": 44,
+    "original_won": true,
+    "original_seconds": 27.43,
+    "won": true,
+    "seconds": 27.43,
+    "hp": 3136.9,
+    "damage": {
+      "raw": 11244.59406537648,
+      "applied": 7390,
+      "events": 26
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "balanced",
+    "sector": 15,
+    "build": "first_loss",
+    "control": "no_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 9,
+      "reaktor": 8,
+      "antrieb": 8,
+      "hangar": 8,
+      "radar": 9,
+      "reparatur": 9
+    },
+    "level": 49,
+    "original_won": false,
+    "original_seconds": 38.9,
+    "won": false,
+    "seconds": 31.0,
+    "hp": 0.0,
+    "damage": {
+      "raw": 22056.506250000002,
+      "applied": 17423,
+      "events": 8
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "balanced",
+    "sector": 15,
+    "build": "first_loss",
+    "control": "reactive",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 9,
+      "reaktor": 8,
+      "antrieb": 8,
+      "hangar": 8,
+      "radar": 9,
+      "reparatur": 9
+    },
+    "level": 49,
+    "original_won": false,
+    "original_seconds": 38.9,
+    "won": false,
+    "seconds": 38.9,
+    "hp": 0.0,
+    "damage": {
+      "raw": 26134.381250000002,
+      "applied": 15719,
+      "events": 10
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "balanced",
+    "sector": 15,
+    "build": "first_loss",
+    "control": "early_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 9,
+      "reaktor": 8,
+      "antrieb": 8,
+      "hangar": 8,
+      "radar": 9,
+      "reparatur": 9
+    },
+    "level": 49,
+    "original_won": false,
+    "original_seconds": 38.9,
+    "won": false,
+    "seconds": 31.0,
+    "hp": 0.0,
+    "damage": {
+      "raw": 22056.506250000002,
+      "applied": 17423,
+      "events": 8
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "balanced",
+    "sector": 15,
+    "build": "first_win",
+    "control": "no_guard",
+    "hull": 9,
+    "modules": {
+      "kanonen": 10,
+      "schild": 10,
+      "huelle": 11,
+      "reaktor": 10,
+      "antrieb": 11,
+      "hangar": 11,
+      "radar": 11,
+      "reparatur": 11
+    },
+    "level": 60,
+    "original_won": true,
+    "original_seconds": 75.47,
+    "won": false,
+    "seconds": 63.73,
+    "hp": 0.0,
+    "damage": {
+      "raw": 55052.600000000006,
+      "applied": 40178,
+      "events": 18
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "balanced",
+    "sector": 15,
+    "build": "first_win",
+    "control": "reactive",
+    "hull": 9,
+    "modules": {
+      "kanonen": 10,
+      "schild": 10,
+      "huelle": 11,
+      "reaktor": 10,
+      "antrieb": 11,
+      "hangar": 11,
+      "radar": 11,
+      "reparatur": 11
+    },
+    "level": 60,
+    "original_won": true,
+    "original_seconds": 75.47,
+    "won": true,
+    "seconds": 75.47,
+    "hp": 5610.9,
+    "damage": {
+      "raw": 66190.75,
+      "applied": 33903,
+      "events": 21
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "balanced",
+    "sector": 15,
+    "build": "first_win",
+    "control": "early_guard",
+    "hull": 9,
+    "modules": {
+      "kanonen": 10,
+      "schild": 10,
+      "huelle": 11,
+      "reaktor": 10,
+      "antrieb": 11,
+      "hangar": 11,
+      "radar": 11,
+      "reparatur": 11
+    },
+    "level": 60,
+    "original_won": true,
+    "original_seconds": 75.47,
+    "won": false,
+    "seconds": 65.9,
+    "hp": 0.0,
+    "damage": {
+      "raw": 60563.75000000001,
+      "applied": 43151,
+      "events": 19
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "balanced",
+    "sector": 11,
+    "build": "first_loss",
+    "control": "no_guard",
+    "hull": 5,
+    "modules": {
+      "kanonen": 6,
+      "schild": 6,
+      "huelle": 7,
+      "reaktor": 6,
+      "antrieb": 7,
+      "hangar": 7,
+      "radar": 7,
+      "reparatur": 7
+    },
+    "level": 41,
+    "original_won": false,
+    "original_seconds": 31.57,
+    "won": false,
+    "seconds": 30.8,
+    "hp": 0.0,
+    "damage": {
+      "raw": 7648.09744829572,
+      "applied": 6492,
+      "events": 22
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "balanced",
+    "sector": 11,
+    "build": "first_loss",
+    "control": "reactive",
+    "hull": 5,
+    "modules": {
+      "kanonen": 6,
+      "schild": 6,
+      "huelle": 7,
+      "reaktor": 6,
+      "antrieb": 7,
+      "hangar": 7,
+      "radar": 7,
+      "reparatur": 7
+    },
+    "level": 41,
+    "original_won": false,
+    "original_seconds": 31.57,
+    "won": false,
+    "seconds": 31.57,
+    "hp": 0.0,
+    "damage": {
+      "raw": 8917.09744829572,
+      "applied": 6392,
+      "events": 25
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "balanced",
+    "sector": 11,
+    "build": "first_loss",
+    "control": "early_guard",
+    "hull": 5,
+    "modules": {
+      "kanonen": 6,
+      "schild": 6,
+      "huelle": 7,
+      "reaktor": 6,
+      "antrieb": 7,
+      "hangar": 7,
+      "radar": 7,
+      "reparatur": 7
+    },
+    "level": 41,
+    "original_won": false,
+    "original_seconds": 31.57,
+    "won": false,
+    "seconds": 35.0,
+    "hp": 0.0,
+    "damage": {
+      "raw": 9732.072024543346,
+      "applied": 6776,
+      "events": 28
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "balanced",
+    "sector": 11,
+    "build": "first_win",
+    "control": "no_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 8,
+      "reaktor": 7,
+      "antrieb": 8,
+      "hangar": 8,
+      "radar": 8,
+      "reparatur": 8
+    },
+    "level": 44,
+    "original_won": true,
+    "original_seconds": 25.83,
+    "won": true,
+    "seconds": 25.83,
+    "hp": 1217.5,
+    "damage": {
+      "raw": 11767.294585907372,
+      "applied": 9282,
+      "events": 25
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "balanced",
+    "sector": 11,
+    "build": "first_win",
+    "control": "reactive",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 8,
+      "reaktor": 7,
+      "antrieb": 8,
+      "hangar": 8,
+      "radar": 8,
+      "reparatur": 8
+    },
+    "level": 44,
+    "original_won": true,
+    "original_seconds": 25.83,
+    "won": true,
+    "seconds": 25.83,
+    "hp": 4315.5,
+    "damage": {
+      "raw": 11767.294585907372,
+      "applied": 6184,
+      "events": 25
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "balanced",
+    "sector": 11,
+    "build": "first_win",
+    "control": "early_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 8,
+      "reaktor": 7,
+      "antrieb": 8,
+      "hangar": 8,
+      "radar": 8,
+      "reparatur": 8
+    },
+    "level": 44,
+    "original_won": true,
+    "original_seconds": 25.83,
+    "won": true,
+    "seconds": 25.83,
+    "hp": 3080.5,
+    "damage": {
+      "raw": 11767.294585907372,
+      "applied": 7419,
+      "events": 25
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "balanced",
+    "sector": 15,
+    "build": "first_loss",
+    "control": "no_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 9,
+      "reaktor": 8,
+      "antrieb": 8,
+      "hangar": 8,
+      "radar": 9,
+      "reparatur": 9
+    },
+    "level": 49,
+    "original_won": false,
+    "original_seconds": 39.87,
+    "won": false,
+    "seconds": 32.27,
+    "hp": 0.0,
+    "damage": {
+      "raw": 22056.506250000002,
+      "applied": 17423,
+      "events": 8
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "balanced",
+    "sector": 15,
+    "build": "first_loss",
+    "control": "reactive",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 9,
+      "reaktor": 8,
+      "antrieb": 8,
+      "hangar": 8,
+      "radar": 9,
+      "reparatur": 9
+    },
+    "level": 49,
+    "original_won": false,
+    "original_seconds": 39.87,
+    "won": false,
+    "seconds": 39.87,
+    "hp": 0.0,
+    "damage": {
+      "raw": 26134.381250000002,
+      "applied": 15719,
+      "events": 10
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "balanced",
+    "sector": 15,
+    "build": "first_loss",
+    "control": "early_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 9,
+      "reaktor": 8,
+      "antrieb": 8,
+      "hangar": 8,
+      "radar": 9,
+      "reparatur": 9
+    },
+    "level": 49,
+    "original_won": false,
+    "original_seconds": 39.87,
+    "won": false,
+    "seconds": 41.83,
+    "hp": 0.0,
+    "damage": {
+      "raw": 30128.300000000003,
+      "applied": 16698,
+      "events": 11
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "balanced",
+    "sector": 15,
+    "build": "first_win",
+    "control": "no_guard",
+    "hull": 9,
+    "modules": {
+      "kanonen": 10,
+      "schild": 10,
+      "huelle": 11,
+      "reaktor": 10,
+      "antrieb": 11,
+      "hangar": 11,
+      "radar": 11,
+      "reparatur": 11
+    },
+    "level": 60,
+    "original_won": true,
+    "original_seconds": 78.7,
+    "won": false,
+    "seconds": 66.43,
+    "hp": 0.0,
+    "damage": {
+      "raw": 56569.83125,
+      "applied": 41286,
+      "events": 18
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "balanced",
+    "sector": 15,
+    "build": "first_win",
+    "control": "reactive",
+    "hull": 9,
+    "modules": {
+      "kanonen": 10,
+      "schild": 10,
+      "huelle": 11,
+      "reaktor": 10,
+      "antrieb": 11,
+      "hangar": 11,
+      "radar": 11,
+      "reparatur": 11
+    },
+    "level": 60,
+    "original_won": true,
+    "original_seconds": 78.7,
+    "won": true,
+    "seconds": 78.7,
+    "hp": 4022.9,
+    "damage": {
+      "raw": 67707.98125,
+      "applied": 35567,
+      "events": 21
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "balanced",
+    "sector": 15,
+    "build": "first_win",
+    "control": "early_guard",
+    "hull": 9,
+    "modules": {
+      "kanonen": 10,
+      "schild": 10,
+      "huelle": 11,
+      "reaktor": 10,
+      "antrieb": 11,
+      "hangar": 11,
+      "radar": 11,
+      "reparatur": 11
+    },
+    "level": 60,
+    "original_won": true,
+    "original_seconds": 78.7,
+    "won": false,
+    "seconds": 66.43,
+    "hp": 0.0,
+    "damage": {
+      "raw": 56569.83125,
+      "applied": 41286,
+      "events": 18
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "balanced",
+    "sector": 11,
+    "build": "first_loss",
+    "control": "no_guard",
+    "hull": 5,
+    "modules": {
+      "kanonen": 6,
+      "schild": 6,
+      "huelle": 7,
+      "reaktor": 6,
+      "antrieb": 7,
+      "hangar": 6,
+      "radar": 7,
+      "reparatur": 7
+    },
+    "level": 41,
+    "original_won": false,
+    "original_seconds": 31.53,
+    "won": false,
+    "seconds": 30.77,
+    "hp": 0.0,
+    "damage": {
+      "raw": 7728.782803202811,
+      "applied": 6559,
+      "events": 23
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "balanced",
+    "sector": 11,
+    "build": "first_loss",
+    "control": "reactive",
+    "hull": 5,
+    "modules": {
+      "kanonen": 6,
+      "schild": 6,
+      "huelle": 7,
+      "reaktor": 6,
+      "antrieb": 7,
+      "hangar": 6,
+      "radar": 7,
+      "reparatur": 7
+    },
+    "level": 41,
+    "original_won": false,
+    "original_seconds": 31.53,
+    "won": false,
+    "seconds": 31.53,
+    "hp": 0.0,
+    "damage": {
+      "raw": 8997.782803202812,
+      "applied": 6263,
+      "events": 26
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "balanced",
+    "sector": 11,
+    "build": "first_loss",
+    "control": "early_guard",
+    "hull": 5,
+    "modules": {
+      "kanonen": 6,
+      "schild": 6,
+      "huelle": 7,
+      "reaktor": 6,
+      "antrieb": 7,
+      "hangar": 6,
+      "radar": 7,
+      "reparatur": 7
+    },
+    "level": 41,
+    "original_won": false,
+    "original_seconds": 31.53,
+    "won": false,
+    "seconds": 31.53,
+    "hp": 0.0,
+    "damage": {
+      "raw": 8997.782803202812,
+      "applied": 6285,
+      "events": 26
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "balanced",
+    "sector": 11,
+    "build": "first_win",
+    "control": "no_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 8,
+      "reaktor": 7,
+      "antrieb": 8,
+      "hangar": 8,
+      "radar": 8,
+      "reparatur": 8
+    },
+    "level": 44,
+    "original_won": true,
+    "original_seconds": 26.63,
+    "won": true,
+    "seconds": 26.63,
+    "hp": 1618.9,
+    "damage": {
+      "raw": 11276.365344448155,
+      "applied": 8894,
+      "events": 25
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "balanced",
+    "sector": 11,
+    "build": "first_win",
+    "control": "reactive",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 8,
+      "reaktor": 7,
+      "antrieb": 8,
+      "hangar": 8,
+      "radar": 8,
+      "reparatur": 8
+    },
+    "level": 44,
+    "original_won": true,
+    "original_seconds": 26.63,
+    "won": true,
+    "seconds": 26.63,
+    "hp": 3030.9,
+    "damage": {
+      "raw": 11276.365344448155,
+      "applied": 7482,
+      "events": 25
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "balanced",
+    "sector": 11,
+    "build": "first_win",
+    "control": "early_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 8,
+      "reaktor": 7,
+      "antrieb": 8,
+      "hangar": 8,
+      "radar": 8,
+      "reparatur": 8
+    },
+    "level": 44,
+    "original_won": true,
+    "original_seconds": 26.63,
+    "won": true,
+    "seconds": 26.63,
+    "hp": 3286.9,
+    "damage": {
+      "raw": 11276.365344448155,
+      "applied": 7226,
+      "events": 25
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "balanced",
+    "sector": 15,
+    "build": "first_loss",
+    "control": "no_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 9,
+      "reaktor": 8,
+      "antrieb": 8,
+      "hangar": 8,
+      "radar": 9,
+      "reparatur": 9
+    },
+    "level": 49,
+    "original_won": false,
+    "original_seconds": 39.9,
+    "won": false,
+    "seconds": 31.87,
+    "hp": 0.0,
+    "damage": {
+      "raw": 22056.506250000002,
+      "applied": 17423,
+      "events": 8
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "balanced",
+    "sector": 15,
+    "build": "first_loss",
+    "control": "reactive",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 9,
+      "reaktor": 8,
+      "antrieb": 8,
+      "hangar": 8,
+      "radar": 9,
+      "reparatur": 9
+    },
+    "level": 49,
+    "original_won": false,
+    "original_seconds": 39.9,
+    "won": false,
+    "seconds": 39.9,
+    "hp": 0.0,
+    "damage": {
+      "raw": 26134.381250000002,
+      "applied": 15719,
+      "events": 10
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "balanced",
+    "sector": 15,
+    "build": "first_loss",
+    "control": "early_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 9,
+      "reaktor": 8,
+      "antrieb": 8,
+      "hangar": 8,
+      "radar": 9,
+      "reparatur": 9
+    },
+    "level": 49,
+    "original_won": false,
+    "original_seconds": 39.9,
+    "won": false,
+    "seconds": 31.87,
+    "hp": 0.0,
+    "damage": {
+      "raw": 22056.506250000002,
+      "applied": 17423,
+      "events": 8
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "balanced",
+    "sector": 15,
+    "build": "first_win",
+    "control": "no_guard",
+    "hull": 9,
+    "modules": {
+      "kanonen": 10,
+      "schild": 10,
+      "huelle": 11,
+      "reaktor": 10,
+      "antrieb": 10,
+      "hangar": 10,
+      "radar": 11,
+      "reparatur": 11
+    },
+    "level": 60,
+    "original_won": true,
+    "original_seconds": 80.97,
+    "won": false,
+    "seconds": 65.27,
+    "hp": 0.0,
+    "damage": {
+      "raw": 55052.600000000006,
+      "applied": 40178,
+      "events": 18
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "balanced",
+    "sector": 15,
+    "build": "first_win",
+    "control": "reactive",
+    "hull": 9,
+    "modules": {
+      "kanonen": 10,
+      "schild": 10,
+      "huelle": 11,
+      "reaktor": 10,
+      "antrieb": 10,
+      "hangar": 10,
+      "radar": 11,
+      "reparatur": 11
+    },
+    "level": 60,
+    "original_won": true,
+    "original_seconds": 80.97,
+    "won": true,
+    "seconds": 80.97,
+    "hp": 1717.2,
+    "damage": {
+      "raw": 71701.9,
+      "applied": 37926,
+      "events": 22
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "balanced",
+    "sector": 15,
+    "build": "first_win",
+    "control": "early_guard",
+    "hull": 9,
+    "modules": {
+      "kanonen": 10,
+      "schild": 10,
+      "huelle": 11,
+      "reaktor": 10,
+      "antrieb": 10,
+      "hangar": 10,
+      "radar": 11,
+      "reparatur": 11
+    },
+    "level": 60,
+    "original_won": true,
+    "original_seconds": 80.97,
+    "won": false,
+    "seconds": 70.23,
+    "hp": 0.0,
+    "damage": {
+      "raw": 63542.75000000001,
+      "applied": 40339,
+      "events": 20
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "defense",
+    "sector": 11,
+    "build": "first_loss",
+    "control": "no_guard",
+    "hull": 5,
+    "modules": {
+      "kanonen": 6,
+      "schild": 7,
+      "huelle": 7,
+      "reaktor": 6,
+      "antrieb": 6,
+      "hangar": 6,
+      "radar": 6,
+      "reparatur": 7
+    },
+    "level": 41,
+    "original_won": false,
+    "original_seconds": 39.3,
+    "won": false,
+    "seconds": 31.47,
+    "hp": 0.0,
+    "damage": {
+      "raw": 7471.442470243731,
+      "applied": 6113,
+      "events": 21
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "defense",
+    "sector": 11,
+    "build": "first_loss",
+    "control": "reactive",
+    "hull": 5,
+    "modules": {
+      "kanonen": 6,
+      "schild": 7,
+      "huelle": 7,
+      "reaktor": 6,
+      "antrieb": 6,
+      "hangar": 6,
+      "radar": 6,
+      "reparatur": 7
+    },
+    "level": 41,
+    "original_won": false,
+    "original_seconds": 39.3,
+    "won": false,
+    "seconds": 39.3,
+    "hp": 0.0,
+    "damage": {
+      "raw": 10324.73134866426,
+      "applied": 6657,
+      "events": 30
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "defense",
+    "sector": 11,
+    "build": "first_loss",
+    "control": "early_guard",
+    "hull": 5,
+    "modules": {
+      "kanonen": 6,
+      "schild": 7,
+      "huelle": 7,
+      "reaktor": 6,
+      "antrieb": 6,
+      "hangar": 6,
+      "radar": 6,
+      "reparatur": 7
+    },
+    "level": 41,
+    "original_won": false,
+    "original_seconds": 39.3,
+    "won": false,
+    "seconds": 35.5,
+    "hp": 0.0,
+    "damage": {
+      "raw": 9125.247850475755,
+      "applied": 6708,
+      "events": 26
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "defense",
+    "sector": 11,
+    "build": "first_win",
+    "control": "no_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 8,
+      "reaktor": 7,
+      "antrieb": 7,
+      "hangar": 7,
+      "radar": 8,
+      "reparatur": 8
+    },
+    "level": 43,
+    "original_won": true,
+    "original_seconds": 28.27,
+    "won": true,
+    "seconds": 28.27,
+    "hp": 1932.7,
+    "damage": {
+      "raw": 10835.40738497536,
+      "applied": 8548,
+      "events": 24
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "defense",
+    "sector": 11,
+    "build": "first_win",
+    "control": "reactive",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 8,
+      "reaktor": 7,
+      "antrieb": 7,
+      "hangar": 7,
+      "radar": 8,
+      "reparatur": 8
+    },
+    "level": 43,
+    "original_won": true,
+    "original_seconds": 28.27,
+    "won": true,
+    "seconds": 28.27,
+    "hp": 3230.7,
+    "damage": {
+      "raw": 10835.40738497536,
+      "applied": 7250,
+      "events": 24
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "defense",
+    "sector": 11,
+    "build": "first_win",
+    "control": "early_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 8,
+      "reaktor": 7,
+      "antrieb": 7,
+      "hangar": 7,
+      "radar": 8,
+      "reparatur": 8
+    },
+    "level": 43,
+    "original_won": true,
+    "original_seconds": 28.27,
+    "won": true,
+    "seconds": 28.27,
+    "hp": 3594.7,
+    "damage": {
+      "raw": 10835.40738497536,
+      "applied": 6886,
+      "events": 24
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "defense",
+    "sector": 15,
+    "build": "first_loss",
+    "control": "no_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 9,
+      "reaktor": 8,
+      "antrieb": 8,
+      "hangar": 8,
+      "radar": 8,
+      "reparatur": 9
+    },
+    "level": 48,
+    "original_won": false,
+    "original_seconds": 38.9,
+    "won": false,
+    "seconds": 31.0,
+    "hp": 0.0,
+    "damage": {
+      "raw": 22056.506250000002,
+      "applied": 17423,
+      "events": 8
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "defense",
+    "sector": 15,
+    "build": "first_loss",
+    "control": "reactive",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 9,
+      "reaktor": 8,
+      "antrieb": 8,
+      "hangar": 8,
+      "radar": 8,
+      "reparatur": 9
+    },
+    "level": 48,
+    "original_won": false,
+    "original_seconds": 38.9,
+    "won": false,
+    "seconds": 38.9,
+    "hp": 0.0,
+    "damage": {
+      "raw": 26134.381250000002,
+      "applied": 15719,
+      "events": 10
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "defense",
+    "sector": 15,
+    "build": "first_loss",
+    "control": "early_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 9,
+      "reaktor": 8,
+      "antrieb": 8,
+      "hangar": 8,
+      "radar": 8,
+      "reparatur": 9
+    },
+    "level": 48,
+    "original_won": false,
+    "original_seconds": 38.9,
+    "won": false,
+    "seconds": 31.0,
+    "hp": 0.0,
+    "damage": {
+      "raw": 22056.506250000002,
+      "applied": 17423,
+      "events": 8
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "defense",
+    "sector": 15,
+    "build": "first_win",
+    "control": "no_guard",
+    "hull": 9,
+    "modules": {
+      "kanonen": 10,
+      "schild": 10,
+      "huelle": 10,
+      "reaktor": 9,
+      "antrieb": 9,
+      "hangar": 9,
+      "radar": 9,
+      "reparatur": 10
+    },
+    "level": 55,
+    "original_won": true,
+    "original_seconds": 48.17,
+    "won": true,
+    "seconds": 48.17,
+    "hp": 1458.3,
+    "damage": {
+      "raw": 36261.012500000004,
+      "applied": 26465,
+      "events": 11
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "defense",
+    "sector": 15,
+    "build": "first_win",
+    "control": "reactive",
+    "hull": 9,
+    "modules": {
+      "kanonen": 10,
+      "schild": 10,
+      "huelle": 10,
+      "reaktor": 9,
+      "antrieb": 9,
+      "hangar": 9,
+      "radar": 9,
+      "reparatur": 10
+    },
+    "level": 55,
+    "original_won": true,
+    "original_seconds": 48.17,
+    "won": true,
+    "seconds": 48.17,
+    "hp": 9476.3,
+    "damage": {
+      "raw": 36261.012500000004,
+      "applied": 18447,
+      "events": 11
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "defense",
+    "sector": 15,
+    "build": "first_win",
+    "control": "early_guard",
+    "hull": 9,
+    "modules": {
+      "kanonen": 10,
+      "schild": 10,
+      "huelle": 10,
+      "reaktor": 9,
+      "antrieb": 9,
+      "hangar": 9,
+      "radar": 9,
+      "reparatur": 10
+    },
+    "level": 55,
+    "original_won": true,
+    "original_seconds": 48.17,
+    "won": true,
+    "seconds": 48.17,
+    "hp": 1458.3,
+    "damage": {
+      "raw": 36261.012500000004,
+      "applied": 26465,
+      "events": 11
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "defense",
+    "sector": 11,
+    "build": "first_loss",
+    "control": "no_guard",
+    "hull": 6,
+    "modules": {
+      "kanonen": 6,
+      "schild": 7,
+      "huelle": 7,
+      "reaktor": 6,
+      "antrieb": 6,
+      "hangar": 6,
+      "radar": 6,
+      "reparatur": 7
+    },
+    "level": 41,
+    "original_won": false,
+    "original_seconds": 39.17,
+    "won": false,
+    "seconds": 31.87,
+    "hp": 0.0,
+    "damage": {
+      "raw": 8617.097646332524,
+      "applied": 7051,
+      "events": 24
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "defense",
+    "sector": 11,
+    "build": "first_loss",
+    "control": "reactive",
+    "hull": 6,
+    "modules": {
+      "kanonen": 6,
+      "schild": 7,
+      "huelle": 7,
+      "reaktor": 6,
+      "antrieb": 6,
+      "hangar": 6,
+      "radar": 6,
+      "reparatur": 7
+    },
+    "level": 41,
+    "original_won": false,
+    "original_seconds": 39.17,
+    "won": false,
+    "seconds": 39.17,
+    "hp": 0.0,
+    "damage": {
+      "raw": 10469.248637142528,
+      "applied": 7044,
+      "events": 30
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "defense",
+    "sector": 11,
+    "build": "first_loss",
+    "control": "early_guard",
+    "hull": 6,
+    "modules": {
+      "kanonen": 6,
+      "schild": 7,
+      "huelle": 7,
+      "reaktor": 6,
+      "antrieb": 6,
+      "hangar": 6,
+      "radar": 6,
+      "reparatur": 7
+    },
+    "level": 41,
+    "original_won": false,
+    "original_seconds": 39.17,
+    "won": false,
+    "seconds": 35.5,
+    "hp": 0.0,
+    "damage": {
+      "raw": 9530.448328312668,
+      "applied": 7192,
+      "events": 27
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "defense",
+    "sector": 11,
+    "build": "first_win",
+    "control": "no_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 8,
+      "reaktor": 7,
+      "antrieb": 7,
+      "hangar": 7,
+      "radar": 8,
+      "reparatur": 9
+    },
+    "level": 43,
+    "original_won": true,
+    "original_seconds": 27.03,
+    "won": true,
+    "seconds": 27.03,
+    "hp": 1590.6,
+    "damage": {
+      "raw": 11272.13403712133,
+      "applied": 8893,
+      "events": 23
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "defense",
+    "sector": 11,
+    "build": "first_win",
+    "control": "reactive",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 8,
+      "reaktor": 7,
+      "antrieb": 7,
+      "hangar": 7,
+      "radar": 8,
+      "reparatur": 9
+    },
+    "level": 43,
+    "original_won": true,
+    "original_seconds": 27.03,
+    "won": true,
+    "seconds": 27.03,
+    "hp": 2343.6,
+    "damage": {
+      "raw": 11272.13403712133,
+      "applied": 8140,
+      "events": 23
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "defense",
+    "sector": 11,
+    "build": "first_win",
+    "control": "early_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 8,
+      "reaktor": 7,
+      "antrieb": 7,
+      "hangar": 7,
+      "radar": 8,
+      "reparatur": 9
+    },
+    "level": 43,
+    "original_won": true,
+    "original_seconds": 27.03,
+    "won": true,
+    "seconds": 27.03,
+    "hp": 2537.6,
+    "damage": {
+      "raw": 11272.13403712133,
+      "applied": 7946,
+      "events": 23
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "defense",
+    "sector": 15,
+    "build": "first_loss",
+    "control": "no_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 9,
+      "reaktor": 8,
+      "antrieb": 8,
+      "hangar": 8,
+      "radar": 8,
+      "reparatur": 9
+    },
+    "level": 48,
+    "original_won": false,
+    "original_seconds": 39.87,
+    "won": false,
+    "seconds": 32.27,
+    "hp": 0.0,
+    "damage": {
+      "raw": 22056.506250000002,
+      "applied": 17423,
+      "events": 8
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "defense",
+    "sector": 15,
+    "build": "first_loss",
+    "control": "reactive",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 9,
+      "reaktor": 8,
+      "antrieb": 8,
+      "hangar": 8,
+      "radar": 8,
+      "reparatur": 9
+    },
+    "level": 48,
+    "original_won": false,
+    "original_seconds": 39.87,
+    "won": false,
+    "seconds": 39.87,
+    "hp": 0.0,
+    "damage": {
+      "raw": 26134.381250000002,
+      "applied": 15719,
+      "events": 10
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "defense",
+    "sector": 15,
+    "build": "first_loss",
+    "control": "early_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 9,
+      "reaktor": 8,
+      "antrieb": 8,
+      "hangar": 8,
+      "radar": 8,
+      "reparatur": 9
+    },
+    "level": 48,
+    "original_won": false,
+    "original_seconds": 39.87,
+    "won": false,
+    "seconds": 41.83,
+    "hp": 0.0,
+    "damage": {
+      "raw": 30128.300000000003,
+      "applied": 16698,
+      "events": 11
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "defense",
+    "sector": 15,
+    "build": "first_win",
+    "control": "no_guard",
+    "hull": 9,
+    "modules": {
+      "kanonen": 10,
+      "schild": 10,
+      "huelle": 10,
+      "reaktor": 9,
+      "antrieb": 9,
+      "hangar": 9,
+      "radar": 10,
+      "reparatur": 10
+    },
+    "level": 56,
+    "original_won": true,
+    "original_seconds": 54.8,
+    "won": false,
+    "seconds": 47.37,
+    "hp": 0.0,
+    "damage": {
+      "raw": 40338.887500000004,
+      "applied": 29440,
+      "events": 13
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "defense",
+    "sector": 15,
+    "build": "first_win",
+    "control": "reactive",
+    "hull": 9,
+    "modules": {
+      "kanonen": 10,
+      "schild": 10,
+      "huelle": 10,
+      "reaktor": 9,
+      "antrieb": 9,
+      "hangar": 9,
+      "radar": 10,
+      "reparatur": 10
+    },
+    "level": 56,
+    "original_won": true,
+    "original_seconds": 54.8,
+    "won": true,
+    "seconds": 54.8,
+    "hp": 4862.4,
+    "damage": {
+      "raw": 42986.887500000004,
+      "applied": 23355,
+      "events": 14
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "defense",
+    "sector": 15,
+    "build": "first_win",
+    "control": "early_guard",
+    "hull": 9,
+    "modules": {
+      "kanonen": 10,
+      "schild": 10,
+      "huelle": 10,
+      "reaktor": 9,
+      "antrieb": 9,
+      "hangar": 9,
+      "radar": 10,
+      "reparatur": 10
+    },
+    "level": 56,
+    "original_won": true,
+    "original_seconds": 54.8,
+    "won": true,
+    "seconds": 54.8,
+    "hp": 3006.4,
+    "damage": {
+      "raw": 42986.887500000004,
+      "applied": 25211,
+      "events": 14
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "defense",
+    "sector": 11,
+    "build": "first_loss",
+    "control": "no_guard",
+    "hull": 5,
+    "modules": {
+      "kanonen": 6,
+      "schild": 7,
+      "huelle": 7,
+      "reaktor": 6,
+      "antrieb": 6,
+      "hangar": 6,
+      "radar": 6,
+      "reparatur": 7
+    },
+    "level": 41,
+    "original_won": false,
+    "original_seconds": 35.37,
+    "won": false,
+    "seconds": 30.93,
+    "hp": 0.0,
+    "damage": {
+      "raw": 7717.280101542365,
+      "applied": 6315,
+      "events": 22
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "defense",
+    "sector": 11,
+    "build": "first_loss",
+    "control": "reactive",
+    "hull": 5,
+    "modules": {
+      "kanonen": 6,
+      "schild": 7,
+      "huelle": 7,
+      "reaktor": 6,
+      "antrieb": 6,
+      "hangar": 6,
+      "radar": 6,
+      "reparatur": 7
+    },
+    "level": 41,
+    "original_won": false,
+    "original_seconds": 35.37,
+    "won": false,
+    "seconds": 35.37,
+    "hp": 0.0,
+    "damage": {
+      "raw": 10048.758847424855,
+      "applied": 6691,
+      "events": 29
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "defense",
+    "sector": 11,
+    "build": "first_loss",
+    "control": "early_guard",
+    "hull": 5,
+    "modules": {
+      "kanonen": 6,
+      "schild": 7,
+      "huelle": 7,
+      "reaktor": 6,
+      "antrieb": 6,
+      "hangar": 6,
+      "radar": 6,
+      "reparatur": 7
+    },
+    "level": 41,
+    "original_won": false,
+    "original_seconds": 35.37,
+    "won": false,
+    "seconds": 35.37,
+    "hp": 0.0,
+    "damage": {
+      "raw": 10048.758847424855,
+      "applied": 6684,
+      "events": 29
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "defense",
+    "sector": 11,
+    "build": "first_win",
+    "control": "no_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 8,
+      "reaktor": 7,
+      "antrieb": 7,
+      "hangar": 7,
+      "radar": 7,
+      "reparatur": 8
+    },
+    "level": 43,
+    "original_won": true,
+    "original_seconds": 26.2,
+    "won": true,
+    "seconds": 26.2,
+    "hp": 2776.9,
+    "damage": {
+      "raw": 9720.23243491751,
+      "applied": 7667,
+      "events": 21
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "defense",
+    "sector": 11,
+    "build": "first_win",
+    "control": "reactive",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 8,
+      "reaktor": 7,
+      "antrieb": 7,
+      "hangar": 7,
+      "radar": 7,
+      "reparatur": 8
+    },
+    "level": 43,
+    "original_won": true,
+    "original_seconds": 26.2,
+    "won": true,
+    "seconds": 26.2,
+    "hp": 4060.9,
+    "damage": {
+      "raw": 9720.23243491751,
+      "applied": 6383,
+      "events": 21
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "defense",
+    "sector": 11,
+    "build": "first_win",
+    "control": "early_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 8,
+      "reaktor": 7,
+      "antrieb": 7,
+      "hangar": 7,
+      "radar": 7,
+      "reparatur": 8
+    },
+    "level": 43,
+    "original_won": true,
+    "original_seconds": 26.2,
+    "won": true,
+    "seconds": 26.2,
+    "hp": 4880.9,
+    "damage": {
+      "raw": 9720.23243491751,
+      "applied": 5563,
+      "events": 21
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "defense",
+    "sector": 15,
+    "build": "first_loss",
+    "control": "no_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 8,
+      "reaktor": 8,
+      "antrieb": 8,
+      "hangar": 8,
+      "radar": 8,
+      "reparatur": 8
+    },
+    "level": 47,
+    "original_won": false,
+    "original_seconds": 31.87,
+    "won": false,
+    "seconds": 21.4,
+    "hp": 0.0,
+    "damage": {
+      "raw": 13984.712500000001,
+      "applied": 11047,
+      "events": 5
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "defense",
+    "sector": 15,
+    "build": "first_loss",
+    "control": "reactive",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 8,
+      "reaktor": 8,
+      "antrieb": 8,
+      "hangar": 8,
+      "radar": 8,
+      "reparatur": 8
+    },
+    "level": 47,
+    "original_won": false,
+    "original_seconds": 31.87,
+    "won": false,
+    "seconds": 31.87,
+    "hp": 0.0,
+    "damage": {
+      "raw": 22056.506250000002,
+      "applied": 13777,
+      "events": 8
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "defense",
+    "sector": 15,
+    "build": "first_loss",
+    "control": "early_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 8,
+      "reaktor": 8,
+      "antrieb": 8,
+      "hangar": 8,
+      "radar": 8,
+      "reparatur": 8
+    },
+    "level": 47,
+    "original_won": false,
+    "original_seconds": 31.87,
+    "won": false,
+    "seconds": 21.4,
+    "hp": 0.0,
+    "damage": {
+      "raw": 13984.712500000001,
+      "applied": 11047,
+      "events": 5
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "defense",
+    "sector": 15,
+    "build": "first_win",
+    "control": "no_guard",
+    "hull": 9,
+    "modules": {
+      "kanonen": 10,
+      "schild": 10,
+      "huelle": 10,
+      "reaktor": 9,
+      "antrieb": 9,
+      "hangar": 9,
+      "radar": 9,
+      "reparatur": 10
+    },
+    "level": 55,
+    "original_won": true,
+    "original_seconds": 50.5,
+    "won": false,
+    "seconds": 45.47,
+    "hp": 0.0,
+    "damage": {
+      "raw": 38419.887500000004,
+      "applied": 28040,
+      "events": 12
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "defense",
+    "sector": 15,
+    "build": "first_win",
+    "control": "reactive",
+    "hull": 9,
+    "modules": {
+      "kanonen": 10,
+      "schild": 10,
+      "huelle": 10,
+      "reaktor": 9,
+      "antrieb": 9,
+      "hangar": 9,
+      "radar": 9,
+      "reparatur": 10
+    },
+    "level": 55,
+    "original_won": true,
+    "original_seconds": 50.5,
+    "won": true,
+    "seconds": 50.5,
+    "hp": 7951.5,
+    "damage": {
+      "raw": 38419.887500000004,
+      "applied": 20022,
+      "events": 12
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "defense",
+    "sector": 15,
+    "build": "first_win",
+    "control": "early_guard",
+    "hull": 9,
+    "modules": {
+      "kanonen": 10,
+      "schild": 10,
+      "huelle": 10,
+      "reaktor": 9,
+      "antrieb": 9,
+      "hangar": 9,
+      "radar": 9,
+      "reparatur": 10
+    },
+    "level": 55,
+    "original_won": true,
+    "original_seconds": 50.5,
+    "won": false,
+    "seconds": 45.47,
+    "hp": 0.0,
+    "damage": {
+      "raw": 38419.887500000004,
+      "applied": 28040,
+      "events": 12
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "offense",
+    "sector": 11,
+    "build": "first_loss",
+    "control": "no_guard",
+    "hull": 6,
+    "modules": {
+      "kanonen": 7,
+      "schild": 6,
+      "huelle": 6,
+      "reaktor": 7,
+      "antrieb": 7,
+      "hangar": 7,
+      "radar": 7,
+      "reparatur": 7
+    },
+    "level": 41,
+    "original_won": false,
+    "original_seconds": 30.73,
+    "won": false,
+    "seconds": 27.43,
+    "hp": 0.0,
+    "damage": {
+      "raw": 6547.7495979675505,
+      "applied": 5556,
+      "events": 19
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "offense",
+    "sector": 11,
+    "build": "first_loss",
+    "control": "reactive",
+    "hull": 6,
+    "modules": {
+      "kanonen": 7,
+      "schild": 6,
+      "huelle": 6,
+      "reaktor": 7,
+      "antrieb": 7,
+      "hangar": 7,
+      "radar": 7,
+      "reparatur": 7
+    },
+    "level": 41,
+    "original_won": false,
+    "original_seconds": 30.73,
+    "won": false,
+    "seconds": 30.73,
+    "hp": 0.0,
+    "damage": {
+      "raw": 9155.62189591362,
+      "applied": 6464,
+      "events": 24
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "offense",
+    "sector": 11,
+    "build": "first_loss",
+    "control": "early_guard",
+    "hull": 6,
+    "modules": {
+      "kanonen": 7,
+      "schild": 6,
+      "huelle": 6,
+      "reaktor": 7,
+      "antrieb": 7,
+      "hangar": 7,
+      "radar": 7,
+      "reparatur": 7
+    },
+    "level": 41,
+    "original_won": false,
+    "original_seconds": 30.73,
+    "won": false,
+    "seconds": 30.73,
+    "hp": 0.0,
+    "damage": {
+      "raw": 9155.62189591362,
+      "applied": 6796,
+      "events": 24
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "offense",
+    "sector": 11,
+    "build": "first_win",
+    "control": "no_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 7,
+      "huelle": 7,
+      "reaktor": 8,
+      "antrieb": 8,
+      "hangar": 7,
+      "radar": 8,
+      "reparatur": 7
+    },
+    "level": 43,
+    "original_won": true,
+    "original_seconds": 26.63,
+    "won": false,
+    "seconds": 26.53,
+    "hp": 0.0,
+    "damage": {
+      "raw": 11887.61419159509,
+      "applied": 9736,
+      "events": 27
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "offense",
+    "sector": 11,
+    "build": "first_win",
+    "control": "reactive",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 7,
+      "huelle": 7,
+      "reaktor": 8,
+      "antrieb": 8,
+      "hangar": 7,
+      "radar": 8,
+      "reparatur": 7
+    },
+    "level": 43,
+    "original_won": true,
+    "original_seconds": 26.63,
+    "won": true,
+    "seconds": 26.63,
+    "hp": 176.9,
+    "damage": {
+      "raw": 11887.61419159509,
+      "applied": 8011,
+      "events": 27
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "offense",
+    "sector": 11,
+    "build": "first_win",
+    "control": "early_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 7,
+      "huelle": 7,
+      "reaktor": 8,
+      "antrieb": 8,
+      "hangar": 7,
+      "radar": 8,
+      "reparatur": 7
+    },
+    "level": 43,
+    "original_won": true,
+    "original_seconds": 26.63,
+    "won": true,
+    "seconds": 26.63,
+    "hp": 560.9,
+    "damage": {
+      "raw": 11887.61419159509,
+      "applied": 7627,
+      "events": 27
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "offense",
+    "sector": 15,
+    "build": "first_loss",
+    "control": "no_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 8,
+      "reaktor": 8,
+      "antrieb": 9,
+      "hangar": 8,
+      "radar": 8,
+      "reparatur": 8
+    },
+    "level": 47,
+    "original_won": false,
+    "original_seconds": 31.27,
+    "won": false,
+    "seconds": 21.6,
+    "hp": 0.0,
+    "damage": {
+      "raw": 13984.712500000001,
+      "applied": 11047,
+      "events": 5
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "offense",
+    "sector": 15,
+    "build": "first_loss",
+    "control": "reactive",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 8,
+      "reaktor": 8,
+      "antrieb": 9,
+      "hangar": 8,
+      "radar": 8,
+      "reparatur": 8
+    },
+    "level": 47,
+    "original_won": false,
+    "original_seconds": 31.27,
+    "won": false,
+    "seconds": 31.27,
+    "hp": 0.0,
+    "damage": {
+      "raw": 22056.506250000002,
+      "applied": 13777,
+      "events": 8
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "offense",
+    "sector": 15,
+    "build": "first_loss",
+    "control": "early_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 8,
+      "reaktor": 8,
+      "antrieb": 9,
+      "hangar": 8,
+      "radar": 8,
+      "reparatur": 8
+    },
+    "level": 47,
+    "original_won": false,
+    "original_seconds": 31.27,
+    "won": false,
+    "seconds": 29.13,
+    "hp": 0.0,
+    "damage": {
+      "raw": 18062.5875,
+      "applied": 11901,
+      "events": 7
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "offense",
+    "sector": 15,
+    "build": "first_win",
+    "control": "no_guard",
+    "hull": 9,
+    "modules": {
+      "kanonen": 10,
+      "schild": 9,
+      "huelle": 9,
+      "reaktor": 9,
+      "antrieb": 10,
+      "hangar": 9,
+      "radar": 10,
+      "reparatur": 9
+    },
+    "level": 54,
+    "original_won": true,
+    "original_seconds": 51.57,
+    "won": false,
+    "seconds": 41.27,
+    "hp": 0.0,
+    "damage": {
+      "raw": 29929.737500000003,
+      "applied": 22742,
+      "events": 10
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "offense",
+    "sector": 15,
+    "build": "first_win",
+    "control": "reactive",
+    "hull": 9,
+    "modules": {
+      "kanonen": 10,
+      "schild": 9,
+      "huelle": 9,
+      "reaktor": 9,
+      "antrieb": 10,
+      "hangar": 9,
+      "radar": 10,
+      "reparatur": 9
+    },
+    "level": 54,
+    "original_won": true,
+    "original_seconds": 51.57,
+    "won": true,
+    "seconds": 51.57,
+    "hp": 797.7,
+    "damage": {
+      "raw": 38419.887500000004,
+      "applied": 20848,
+      "events": 12
+    }
+  },
+  {
+    "seed": 1901,
+    "strategy": "offense",
+    "sector": 15,
+    "build": "first_win",
+    "control": "early_guard",
+    "hull": 9,
+    "modules": {
+      "kanonen": 10,
+      "schild": 9,
+      "huelle": 9,
+      "reaktor": 9,
+      "antrieb": 10,
+      "hangar": 9,
+      "radar": 10,
+      "reparatur": 9
+    },
+    "level": 54,
+    "original_won": true,
+    "original_seconds": 51.57,
+    "won": false,
+    "seconds": 43.27,
+    "hp": 0.0,
+    "damage": {
+      "raw": 35440.887500000004,
+      "applied": 21512,
+      "events": 11
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "offense",
+    "sector": 11,
+    "build": "first_loss",
+    "control": "no_guard",
+    "hull": 6,
+    "modules": {
+      "kanonen": 7,
+      "schild": 6,
+      "huelle": 6,
+      "reaktor": 7,
+      "antrieb": 7,
+      "hangar": 7,
+      "radar": 7,
+      "reparatur": 7
+    },
+    "level": 41,
+    "original_won": false,
+    "original_seconds": 30.17,
+    "won": false,
+    "seconds": 29.9,
+    "hp": 0.0,
+    "damage": {
+      "raw": 9279.689082150688,
+      "applied": 7878,
+      "events": 24
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "offense",
+    "sector": 11,
+    "build": "first_loss",
+    "control": "reactive",
+    "hull": 6,
+    "modules": {
+      "kanonen": 7,
+      "schild": 6,
+      "huelle": 6,
+      "reaktor": 7,
+      "antrieb": 7,
+      "hangar": 7,
+      "radar": 7,
+      "reparatur": 7
+    },
+    "level": 41,
+    "original_won": false,
+    "original_seconds": 30.17,
+    "won": false,
+    "seconds": 30.17,
+    "hp": 0.0,
+    "damage": {
+      "raw": 9932.689082150688,
+      "applied": 5984,
+      "events": 25
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "offense",
+    "sector": 11,
+    "build": "first_loss",
+    "control": "early_guard",
+    "hull": 6,
+    "modules": {
+      "kanonen": 7,
+      "schild": 6,
+      "huelle": 6,
+      "reaktor": 7,
+      "antrieb": 7,
+      "hangar": 7,
+      "radar": 7,
+      "reparatur": 7
+    },
+    "level": 41,
+    "original_won": false,
+    "original_seconds": 30.17,
+    "won": false,
+    "seconds": 29.9,
+    "hp": 0.0,
+    "damage": {
+      "raw": 9279.689082150688,
+      "applied": 6321,
+      "events": 24
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "offense",
+    "sector": 11,
+    "build": "first_win",
+    "control": "no_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 7,
+      "huelle": 7,
+      "reaktor": 8,
+      "antrieb": 8,
+      "hangar": 7,
+      "radar": 8,
+      "reparatur": 7
+    },
+    "level": 43,
+    "original_won": true,
+    "original_seconds": 25.83,
+    "won": true,
+    "seconds": 25.83,
+    "hp": 1.5,
+    "damage": {
+      "raw": 10867.197444151261,
+      "applied": 8899,
+      "events": 24
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "offense",
+    "sector": 11,
+    "build": "first_win",
+    "control": "reactive",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 7,
+      "huelle": 7,
+      "reaktor": 8,
+      "antrieb": 8,
+      "hangar": 7,
+      "radar": 8,
+      "reparatur": 7
+    },
+    "level": 43,
+    "original_won": true,
+    "original_seconds": 25.83,
+    "won": true,
+    "seconds": 25.83,
+    "hp": 518.5,
+    "damage": {
+      "raw": 10867.197444151261,
+      "applied": 7657,
+      "events": 24
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "offense",
+    "sector": 11,
+    "build": "first_win",
+    "control": "early_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 7,
+      "huelle": 7,
+      "reaktor": 8,
+      "antrieb": 8,
+      "hangar": 7,
+      "radar": 8,
+      "reparatur": 7
+    },
+    "level": 43,
+    "original_won": true,
+    "original_seconds": 25.83,
+    "won": true,
+    "seconds": 25.83,
+    "hp": 2349.5,
+    "damage": {
+      "raw": 10867.197444151261,
+      "applied": 5826,
+      "events": 24
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "offense",
+    "sector": 15,
+    "build": "first_loss",
+    "control": "no_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 7,
+      "huelle": 8,
+      "reaktor": 8,
+      "antrieb": 9,
+      "hangar": 8,
+      "radar": 8,
+      "reparatur": 8
+    },
+    "level": 47,
+    "original_won": false,
+    "original_seconds": 29.1,
+    "won": false,
+    "seconds": 21.57,
+    "hp": 0.0,
+    "damage": {
+      "raw": 13984.712500000001,
+      "applied": 11466,
+      "events": 5
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "offense",
+    "sector": 15,
+    "build": "first_loss",
+    "control": "reactive",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 7,
+      "huelle": 8,
+      "reaktor": 8,
+      "antrieb": 9,
+      "hangar": 8,
+      "radar": 8,
+      "reparatur": 8
+    },
+    "level": 47,
+    "original_won": false,
+    "original_seconds": 29.1,
+    "won": false,
+    "seconds": 29.1,
+    "hp": 0.0,
+    "damage": {
+      "raw": 18062.5875,
+      "applied": 11024,
+      "events": 7
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "offense",
+    "sector": 15,
+    "build": "first_loss",
+    "control": "early_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 7,
+      "huelle": 8,
+      "reaktor": 8,
+      "antrieb": 9,
+      "hangar": 8,
+      "radar": 8,
+      "reparatur": 8
+    },
+    "level": 47,
+    "original_won": false,
+    "original_seconds": 29.1,
+    "won": false,
+    "seconds": 21.57,
+    "hp": 0.0,
+    "damage": {
+      "raw": 13984.712500000001,
+      "applied": 11466,
+      "events": 5
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "offense",
+    "sector": 15,
+    "build": "first_win",
+    "control": "no_guard",
+    "hull": 9,
+    "modules": {
+      "kanonen": 10,
+      "schild": 9,
+      "huelle": 9,
+      "reaktor": 9,
+      "antrieb": 10,
+      "hangar": 9,
+      "radar": 10,
+      "reparatur": 9
+    },
+    "level": 53,
+    "original_won": true,
+    "original_seconds": 51.57,
+    "won": false,
+    "seconds": 41.53,
+    "hp": 0.0,
+    "damage": {
+      "raw": 29929.737500000003,
+      "applied": 22742,
+      "events": 10
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "offense",
+    "sector": 15,
+    "build": "first_win",
+    "control": "reactive",
+    "hull": 9,
+    "modules": {
+      "kanonen": 10,
+      "schild": 9,
+      "huelle": 9,
+      "reaktor": 9,
+      "antrieb": 10,
+      "hangar": 9,
+      "radar": 10,
+      "reparatur": 9
+    },
+    "level": 53,
+    "original_won": true,
+    "original_seconds": 51.57,
+    "won": true,
+    "seconds": 51.57,
+    "hp": 680.7,
+    "damage": {
+      "raw": 38419.887500000004,
+      "applied": 20848,
+      "events": 12
+    }
+  },
+  {
+    "seed": 1902,
+    "strategy": "offense",
+    "sector": 15,
+    "build": "first_win",
+    "control": "early_guard",
+    "hull": 9,
+    "modules": {
+      "kanonen": 10,
+      "schild": 9,
+      "huelle": 9,
+      "reaktor": 9,
+      "antrieb": 10,
+      "hangar": 9,
+      "radar": 10,
+      "reparatur": 9
+    },
+    "level": 53,
+    "original_won": true,
+    "original_seconds": 51.57,
+    "won": false,
+    "seconds": 43.53,
+    "hp": 0.0,
+    "damage": {
+      "raw": 35440.887500000004,
+      "applied": 24653,
+      "events": 11
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "offense",
+    "sector": 11,
+    "build": "first_loss",
+    "control": "no_guard",
+    "hull": 6,
+    "modules": {
+      "kanonen": 7,
+      "schild": 6,
+      "huelle": 6,
+      "reaktor": 7,
+      "antrieb": 7,
+      "hangar": 7,
+      "radar": 7,
+      "reparatur": 7
+    },
+    "level": 41,
+    "original_won": false,
+    "original_seconds": 30.2,
+    "won": false,
+    "seconds": 27.23,
+    "hp": 0.0,
+    "damage": {
+      "raw": 6438.049863203554,
+      "applied": 5464,
+      "events": 19
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "offense",
+    "sector": 11,
+    "build": "first_loss",
+    "control": "reactive",
+    "hull": 6,
+    "modules": {
+      "kanonen": 7,
+      "schild": 6,
+      "huelle": 6,
+      "reaktor": 7,
+      "antrieb": 7,
+      "hangar": 7,
+      "radar": 7,
+      "reparatur": 7
+    },
+    "level": 41,
+    "original_won": false,
+    "original_seconds": 30.2,
+    "won": false,
+    "seconds": 30.2,
+    "hp": 0.0,
+    "damage": {
+      "raw": 9321.183049249921,
+      "applied": 5566,
+      "events": 25
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "offense",
+    "sector": 11,
+    "build": "first_loss",
+    "control": "early_guard",
+    "hull": 6,
+    "modules": {
+      "kanonen": 7,
+      "schild": 6,
+      "huelle": 6,
+      "reaktor": 7,
+      "antrieb": 7,
+      "hangar": 7,
+      "radar": 7,
+      "reparatur": 7
+    },
+    "level": 41,
+    "original_won": false,
+    "original_seconds": 30.2,
+    "won": false,
+    "seconds": 30.2,
+    "hp": 0.0,
+    "damage": {
+      "raw": 9321.183049249921,
+      "applied": 5712,
+      "events": 25
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "offense",
+    "sector": 11,
+    "build": "first_win",
+    "control": "no_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 7,
+      "huelle": 7,
+      "reaktor": 8,
+      "antrieb": 8,
+      "hangar": 7,
+      "radar": 8,
+      "reparatur": 7
+    },
+    "level": 43,
+    "original_won": true,
+    "original_seconds": 23.9,
+    "won": false,
+    "seconds": 23.4,
+    "hp": 0.0,
+    "damage": {
+      "raw": 10072.940172501798,
+      "applied": 8249,
+      "events": 21
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "offense",
+    "sector": 11,
+    "build": "first_win",
+    "control": "reactive",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 7,
+      "huelle": 7,
+      "reaktor": 8,
+      "antrieb": 8,
+      "hangar": 7,
+      "radar": 8,
+      "reparatur": 7
+    },
+    "level": 43,
+    "original_won": true,
+    "original_seconds": 23.9,
+    "won": true,
+    "seconds": 23.9,
+    "hp": 3052.5,
+    "damage": {
+      "raw": 10072.940172501798,
+      "applied": 5093,
+      "events": 21
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "offense",
+    "sector": 11,
+    "build": "first_win",
+    "control": "early_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 7,
+      "huelle": 7,
+      "reaktor": 8,
+      "antrieb": 8,
+      "hangar": 7,
+      "radar": 8,
+      "reparatur": 7
+    },
+    "level": 43,
+    "original_won": true,
+    "original_seconds": 23.9,
+    "won": true,
+    "seconds": 23.9,
+    "hp": 2592.5,
+    "damage": {
+      "raw": 10072.940172501798,
+      "applied": 5553,
+      "events": 21
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "offense",
+    "sector": 15,
+    "build": "first_loss",
+    "control": "no_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 8,
+      "reaktor": 8,
+      "antrieb": 9,
+      "hangar": 8,
+      "radar": 8,
+      "reparatur": 8
+    },
+    "level": 47,
+    "original_won": false,
+    "original_seconds": 32.27,
+    "won": false,
+    "seconds": 22.23,
+    "hp": 0.0,
+    "damage": {
+      "raw": 13984.712500000001,
+      "applied": 11047,
+      "events": 5
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "offense",
+    "sector": 15,
+    "build": "first_loss",
+    "control": "reactive",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 8,
+      "reaktor": 8,
+      "antrieb": 9,
+      "hangar": 8,
+      "radar": 8,
+      "reparatur": 8
+    },
+    "level": 47,
+    "original_won": false,
+    "original_seconds": 32.27,
+    "won": false,
+    "seconds": 32.27,
+    "hp": 0.0,
+    "damage": {
+      "raw": 22056.506250000002,
+      "applied": 13777,
+      "events": 8
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "offense",
+    "sector": 15,
+    "build": "first_loss",
+    "control": "early_guard",
+    "hull": 7,
+    "modules": {
+      "kanonen": 8,
+      "schild": 8,
+      "huelle": 8,
+      "reaktor": 8,
+      "antrieb": 9,
+      "hangar": 8,
+      "radar": 8,
+      "reparatur": 8
+    },
+    "level": 47,
+    "original_won": false,
+    "original_seconds": 32.27,
+    "won": false,
+    "seconds": 35.77,
+    "hp": 0.0,
+    "damage": {
+      "raw": 24215.381250000002,
+      "applied": 12027,
+      "events": 9
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "offense",
+    "sector": 15,
+    "build": "first_win",
+    "control": "no_guard",
+    "hull": 9,
+    "modules": {
+      "kanonen": 10,
+      "schild": 9,
+      "huelle": 9,
+      "reaktor": 9,
+      "antrieb": 10,
+      "hangar": 9,
+      "radar": 9,
+      "reparatur": 9
+    },
+    "level": 53,
+    "original_won": true,
+    "original_seconds": 49.83,
+    "won": false,
+    "seconds": 40.47,
+    "hp": 0.0,
+    "damage": {
+      "raw": 29929.737500000003,
+      "applied": 22742,
+      "events": 10
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "offense",
+    "sector": 15,
+    "build": "first_win",
+    "control": "reactive",
+    "hull": 9,
+    "modules": {
+      "kanonen": 10,
+      "schild": 9,
+      "huelle": 9,
+      "reaktor": 9,
+      "antrieb": 10,
+      "hangar": 9,
+      "radar": 9,
+      "reparatur": 9
+    },
+    "level": 53,
+    "original_won": true,
+    "original_seconds": 49.83,
+    "won": true,
+    "seconds": 49.83,
+    "hp": 646.9,
+    "damage": {
+      "raw": 38419.887500000004,
+      "applied": 20848,
+      "events": 12
+    }
+  },
+  {
+    "seed": 1903,
+    "strategy": "offense",
+    "sector": 15,
+    "build": "first_win",
+    "control": "early_guard",
+    "hull": 9,
+    "modules": {
+      "kanonen": 10,
+      "schild": 9,
+      "huelle": 9,
+      "reaktor": 9,
+      "antrieb": 10,
+      "hangar": 9,
+      "radar": 9,
+      "reparatur": 9
+    },
+    "level": 53,
+    "original_won": true,
+    "original_seconds": 49.83,
+    "won": true,
+    "seconds": 49.83,
+    "hp": 859.9,
+    "damage": {
+      "raw": 38419.887500000004,
+      "applied": 20635,
+      "events": 12
+    }
+  }
+]
