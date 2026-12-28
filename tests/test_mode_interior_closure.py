@@ -167,6 +167,10 @@ class ModeInteriorTests(unittest.TestCase):
 
     def test_eight_functional_rooms_feed_regular_campaign_combat(self):
         g = self.game
+        from skilltree_v2 import live_profile
+        g.modules.skilltree_state = live_profile.new_state("interior-test")
+        g.modules.skilltree_state_present = True
+        g.skill_v2_profile = live_profile.load_state(g.modules.skilltree_state)
         g.modules.cosmetic_hull = 12
         g.modules.highest_campaign = 5
         g.modules.highest_stage = 5

@@ -140,33 +140,29 @@ class ProgressionTests(unittest.TestCase):
         self.assertEqual(game.rpg.add_xp(1000), (0, 0))
         self.assertEqual(game.modules.data_cores, 1)
 
-    def test_quantum_respec_spends_currency_and_refunds_skill_cores(self):
-        game = object.__new__(main.Game)
-        game.skills = SimpleNamespace(levels={"node": 2})
-        game.skills.total_spent = lambda: 37
-        game.skills.reset_all = lambda save=True: 37
-        game.modules = SimpleNamespace(data_cores=4)
-        game.rpg = progression.PlayerProgress()
-        game.rpg.quantum = cfg.QUANTUM_SKILL_RESET_COST
-        game.nexus = SimpleNamespace(select=lambda node: None)
-        game._save_modules = lambda: True
-        game._sync_modules_to_combat = lambda: None
-        game.show_message = lambda message: None
-        game._quantum_skill_respec()
-        self.assertEqual(game.rpg.quantum, 0)
-        self.assertEqual(game.modules.data_cores, 41)
+    def test_v2_respec_charges_cores_once_and_restores_points(self):
+        from skilltree_v2 import live_profile
+        svc = live_profile.service()
+        profile = svc.buy(svc.new_profile("reset-test"), "A1")
+        fee = svc.reset_fee(svc.validate(profile)[1])
+        result = svc.reset(profile, fee + 10, "reset-once")
+        self.assertEqual(result.balance_after, 10)
+        self.assertFalse(result.profile.ranks)
+        self.assertEqual(svc.free_points(result.profile), svc.free_points(profile) + 1)
+        repeated = svc.reset(result.profile, result.balance_after, "reset-once")
+        self.assertTrue(repeated.replayed)
+        self.assertEqual(repeated.balance_after, 10)
 
-    def test_quantum_respec_rejects_insufficient_balance(self):
-        game = object.__new__(main.Game)
-        game.skills = SimpleNamespace(levels={"node": 1})
-        game.skills.reset_all = lambda save=True: self.fail("should not respec")
-        game.modules = SimpleNamespace(data_cores=4)
-        game.rpg = progression.PlayerProgress()
-        game.rpg.quantum = cfg.QUANTUM_SKILL_RESET_COST - 1
-        game.show_message = lambda message: None
-        game._quantum_skill_respec()
-        self.assertEqual(game.rpg.quantum, cfg.QUANTUM_SKILL_RESET_COST - 1)
-        self.assertEqual(game.modules.data_cores, 4)
+    def test_v2_respec_rejects_insufficient_cores(self):
+        from skilltree_v2 import live_profile
+        from skilltree_v2 import RuleViolation
+        svc = live_profile.service()
+        profile = svc.buy(svc.new_profile("reset-test"), "A1")
+        fee = svc.reset_fee(svc.validate(profile)[1])
+        with self.assertRaises(RuleViolation):
+            svc.reset(profile, fee - 1, "reset-rejected")
+        self.assertEqual(dict(profile.ranks), {"A1": 1})
+        self.assertFalse(profile.reset_receipts)
 
     def test_respec_recovery_marker_survives_module_save_roundtrip(self):
         import module_system

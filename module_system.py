@@ -210,6 +210,7 @@ class FortressModules:
         # rpg_ref = von main.py gesetzte Live-Objekte (RPGBundle).
         self.rpg_raw = None
         self.rpg_ref = None
+        self._raw_save_fields = {}
         self.skilltree_state = None
         self.skilltree_state_present = False
         self.legacy_skill_ledger = None
@@ -629,6 +630,13 @@ class FortressModules:
             if not isinstance(data, dict):
                 raise ValueError("Der Spielstand muss ein JSON-Objekt enthalten.")
 
+            from save_store import SAVE_SCHEMA_VERSION
+            schema = data.get("save_schema_version")
+            if schema is not None and (type(schema) is not int or schema != SAVE_SCHEMA_VERSION):
+                raise ValueError("Nicht unterstützte Spielstandversion.")
+            if schema == SAVE_SCHEMA_VERSION and "skilltree_state" not in data:
+                raise ValueError("Nexus-V2-Zustand fehlt im aktuellen Spielstand.")
+
             # Parse and validate the whole payload away from the live object.
             # A malformed late field must never leave earlier progress fields
             # partially applied to the current session.
@@ -686,8 +694,10 @@ class FortressModules:
                 levels["schild"] = 1
             module_levels = {}
             for key, module in self.modules.items():
-                module_levels[key] = max(
-                    1, min(module.max_level, int(levels.get(key, 1))))
+                level = levels.get(key, 1)
+                if type(level) is not int or not 1 <= level <= module.max_level:
+                    raise ValueError(f"Ungültige Modulstufe: {key}. Keine Kürzung vorgenommen.")
+                module_levels[key] = level
             # PAKET 8: RPG-Block erst einmal nur einlesen - die Live-
             # Objekte (rpg_ref) restauriert main.py nach dem Aufbau.
             rpg_raw = data.get("rpg")
@@ -725,6 +735,7 @@ class FortressModules:
             return
 
         # Commit only after every required value and migration has succeeded.
+        self._raw_save_fields = dict(data)
         self.credits = credits
         self.play_time_s = play_time_s
         self.play_time_known = play_time_known
@@ -771,7 +782,8 @@ class FortressModules:
         if not self.persistence_enabled:
             return True
         try:
-            payload = {
+            from save_store import SAVE_SCHEMA_VERSION
+            payload = {**self._raw_save_fields,
                 "credits": int(self.credits),
                 "data_cores": int(self.data_cores),
                 "highest_campaign": int(self.highest_campaign),
@@ -795,7 +807,8 @@ class FortressModules:
                 "saved_at": time.time(),
                 "play_time_s": float(self.play_time_s),
                 "play_time_known": bool(self.play_time_known),
-                "levels": {key: int(module.level) for key, module in self.modules.items()},
+                "levels": {**(self._raw_save_fields.get("levels") or {}),
+                           **{key: int(module.level) for key, module in self.modules.items()}},
                 # AUFTRAG 22: Live-Idle-Fenster persistieren (Neustart-
                 # resistente 24-h-Deckelung).
                 "idle_window_start": float(getattr(self, "idle_window_start", 0.0)),
@@ -812,12 +825,17 @@ class FortressModules:
             elif isinstance(self.rpg_raw, dict):
                 payload["rpg"] = self.rpg_raw
             if self.skilltree_state_present:
+                # A pre-existing V2 save without an outer schema remains in
+                # its original format until an explicit migration is approved.
+                if not self._raw_save_fields or "save_schema_version" in self._raw_save_fields:
+                    payload["save_schema_version"] = SAVE_SCHEMA_VERSION
                 payload["skilltree_state"] = self.skilltree_state
             if self.legacy_skill_ledger is not None:
                 payload["legacy_skill_ledger"] = self.legacy_skill_ledger
             if self.legacy_profile_id is not None:
                 payload["legacy_profile_id"] = self.legacy_profile_id
             write_json(self.save_path if self.save_path is not None else SAVE_PATH, payload)
+            self._raw_save_fields = dict(payload)
             return True
         except (OSError, TypeError, ValueError) as exc:
             self.save_error = str(exc)

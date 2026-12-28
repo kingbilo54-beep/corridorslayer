@@ -6,6 +6,10 @@ import os
 import tempfile
 from pathlib import Path
 
+# File format and gameplay rules have independent lifecycles.
+SAVE_SCHEMA_VERSION = 3
+GAME_RULES_VERSION = 1
+
 
 def user_data_dir() -> Path:
     """Return the per-user writable data directory without creating it."""

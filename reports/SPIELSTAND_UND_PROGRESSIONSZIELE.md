@@ -1,5 +1,7 @@
 # Spielstandvergleich und Progressionsziele
 
+> Die Aussagen zu früheren Laufzeitpfaden und Migrationen sind historisch. Den aktuellen Stand dokumentiert die [Versionsbereinigung](SPIELSTAND_VERSIONSBEREINIGUNG.md).
+
 Entscheidungsvorlage für NG+0. Produktive Preise, Spielstände und Migrationen bleiben unverändert. Die frühere [Bestandsaufnahme](SPIELSTANDVERSIONEN_UND_UPGRADE_OEKONOMIE.md) bleibt als historischer Vergleich erhalten.
 
 ## Tatsächliche Slots

@@ -10,6 +10,8 @@ Das [Endless-Konzept](reports/MOD_01_ENDLESS_KONZEPT.md) enthält die beschlosse
 
 Die Champion-Etappen haben sechs geprüfte Bildpakete, Beschwörungsdarstellung und Kampfvisualisierung für drei produktive Champions geliefert. Die [V2-Entscheidungsvorlage](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) enthält die überarbeitete Seltenheits-, Stern- und XP-Progression. Die [neue Modellrechnung](reports/CHM08_V2_BALANCE_REVISION.json) zeigt auch die Abweichungen bei hohen freien Core-Budgets. Die V2-Umsetzung und manuelle Sichtabnahme stehen aus. Die [historische Gesamtprüfung](reports/CHM09_GESAMTPRUEFUNG.md) umfasst 878 Tests.
 
+**Versionsbereinigung.** Der [Nachweis zur einheitlichen Nexus-V2-Laufzeit und sicheren Migration](reports/SPIELSTAND_VERSIONSBEREINIGUNG.md) dokumentiert die isolierte Prüfung. Persönliche Slots bleiben bis zur Freigabe unverändert. Unbelegte Altpreise bleiben gesperrt.
+
 ## Status und Zählung
 
 Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der verbindlichen Einträge.

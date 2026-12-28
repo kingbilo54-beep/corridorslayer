@@ -3644,12 +3644,11 @@ class Game(EnergyUI, InteriorOpsUI):
         self.skill_v2_profile = None
         self.skill_v2_view = None
         self._v2_core_budget = None
-        self._skill_migration_open = False
-        self._skill_migration_plan = None
         self._v2_actions_page = False
         self._hangar_tech_open = False
         self._slot_mode = "load"
         self._slot_confirm = None
+        self._slot_migration = None
         self._slot_error = ""
         try:
             self.save_slots.migrate_legacy()
@@ -3873,14 +3872,6 @@ class Game(EnergyUI, InteriorOpsUI):
             upgrades += max(0, int(self.modules.ship_hull_level) - 1)
             self.milestones.record("upgrades", upgrades)
         self.milestones.set_level(self.rpg.level)
-        if self.modules.skill_respec_pending and self.skill_v2_profile is None:
-            if self.skills.reset_all(save=True) is not None:
-                self.modules.skill_respec_pending = False
-                if not self._save_modules():
-                    self.modules.skill_respec_pending = True
-                    self.show_message("Skill-Neuverteilung wird beim naechsten Start fortgesetzt", 6.0)
-            else:
-                self.show_message("Skill-Neuverteilung konnte nicht abgeschlossen werden", 6.0)
         self.quests.refresh()
 
     def _refresh_slot_list(self):
@@ -3898,7 +3889,7 @@ class Game(EnergyUI, InteriorOpsUI):
             raise OSError(modules.save_error or skills.save_error or "Speichern fehlgeschlagen")
 
     def _activate_slot(self, slot):
-        if self.active_slot is not None or not self.save_slots.exists(slot):
+        if self.active_slot is not None or self._slot_lock or not self.save_slots.exists(slot):
             return False
         lock = None
         try:
@@ -3925,30 +3916,35 @@ class Game(EnergyUI, InteriorOpsUI):
             raw, _ = _read(module_path)
             if not isinstance(raw, dict):
                 raise ValueError("Modulspielstand fehlt oder ist ungültig.")
+            from save_store import SAVE_SCHEMA_VERSION
+            schema = raw.get("save_schema_version")
+            if schema is not None and (type(schema) is not int or schema != SAVE_SCHEMA_VERSION):
+                raise ValueError("Nicht unterstützte Spielstandversion.")
+            if "skilltree_state" not in raw:
+                if schema is not None:
+                    raise ValueError("Nexus-V2-Zustand fehlt im aktuellen Spielstand.")
+                from save_migration import preview_slot
+                self._slot_migration = preview_slot(module_path.parent)
+                self._slot_confirm = ("migrate", slot)
+                self.state = self.CONFIRM
+                return True
+            profile = live_profile.load_state(raw["skilltree_state"])
             from champion_migration import needs_backup, backup_slot
             if needs_backup(raw):
                 backup_slot(module_path.parent, self.save_slots.root / ".champion_backups")
-            is_v2 = "skilltree_state" in raw
-            profile = live_profile.load_state(raw["skilltree_state"]) if is_v2 else None
-            if not is_v2:
-                legacy, _ = _read(skill_path)
-                if not isinstance(legacy, dict) or not isinstance(legacy.get("levels"), dict):
-                    raise ValueError("Legacy-Skilldatei fehlt oder ist ungültig. Der Slot wurde nicht verändert.")
         except (OSError, ValueError) as exc:
             self._slot_error = str(exc)
             return False
         modules = FortressModules(save_path=module_path)
-        skills = SkillTree(save_path=skill_path, persistence_enabled=not is_v2)
+        skills = SkillTree(save_path=skill_path, persistence_enabled=False)
         if modules.load_error or skills.load_error:
             self._slot_error = modules.load_error or skills.load_error
             return False
         self.active_slot = slot
         self.modules, self.skills = modules, skills
         self.skill_v2_profile = profile
-        self._v2_core_budget = live_profile.core_budget(modules.skilltree_state) if is_v2 else None
+        self._v2_core_budget = live_profile.core_budget(modules.skilltree_state)
         self.skill_v2_view = None
-        self._skill_migration_open = False
-        self._skill_migration_plan = None
         self._v2_actions_page = False
         # A previous slot's pending buffers must never enter the new save.
         if hasattr(self, "idle_combat"):
@@ -4025,7 +4021,6 @@ class Game(EnergyUI, InteriorOpsUI):
             self._slot_lock = None
         self.skill_v2_profile = self.skill_v2_view = None
         self._v2_core_budget = None
-        self._skill_migration_open = False
         self._upgrade_panel = None
         self._slot_error = ""
         self._slot_confirm = None
@@ -4054,6 +4049,33 @@ class Game(EnergyUI, InteriorOpsUI):
                 self._quit()
             return
         if self.state == self.CONFIRM:
+            if self._slot_confirm and self._slot_confirm[0] == "migrate":
+                _, slot = self._slot_confirm
+                if bid == "slot_cancel":
+                    self._slot_confirm = self._slot_migration = None
+                    self._slot_error = ""
+                    if self._slot_lock:
+                        self._slot_lock.close()
+                        self._slot_lock = None
+                    self.state = self.SLOTS
+                    self._slot_mode = "load"
+                elif bid == "slot_yes" and self._slot_migration and self._slot_migration.ready:
+                    from save_migration import migrate_slot, preview_slot
+                    directory = self.save_slots.directory(slot)
+                    try:
+                        migrate_slot(directory, self.save_slots.root / ".migration_backups",
+                                     self._slot_migration.snapshot, slot=slot)
+                    except (OSError, ValueError, TypeError) as exc:
+                        self._slot_migration = preview_slot(directory)
+                        self._slot_error = str(exc)
+                        return
+                    self._slot_confirm = self._slot_migration = None
+                    self.state = self.SLOTS
+                    if not self._activate_slot_locked(slot):
+                        if self._slot_lock:
+                            self._slot_lock.close()
+                            self._slot_lock = None
+                return
             if bid == "slot_cancel":
                 self._slot_confirm = None
                 self.state = self.SLOTS
@@ -4375,9 +4397,11 @@ class Game(EnergyUI, InteriorOpsUI):
         if new_round:
             self._hangar_tech_open = False
         self._idle_params_cache = None
-        v2 = self.skill_v2_profile is not None
-        amp = 1.0 + (self.skills.modifiers().get("gear_amp", 0.0)
-                     if hasattr(self, "skills") and not v2 else 0.0)
+        # No playable profile is bound on the title screen.
+        if self.skill_v2_profile is None:
+            return
+        v2 = True
+        amp = 1.0
         kan_l = self.modules.get("kanonen").level
         rea_l = self.modules.get("reaktor").level
         rad_l = self.modules.get("radar").level
@@ -4438,8 +4462,6 @@ class Game(EnergyUI, InteriorOpsUI):
                 sk_defs.append(_d)
         if champ_rate != 1.0:
             gear["rate_mult"] = gear.get("rate_mult", 1.0) * champ_rate
-        hp_flat = float(self.skills.modifiers().get("hp_flat", 0.0)) \
-            if hasattr(self, "skills") and not v2 else 0.0
         if v2:
             ranks = dict(self.skill_v2_profile.ranks)
             groups = {p: {k: v for k, v in ranks.items() if k.startswith(p)} for p in "ADBUKL"}
@@ -4466,8 +4488,6 @@ class Game(EnergyUI, InteriorOpsUI):
                 combat.v2_radar_level = loadout.radar
                 if combat.logistics_runtime and self._v2_core_budget is not None:
                     combat.logistics_runtime.budget = self._v2_core_budget
-            elif hasattr(self, "skills"):
-                self.skills.apply_to_combat(combat)
             combat.gear_mods = gear
             # AUFTRAG 8: Champion-Faehigkeiten ans Gefecht. Laufende
             # Abklingzeiten bleiben erhalten, solange dieselbe Zahl von
@@ -4477,17 +4497,8 @@ class Game(EnergyUI, InteriorOpsUI):
                        if i < len(combat.champ_cd)}
             combat.champ_cd = [old_cds.get(sk.get("key"), 0.0) for sk in sk_defs]
             combat.champ_skills = sk_defs
-            if v2:
-                continue
-            combat.max_player_hp = hull_progression.maximum_hp(
-                ship_l, hul_l, combat.mod("hp_pct", 0.0), hp_flat, champ_hp)
-            if new_round and combat is self.pve:
-                combat.player_hp = combat.max_player_hp
-            else:
-                combat.player_hp = min(combat.player_hp, combat.max_player_hp)
-        # PAKET 7B: KONTRAKTE (Oekonomie) - Rabatt auf Werft-Upgrades
-        self.modules.cost_discount = self.skills.modifiers().get("cost_discount", 0.0) \
-            if hasattr(self, "skills") and not v2 else 0.0
+        # V2 owns all skill effects, including price transformations.
+        self.modules.cost_discount = 0.0
         self.modules.module_price_transform = (
             self.pve.logistics_runtime.stats.price if v2 and self.pve.logistics_runtime else None)
         if new_round and prepare_visuals:
@@ -4538,7 +4549,7 @@ class Game(EnergyUI, InteriorOpsUI):
         legacy_cap_nominal = pve_sys.stage_nominal_reward(
             self.modules.highest_stage, self.modules.ship_level, campaign_id=sector)
         legacy_cap_nominal *= rpg_config.ng_reward_mult(getattr(self.modules, "ng_plus", 0))
-        mods = self.skills.modifiers() if hasattr(self, "skills") and getattr(self, "skill_v2_profile", None) is None else {}
+        mods = {}
         power = 1.0 + self.rpg.stat_bonuses().get("dmg_pct", 0.0)
         rate = 1.0
         for _, hero in self.summon.equipped_heroes():
@@ -4840,124 +4851,16 @@ class Game(EnergyUI, InteriorOpsUI):
             e.message = f"Änderung nicht möglich: {exc}"
             e.confirm_reset = False
 
-    def _migration_preview(self, reference_consent=None):
-        try:
-            from skilltree_v2.migration_preview import _read
-            module_path, skill_path = self.save_slots.paths(self.active_slot)
-            return live_profile.plan_migration(_read(module_path)[0], _read(skill_path)[0],
-                slot=self.active_slot, reference_consent=reference_consent)
-        except (OSError, ValueError, TypeError) as exc:
-            return live_profile.MigrationPlan(False, f"Spielstand nicht lesbar: {exc}")
-
-    def _confirm_v2_migration(self, reference_consent=None):
-        if not self._skill_migration_open or self.skill_v2_profile is not None:
-            return
-        plan = self._migration_preview(reference_consent)
-        previous = self._skill_migration_plan
-        if (not plan.ready or not previous or not previous.ready or plan.fingerprint != previous.fingerprint
-                or self.modules.data_cores != plan.before):
-            self._skill_migration_plan = plan
-            self.show_message("Vorschau geändert. Bitte erneut prüfen.", 5.0)
-            return
-        module_path, skill_path = self.save_slots.paths(self.active_slot)
-        try:
-            from skilltree_v2.migration_preview import _read
-            raw_modules, _ = _read(module_path)
-            raw_skills, _ = _read(skill_path)
-            state, profile = live_profile.prepare_migration(raw_modules, raw_skills, plan,
-                slot=self.active_slot, reference_consent=reference_consent)
-        except (OSError, ValueError, TypeError, KeyError) as exc:
-            self.show_message(f"Übernahme nicht möglich: {exc}", 5.0)
-            return
-        old_state = self.modules.skilltree_state
-        self.modules.skilltree_state = state
-        self.modules.skilltree_state_present = True
-        self.modules.data_cores, self.skill_v2_profile = plan.after, profile
-        self._v2_core_budget = live_profile.core_budget(self.modules.skilltree_state)
-        if not self._save_modules():
-            self.modules.skilltree_state, self.modules.skilltree_state_present = old_state, False
-            self.modules.data_cores, self.skill_v2_profile = plan.before, None
-            self._v2_core_budget = None
-            self.show_message("Übernahme nicht gespeichert. Das alte Profil bleibt aktiv.", 5.0)
-            return
-        self.skills.persistence_enabled = False
-        self.skills.levels = {}
-        self._skill_migration_open = False
-        self.skill_v2_view = None
-        self._sync_modules_to_combat()
-        self.show_message("Skilltree v2 übernommen.", 4.0)
-
-    def _skill_train(self):
-        node_id = self.nexus.selected
-        if not node_id:
-            return
-        ok, reason = self.skills.unlock_info(node_id)
-        if not ok:
-            self.show_message(f"Nicht moeglich: {reason}")
-            return
-        cost = self.skills.cost_of(node_id)
-        if self.modules.data_cores < cost:
-            self.show_message(f"Zu wenig Data Cores: {cost} benoetigt")
-            return
-        self.modules.data_cores -= cost
-        self.skills.unlock(node_id)
-        self._sync_modules_to_combat()
-        self._save_modules()
-        SFX.play("upgrade")
-        pos = self.nexus.nodes.get(node_id)
-        if pos:
-            branch, _i, _n = None, -1, None
-            for br in SKILL_TREE:
-                for nd in br["nodes"]:
-                    if nd["id"] == node_id:
-                        branch = br
-            self.nexus.fire(pos[0], pos[1], branch["color"] if branch else CYAN)
-        self.show_message(f"Skill trainiert: {node_id}")
-
     def _award_level_cores(self, levels):
         cores = max(0, int(levels)) * rpg_config.LEVEL_REWARD_CORES
         self.modules.data_cores += cores
         return cores
 
-    def _quantum_skill_respec(self):
-        cost = rpg_config.QUANTUM_SKILL_RESET_COST
-        if not self.skills.levels:
-            self.show_message("Keine Skills zum Neuverteilen")
-            return
-        if self.rpg.quantum < cost:
-            self.show_message(f"Neuverteilen kostet {cost} QUANTUM")
-            return
-        old_levels = dict(self.skills.levels)
-        old_cores, old_quantum = self.modules.data_cores, self.rpg.quantum
-        refund = self.skills.total_spent()
-        self.modules.data_cores += refund
-        self.rpg.spend_quantum(cost)
-        self.modules.skill_respec_pending = True
-        if not self._save_modules():
-            self.modules.skill_respec_pending = False
-            self.skills.levels = old_levels
-            self.modules.data_cores, self.rpg.quantum = old_cores, old_quantum
-            self.show_message("Neuverteilung nicht gespeichert; Kauf abgebrochen")
-            return
-        if self.skills.reset_all(save=True) is None:
-            self.modules.skill_respec_pending = False
-            self.modules.data_cores, self.rpg.quantum = old_cores, old_quantum
-            self._save_modules()
-            self.show_message("Skill-Spielstand konnte nicht gespeichert werden")
-            return
-        self.modules.skill_respec_pending = False
-        if not self._save_modules():
-            # Der zuvor gespeicherte Marker bleibt auf Disk aktiv. Der naechste
-            # Start vervollstaendigt den bereits abgezogenen Kauf idempotent.
-            self.modules.skill_respec_pending = True
-            self.show_message("Neuverteilung wird beim naechsten Start abgeschlossen")
-            return
-        self.nexus.select(None)
-        self._sync_modules_to_combat()
-        self.show_message(f"Skills neu verteilt: {refund} CORES rueckerstattet")
-
     def _quit(self):
         if self.active_slot is None:
+            if self._slot_lock:
+                self._slot_lock.close()
+                self._slot_lock = None
             self.running = False
             return
         if not self._collect_idle_loot():
@@ -5108,11 +5011,6 @@ class Game(EnergyUI, InteriorOpsUI):
                 ui_kit.mark_pressed(button.id)
                 self._ptr = {"kind": "btn", "id": button.id}
             return
-        if self.state == self.SKILLTREE and self.skill_v2_profile is None and not self._skill_migration_open:
-            nid = self.nexus.hit(pos)
-            if nid:
-                self._ptr = {"kind": "node", "id": nid}
-                return
         if self.state == self.RESEARCH and self._werft_view == "ship":
             # PAKET 7B: Modul-Hotspots direkt am Schiff (Release-on-selbigem)
             mk = self._werft_hit(pos)
@@ -5176,11 +5074,6 @@ class Game(EnergyUI, InteriorOpsUI):
     def _release(self, pos):
         p, self._ptr = self._ptr, None
         if not p:
-            return
-        if p["kind"] == "node":
-            if self.state == self.SKILLTREE and self.nexus.hit(pos) == p["id"]:
-                self.nexus.select(p["id"])
-                SFX.play("click", 0.4)
             return
         if p["kind"] == "milestone_scroll":
             return
@@ -5670,9 +5563,7 @@ class Game(EnergyUI, InteriorOpsUI):
                 self._fortress_navigate("ship")
                 self.state = self.RESEARCH
             elif bid == "btn_skills":
-                self.nexus.select(None)
                 self.skill_v2_view = None
-                self._skill_migration_open = False
                 self.state = self.SKILLTREE
             elif bid in ("btn_stages", "menu_campaign"):
                 self._nav_active = "btn_stages"
@@ -5939,22 +5830,6 @@ class Game(EnergyUI, InteriorOpsUI):
         if st == self.SKILLTREE:
             if self.skill_v2_profile is not None and bid.startswith("v2_"):
                 self._live_skill_action(bid[3:])
-                return
-            if bid == "nex_migrate":
-                self._skill_migration_plan = self._migration_preview()
-                self._skill_migration_open = True
-            elif bid == "nex_migrate_confirm":
-                self._confirm_v2_migration()
-            elif bid == "nex_migrate_cancel":
-                self._skill_migration_open = False
-            elif bid == "nex_back":
-                self.state = self.MENU
-            elif bid == "nex_train":
-                self._skill_train()
-            elif bid == "nex_respec":
-                self._quantum_skill_respec()
-            elif bid == "nex_close":
-                self.nexus.select(None)
             return
 
         if st == self.SETTINGS:
@@ -6640,10 +6515,14 @@ class Game(EnergyUI, InteriorOpsUI):
             ui["slot_back"] = Btn("slot_back", pygame.Rect(u(24), H - u(46), u(112), u(34)),
                                    "Zurück", accent=MUTED)
         elif self.state == self.CONFIRM:
+            migrating = bool(self._slot_confirm and self._slot_confirm[0] == "migrate")
             for bid, label, x, color in (("slot_cancel", "Abbrechen", -u(120), MUTED),
-                                         ("slot_yes", "Bestätigen", u(8), RED)):
-                ui[bid] = Btn(bid, pygame.Rect(W // 2 + x, H // 2 + u(18), u(112), u(40)),
-                              label, accent=color)
+                                         ("slot_yes", "Übernehmen" if migrating else "Bestätigen", u(8), RED)):
+                ui[bid] = Btn(bid, pygame.Rect(W // 2 + x, H // 2 + u(42 if migrating else 18), u(112), u(40)),
+                              label, accent=color,
+                              enabled=bid != "slot_yes" or not self._slot_confirm
+                              or self._slot_confirm[0] != "migrate"
+                              or bool(self._slot_migration and self._slot_migration.ready))
         return ui
 
     def draw_save_screen(self):
@@ -6687,11 +6566,24 @@ class Game(EnergyUI, InteriorOpsUI):
                          MUTED, (left, card.y + u(49)))
         else:
             action, slot = self._slot_confirm or ("", 0)
-            title = "Spielstand löschen?" if action == "delete" else "Spielstand überschreiben?"
-            ui_kit.heading_text(SCREEN, title, 19, WHITE, (W // 2, H // 2 - u(44)),
+            title = ("Nexus V2 übernehmen?" if action == "migrate" else
+                     "Spielstand löschen?" if action == "delete" else "Spielstand überschreiben?")
+            ui_kit.heading_text(SCREEN, title, 19, WHITE, (W // 2, H // 2 - u(78)),
                                 "center", int(W * .85))
             text(SCREEN, f"Speicherplatz {slot}", F(13), MUTED,
-                 (W // 2, H // 2 - u(17)), "center")
+                 (W // 2, H // 2 - u(51)), "center")
+            if action == "migrate" and self._slot_migration:
+                plan = self._slot_migration
+                if plan.ready:
+                    lines = [f"Erstattung {plan.plan.refund} Cores · {plan.plan.before} → {plan.plan.after}",
+                             f"Freie SP {live_profile.service().free_points(plan.plan.profile)}",
+                             "Vor Übernahme wird der gesamte Slot gesichert."]
+                else:
+                    from skilltree_v2.arena_view import wrap, font
+                    lines = wrap(plan.reason, font(u(13)), int(W * .80))[:5]
+                for i, line in enumerate(lines):
+                    text(SCREEN, line, fit_font(line, 12, int(W*.85)), WHITE,
+                         (W // 2, H // 2 - u(31) + i*u(13)), "center")
         for bid, button in self._ui.items():
             draw_compact_btn(SCREEN, button, pressed=self._pressed(bid))
         if self._slot_error:
@@ -6929,9 +6821,7 @@ class Game(EnergyUI, InteriorOpsUI):
                         compact_w, isz), label, "Ausweichen", CYAN,
                         enabled=getattr(self.pve, "dodge_cd", 0.0) <= 0.0)
                     x += compact_w + u(5)
-        od_learned = (bool(self.pve.arsenal_runtime.stats.overdrive)
-                      if getattr(self, "skill_v2_profile", None) is not None and self.pve.arsenal_runtime
-                      else self.skills.level_of("spez_overdrive") > 0)
+        od_learned = bool(self.pve.arsenal_runtime and self.pve.arsenal_runtime.stats.overdrive)
         show_od = (not self.idle_mode) and od_learned
         bw_up = min(u(160), int(W * 0.32))
         bw_od = min(u(150), int(W * 0.30))   # AUFTRAG 8: vorab fuer Platz-Check
@@ -8341,42 +8231,6 @@ class Game(EnergyUI, InteriorOpsUI):
             bottom = H - int(H * 0.24) - u(14)
         return top, bottom
 
-    def _layout_skilltree(self):
-        W, H = ui_kit.W, ui_kit.H
-        m = margin()
-        ui = {}
-        if self._skill_migration_open:
-            panel = pygame.Rect(W//2-u(180), H//2-u(110), u(360), u(220))
-            ui["nex_migrate_cancel"] = Btn("nex_migrate_cancel",
-                pygame.Rect(panel.x+u(12), panel.bottom-u(48), u(155), u(38)), "Zurück", accent=VIOLET)
-            if self._skill_migration_plan and self._skill_migration_plan.ready:
-                ui["nex_migrate_confirm"] = Btn("nex_migrate_confirm",
-                    pygame.Rect(panel.right-u(167), panel.bottom-u(48), u(155), u(38)),
-                    "Übernehmen", accent=GREEN)
-            return ui
-        isz = icon_touch()
-        ui["nex_back"] = Btn("nex_back", pygame.Rect(m, m, isz, isz), icon="back", accent=AMBER)
-        ui["nex_migrate"] = Btn("nex_migrate",
-            pygame.Rect(m, m+isz+u(5), min(u(180), W//3), btn_h()),
-            "V2-ÜBERNAHME", "Vorschau", VIOLET)
-        reset_w = min(u(210), W - 2 * m - isz - u(10))
-        ui["nex_respec"] = Btn(
-            "nex_respec",
-            pygame.Rect(W - m - reset_w, m + isz + u(5), reset_w, btn_h()),
-            f"SKILLS NEU  ·  {rpg_config.QUANTUM_SKILL_RESET_COST} Q",
-            "Cores werden erstattet", VIOLET,
-            enabled=bool(self.skills.levels)
-                and self.rpg.quantum >= rpg_config.QUANTUM_SKILL_RESET_COST)
-        top, bottom = self._nex_area()
-        for nid, rect in self.nexus.hitmap.items():
-            ui["node_" + nid] = Btn("node_" + nid, rect, accent=AMBER)
-        if self.nexus.selected:
-            if self.nexus.train_rect:
-                ui["nex_train"] = Btn("nex_train", self.nexus.train_rect, accent=AMBER)
-            if self.nexus.close_rect:
-                ui["nex_close"] = Btn("nex_close", self.nexus.close_rect, accent=MUTED)
-        return ui
-
     def _layout_settings(self):
         W, H = ui_kit.W, ui_kit.H
         m = margin()
@@ -9091,50 +8945,12 @@ class Game(EnergyUI, InteriorOpsUI):
                                  (gx, gy + u(6)), (gx - u(6), gy)], 1)
 
     def draw_skill_tree(self):
-        if self.skill_v2_profile is not None:
-            view = self._live_skill_view()
-            buttons = view.draw(SCREEN, self._live_skill_preview)
-            self._ui = {key: Btn(key, rect) for key, rect in buttons.items()}
+        if self.skill_v2_profile is None:
+            self._ui = {}
             return
-        if self._skill_migration_open:
-            self._draw_menu_backdrop()
-            W, H = ui_kit.W, ui_kit.H
-            panel = pygame.Rect(W//2-u(180), H//2-u(110), u(360), u(220))
-            glass_panel(SCREEN, panel, accent=VIOLET, radius=u(12), alpha=235, width=2)
-            plan = self._skill_migration_plan
-            text(SCREEN, "SKILLTREE-V2 · ÜBERNAHME", F(15), VIOLET,
-                 (panel.centerx, panel.y+u(23)), "center")
-            if plan and plan.ready:
-                text(SCREEN, f"Erstattung: {plan.refund} Cores", F(12), WHITE,
-                     (panel.centerx, panel.y+u(58)), "center")
-                text(SCREEN, f"Wallet: {plan.before} → {plan.after}", F(12), WHITE,
-                     (panel.centerx, panel.y+u(84)), "center")
-                text(SCREEN, f"Freie SP: {live_profile.service().free_points(plan.profile)}", F(12), GREEN,
-                     (panel.centerx, panel.y+u(110)), "center")
-            elif plan:
-                from skilltree_v2.arena_view import wrap, font
-                for i, line in enumerate(wrap(plan.reason, font(u(14)), panel.w-u(24))):
-                    text(SCREEN, line, F(11), WHITE, (panel.x+u(12), panel.y+u(52)+i*u(17)))
-            self._ui = self._layout_skilltree()
-            for key, button in self._ui.items():
-                draw_compact_btn(SCREEN, button, pressed=self._pressed(key))
-            return
-        W, H = ui_kit.W, ui_kit.H
-        m = margin()
-        isz = icon_touch()
-        top, bottom = self._nex_area()
-        cores = self.modules.data_cores
-        self.nexus.draw(SCREEN, self.elapsed, self.skills, cores, SKILL_TREE,
-                        top, bottom, bg=self.nexus_bg)
-        self._ui = self._layout_skilltree()
-        draw_compact_icon_btn(SCREEN, self._ui["nex_back"], pressed=self._pressed("nex_back"))
-        draw_compact_btn(SCREEN, self._ui["nex_respec"],
-                         pressed=self._pressed("nex_respec"))
-        draw_compact_btn(SCREEN, self._ui["nex_migrate"], pressed=self._pressed("nex_migrate"))
-        ui_kit.heading_text(SCREEN, "SKILL-NEXUS", 15, AMBER,
-                            (W // 2, m + isz // 2), "center", int(W * .48))
-        text(SCREEN, f"DATA CORES: {cores}", F(11), GREEN if cores > 0 else RED,
-             (W - m - u(6), m + isz // 2), "midright")
+        view = self._live_skill_view()
+        buttons = view.draw(SCREEN, self._live_skill_preview)
+        self._ui = {key: Btn(key, rect) for key, rect in buttons.items()}
 
     def draw_settings(self):
         W, H = ui_kit.W, ui_kit.H

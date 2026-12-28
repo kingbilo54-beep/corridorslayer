@@ -98,7 +98,7 @@ def comparison(game, kind, key=None):
     profile = getattr(game, "skill_v2_profile", None)
     state = (game.modules.ship_hull_level,
              tuple((k, m.level) for k, m in game.modules.modules.items()),
-             game.rpg.level, repr(game.rpg.stat_bonuses()), repr(game.skills.modifiers()),
+             game.rpg.level, repr(game.rpg.stat_bonuses()),
              repr(getattr(profile, "ranks", None)),
              repr(game.summon.equipped_heroes()), repr(game.summon.collection_mods()))
     cache = getattr(game, "_shipyard_comparison_cache", None)

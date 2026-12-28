@@ -1,5 +1,7 @@
 # Spielstandversionen und Upgrade-Ökonomie
 
+> Die Aussagen zu früheren Laufzeitpfaden und Migrationen sind historisch. Den aktuellen Stand dokumentiert die [Versionsbereinigung](SPIELSTAND_VERSIONSBEREINIGUNG.md).
+
 Stand 25.12.2026 · Technische Bestandsaufnahme und Entscheidungsvorlage
 
 ## Ergebnis

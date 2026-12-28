@@ -233,7 +233,7 @@ class TacticalCombatTests(unittest.TestCase):
             pve=SimpleNamespace(room_scan_charges=1, repair_uses_left=1,
                 player_hp=100, max_player_hp=200, shield_guard_cd=0,
                 overdrive_cd=0, emp_cd=0, dodge_cd=0,
-                champ_skills=[], champ_cd=[]),
+                champ_skills=[], champ_cd=[], arsenal_runtime=None),
             skills=SimpleNamespace(level_of=lambda _key: 0),
         )
         with patch.dict("rpg_config.TACTICAL_ABILITY_UNLOCKS",

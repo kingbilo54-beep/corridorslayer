@@ -426,6 +426,10 @@ class BackdropCallTests(unittest.TestCase):
 
 
 class VisualIntegrationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.game = main.Game()
+
     def test_metadata_sprite_anchor_is_stable_across_frames(self):
         frames = []
         for offset in (0, 1, 2):
@@ -452,7 +456,7 @@ class VisualIntegrationTests(unittest.TestCase):
         self.assertIsNone(campaign_system.planet_background_path(1, 16))
 
     def test_collection_shows_only_six_champions_and_owned_status(self):
-        game = BackdropCallTests.game
+        game = self.game
         with mock.patch.object(game.summon, "owned", {"lyra": 1, "nova": 1, "skimmer": 2}):
             cards = game._collection_card_rects()
         entries = [entry for entry, _ in cards]
@@ -462,7 +466,7 @@ class VisualIntegrationTests(unittest.TestCase):
         self.assertTrue(all(not e["owned"] for e in entries if not e["playable"]))
 
     def test_main_menu_has_prominent_campaign_action(self):
-        game = BackdropCallTests.game
+        game = self.game
         game.state = game.MENU
         game._prev_state = game.MENU
         game._fade = 0.0
@@ -532,7 +536,7 @@ class VisualIntegrationTests(unittest.TestCase):
         self.assertLessEqual(len(view._scene_imgs), 3)
 
     def test_milestone_constellation_shows_all_landscape_nodes_and_bounds_scroll(self):
-        game = BackdropCallTests.game
+        game = self.game
         ui_kit.set_screen(960, 540)
         game._milestone_scroll = 0
         ui = game._layout_milestones()
@@ -545,7 +549,7 @@ class VisualIntegrationTests(unittest.TestCase):
                          max(0, game._milestone_content_h - viewport.h))
 
     def test_shipyard_hull_stays_inside_multiple_viewports_at_all_levels(self):
-        game = BackdropCallTests.game
+        game = self.game
         for screen_size in ((960, 540), (1280, 720), (600, 900)):
             with self.subTest(screen_size=screen_size):
                 viewport = pygame.Rect(10, 10, *screen_size)
@@ -585,7 +589,7 @@ class VisualIntegrationTests(unittest.TestCase):
                             for x in range(320) for y in range(220)))
 
     def test_boss_name_anchor_stays_inside_top_edge_at_target_sizes(self):
-        game = BackdropCallTests.game
+        game = self.game
         original_size = (main.ui_kit.W, main.ui_kit.H)
         try:
             for screen_size in ((960, 540), (1280, 720), (540, 960)):

@@ -32,7 +32,9 @@ class ShipyardFinalTests(unittest.TestCase):
 
     def setUp(self):
         game = self.game
-        game.skill_v2_profile = None
+        game.modules.skilltree_state = live_profile.new_state("shp07-test")
+        game.modules.skilltree_state_present = True
+        game.skill_v2_profile = live_profile.load_state(game.modules.skilltree_state)
         game.modules.cosmetic_hull = 1
         for module in game.modules.modules.values():
             module.level = 1
