@@ -99,94 +99,23 @@ Jede Fähigkeit benötigt eine eigene Aktivierungs-ID und je Kontakt einen Index
 
 ## 5. Beschwörung und individuelle Shards
 
-Einzelbeschwörung 4 Cores, zehn Beschwörungen 36. Ein vollständiger Treffer entspricht 30 Shards. Der feste 70. Zug ersetzt die normale Ziehung durch einen legendären Champion oder 30 individuelle legendäre Shards, je zur Hälfte. Die drei legendären Identitäten sind gleich wahrscheinlich. Der Zähler wird durch natürliche Treffer nicht zurückgesetzt. Die Garantie gilt für irgendeinen legendären Champion.
+Die [abschließende Konzeptprüfung](CHM08_V2_ABSCHLUSSPRUEFUNG.md) ersetzt die frühere Verteilung mit 61,5 % EXP-Items. Empfohlen wird B mit 1 % seltenen, 5 % epischen und 1 % legendären Volltreffern, 25 % R-Paketen à 4, 18 % E-Paketen à 3, 25 % L-Paketen à 6 und 25 % EXP-Items à 240 XP. Die Varianten A und C sowie ihre erwarteten Erträge sind im verlinkten Bericht enthalten.
 
-| Ergebnis | Bisher | Neu |
-| --- | ---: | ---: |
-| Vollständig selten | 24 % für 2 Identitäten | 2,5 % für Ingenieur |
-| Vollständig episch | 5 % für 2 Identitäten | 5 % für 2 Identitäten |
-| Vollständig legendär | 1 % für 2 Identitäten | 1 % für 3 Identitäten |
-| Individuelle Shards | 40 %, je 10, gleichverteilt | 30 %, je 1, nach Seltenheit |
-| EXP-Item | 30 %, 250 XP | 61,5 %, 80 XP |
+Einzelbeschwörung 4 Cores, zehn Beschwörungen 36. Ein vollständiger Treffer entspricht 30 Shards. Der feste 70. Zug ersetzt die normale Ziehung durch einen legendären Champion oder 30 individuelle legendäre Shards, je zur Hälfte. Die drei legendären Identitäten sind gleich wahrscheinlich. Natürliche Treffer setzen den Zähler nicht zurück.
 
-Neue Shard-Chance je konkretem Champion ist 18 % für Ingenieur, 5 % für jeden epischen und 0,667 % für jeden legendären Champion. Die Summe ist 30 %. Der garantierte Zug kommt zusätzlich als Sonderfall anstelle des normalen Wurfs. Die hohe EXP-Item-Häufigkeit ist eine Folge der kleinen einzelnen Shard-Pakete und muss in der UI sichtbar sein.
+## 6. Gezielte Shards und EXP
 
-Für eine gezielte Auswahl vor einer Mission wird zusätzlich eine individuelle Shard-Chance je siegreicher Mission vorgeschlagen. Nur ein Champion ist fokussiert. Die Chance gilt für dessen Seltenheit, unabhängig von Beschwörung und Level. Bei Wahlwechsel ändern sich bereits erworbene Shards nicht.
+Drei Wege werden verglichen. Empfohlen sind einmalige Herausforderungen oder Meilensteine mit begrenzten individuellen Shards. Die Beschwörung bleibt die Hauptquelle. Die alternative Missionsvariante verwendet genau einen gewählten Champion und niedrigere erwartete Shard-Erträge für seltenere Klassen. Die vollständigen Regeln stehen in der [Konzeptprüfung](CHM08_V2_ABSCHLUSSPRUEFUNG.md).
 
-| Seltenheit | Missionsdrop | Inhalt | Erwartung bei 20 Siegen |
-| --- | ---: | ---: | ---: |
-| R | 6 % | 1 Shard | 1,2 Shards |
-| E | 3,5 % | 1 Shard | 0,7 Shards |
-| L | 1,95 % | 6 Shards | 2,34 Shards |
-
-Die seltenen größeren Pakete für L erhöhen den Ertrag pro Treffer. Das ist bewusst ein Ausgleich für die drei legendären Identitäten und die niedrige Volltrefferchance. Ohne diesen gezielten Missionspfad reicht die reine Beschwörungsökonomie für die gewünschten Zeitkorridore nicht zuverlässig aus. Ein Fokus pro Profil, kein Anspruch auf sechs gleichzeitig fokussierte Drops.
-
-## 6. EXP-Kurve
-
-Vorgeschlagen wird ein gemeinsamer, nicht verbrauchbarer Kampagnen-EXP-Fortschritt für alle sechs Identitäten. Dadurch müssen später erworbene Champions die Kampagne nicht erneut allein für XP wiederholen. Sterne und individuelle EXP-Items bleiben getrennt. Das ersetzt den früheren Vorschlag von XP ausschließlich auf ausgerüsteten Plätzen. Bei der späteren Umsetzung muss jeder erfolgreiche Missionsabschluss genau einmal zählen. XP über einem Sternlimit bleiben erhalten. Ein EXP-Item gibt 80 zusätzliche XP an genau einen gewählten Champion.
-
-Missions-XP sind 80 + 12 × (Sektor−1) + 4 × (Stufe−1). Stufe 15 erhält Faktor 1,5 mit Abrundung. Wiederholung erhält danach Faktor 0,5 mit Abrundung. Die XP-Schwellen sind kumulativ. Zwischen zwei Tabellenankern wird die Gesamt-XP linear über die Level interpoliert und auf ganze XP gerundet. Die Kosten eines Levels sind die Differenz der benachbarten Schwellen. Die vollständige Liste aller 80 Schwellen steht in der Simulationsdatei.
-
-| Zieltag bei 60 min/Tag | Ziellevel | Gesamt-XP |
-| ---: | ---: | ---: |
-
-| Zieltag bei 60 min/Tag | Ziellevel | Gesamt-XP |
-| ---: | ---: | ---: |
-| 1 | 10 | 2.243 |
-| 3 | 20 | 8.032 |
-| 7 | 30 | 23.251 |
-| 10 | 40 | 38.219 |
-| 14 | 50 | 53.865 |
-| 18 | 60 | 66.084 |
-| 23 | 70 | 81.357 |
-| 26 | 75 | 90.521 |
-| 30 | 80 | 102.740 |
-
-Die alte Formel 60 + 8 × (L−1) + floor((L−1)²/5) je Level kostete insgesamt 61.604 XP bis 80. Die neue Tabelle ersetzt sie. Kalibriert wurde mit 20 erfolgreichen Missionen je 60 Minuten, 20 für Beschwörungen verfügbaren Cores täglich und gleicher Aufteilung der 80-XP-Items auf fünf Plätze. Das sind Modellannahmen und keine gemessenen garantierten Tageserträge. Die Missionsfolge läuft einmal durch 225 Stufen und wiederholt danach S15/14 mit 150 XP. Die fünf Plätze erhalten gemeinsame Missions-XP, Items werden einzeln zugewiesen. Bei anderen Siegraten oder Item-Entscheidungen verschieben sich die Tage. Es gibt keine Tagesgrenze, Login-Serie oder Wartezeit. Die Levelziele setzen die jeweils erforderlichen Sterne voraus.
+Empfohlen wird gemeinsame Kampagnen-EXP für alle Identitäten bei getrennten Sternen und gezielt zugewiesenen Items. Ein gemeinsames Missionskonto und individuelle Items vermeiden den Verlust historischer Fortschritte bei Teamwechseln. Die XP-Schwellen werden anhand der gemessenen Progression und der ausgewiesenen Modellannahmen kalibriert. Die früheren Schwellen aus der historischen [Simulation](CHM08_V2_BALANCE_REVISION.json) beruhen auf pauschalen Core-Budgets und gelten als Vergleichsstand.
 
 ## 7. Wirtschaft und Zeitmodell
 
-Die Sternkosten bleiben 30 Shards für die Fusion und je 30 für fünf Sterne. Vollständige Duplikate ergeben 30 Shards. Die Zielauswahl für Missionsshards ist ein neuer Vorschlag. Sie gilt für genau einen gewählten Champion und lässt sich auch vor seiner Fusion setzen. Das Modell nimmt an, dass die Auswahl während des gesamten Verlaufs auf derselben Identität liegt. Andere Champions erhalten weiterhin ihre normalen Beschwörungsergebnisse. Ein Fokuswechsel behält bereits verdiente Shards.
-
-Die drei neuen individuellen legendären Volltreffer ergeben zusammen 1 %, die zwei epischen 5 %. Durch die feste Garantie ist die effektive Häufigkeit legendärer Ereignisse (69 × 0,01 + 1)/70 = 2,414 % einschließlich der garantierten Shard-Pakete. Garantierte Ereignisse werden deshalb getrennt von der normalen Dropchance ausgewiesen.
-
-Im Mittel je normalem Zug erhält ein bestimmter R-Champion 0,025 × 30 + 0,18 = 0,93 Shards, ein bestimmter E-Champion 0,025 × 30 + 0,05 = 0,80 und ein bestimmter L-Champion 0,003333 × 30 + 0,006667 = 0,106667. Der garantierte Zug liefert einer bestimmten legendären Identität im Mittel 10 Shards. Über 70 Züge sind das für L rund 0,248 Shards je Zug. Die gezielte Missionschance ergänzt bei 20 Siegen täglich im Mittel 1,20 R-, 0,70 E- oder 2,34 L-Shards. Ohne gezielten Pfad ist die legendäre Entwicklung bei knappen Cores deutlich langsamer.
-
-Zehnerpakete kosten 36 Cores. Das Modell spart Restcores und kauft nur ganze Pakete. Die verfügbaren Beschwörungsbudgets von 20, 100 und 200 Cores pro Tag sind Szenarien **nach** konkurrierenden Ausgaben. Sie sind keine zugesagten Einnahmen. Die historische [Progressionsmessung](../artifacts/progression_targets/) erfasste bei 60 Minuten täglich je nach Strategie und Seed bereits vor Ausgaben am ersten Tag 94–198 Cores, Median 172. Das ist eine frühere automatisierte Modellreihe. Am siebten Tag waren nur noch 11 der 15 Läufe in der Auswertung, weil die übrigen bereits beendet waren. Diese Werte dürfen nicht als dauerhaft frei verfügbare Beschwörungsbudgets gelten.
-
-Die aktive Kernvergabe im bestehenden PvE-Pfad ist in [pve_system.py](../pve_system.py) nachvollziehbar. Pro gebuchtem Abschuss gelten bei Erstabschlüssen 30 % und bei Wiederholungen 10 %, auf Stufen 5 und 10 25 % und auf Stufe 15 ein garantierter Core. Ein unabhängiger Bonuswurf nutzt die wirksame Core-Chance, unter anderem aus Radar und Nexus. Spielerlevelaufstiege geben zusätzlich je einen Core. Quests, Meilensteine, Expeditionen und begrenztes Idle-Einkommen ergänzen die Einnahmen. Die Modellbudgets sind Nettowerte für die Beschwörung und setzen keine feste Anzahl Gegner pro Mission voraus.
-
-Die vorhandenen Innenraumränge benötigen zusammen 383 Cores, der Hangar weitere 92. Forschung und einmalige Herstellung aller verfügbaren Rezepte benötigen 112 + 45 = 157 Cores, einschließlich der später freizugebenden Projekte. Damit entstehen 632 Cores vor Schiffskäufen, Reparaturzellen und weiteren Herstellungswünschen. Die Rumpffreischaltungen benötigen zusammen 14 Cores. Nexus-V2-Skills verwenden SP, ein Reset kostet 24 + 3 × investierte SP Cores. Der tatsächliche Bedarf hängt von den gewählten Räumen, Rezepten und Resets ab. Die Simulation zieht keine konkreten Raumkäufe ab und modelliert diese Konkurrenz über das verfügbare Budget. Zusätzliche Ausgaben, fehlende Kaufmittel oder eine andere Priorisierung können die Zeiten verlängern. R8 nach sieben und R10 nach vierzehn Tagen bleiben unveränderte Schiffsziele. Diese Champion-Rechnung validiert die beiden Schiffsziele nicht erneut.
+Die Kosten für Fusion und fünf Sterne bleiben insgesamt 180 Shards je Identität. Die [isolierten PvE-Läufe](CHM08_CORE_PVE.json) erfassen Einnahmen und Ausgaben für Schiff, Module, Innenräume, Forschung und Fertigung bei verschiedenen Kaufstrategien. Die [Modellrechnung](CHM08_FINAL_MODEL.json) verbindet diese Daten mit den drei Verteilungen und drei Shard-Varianten. Die Prognosen und ihre Grenzen stehen im [Prüfbericht](CHM08_V2_ABSCHLUSSPRUEFUNG.md). Die Ziele R8 nach sieben und R10 nach vierzehn Tagen bleiben bestehen.
 
 ## 8. Modellvergleich
 
-Die Tabellen zeigen Tage ab einem neuen Profil für **eine** fokussierte Identität. Je Zelle stehen Mittelwert und Median mit P10–P90. Es wurden drei Seeds mit je 1.000 unabhängigen Verläufen pro Szenario verwendet. Die Zahl der Siege schwankt gleichverteilt zwischen 16 und 24 pro Tag. Erstabschluss-XP folgen der Kampagnenreihenfolge, danach folgen Wiederholungen. Die Berechnung wurde mit Python 3.14.6 ausgeführt. Andere Python-Versionen können wegen der Binomial-Zufallsfunktion andere Einzelstichproben erzeugen. Die Modellrechnung verwendet keine echten Spielstände und keinen PvE-Kampfrenderer. Sie nimmt erfolgreiche Missionen an und misst keine Siegquote oder tatsächliche Spielzeit.
-
-### Vorher und nachher bei 20 verfügbaren Cores pro Tag
-
-Tage als Mittelwert · Median [P10–P90]. Die alte Zuordnung folgt der damaligen Seltenheit. Kuroi wechselt von R zu L. Die Tabellen vergleichen deshalb Seltenheitsklassen, keine unveränderte Identität. Die alte Spalte erfasst nur Shards, die letzte neue Spalte zusätzlich Level 80. Die alten XP-Regeln und die neue Kampagnen-XP sind nicht als identischer Zeitpfad zu interpretieren.
-
-| Klasse | Erste Fusion alt | Erste Fusion neu | 5 Sterne alt | 5 Sterne neu | Neu: Level 80 und 5 Sterne |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| R | 2,69 · 2 [2–4] | 7,37 · 6 [2–13] | 9,20 · 9 [6–13] | 31,34 · 30 [20–44] | 34,79 · 31 [30–44] |
-| E | 5,63 · 6 [2–9] | 8,26 · 6 [2–18] | 25,00 · 24 [17–35] | 38,65 · 36 [24–58] | 40,38 · 36 [30–58] |
-| L | 8,01 · 8 [4–13] | 11,23 · 11 [5–18] | 34,27 · 33 [26–45] | 51,66 · 51 [37–69] | 51,79 · 51 [37–69] |
-
-
-Die Zielkorridore für die Gesamtentwicklung liegen bei 30–35 Tagen für R, 35–45 für E und 45–60 für L. Im 20-Core-Szenario liegen die Mittelwerte darin. Die Streuung ist erheblich. Die Sterne bestimmen den Median weitgehend bei E und L. Bei R trägt auch Level 80 bei.
-
-### Budget- und Kampagnensensitivität
-
-| Freie Cores/Tag | R vollständig | E vollständig | L vollständig |
-| ---: | ---: | ---: | ---: |
-| 20 | 34,79 · 31 [30–44] | 40,38 · 36 [30–58] | 51,79 · 51 [37–69] |
-| 100 | 28,55 · 29 [28–29] | 28,55 · 29 [28–29] | 29,21 · 29 [28–31] |
-| 200 | 26,43 · 26 [26–27] | 26,44 · 26 [26–27] | 26,41 · 26 [26–27] |
-
-
-Bei hohen freien Budgets wird das Zeitband unterschritten. Bei 100 Cores erreichen R, E und L fünf Sterne im Mittel nach 7,80 / 9,20 / 21,57 Tagen, bei 200 nach 4,21 / 4,91 / 12,64 Tagen. Dann begrenzt meist EXP die Gesamtzeit und die gewünschte langfristige Sternbegrenzung entfällt. Diese Werte zeigen einen Zielkonflikt zwischen frei verfügbaren Cores und den Zeitbändern. Die Vorschau enthält keine künstliche Zeit- oder Tagesgrenze.
-
-Bei 100 freien Cores und nur 10 Siegen pro Stunde beträgt die Gesamtzeit im Mittel für R / E / L 52,34 / 52,31 / 52,34 Tage. Bei 50 Siegen sind es 12,33 / 12,55 / 15,92 Tage. Die Ziele sind daher Richtwerte für ein bestimmtes Spieltempo. Ohne investierte Cores erreicht E innerhalb des 180-Tage-Horizonts in keinem der 3.000 Läufe fünf Sterne. Die JSON-Datei kennzeichnet solche zensierten Verläufe.
+Die Zeitziele für Fusion, Level 80 und fünf Sterne gemeinsam bleiben 30–35 Tage für R, 35–45 für E und 45–60 für L. Die neue Auswertung nennt Median und P10/P90 sowie die Abweichung von diesen Richtwerten. Sie trennt tatsächliche PvE-Läufe von der zufallsbasierten Champion-Modellrechnung. Die bisherigen Werte der [historischen Simulation](CHM08_V2_BALANCE_REVISION.json) bleiben als Vergleich erhalten.
 
 ### Fähigkeiten im rechnerischen Vergleich
 

@@ -1,0 +1,2297 @@
+{
+  "xp80": 50021,
+  "reference_allocation": 0.1,
+  "xp_thresholds": [
+    0,
+    275,
+    550,
+    824,
+    1099,
+    1374,
+    1649,
+    1923,
+    2198,
+    2473,
+    3129,
+    3785,
+    4441,
+    5097,
+    5754,
+    6410,
+    7066,
+    7722,
+    8378,
+    9034,
+    9459,
+    9884,
+    10310,
+    10735,
+    11160,
+    11585,
+    12010,
+    12436,
+    12861,
+    13286,
+    13797,
+    14308,
+    14819,
+    15330,
+    15841,
+    16352,
+    16863,
+    17374,
+    17885,
+    18396,
+    19098,
+    19800,
+    20503,
+    21205,
+    21907,
+    22609,
+    23311,
+    24014,
+    24716,
+    25418,
+    26132,
+    26846,
+    27559,
+    28273,
+    28987,
+    29701,
+    30415,
+    31128,
+    31842,
+    32556,
+    33219,
+    33882,
+    34545,
+    35208,
+    35871,
+    36534,
+    37197,
+    37860,
+    38523,
+    39186,
+    40108,
+    41030,
+    41951,
+    42873,
+    43795,
+    45040,
+    46285,
+    47531,
+    48776,
+    50021
+  ],
+  "reference_xp30": [
+    47698.2,
+    50278.39999999997,
+    52474.20000000001,
+    47584.999999999985,
+    50021.000000000015,
+    51900.80000000002,
+    47672.8,
+    49804.4,
+    52635.400000000016
+  ],
+  "trials_per_profile": 200,
+  "horizon": 180,
+  "models": {
+    "A": {
+      "summon": {
+        "R": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 3,
+            "median": 3.0,
+            "p90": 3
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 4,
+            "median": 5.0,
+            "p90": 6
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 23,
+            "median": 24.0,
+            "p90": 26
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 23,
+            "median": 24.0,
+            "p90": 26
+          }
+        },
+        "E": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 2,
+            "median": 3.0,
+            "p90": 4
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 5,
+            "median": 7.0,
+            "p90": 9
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 23,
+            "median": 24.0,
+            "p90": 26
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 23,
+            "median": 24.0,
+            "p90": 26
+          }
+        },
+        "L": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 3,
+            "median": 3.0,
+            "p90": 4
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 8,
+            "median": 9.0,
+            "p90": 11
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 23,
+            "median": 24.0,
+            "p90": 26
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 23,
+            "median": 24.0,
+            "p90": 26
+          }
+        }
+      },
+      "campaign": {
+        "R": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 2,
+            "median": 2.0,
+            "p90": 3
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 3,
+            "median": 4.0,
+            "p90": 5
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 23,
+            "median": 24.0,
+            "p90": 26
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 23,
+            "median": 24.0,
+            "p90": 26
+          }
+        },
+        "E": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 2,
+            "median": 3.0,
+            "p90": 3
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 4,
+            "median": 6.0,
+            "p90": 8
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 23,
+            "median": 24.0,
+            "p90": 26
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 23,
+            "median": 24.0,
+            "p90": 26
+          }
+        },
+        "L": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 3,
+            "median": 3.0,
+            "p90": 4
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 7,
+            "median": 9.0,
+            "p90": 11
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 23,
+            "median": 24.0,
+            "p90": 26
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 23,
+            "median": 24.0,
+            "p90": 26
+          }
+        }
+      },
+      "milestones": {
+        "R": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 2,
+            "median": 3.0,
+            "p90": 3
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 4,
+            "median": 5.0,
+            "p90": 6
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 23,
+            "median": 24.0,
+            "p90": 26
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 23,
+            "median": 24.0,
+            "p90": 26
+          }
+        },
+        "E": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 2,
+            "median": 3.0,
+            "p90": 3
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 4,
+            "median": 6.0,
+            "p90": 9
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 23,
+            "median": 24.0,
+            "p90": 26
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 23,
+            "median": 24.0,
+            "p90": 26
+          }
+        },
+        "L": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 3,
+            "median": 3.0,
+            "p90": 4
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 7,
+            "median": 9.0,
+            "p90": 11
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 23,
+            "median": 24.0,
+            "p90": 26
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 23,
+            "median": 24.0,
+            "p90": 26
+          }
+        }
+      }
+    },
+    "B": {
+      "summon": {
+        "R": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 3,
+            "median": 3.0,
+            "p90": 3
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 4,
+            "median": 6.0,
+            "p90": 7
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 22,
+            "median": 23.0,
+            "p90": 25
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 22,
+            "median": 23.0,
+            "p90": 25
+          }
+        },
+        "E": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 2,
+            "median": 3.0,
+            "p90": 4
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 4,
+            "median": 7.0,
+            "p90": 9
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 22,
+            "median": 23.0,
+            "p90": 25
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 22,
+            "median": 23.0,
+            "p90": 25
+          }
+        },
+        "L": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 3,
+            "median": 3.0,
+            "p90": 4
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 7,
+            "median": 8.0,
+            "p90": 10
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 22,
+            "median": 23.0,
+            "p90": 25
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 22,
+            "median": 23.0,
+            "p90": 25
+          }
+        }
+      },
+      "campaign": {
+        "R": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 2,
+            "median": 2.0,
+            "p90": 3
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 3,
+            "median": 4.0,
+            "p90": 6
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 22,
+            "median": 23.0,
+            "p90": 25
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 22,
+            "median": 23.0,
+            "p90": 25
+          }
+        },
+        "E": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 2,
+            "median": 3.0,
+            "p90": 3
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 4,
+            "median": 6.0,
+            "p90": 8
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 22,
+            "median": 23.0,
+            "p90": 25
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 22,
+            "median": 23.0,
+            "p90": 25
+          }
+        },
+        "L": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 3,
+            "median": 3.0,
+            "p90": 3
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 6,
+            "median": 8.0,
+            "p90": 10
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 22,
+            "median": 23.0,
+            "p90": 25
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 22,
+            "median": 23.0,
+            "p90": 25
+          }
+        }
+      },
+      "milestones": {
+        "R": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 2,
+            "median": 3.0,
+            "p90": 3
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 4,
+            "median": 5.0,
+            "p90": 6
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 22,
+            "median": 23.0,
+            "p90": 25
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 22,
+            "median": 23.0,
+            "p90": 25
+          }
+        },
+        "E": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 2,
+            "median": 3.0,
+            "p90": 3
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 4,
+            "median": 6.0,
+            "p90": 9
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 22,
+            "median": 23.0,
+            "p90": 25
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 22,
+            "median": 23.0,
+            "p90": 25
+          }
+        },
+        "L": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 3,
+            "median": 3.0,
+            "p90": 3
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 6,
+            "median": 8.0,
+            "p90": 10
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 22,
+            "median": 23.0,
+            "p90": 25
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 22,
+            "median": 23.0,
+            "p90": 25
+          }
+        }
+      }
+    },
+    "C": {
+      "summon": {
+        "R": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 2,
+            "median": 3.0,
+            "p90": 3
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 3,
+            "median": 5.0,
+            "p90": 6
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 19,
+            "median": 21.0,
+            "p90": 22
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 19,
+            "median": 21.0,
+            "p90": 22
+          }
+        },
+        "E": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 2,
+            "median": 3.0,
+            "p90": 4
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 5,
+            "median": 7.0,
+            "p90": 9
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 19,
+            "median": 21.0,
+            "p90": 22
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 19,
+            "median": 21.0,
+            "p90": 22
+          }
+        },
+        "L": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 3,
+            "median": 3.0,
+            "p90": 4
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 7,
+            "median": 9.0,
+            "p90": 10
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 19,
+            "median": 21.0,
+            "p90": 22
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 19,
+            "median": 21.0,
+            "p90": 22
+          }
+        }
+      },
+      "campaign": {
+        "R": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 2,
+            "median": 2.0,
+            "p90": 3
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 3,
+            "median": 4.0,
+            "p90": 5
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 19,
+            "median": 21.0,
+            "p90": 22
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 19,
+            "median": 21.0,
+            "p90": 22
+          }
+        },
+        "E": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 2,
+            "median": 3.0,
+            "p90": 3
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 4,
+            "median": 6.0,
+            "p90": 8
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 19,
+            "median": 21.0,
+            "p90": 22
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 19,
+            "median": 21.0,
+            "p90": 22
+          }
+        },
+        "L": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 3,
+            "median": 3.0,
+            "p90": 4
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 6,
+            "median": 8.0,
+            "p90": 10
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 19,
+            "median": 21.0,
+            "p90": 22
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 19,
+            "median": 21.0,
+            "p90": 22
+          }
+        }
+      },
+      "milestones": {
+        "R": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 2,
+            "median": 3.0,
+            "p90": 3
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 3,
+            "median": 4.0,
+            "p90": 6
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 19,
+            "median": 21.0,
+            "p90": 22
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 19,
+            "median": 21.0,
+            "p90": 22
+          }
+        },
+        "E": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 2,
+            "median": 3.0,
+            "p90": 3
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 4,
+            "median": 6.0,
+            "p90": 8
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 19,
+            "median": 21.0,
+            "p90": 22
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 19,
+            "median": 21.0,
+            "p90": 22
+          }
+        },
+        "L": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 3,
+            "median": 3.0,
+            "p90": 4
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 6,
+            "median": 8.0,
+            "p90": 10
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 19,
+            "median": 21.0,
+            "p90": 22
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 19,
+            "median": 21.0,
+            "p90": 22
+          }
+        }
+      }
+    }
+  },
+  "xp_comparison": {
+    "shared_1.0": {
+      "R": {
+        "n": 1800,
+        "censored": 0,
+        "p10": 22,
+        "median": 23.0,
+        "p90": 25
+      },
+      "E": {
+        "n": 1800,
+        "censored": 0,
+        "p10": 22,
+        "median": 23.0,
+        "p90": 25
+      },
+      "L": {
+        "n": 1800,
+        "censored": 0,
+        "p10": 22,
+        "median": 23.0,
+        "p90": 25
+      }
+    },
+    "shared_0.5": {
+      "R": {
+        "n": 1800,
+        "censored": 0,
+        "p10": 22,
+        "median": 23.0,
+        "p90": 25
+      },
+      "E": {
+        "n": 1800,
+        "censored": 0,
+        "p10": 22,
+        "median": 23.0,
+        "p90": 25
+      },
+      "L": {
+        "n": 1800,
+        "censored": 0,
+        "p10": 22,
+        "median": 23.0,
+        "p90": 25
+      }
+    },
+    "deployed_1.0": {
+      "R": {
+        "n": 1800,
+        "censored": 0,
+        "p10": 24,
+        "median": 26.0,
+        "p90": 27
+      },
+      "E": {
+        "n": 1800,
+        "censored": 0,
+        "p10": 24,
+        "median": 26.0,
+        "p90": 28
+      },
+      "L": {
+        "n": 1800,
+        "censored": 0,
+        "p10": 25,
+        "median": 26.0,
+        "p90": 28
+      }
+    },
+    "deployed_0.5": {
+      "R": {
+        "n": 1800,
+        "censored": 0,
+        "p10": 37,
+        "median": 39.0,
+        "p90": 42
+      },
+      "E": {
+        "n": 1800,
+        "censored": 0,
+        "p10": 37,
+        "median": 40.0,
+        "p90": 42
+      },
+      "L": {
+        "n": 1800,
+        "censored": 0,
+        "p10": 37,
+        "median": 40.0,
+        "p90": 42
+      }
+    },
+    "hybrid_1.0": {
+      "R": {
+        "n": 1800,
+        "censored": 0,
+        "p10": 30,
+        "median": 32.0,
+        "p90": 34
+      },
+      "E": {
+        "n": 1800,
+        "censored": 0,
+        "p10": 30,
+        "median": 32.0,
+        "p90": 34
+      },
+      "L": {
+        "n": 1800,
+        "censored": 0,
+        "p10": 30,
+        "median": 32.0,
+        "p90": 34
+      }
+    },
+    "hybrid_0.5": {
+      "R": {
+        "n": 1800,
+        "censored": 0,
+        "p10": 58,
+        "median": 62.0,
+        "p90": 66
+      },
+      "E": {
+        "n": 1800,
+        "censored": 0,
+        "p10": 58,
+        "median": 62.0,
+        "p90": 64
+      },
+      "L": {
+        "n": 1800,
+        "censored": 0,
+        "p10": 58,
+        "median": 62.0,
+        "p90": 64
+      }
+    }
+  },
+  "allocation_comparison": {
+    "0.1": {
+      "R": {
+        "first": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 3,
+          "median": 3.0,
+          "p90": 3
+        },
+        "stars": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 20,
+          "median": 27.0,
+          "p90": 34
+        },
+        "level80": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 29,
+          "median": 31.0,
+          "p90": 34
+        },
+        "complete": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 29,
+          "median": 31.0,
+          "p90": 34
+        }
+      },
+      "E": {
+        "first": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 4,
+          "median": 9.0,
+          "p90": 14
+        },
+        "stars": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 23,
+          "median": 36.5,
+          "p90": 55
+        },
+        "level80": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 30,
+          "median": 36.5,
+          "p90": 55
+        },
+        "complete": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 30,
+          "median": 36.5,
+          "p90": 55
+        }
+      },
+      "L": {
+        "first": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 7,
+          "median": 12.0,
+          "p90": 17
+        },
+        "stars": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 38,
+          "median": 52.0,
+          "p90": 67
+        },
+        "level80": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 38,
+          "median": 52.0,
+          "p90": 67
+        },
+        "complete": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 38,
+          "median": 52.0,
+          "p90": 67
+        }
+      }
+    },
+    "0.25": {
+      "R": {
+        "first": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 3,
+          "median": 3.0,
+          "p90": 3
+        },
+        "stars": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 10,
+          "median": 12.0,
+          "p90": 16
+        },
+        "level80": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 27,
+          "median": 29.0,
+          "p90": 31
+        },
+        "complete": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 27,
+          "median": 29.0,
+          "p90": 31
+        }
+      },
+      "E": {
+        "first": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 3,
+          "median": 4.0,
+          "p90": 8
+        },
+        "stars": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 11,
+          "median": 16.0,
+          "p90": 22
+        },
+        "level80": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 27,
+          "median": 29.0,
+          "p90": 31
+        },
+        "complete": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 27,
+          "median": 29.0,
+          "p90": 31
+        }
+      },
+      "L": {
+        "first": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 4,
+          "median": 6.0,
+          "p90": 9
+        },
+        "stars": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 17,
+          "median": 22.0,
+          "p90": 30
+        },
+        "level80": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 28,
+          "median": 29.0,
+          "p90": 31
+        },
+        "complete": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 28,
+          "median": 29.0,
+          "p90": 31
+        }
+      }
+    },
+    "0.5": {
+      "R": {
+        "first": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 3,
+          "median": 3.0,
+          "p90": 3
+        },
+        "stars": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 6,
+          "median": 8.0,
+          "p90": 10
+        },
+        "level80": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 25,
+          "median": 27.0,
+          "p90": 29
+        },
+        "complete": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 25,
+          "median": 27.0,
+          "p90": 29
+        }
+      },
+      "E": {
+        "first": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 3,
+          "median": 3.0,
+          "p90": 4
+        },
+        "stars": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 7,
+          "median": 10.0,
+          "p90": 13
+        },
+        "level80": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 25,
+          "median": 27.0,
+          "p90": 29
+        },
+        "complete": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 25,
+          "median": 27.0,
+          "p90": 29
+        }
+      },
+      "L": {
+        "first": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 3,
+          "median": 4.0,
+          "p90": 6
+        },
+        "stars": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 10,
+          "median": 12.0,
+          "p90": 16
+        },
+        "level80": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 25,
+          "median": 27.0,
+          "p90": 28
+        },
+        "complete": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 25,
+          "median": 27.0,
+          "p90": 28
+        }
+      }
+    },
+    "1.0": {
+      "R": {
+        "first": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 2,
+          "median": 3.0,
+          "p90": 3
+        },
+        "stars": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 4,
+          "median": 5.0,
+          "p90": 6
+        },
+        "level80": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 22,
+          "median": 23.0,
+          "p90": 25
+        },
+        "complete": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 22,
+          "median": 23.0,
+          "p90": 25
+        }
+      },
+      "E": {
+        "first": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 2,
+          "median": 3.0,
+          "p90": 3
+        },
+        "stars": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 4,
+          "median": 6.0,
+          "p90": 9
+        },
+        "level80": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 22,
+          "median": 23.0,
+          "p90": 25
+        },
+        "complete": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 22,
+          "median": 23.0,
+          "p90": 25
+        }
+      },
+      "L": {
+        "first": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 3,
+          "median": 3.0,
+          "p90": 3
+        },
+        "stars": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 6,
+          "median": 8.0,
+          "p90": 10
+        },
+        "level80": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 22,
+          "median": 23.0,
+          "p90": 25
+        },
+        "complete": {
+          "n": 1800,
+          "censored": 0,
+          "p10": 22,
+          "median": 23.0,
+          "p90": 25
+        }
+      }
+    }
+  },
+  "reference_models": {
+    "A": {
+      "summon": {
+        "R": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 7,
+            "median": 9.0,
+            "p90": 11
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 24,
+            "median": 30.0,
+            "p90": 37
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 29,
+            "median": 32.0,
+            "p90": 37
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 29,
+            "median": 32.0,
+            "p90": 37
+          }
+        },
+        "E": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 4,
+            "median": 9.0,
+            "p90": 21
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 25,
+            "median": 40.0,
+            "p90": 60
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 30,
+            "median": 40.0,
+            "p90": 60
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 30,
+            "median": 40.0,
+            "p90": 60
+          }
+        },
+        "L": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 9,
+            "median": 16.0,
+            "p90": 25
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 45,
+            "median": 66.0,
+            "p90": 90
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 45,
+            "median": 66.0,
+            "p90": 90
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 45,
+            "median": 66.0,
+            "p90": 90
+          }
+        }
+      },
+      "campaign": {
+        "R": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 2,
+            "median": 2.0,
+            "p90": 3
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 9,
+            "median": 11.0,
+            "p90": 13
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 29,
+            "median": 31.0,
+            "p90": 32
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 29,
+            "median": 31.0,
+            "p90": 32
+          }
+        },
+        "E": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 3,
+            "median": 6.0,
+            "p90": 9
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 13,
+            "median": 16.0,
+            "p90": 20
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 29,
+            "median": 31.0,
+            "p90": 32
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 29,
+            "median": 31.0,
+            "p90": 32
+          }
+        },
+        "L": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 7,
+            "median": 9.0,
+            "p90": 11
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 22,
+            "median": 29.0,
+            "p90": 34
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 29,
+            "median": 31.0,
+            "p90": 34
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 29,
+            "median": 31.0,
+            "p90": 34
+          }
+        }
+      },
+      "milestones": {
+        "R": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 3,
+            "median": 3.0,
+            "p90": 3
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 20,
+            "median": 26.0,
+            "p90": 32
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 29,
+            "median": 31.0,
+            "p90": 33
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 29,
+            "median": 31.0,
+            "p90": 33
+          }
+        },
+        "E": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 4,
+            "median": 9.0,
+            "p90": 14
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 22,
+            "median": 36.0,
+            "p90": 55
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 30,
+            "median": 36.0,
+            "p90": 55
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 30,
+            "median": 36.0,
+            "p90": 55
+          }
+        },
+        "L": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 8,
+            "median": 12.0,
+            "p90": 19
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 44,
+            "median": 62.0,
+            "p90": 86
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 44,
+            "median": 62.0,
+            "p90": 86
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 44,
+            "median": 62.0,
+            "p90": 86
+          }
+        }
+      }
+    },
+    "B": {
+      "summon": {
+        "R": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 7,
+            "median": 9.0,
+            "p90": 12
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 24,
+            "median": 32.0,
+            "p90": 40
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 30,
+            "median": 32.0,
+            "p90": 40
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 30,
+            "median": 32.0,
+            "p90": 40
+          }
+        },
+        "E": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 4,
+            "median": 9.0,
+            "p90": 20
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 25,
+            "median": 40.0,
+            "p90": 58
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 30,
+            "median": 40.0,
+            "p90": 58
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 30,
+            "median": 40.0,
+            "p90": 58
+          }
+        },
+        "L": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 9,
+            "median": 14.0,
+            "p90": 20
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 40,
+            "median": 54.0,
+            "p90": 71
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 40,
+            "median": 54.0,
+            "p90": 71
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 40,
+            "median": 54.0,
+            "p90": 71
+          }
+        }
+      },
+      "campaign": {
+        "R": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 2,
+            "median": 2.0,
+            "p90": 3
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 9,
+            "median": 11.0,
+            "p90": 13
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 29,
+            "median": 31.0,
+            "p90": 32
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 29,
+            "median": 31.0,
+            "p90": 32
+          }
+        },
+        "E": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 3,
+            "median": 6.0,
+            "p90": 9
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 12,
+            "median": 16.0,
+            "p90": 20
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 29,
+            "median": 30.0,
+            "p90": 32
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 29,
+            "median": 30.0,
+            "p90": 32
+          }
+        },
+        "L": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 6,
+            "median": 8.0,
+            "p90": 11
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 20,
+            "median": 26.0,
+            "p90": 31
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 29,
+            "median": 31.0,
+            "p90": 32
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 29,
+            "median": 31.0,
+            "p90": 32
+          }
+        }
+      },
+      "milestones": {
+        "R": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 3,
+            "median": 3.0,
+            "p90": 3
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 20,
+            "median": 27.0,
+            "p90": 34
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 29,
+            "median": 31.0,
+            "p90": 34
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 29,
+            "median": 31.0,
+            "p90": 34
+          }
+        },
+        "E": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 4,
+            "median": 9.0,
+            "p90": 14
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 23,
+            "median": 36.0,
+            "p90": 54
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 30,
+            "median": 36.0,
+            "p90": 54
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 30,
+            "median": 36.0,
+            "p90": 54
+          }
+        },
+        "L": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 7,
+            "median": 12.0,
+            "p90": 18
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 38,
+            "median": 51.0,
+            "p90": 68
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 38,
+            "median": 51.0,
+            "p90": 68
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 38,
+            "median": 51.0,
+            "p90": 68
+          }
+        }
+      }
+    },
+    "C": {
+      "summon": {
+        "R": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 4,
+            "median": 9.0,
+            "p90": 12
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 19,
+            "median": 27.0,
+            "p90": 36
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 29,
+            "median": 31.0,
+            "p90": 36
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 29,
+            "median": 31.0,
+            "p90": 36
+          }
+        },
+        "E": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 4,
+            "median": 9.0,
+            "p90": 20
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 26,
+            "median": 39.0,
+            "p90": 57
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 30,
+            "median": 39.0,
+            "p90": 57
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 30,
+            "median": 39.0,
+            "p90": 57
+          }
+        },
+        "L": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 9,
+            "median": 14.0,
+            "p90": 20
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 40,
+            "median": 56.0,
+            "p90": 74
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 40,
+            "median": 56.0,
+            "p90": 74
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 40,
+            "median": 56.0,
+            "p90": 74
+          }
+        }
+      },
+      "campaign": {
+        "R": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 2,
+            "median": 2.0,
+            "p90": 3
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 9,
+            "median": 11.0,
+            "p90": 13
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 28,
+            "median": 30.0,
+            "p90": 32
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 28,
+            "median": 30.0,
+            "p90": 32
+          }
+        },
+        "E": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 3,
+            "median": 6.0,
+            "p90": 9
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 12,
+            "median": 16.0,
+            "p90": 20
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 28,
+            "median": 30.0,
+            "p90": 32
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 28,
+            "median": 30.0,
+            "p90": 32
+          }
+        },
+        "L": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 6,
+            "median": 8.0,
+            "p90": 11
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 20,
+            "median": 26.0,
+            "p90": 32
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 29,
+            "median": 30.0,
+            "p90": 32
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 29,
+            "median": 30.0,
+            "p90": 32
+          }
+        }
+      },
+      "milestones": {
+        "R": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 3,
+            "median": 3.0,
+            "p90": 3
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 16,
+            "median": 23.0,
+            "p90": 32
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 29,
+            "median": 30.0,
+            "p90": 32
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 29,
+            "median": 30.0,
+            "p90": 32
+          }
+        },
+        "E": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 4,
+            "median": 9.0,
+            "p90": 14
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 22,
+            "median": 36.0,
+            "p90": 54
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 30,
+            "median": 36.0,
+            "p90": 54
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 30,
+            "median": 36.0,
+            "p90": 54
+          }
+        },
+        "L": {
+          "first": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 7,
+            "median": 12.0,
+            "p90": 18
+          },
+          "stars": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 38,
+            "median": 52.0,
+            "p90": 71
+          },
+          "level80": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 38,
+            "median": 52.0,
+            "p90": 71
+          },
+          "complete": {
+            "n": 1800,
+            "censored": 0,
+            "p10": 38,
+            "median": 52.0,
+            "p90": 71
+          }
+        }
+      }
+    }
+  },
+  "full_only_bound": {
+    "E": {
+      "n": 1800,
+      "censored": 0,
+      "p10": 5,
+      "median": 8.0,
+      "p90": 11
+    },
+    "L": {
+      "n": 1800,
+      "censored": 0,
+      "p10": 11,
+      "median": 17.0,
+      "p90": 25
+    }
+  }
+}
