@@ -12,6 +12,8 @@ Die Champion-Etappen haben sechs geprüfte Bildpakete, Beschwörungsdarstellung 
 
 **Versionsbereinigung.** Der [Nachweis zur einheitlichen Nexus-V2-Laufzeit und sicheren Migration](reports/SPIELSTAND_VERSIONSBEREINIGUNG.md) dokumentiert die isolierte Prüfung. Persönliche Slots bleiben bis zur Freigabe unverändert. Unbelegte Altpreise bleiben gesperrt.
 
+**Wirtschaft V3.** Die [C2-Abschlussprüfung](reports/ECON_C2_FINAL.md) sperrt die produktive Übernahme wegen abweichender Zeit- und Budgetziele. Nächster Schritt ist die Abstimmung der Kaufprioritäten und Ressourcenziele anhand der dokumentierten Konflikte.
+
 ## Status und Zählung
 
 Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der verbindlichen Einträge.
@@ -32,7 +34,7 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 
 **Bewertung** Abgeschlossen setzt einen konkreten Nachweis für den genannten Umfang voraus. Teilweise umgesetzt kennzeichnet vorhandene Teile mit offenen Anforderungen. Prüfung ausstehend kennzeichnet vorhandene Ansätze ohne ausreichende Abnahme. Analysiert bezeichnet eine vorliegende Untersuchung mit offenen Entscheidungen. Offen kennzeichnet fehlende Umsetzung oder fehlenden Nachweis. Die Statusbezeichnungen werden wie in den jeweiligen Einträgen gezählt.
 
-Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_tests.log) dokumentieren 674 bestandene Tests. Der frühere [SHP-07-Lauf](artifacts/SHP07_FINAL/suite/suite_summary.json) umfasste 707 Tests. Die aktuelle Suite bestand mit 878 Tests in 90 isolierten Modulen. Die [Champion-Gesamtprüfung](reports/CHM09_GESAMTPRUEFUNG.md) dokumentiert Vorschauen und Messwerte. Die [Abschlussprüfung](reports/MOD03_INTERIOR_ABSCHLUSS.md) beschreibt den Lauf für MOD-03 und Interior.
+Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_tests.log) dokumentieren 674 bestandene Tests. Der frühere [SHP-07-Lauf](artifacts/SHP07_FINAL/suite/suite_summary.json) umfasste 707 Tests. Die frühere Suite bestand mit 878 Tests in 90 isolierten Modulen. Die C2-Prüfung umfasst 924 bestandene Tests. Die [Champion-Gesamtprüfung](reports/CHM09_GESAMTPRUEFUNG.md) dokumentiert Vorschauen und Messwerte. Die [Abschlussprüfung](reports/MOD03_INTERIOR_ABSCHLUSS.md) beschreibt den Lauf für MOD-03 und Interior.
 
 ## Bereits erreichte Meilensteine
 
@@ -90,11 +92,11 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **BAL-05: HP-Entwicklung aller zwölf Rumpfstufen.** — Analysiert · [Nachweis oder Bezug](hull_progression.py). Zwölf Rümpfe und Grenznutzen sind berechnet. Einzelne Bonusvorschläge des älteren Berichts sind keine Freigabe.
 
-- **BAL-06: Upgrade-Kosten und Einnahmen abstimmen.** — Analysiert · [Wirtschaft V3](reports/ECONOMY_V3.md) vergleicht Iststand und Varianten A/B/C einschließlich Pflichtpfaden und konkurrierender Käufe. Produktionspreise bleiben bis zur Freigabe unverändert.
+- **BAL-06: Upgrade-Kosten und Einnahmen abstimmen.** — Analysiert · Die [C2-Abschlussprüfung](reports/ECON_C2_FINAL.md) vergleicht identische Kaufprioritäten. Die Kandidatenpreise bleiben wegen abweichender R10- und Champion-Ziele zur Freigabe offen.
 
-- **BAL-07: Aktives und passives Einkommen abstimmen.** — Analysiert · [Wirtschaft V3](reports/ECONOMY_V3.md) dokumentiert Idle-Grenzen, Ressourcenquellen und drei alternative Offline-Regeln. Die kombinierte Variante ist ein Vorschlag.
+- **BAL-07: Aktives und passives Einkommen abstimmen.** — Analysiert · Die [C2-Abschlussprüfung](reports/ECON_C2_FINAL.md) misst etwa 21–22 % passives Einkommen im Kandidaten. Der Richtwert von 25–30 % bleibt offen. Zufällige reguläre Drops sind im Prüfwerkzeug abgedeckt.
 
-- **BAL-08: Fortschrittsdauer und frühe Rumpfprogression.** — Teilweise umgesetzt · [Vergleich und 30-Hz-Piloten](reports/ECONOMY_V3.md) zeigen R8 um Tag 7 für C/C2. R10 an Tag 14 ist nur im Langzeitmodell erreicht und bleibt im echten PvE zu prüfen. Preisfreigabe steht aus.
+- **BAL-08: Fortschrittsdauer und frühe Rumpfprogression.** — Teilweise umgesetzt · Die [30-Hz-Abschlussprüfung](reports/ECON_C2_FINAL.md) erreicht R8 an Tag 5–7. Sechs von neun Kandidatenläufen erreichen R10 bis Tag 14 nicht. Keine produktive Preisänderung freigegeben.
 
 - **BAL-09: Kampagnenabschluss mit Rumpfstufe 8–10.** — Teilweise umgesetzt · [Nachweis oder Bezug](reports/BAL_06_08_UMSETZUNG.md). R8 wurde bei 30 Hz einmal und bei 10 Hz mit drei Seeds erreicht. Die Modellgrenzen und Wiederholungen bleiben relevant.
 
@@ -192,7 +194,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 - **CHM-05: Aktive und passive Fähigkeiten.** — Teilweise umgesetzt · [V2-Fähigkeiten](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) enthalten aktive und passive Regeln sowie Sterne. Die produktive Anbindung steht aus.
 - **CHM-06: Nexus-Synergien.** — Teilweise umgesetzt · [V2-Wechselwirkungen](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) mit getrennten Schadensquellen, Kapitänsboni und Kontaktregeln sind überarbeitet. Gemeinsame PvE-Validierung steht aus.
 
-- **CHM-07: Summon- und Championprogression ausbalancieren.** — Analysiert · [Wirtschaft V3](reports/ECONOMY_V3.md) und [Monte Carlo](reports/ECON_CHAMPION_MC.csv) vergleichen gezielte und vollständige Teams ohne festes Beschwörungsbudget. Zielzeiten sind nicht für alle Seltenheiten abgesichert. Produktive Freigabe steht aus.
+- **CHM-07: Summon- und Championprogression ausbalancieren.** — Analysiert · Die [C2-Budgetprognose](reports/ECON_C2_FINAL.md) zeigt zu frühe legendäre Vollausbauten bei vollem freiem Budget und zu langsame bei 10 %. Die V2-Umsetzung bleibt separat offen.
 
 - **CHM-08: Champion- und Summon-Oberfläche überarbeiten.** — Teilweise umgesetzt · [Pygame-Aufnahmen](reports/CHM07_OBERFLAECHEN.md) belegen den bisherigen Stand. [V2-Oberflächen](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) und mobile Bedienung sind konzipiert und noch umzusetzen.
 - **QST-01: Daily Quests überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](quest_system.py). Tagesrotation und Fortschritt sind implementiert. Die geforderte Überarbeitung ist nicht separat abgenommen.
