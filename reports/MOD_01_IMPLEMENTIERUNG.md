@@ -20,7 +20,9 @@ B(s)=floor(40+25(s−1)−15/16·max(0,s−7)²+0,5). Normale Wellen ergeben B, 
 
 Die eigenständige Meilensteinansicht enthält Kampagne, Endless, Schiffsausbau, Champions, Spielmodi und Langzeitziele. Bestehende Einträge bleiben zugänglich.
 
-## Laufzeitmessung
+**Aktueller Stand** – Die obigen Abschnittswerte und Obergrenzen beschreiben die Einführung. Für wiederholbare Erträge gelten jetzt der [Wellenfaktor und die gestaffelten Limits](MOD_01_WIRTSCHAFT.md). Juwelen und einmalige Meilensteine bleiben unverändert.
+
+## Laufzeitmessung vor der Wirtschaftskorrektur
 
 [Messdaten](MOD_01_RUNTIME_VALIDATION.json) stammen aus dem produktiven PvE-Update mit 30 Hz, Seed 1901 und automatischer Fähigkeitssteuerung. Reproduzierbar mit `python -B tools/validate_endless.py --out <Datei.json>`. Je Profil werden bis zu zehn zusammenhängende Wellen ab W1 und separat ab W91 gespielt. W91 startet mit voller Hülle und ist keine Fortsetzung des W1-Laufs. Die gemessenen Raten sind gesicherte Abschnittserträge pro aktiver Stunde vor weiteren Budgetkürzungen; der Test setzt den Erstabschlussnachweis für den Vergleich zurück.
 
@@ -33,7 +35,7 @@ Die eigenständige Meilensteinansicht enthält Kampagne, Endless, Schiffsausbau,
 | Spät / S15 | W1 | 10/10 | 527 s | 31.550 | 7 |
 | Spät / S15 | W91 | 10/10 | 758 s | 21.934 | 5 |
 
-Die einfachen Abschnitte liefern in diesen Proben mehr Credits pro Stunde als W91. Ein höherer Abschnitt erhält derzeit keinen zusätzlichen Credit-Faktor. Das ist ein offener Balancingpunkt, besonders vor Erreichen der Tagesgrenze. Ein möglicher nächster Schritt ist ein begrenzter, vorab festgelegter Fortschrittsbonus für gesicherte Abschnitte, nach längeren Messungen und separater Freigabe. Die bestehende Wirtschaft V3 wurde nicht geändert. Die früheren [Build-Proben](MOD_01_BUILD_AUSWERTUNG.md) zeigen Vorteile einzelner Kombinationen; sie beweisen keine ausgeglichene Langzeitverteilung aller Ausrüstungsvarianten. Die automatisierten Proben enthalten kein manuelles Ausweichen und bilden keine belastbare Siegquote ab. W500/1000 und mehrere Seeds benötigen weitere Laufzeit- und Spielabnahme.
+Die einfachen Abschnitte lieferten vor der Korrektur mehr Credits pro Stunde als W91. Der [Vergleich mit der aktuellen Auszahlung](MOD_01_WIRTSCHAFT.md) übernimmt diese Kampfzeiten und ergänzt weitere PvE-Proben. Die früheren [Build-Proben](MOD_01_BUILD_AUSWERTUNG.md) belegen keine ausgeglichene Langzeitverteilung aller Ausrüstungsvarianten. Die automatisierten Proben enthalten kein manuelles Ausweichen und bilden keine belastbare Siegquote ab. Durchgehende Läufe bis W500/1000 benötigen weitere Laufzeit- und Spielabnahme.
 
 ## Oberfläche und Prüfung
 

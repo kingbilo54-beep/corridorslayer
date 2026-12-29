@@ -100,6 +100,8 @@ Alle sechs Herausforderungen geben +10 % wiederholbare Credits. Ein Bossprüfpun
 
 ## Vorgeschlagene Belohnungen und Abrechnung
 
+Für wiederholbare Erträge und Limits gilt inzwischen die [produktive Wirtschaftskorrektur](MOD_01_WIRTSCHAFT.md). Die nachfolgenden ursprünglichen Beträge dokumentieren die Vergleichsbasis. Erstabschluss und einmalige Meilensteine bleiben gültig.
+
 B(s) = gerundet [40 + 25 × (s−1) − 15/16 × max(0,s−7)²] Credits, mit s als Startsektor und Rundung zur nächsten ganzen Zahl bei 0,5 aufwärts. Die Abflachung ab S8 begrenzt den späten Credit-Vorteil gegenüber der Kampagne. Normale Welle 1 B, Boss inklusive Prüfpunkt 5 B. Jeder erstmalige Abschluss gibt 1 Juwel. Wiederholung gibt keine weiteren Juwelen. Ein Bossprüfpunkt gibt zusätzlich 1 Data Core. Die folgenden einmaligen Meilensteine sind separat abholbar und gelten für das Profil über alle Varianten hinweg.
 
 | Welle | Credits | Cores | Juwelen zusätzlich |

@@ -405,10 +405,15 @@ class EndlessUI:
         elif self.state == self.ENDLESS_CHECKPOINT:
             run = self.modules.endless["pending"]
             title = f"Prüfpunkt {run['checkpoint']} · Hülle {100*self.pve.player_hp/max(1.,self.pve.max_player_hp):.0f} %"
+            paid = run.get("last_payout")
+            if paid:
+                title += f" · +{paid['credits']} Credits · +{paid['cores']} DC"
+                if paid["limited"]:
+                    title += " · 24-h-Limit"
         else:
             result = getattr(self,"_endless_result",{})
             title = f"{'Ausfahrt' if result.get('outcome') == 'extracted' else 'Lauf beendet'} · Welle {result.get('wave',0)}"
-        ui.text(surface,title,ui.F(10),ui.MUTED,(W//2,ui.u(49)),"midtop")
+        ui.text(surface,title,ui.fit_font(title,10,W-2*ui.margin()),ui.MUTED,(W//2,ui.u(49)),"midtop")
         self._ui = self._endless_layout()
         for bid,b in self._ui.items():
             if bid.startswith("end_label_"):

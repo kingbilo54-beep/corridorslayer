@@ -14,6 +14,9 @@ TYPE_NAMES = dict(zip(WAVE_TYPES + ("boss",), ("Schwarm", "Belagerung", "Elite",
 CREDIT_LIMIT = 100000
 CORE_LIMIT = 12
 WINDOW = 86400
+LAST_TEN_WAVE_BOSS = 200
+MAX_REWARD_WAVE = 500
+SECOND_CORE_FROM = 50
 SUPPLY_KEYS = ("repair", "defense", "cell", "scan", "ammo", "command")
 MILESTONES = ((25, 2, 1, 2), (50, 4, 2, 3), (100, 8, 3, 5),
               (200, 12, 5, 8), (500, 20, 8, 12), (1000, 40, 12, 20))
@@ -33,7 +36,7 @@ def rules(wave, pressure=0, risk="standard"):
              active=min(6, 3+int(math.log2(1+wave/40))),
              slots=min(4, 1+int(math.log2(1+wave/20))+pressure),
              interval=max(.8, 2.4/(1+.18*math.log1p(wave/20))/(1+.08*pressure)),
-             boss=wave % (10 if wave <= 200 else 5) == 0)
+             boss=wave % (10 if wave <= LAST_TEN_WAVE_BOSS else 5) == 0)
     if risk == "storm":
         r.update(count=min(28,r["count"]+4), hp=r["hp"]*.90, interval=max(.8,r["interval"]*.85))
     elif risk == "armor":
@@ -49,6 +52,41 @@ def rules(wave, pressure=0, risk="standard"):
 def base_credit(sector):
     s = max(1,min(15,int(sector)))
     return math.floor(40+25*(s-1)-15/16*max(0,s-7)**2+.5)
+
+
+def checkpoint_factor_milli(wave):
+    """Fixed depth premium per 10 waves, in thousandths (1.00 to 2.70)."""
+    w = min(MAX_REWARD_WAVE, max(10, wave))
+    # Enemy count grows fastest early on. Interpolate through W10/30/100/500.
+    if w <= 30:
+        return 1000 + 20 * (w - 10)
+    if w <= 100:
+        return 1400 + 500 * (w - 30) // 70
+    return 1900 + 2 * (w - 100)
+
+
+def payout_limits(wave):
+    """A deeper checkpoint can use more of the same rolling slot budget."""
+    w = min(MAX_REWARD_WAVE, max(0, wave))
+    deep = max(0, w - 100)
+    credits = CREDIT_LIMIT + 125 * deep
+    cores = CORE_LIMIT + min(4, max(0, w // 10 - 6)) + deep // 50
+    return credits, cores
+
+
+def checkpoint_rewards(wave, credits, cores, log_bonus, risk):
+    """Quote unbanked base rewards once, including sections begun on old saves."""
+    # Two five-wave sections would otherwise yield 18 B instead of 14 B.
+    short = wave > LAST_TEN_WAVE_BOSS
+    numerator, denominator = (7, 9) if short else (1, 1)
+    # All current logistics rates are exact in basis points. Round credits
+    # only at settlement, including the additive challenge premium.
+    bonus_bp = round(min(.15, max(0., log_bonus)) * 10000)
+    if risk != "standard":
+        bonus_bp += 1000
+    amount = (credits * checkpoint_factor_milli(wave) * numerator * (10000 + bonus_bp)
+              // (1000 * denominator * 10000))
+    return amount, cores * (2 if SECOND_CORE_FROM <= wave <= LAST_TEN_WAVE_BOSS else 1)
 
 
 def wave_type(wave):
@@ -200,17 +238,20 @@ def bank(ledger, run, now, log_bonus=0.):
     ledger["awards"] = [a for a in ledger["awards"] if a[0] > now-WINDOW]
     used_c = sum(a[1] for a in ledger["awards"])
     used_d = sum(a[2] for a in ledger["awards"])
-    bonus = min(.15,max(0.,log_bonus)) + (.10 if run["risk"] != "standard" else 0.)
-    credits = min(max(0,CREDIT_LIMIT-used_c),math.floor(run["credits"]*(1+bonus)))
-    cores = min(max(0,CORE_LIMIT-used_d),run["cores"])
+    wave = run["next_wave"] - 1
+    credit_limit, core_limit = payout_limits(wave)
+    gross_c, gross_d = checkpoint_rewards(wave, run["credits"], run["cores"], log_bonus, run["risk"])
+    credits = min(max(0, credit_limit - used_c), gross_c)
+    cores = min(max(0, core_limit - used_d), gross_d)
     if credits or cores: ledger["awards"].append([now,credits,cores])
     ledger["settlements"].append(key)
     ledger["settlements"] = ledger["settlements"][-128:]
     stats = run["stats"]
     stats["credits"] = stats.get("credits",0)+credits
     stats["cores"] = stats.get("cores",0)+cores
-    stats["capped_credits"] = stats.get("capped_credits",0)+max(0,math.floor(run["credits"]*(1+bonus))-credits)
-    stats["capped_cores"] = stats.get("capped_cores",0)+max(0,run["cores"]-cores)
+    stats["capped_credits"] = stats.get("capped_credits",0) + gross_c - credits
+    stats["capped_cores"] = stats.get("capped_cores",0) + gross_d - cores
+    run["last_payout"] = dict(credits=credits, cores=cores, limited=(credits, cores) != (gross_c, gross_d))
     run["credits"] = run["cores"] = 0
     return credits,cores
 

@@ -130,6 +130,93 @@ class RulesTests(unittest.TestCase):
         self.assertEqual(es.bank(l,r,1),(0,0))
         self.assertEqual(l["clock"],200000)
 
+    def test_depth_curve_and_five_wave_sections(self):
+        # Full sections in S15. The first reward and the ten-wave core
+        # rate at the W200 / W205 transition must remain predictable.
+        for end,expected in ((10,(4620,1)),(20,(5544,1)),(30,(6468,1)),
+                             (40,(6796,1)),(50,(7124,2)),
+                             (100,(8778,2)),(200,(9702,2)),(205,(4874,1)),
+                             (210,(4897,1)),(500,(6237,1)),(1000,(6237,1))):
+            with self.subTest(wave=end):
+                start = end - (9 if end <= 200 else 4)
+                l,r = run_at(start,15)
+                for w in range(start,end+1):
+                    first,boss = es.complete_wave(l,r,500,{})
+                    self.assertTrue(first)
+                    self.assertEqual(boss,w==end)
+                self.assertEqual(es.bank(l,r,100000),expected)
+                self.assertEqual(r["stats"]["jewels"],end-start+1)
+                self.assertFalse(r["last_payout"]["limited"])
+        self.assertEqual(es.checkpoint_factor_milli(10**8),2700)
+
+    def test_bonus_is_additive_after_normalization_and_rounds_once(self):
+        self.assertEqual(es.checkpoint_rewards(100,4620,1,.15,"standard"),(10094,2))
+        self.assertEqual(es.checkpoint_rewards(100,4620,1,.50,"storm"),(10972,2))
+        self.assertEqual(es.checkpoint_rewards(205,2970,1,.15,"boss"),(6092,1))
+        self.assertEqual(es.checkpoint_rewards(10,560,1,0,"standard"),(560,1))
+
+    def test_deep_budget_is_shared_with_restarts_and_does_not_unlock_early_farming(self):
+        l,r=run_at(100,15)
+        l["awards"]=[[100000,100000,12]]
+        es.complete_wave(l,r,1,{})
+        self.assertEqual(es.bank(l,r,100010),(0,2))
+        self.assertTrue(r["last_payout"]["limited"])
+        self.assertEqual(r["stats"]["capped_credits"],3135)
+        self.assertEqual(r["stats"]["capped_cores"],0)
+        es.record(l,r,"extracted")
+        l=es.clean(l)
+        r=es.begin(l,7,1,1,"storm",15,1,"other")
+        r["next_wave"]=10
+        es.complete_wave(l,r,1,{})
+        self.assertEqual(es.bank(l,r,100020,.15),(0,0))
+        r["next_wave"]=500
+        es.complete_wave(l,r,1,{})
+        r["credits"],r["cores"]=200000,30
+        self.assertEqual(es.bank(l,r,100030),(50000,10))
+        self.assertEqual(es.payout_limits(1000),(150000,24))
+        r["next_wave"]=505
+        es.complete_wave(l,r,1,{})
+        self.assertEqual(es.bank(l,r,100040),(0,0))
+        r["next_wave"]=510
+        es.complete_wave(l,r,1,{})
+        self.assertEqual(es.bank(l,r,100030+es.WINDOW),(2194,1))
+
+    def test_continuing_beats_restart_farming_at_measured_s15_pace(self):
+        # Seed 1901: 6,999.61 active seconds cover W1-100 or 13 complete
+        # W1-10 sections. Even with zero restart overhead the latter pays less.
+        def earned(runs, length):
+            ledger=es.empty()
+            ledger["highest_wave"]=100
+            for i in range(runs):
+                run=es.begin(ledger,15,0,0,"standard",15,0,"comparison")
+                for w in range(1,length+1):
+                    run["at_checkpoint"]=False
+                    first,boss=es.complete_wave(ledger,run,0,{})
+                    self.assertFalse(first)
+                    if boss:
+                        es.bank(ledger,run,100000+i*600+w)
+                es.record(ledger,run,"extracted")
+            return tuple(sum(a[k] for a in ledger["awards"]) for k in (1,2))
+
+        restart=earned(13,10)
+        continued=earned(1,100)
+        self.assertEqual(restart,(60060,12))
+        self.assertEqual(continued,(71132,16))
+        self.assertTrue(all(c > r for c,r in zip(continued,restart)))
+
+    def test_pending_old_section_and_settlement_survive_reload(self):
+        l,r=run_at(100,7)
+        r["credits"]=9*190
+        l=es.clean(l)
+        r=l["pending"]
+        es.complete_wave(l,r,10,{})
+        self.assertEqual(es.bank(l,r,100000),(5054,2))
+        l=es.clean(l)
+        with self.assertRaises(ValueError):
+            es.bank(l,l["pending"],100001)
+        self.assertEqual(l["awards"],[[100000,5054,2]])
+        self.assertEqual(l["pending"]["stats"]["jewels"],1)
+
     def test_supply_cooldown_and_record(self):
         l,r=run_at(10)
         es.complete_wave(l,r,1,{})
@@ -269,6 +356,31 @@ class InterfaceTests(unittest.TestCase):
         self.assertEqual(g.modules.endless["pending"]["next_wave"],1)
         g._endless_advance(1.)
         self.assertEqual(g.rpg.quantum,1)
+
+    def test_late_checkpoint_wallet_retry_and_limit_display(self):
+        import pygame
+        import endless_ui
+        import time
+        g=self.game
+        g._fire("mode_endless"); g._fire("end_start")
+        ledger=g.modules.endless
+        ledger["awards"]=[[int(time.time()),99900,15]]
+        ledger["highest_wave"]=100
+        ledger["pending"].update(next_wave=100,checkpoint=9,credits=360)
+        before=g.modules.credits,g.modules.data_cores
+        g.pve.stage_cleared=True
+        with patch.object(g,"_save_modules",return_value=False):
+            g._endless_advance(1.)
+        self.assertEqual((g.modules.credits,g.modules.data_cores),before)
+        self.assertEqual(len(g.modules.endless["awards"]),1)
+        g._endless_advance(1.)
+        self.assertEqual(g.state,g.ENDLESS_CHECKPOINT)
+        self.assertEqual((g.modules.credits,g.modules.data_cores),(before[0]+100,before[1]+1))
+        self.assertEqual(g.rpg.quantum,0)
+        with patch.object(endless_ui.ui,"text",wraps=endless_ui.ui.text) as labels:
+            g.draw_endless(pygame.Surface((960,540)))
+        self.assertTrue(any("+100 Credits · +1 DC · 24-h-Limit" in str(call) for call in labels.call_args_list))
+        g._fire("end_extract")
 
     def test_checkpoint_bank_supply_and_extract(self):
         g=self.game

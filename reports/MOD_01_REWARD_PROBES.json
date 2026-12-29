@@ -1,0 +1,984 @@
+[
+  {
+    "profile": "mid",
+    "tree": "none",
+    "bonus": 0.0,
+    "sector": 7,
+    "start": 1,
+    "seed": 1729,
+    "pressure": 0,
+    "risk": "standard",
+    "rows": [
+      {
+        "wave": 1,
+        "result": "win",
+        "seconds": 61.6,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 2,
+        "result": "win",
+        "seconds": 30.0,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 3,
+        "result": "win",
+        "seconds": 42.8,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 4,
+        "result": "win",
+        "seconds": 55.47,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 5,
+        "result": "win",
+        "seconds": 46.9,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 6,
+        "result": "win",
+        "seconds": 67.33,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 7,
+        "result": "win",
+        "seconds": 41.5,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 8,
+        "result": "win",
+        "seconds": 48.17,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 9,
+        "result": "win",
+        "seconds": 57.27,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 10,
+        "result": "win",
+        "seconds": 28.3,
+        "hull_pct": 85.77,
+        "first_jewel": 0,
+        "banked_credits": 2660,
+        "banked_cores": 1,
+        "checkpoint_heal": 203.77
+      }
+    ],
+    "seconds": 479.34,
+    "credits": 2660,
+    "cores": 1,
+    "credits_per_hour": 19977,
+    "cores_per_hour": 8
+  },
+  {
+    "profile": "mid",
+    "tree": "none",
+    "bonus": 0.0,
+    "sector": 7,
+    "start": 91,
+    "seed": 1729,
+    "pressure": 0,
+    "risk": "standard",
+    "rows": [
+      {
+        "wave": 91,
+        "result": "win",
+        "seconds": 78.17,
+        "hull_pct": 98.77,
+        "first_jewel": 0
+      },
+      {
+        "wave": 92,
+        "result": "win",
+        "seconds": 88.07,
+        "hull_pct": 97.52,
+        "first_jewel": 0
+      },
+      {
+        "wave": 93,
+        "result": "win",
+        "seconds": 84.43,
+        "hull_pct": 98.62,
+        "first_jewel": 0
+      },
+      {
+        "wave": 94,
+        "result": "win",
+        "seconds": 76.47,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 95,
+        "result": "win",
+        "seconds": 88.6,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 96,
+        "result": "win",
+        "seconds": 85.73,
+        "hull_pct": 98.72,
+        "first_jewel": 0
+      },
+      {
+        "wave": 97,
+        "result": "win",
+        "seconds": 75.9,
+        "hull_pct": 99.14,
+        "first_jewel": 0
+      },
+      {
+        "wave": 98,
+        "result": "win",
+        "seconds": 88.13,
+        "hull_pct": 99.58,
+        "first_jewel": 0
+      },
+      {
+        "wave": 99,
+        "result": "win",
+        "seconds": 70.4,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 100,
+        "result": "win",
+        "seconds": 37.03,
+        "hull_pct": 72.21,
+        "first_jewel": 0,
+        "banked_credits": 2660,
+        "banked_cores": 1,
+        "checkpoint_heal": 203.77
+      }
+    ],
+    "seconds": 772.93,
+    "credits": 2660,
+    "cores": 1,
+    "credits_per_hour": 12389,
+    "cores_per_hour": 5
+  },
+  {
+    "profile": "late",
+    "tree": "none",
+    "bonus": 0.0,
+    "sector": 15,
+    "start": 1,
+    "seed": 1729,
+    "pressure": 0,
+    "risk": "standard",
+    "rows": [
+      {
+        "wave": 1,
+        "result": "win",
+        "seconds": 52.53,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 2,
+        "result": "win",
+        "seconds": 50.7,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 3,
+        "result": "win",
+        "seconds": 53.27,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 4,
+        "result": "win",
+        "seconds": 53.13,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 5,
+        "result": "win",
+        "seconds": 27.67,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 6,
+        "result": "win",
+        "seconds": 43.5,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 7,
+        "result": "win",
+        "seconds": 60.6,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 8,
+        "result": "win",
+        "seconds": 52.73,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 9,
+        "result": "win",
+        "seconds": 50.8,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 10,
+        "result": "win",
+        "seconds": 13.8,
+        "hull_pct": 96.0,
+        "first_jewel": 0,
+        "banked_credits": 4620,
+        "banked_cores": 1,
+        "checkpoint_heal": 8905.65
+      }
+    ],
+    "seconds": 458.73,
+    "credits": 4620,
+    "cores": 1,
+    "credits_per_hour": 36257,
+    "cores_per_hour": 8
+  },
+  {
+    "profile": "late",
+    "tree": "none",
+    "bonus": 0.0,
+    "sector": 15,
+    "start": 91,
+    "seed": 1729,
+    "pressure": 0,
+    "risk": "standard",
+    "rows": [
+      {
+        "wave": 91,
+        "result": "win",
+        "seconds": 100.67,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 92,
+        "result": "win",
+        "seconds": 79.2,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 93,
+        "result": "win",
+        "seconds": 91.03,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 94,
+        "result": "win",
+        "seconds": 76.8,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 95,
+        "result": "win",
+        "seconds": 74.33,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 96,
+        "result": "win",
+        "seconds": 106.53,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 97,
+        "result": "win",
+        "seconds": 88.93,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 98,
+        "result": "win",
+        "seconds": 81.63,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 99,
+        "result": "win",
+        "seconds": 68.33,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 100,
+        "result": "win",
+        "seconds": 23.7,
+        "hull_pct": 98.17,
+        "first_jewel": 0,
+        "banked_credits": 4620,
+        "banked_cores": 1,
+        "checkpoint_heal": 4066.05
+      }
+    ],
+    "seconds": 791.15,
+    "credits": 4620,
+    "cores": 1,
+    "credits_per_hour": 21023,
+    "cores_per_hour": 5
+  },
+  {
+    "profile": "late",
+    "tree": "none",
+    "bonus": 0.0,
+    "sector": 15,
+    "start": 191,
+    "seed": 1901,
+    "pressure": 0,
+    "risk": "standard",
+    "rows": [
+      {
+        "wave": 191,
+        "result": "win",
+        "seconds": 110.97,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 192,
+        "result": "win",
+        "seconds": 84.47,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 193,
+        "result": "win",
+        "seconds": 83.0,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 194,
+        "result": "win",
+        "seconds": 67.07,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 195,
+        "result": "win",
+        "seconds": 61.13,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 196,
+        "result": "win",
+        "seconds": 109.57,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 197,
+        "result": "win",
+        "seconds": 73.2,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 198,
+        "result": "win",
+        "seconds": 79.7,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 199,
+        "result": "win",
+        "seconds": 71.5,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 200,
+        "result": "win",
+        "seconds": 19.43,
+        "hull_pct": 91.97,
+        "first_jewel": 0,
+        "banked_credits": 4620,
+        "banked_cores": 1,
+        "checkpoint_heal": 11126.85
+      },
+      {
+        "wave": 201,
+        "result": "win",
+        "seconds": 81.0,
+        "hull_pct": 98.12,
+        "first_jewel": 0
+      },
+      {
+        "wave": 202,
+        "result": "win",
+        "seconds": 115.87,
+        "hull_pct": 99.76,
+        "first_jewel": 0
+      },
+      {
+        "wave": 203,
+        "result": "win",
+        "seconds": 95.3,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 204,
+        "result": "win",
+        "seconds": 101.07,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 205,
+        "result": "win",
+        "seconds": 20.37,
+        "hull_pct": 98.4,
+        "first_jewel": 0,
+        "banked_credits": 2970,
+        "banked_cores": 1,
+        "checkpoint_heal": 3570.83
+      },
+      {
+        "wave": 206,
+        "result": "win",
+        "seconds": 89.8,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 207,
+        "result": "win",
+        "seconds": 82.17,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 208,
+        "result": "win",
+        "seconds": 114.13,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 209,
+        "result": "win",
+        "seconds": 95.0,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 210,
+        "result": "win",
+        "seconds": 16.93,
+        "hull_pct": 98.05,
+        "first_jewel": 0,
+        "banked_credits": 2970,
+        "banked_cores": 1,
+        "checkpoint_heal": 4347.4
+      }
+    ],
+    "seconds": 1571.68,
+    "credits": 10560,
+    "cores": 3,
+    "credits_per_hour": 24188,
+    "cores_per_hour": 7
+  },
+  {
+    "profile": "late",
+    "tree": "none",
+    "bonus": 0.0,
+    "sector": 15,
+    "start": 491,
+    "seed": 1901,
+    "pressure": 0,
+    "risk": "standard",
+    "rows": [
+      {
+        "wave": 491,
+        "result": "win",
+        "seconds": 105.47,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 492,
+        "result": "win",
+        "seconds": 110.9,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 493,
+        "result": "win",
+        "seconds": 96.0,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 494,
+        "result": "win",
+        "seconds": 91.3,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 495,
+        "result": "win",
+        "seconds": 36.3,
+        "hull_pct": 94.97,
+        "first_jewel": 0,
+        "banked_credits": 2970,
+        "banked_cores": 1,
+        "checkpoint_heal": 11126.85
+      },
+      {
+        "wave": 496,
+        "result": "win",
+        "seconds": 128.1,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 497,
+        "result": "win",
+        "seconds": 96.8,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 498,
+        "result": "win",
+        "seconds": 115.7,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 499,
+        "result": "win",
+        "seconds": 91.63,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 500,
+        "result": "win",
+        "seconds": 20.43,
+        "hull_pct": 92.51,
+        "first_jewel": 0,
+        "banked_credits": 2970,
+        "banked_cores": 1,
+        "checkpoint_heal": 11126.85
+      }
+    ],
+    "seconds": 892.63,
+    "credits": 5940,
+    "cores": 2,
+    "credits_per_hour": 23956,
+    "cores_per_hour": 8
+  },
+  {
+    "profile": "late",
+    "tree": "L",
+    "bonus": 0.15,
+    "sector": 15,
+    "start": 91,
+    "seed": 1901,
+    "pressure": 0,
+    "risk": "standard",
+    "rows": [
+      {
+        "wave": 91,
+        "result": "win",
+        "seconds": 97.13,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 92,
+        "result": "win",
+        "seconds": 76.03,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 93,
+        "result": "win",
+        "seconds": 78.83,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 94,
+        "result": "win",
+        "seconds": 64.7,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 95,
+        "result": "win",
+        "seconds": 85.73,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 96,
+        "result": "win",
+        "seconds": 98.43,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 97,
+        "result": "win",
+        "seconds": 90.73,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 98,
+        "result": "win",
+        "seconds": 77.57,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 99,
+        "result": "win",
+        "seconds": 72.3,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 100,
+        "result": "win",
+        "seconds": 15.1,
+        "hull_pct": 98.37,
+        "first_jewel": 0,
+        "banked_credits": 5313,
+        "banked_cores": 1,
+        "checkpoint_heal": 3618.93
+      }
+    ],
+    "seconds": 756.55,
+    "credits": 5313,
+    "cores": 1,
+    "credits_per_hour": 25282,
+    "cores_per_hour": 5
+  },
+  {
+    "profile": "late",
+    "tree": "none",
+    "bonus": 0.0,
+    "sector": 15,
+    "start": 201,
+    "seed": 1729,
+    "pressure": 0,
+    "risk": "standard",
+    "rows": [
+      {
+        "wave": 201,
+        "result": "win",
+        "seconds": 77.07,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 202,
+        "result": "win",
+        "seconds": 117.67,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 203,
+        "result": "win",
+        "seconds": 92.27,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 204,
+        "result": "win",
+        "seconds": 94.5,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 205,
+        "result": "win",
+        "seconds": 20.93,
+        "hull_pct": 97.24,
+        "first_jewel": 0,
+        "banked_credits": 2970,
+        "banked_cores": 1,
+        "checkpoint_heal": 6134.07
+      },
+      {
+        "wave": 206,
+        "result": "win",
+        "seconds": 85.63,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 207,
+        "result": "win",
+        "seconds": 74.87,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 208,
+        "result": "win",
+        "seconds": 110.97,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 209,
+        "result": "win",
+        "seconds": 109.83,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 210,
+        "result": "win",
+        "seconds": 25.37,
+        "hull_pct": 96.63,
+        "first_jewel": 0,
+        "banked_credits": 2970,
+        "banked_cores": 1,
+        "checkpoint_heal": 7501.32
+      }
+    ],
+    "seconds": 809.11,
+    "credits": 5940,
+    "cores": 2,
+    "credits_per_hour": 26429,
+    "cores_per_hour": 9
+  },
+  {
+    "profile": "mid",
+    "tree": "none",
+    "bonus": 0.0,
+    "sector": 7,
+    "start": 41,
+    "seed": 1901,
+    "pressure": 0,
+    "risk": "standard",
+    "rows": [
+      {
+        "wave": 41,
+        "result": "win",
+        "seconds": 62.6,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 42,
+        "result": "win",
+        "seconds": 60.53,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 43,
+        "result": "win",
+        "seconds": 80.47,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 44,
+        "result": "win",
+        "seconds": 65.73,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 45,
+        "result": "win",
+        "seconds": 83.6,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 46,
+        "result": "win",
+        "seconds": 58.97,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 47,
+        "result": "win",
+        "seconds": 64.0,
+        "hull_pct": 99.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 48,
+        "result": "win",
+        "seconds": 83.27,
+        "hull_pct": 99.07,
+        "first_jewel": 0
+      },
+      {
+        "wave": 49,
+        "result": "win",
+        "seconds": 70.47,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 50,
+        "result": "win",
+        "seconds": 23.8,
+        "hull_pct": 79.36,
+        "first_jewel": 0,
+        "banked_credits": 2660,
+        "banked_cores": 1,
+        "checkpoint_heal": 203.77
+      }
+    ],
+    "seconds": 653.44,
+    "credits": 2660,
+    "cores": 1,
+    "credits_per_hour": 14655,
+    "cores_per_hour": 6
+  },
+  {
+    "profile": "late",
+    "tree": "none",
+    "bonus": 0.0,
+    "sector": 15,
+    "start": 41,
+    "seed": 1901,
+    "pressure": 0,
+    "risk": "standard",
+    "rows": [
+      {
+        "wave": 41,
+        "result": "win",
+        "seconds": 91.4,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 42,
+        "result": "win",
+        "seconds": 52.8,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 43,
+        "result": "win",
+        "seconds": 70.23,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 44,
+        "result": "win",
+        "seconds": 69.63,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 45,
+        "result": "win",
+        "seconds": 61.77,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 46,
+        "result": "win",
+        "seconds": 85.23,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 47,
+        "result": "win",
+        "seconds": 66.13,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 48,
+        "result": "win",
+        "seconds": 70.43,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 49,
+        "result": "win",
+        "seconds": 51.8,
+        "hull_pct": 100.0,
+        "first_jewel": 0
+      },
+      {
+        "wave": 50,
+        "result": "win",
+        "seconds": 14.8,
+        "hull_pct": 95.5,
+        "first_jewel": 0,
+        "banked_credits": 4620,
+        "banked_cores": 1,
+        "checkpoint_heal": 10004.15
+      }
+    ],
+    "seconds": 634.22,
+    "credits": 4620,
+    "cores": 1,
+    "credits_per_hour": 26224,
+    "cores_per_hour": 6
+  }
+]

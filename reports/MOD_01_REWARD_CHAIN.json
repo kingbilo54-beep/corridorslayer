@@ -1,0 +1,747 @@
+{
+  "profile": "late",
+  "tree": "none",
+  "bonus": 0.0,
+  "sector": 15,
+  "start": 1,
+  "seed": 1901,
+  "pressure": 0,
+  "risk": "standard",
+  "rows": [
+    {
+      "wave": 1,
+      "result": "win",
+      "seconds": 50.3,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 2,
+      "result": "win",
+      "seconds": 62.67,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 3,
+      "result": "win",
+      "seconds": 60.57,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 4,
+      "result": "win",
+      "seconds": 53.13,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 5,
+      "result": "win",
+      "seconds": 34.7,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 6,
+      "result": "win",
+      "seconds": 59.3,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 7,
+      "result": "win",
+      "seconds": 60.2,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 8,
+      "result": "win",
+      "seconds": 69.27,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 9,
+      "result": "win",
+      "seconds": 62.43,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 10,
+      "result": "win",
+      "seconds": 14.6,
+      "hull_pct": 99.97,
+      "first_jewel": 0,
+      "banked_credits": 4620,
+      "banked_cores": 1,
+      "checkpoint_heal": 68.25
+    },
+    {
+      "wave": 11,
+      "result": "win",
+      "seconds": 47.77,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 12,
+      "result": "win",
+      "seconds": 54.5,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 13,
+      "result": "win",
+      "seconds": 85.6,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 14,
+      "result": "win",
+      "seconds": 64.27,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 15,
+      "result": "win",
+      "seconds": 70.57,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 16,
+      "result": "win",
+      "seconds": 72.07,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 17,
+      "result": "win",
+      "seconds": 63.47,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 18,
+      "result": "win",
+      "seconds": 77.97,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 19,
+      "result": "win",
+      "seconds": 78.13,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 20,
+      "result": "win",
+      "seconds": 12.13,
+      "hull_pct": 99.12,
+      "first_jewel": 0,
+      "banked_credits": 4620,
+      "banked_cores": 1,
+      "checkpoint_heal": 1949.5
+    },
+    {
+      "wave": 21,
+      "result": "win",
+      "seconds": 75.73,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 22,
+      "result": "win",
+      "seconds": 71.53,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 23,
+      "result": "win",
+      "seconds": 81.57,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 24,
+      "result": "win",
+      "seconds": 87.33,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 25,
+      "result": "win",
+      "seconds": 75.7,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 26,
+      "result": "win",
+      "seconds": 68.27,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 27,
+      "result": "win",
+      "seconds": 61.07,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 28,
+      "result": "win",
+      "seconds": 71.93,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 29,
+      "result": "win",
+      "seconds": 94.47,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 30,
+      "result": "win",
+      "seconds": 14.73,
+      "hull_pct": 99.53,
+      "first_jewel": 0,
+      "banked_credits": 4620,
+      "banked_cores": 1,
+      "checkpoint_heal": 1050.4
+    },
+    {
+      "wave": 31,
+      "result": "win",
+      "seconds": 79.8,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 32,
+      "result": "win",
+      "seconds": 68.27,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 33,
+      "result": "win",
+      "seconds": 78.57,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 34,
+      "result": "win",
+      "seconds": 72.77,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 35,
+      "result": "win",
+      "seconds": 106.13,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 36,
+      "result": "win",
+      "seconds": 77.97,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 37,
+      "result": "win",
+      "seconds": 77.93,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 38,
+      "result": "win",
+      "seconds": 88.97,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 39,
+      "result": "win",
+      "seconds": 97.33,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 40,
+      "result": "win",
+      "seconds": 15.87,
+      "hull_pct": 99.73,
+      "first_jewel": 0,
+      "banked_credits": 4620,
+      "banked_cores": 1,
+      "checkpoint_heal": 601.95
+    },
+    {
+      "wave": 41,
+      "result": "win",
+      "seconds": 91.13,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 42,
+      "result": "win",
+      "seconds": 52.8,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 43,
+      "result": "win",
+      "seconds": 70.23,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 44,
+      "result": "win",
+      "seconds": 69.8,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 45,
+      "result": "win",
+      "seconds": 61.73,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 46,
+      "result": "win",
+      "seconds": 85.47,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 47,
+      "result": "win",
+      "seconds": 66.1,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 48,
+      "result": "win",
+      "seconds": 70.4,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 49,
+      "result": "win",
+      "seconds": 51.8,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 50,
+      "result": "win",
+      "seconds": 14.83,
+      "hull_pct": 95.5,
+      "first_jewel": 0,
+      "banked_credits": 4620,
+      "banked_cores": 1,
+      "checkpoint_heal": 10003.1
+    },
+    {
+      "wave": 51,
+      "result": "win",
+      "seconds": 71.87,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 52,
+      "result": "win",
+      "seconds": 89.0,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 53,
+      "result": "win",
+      "seconds": 69.1,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 54,
+      "result": "win",
+      "seconds": 81.73,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 55,
+      "result": "win",
+      "seconds": 62.97,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 56,
+      "result": "win",
+      "seconds": 66.13,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 57,
+      "result": "win",
+      "seconds": 97.2,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 58,
+      "result": "win",
+      "seconds": 68.93,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 59,
+      "result": "win",
+      "seconds": 79.83,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 60,
+      "result": "win",
+      "seconds": 15.3,
+      "hull_pct": 98.17,
+      "first_jewel": 0,
+      "banked_credits": 4620,
+      "banked_cores": 1,
+      "checkpoint_heal": 4082.25
+    },
+    {
+      "wave": 61,
+      "result": "win",
+      "seconds": 82.23,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 62,
+      "result": "win",
+      "seconds": 81.63,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 63,
+      "result": "win",
+      "seconds": 96.47,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 64,
+      "result": "win",
+      "seconds": 96.5,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 65,
+      "result": "win",
+      "seconds": 81.93,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 66,
+      "result": "win",
+      "seconds": 79.2,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 67,
+      "result": "win",
+      "seconds": 87.4,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 68,
+      "result": "win",
+      "seconds": 80.33,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 69,
+      "result": "win",
+      "seconds": 77.8,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 70,
+      "result": "win",
+      "seconds": 27.3,
+      "hull_pct": 97.5,
+      "first_jewel": 0,
+      "banked_credits": 4620,
+      "banked_cores": 1,
+      "checkpoint_heal": 5552.65
+    },
+    {
+      "wave": 71,
+      "result": "win",
+      "seconds": 81.77,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 72,
+      "result": "win",
+      "seconds": 79.7,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 73,
+      "result": "win",
+      "seconds": 75.9,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 74,
+      "result": "win",
+      "seconds": 100.77,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 75,
+      "result": "win",
+      "seconds": 87.0,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 76,
+      "result": "win",
+      "seconds": 77.67,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 77,
+      "result": "win",
+      "seconds": 67.5,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 78,
+      "result": "win",
+      "seconds": 57.33,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 79,
+      "result": "win",
+      "seconds": 89.47,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 80,
+      "result": "win",
+      "seconds": 16.47,
+      "hull_pct": 95.25,
+      "first_jewel": 0,
+      "banked_credits": 4620,
+      "banked_cores": 1,
+      "checkpoint_heal": 10577.05
+    },
+    {
+      "wave": 81,
+      "result": "win",
+      "seconds": 75.5,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 82,
+      "result": "win",
+      "seconds": 91.27,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 83,
+      "result": "win",
+      "seconds": 81.43,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 84,
+      "result": "win",
+      "seconds": 71.47,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 85,
+      "result": "win",
+      "seconds": 96.87,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 86,
+      "result": "win",
+      "seconds": 69.3,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 87,
+      "result": "win",
+      "seconds": 78.73,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 88,
+      "result": "win",
+      "seconds": 88.23,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 89,
+      "result": "win",
+      "seconds": 85.67,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 90,
+      "result": "win",
+      "seconds": 19.47,
+      "hull_pct": 98.91,
+      "first_jewel": 0,
+      "banked_credits": 4620,
+      "banked_cores": 1,
+      "checkpoint_heal": 2433.76
+    },
+    {
+      "wave": 91,
+      "result": "win",
+      "seconds": 98.57,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 92,
+      "result": "win",
+      "seconds": 76.43,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 93,
+      "result": "win",
+      "seconds": 79.33,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 94,
+      "result": "win",
+      "seconds": 65.0,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 95,
+      "result": "win",
+      "seconds": 86.4,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 96,
+      "result": "win",
+      "seconds": 98.73,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 97,
+      "result": "win",
+      "seconds": 90.6,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 98,
+      "result": "win",
+      "seconds": 78.07,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 99,
+      "result": "win",
+      "seconds": 72.6,
+      "hull_pct": 100.0,
+      "first_jewel": 0
+    },
+    {
+      "wave": 100,
+      "result": "win",
+      "seconds": 15.63,
+      "hull_pct": 98.37,
+      "first_jewel": 0,
+      "banked_credits": 4620,
+      "banked_cores": 1,
+      "checkpoint_heal": 3616.35
+    }
+  ],
+  "seconds": 6999.61,
+  "credits": 46200,
+  "cores": 10,
+  "credits_per_hour": 23761,
+  "cores_per_hour": 5
+}

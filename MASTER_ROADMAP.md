@@ -167,7 +167,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 ### MOD – Neue Spielmodi
 
-- **MOD-01: Endless-Modus.** — Umgesetzt · [Implementierung und Messungen](reports/MOD_01_IMPLEMENTIERUNG.md). V4, deterministische Begegnungen, Prüfpunktversorgung, Wiederaufnahme und profilbezogene Abrechnung sind integriert. Die Wirtschaft einfacher Wellen und die manuelle Langzeitabnahme bleiben Prüfpunkte.
+- **MOD-01: Endless-Modus.** — Umgesetzt · [Implementierung und Messungen](reports/MOD_01_IMPLEMENTIERUNG.md) · [Wirtschaftskorrektur](reports/MOD_01_WIRTSCHAFT.md). V4, deterministische Begegnungen, Prüfpunktversorgung, Wiederaufnahme und profilbezogene Abrechnung sind integriert. W1–100 zusammenhängend bei NG+0 geprüft. Offen bleiben manuelle Langzeitläufe über W205 mit Unterbrechung und Ausfahrt sowie Ertrag, Verlustrisiko und Dauer bei höheren NG+-Graden und Druckstufen.
 
 - **MOD-02: Boss Rush.** — Offen · [Nachweis oder Bezug](combat_test_arena.py). Die Testarena bietet Bossprüfungen. Ein regulärer Boss-Rush-Modus ist nicht nachgewiesen.
 
@@ -177,11 +177,11 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **MOD-05: Anomalien mit wechselnden Kampfregeln.** — Offen · [Nachweis oder Bezug](combat_test_arena.py). Kein Anomaliemodus mit wechselnden Regeln nachgewiesen.
 
-- **MOD-06: Individuelle Belohnungen je Spielmodus.** — Teilweise umgesetzt · [Endless-Abrechnung](reports/MOD_01_IMPLEMENTIERUNG.md). Endless verbucht einmalige Juwelen und Meilensteine sowie begrenzte Abschnittserträge. Weitere Spielmodi benötigen eigene Regeln.
+- **MOD-06: Individuelle Belohnungen je Spielmodus.** — Teilweise umgesetzt · [Endless-Abrechnung](reports/MOD_01_WIRTSCHAFT.md). Fester Wellenfaktor bis ×2,70, ab W205 normierte Fünferabschnitte und ein gemeinsames rollierendes Slotlimit. Erstabschluss-Juwelen und Meilensteine bleiben getrennt. Bei der Gesamtbalance Core-Stufen und lange Läufe am Limit prüfen. Weitere Spielmodi benötigen eigene Regeln.
 
 - **MOD-07: Fortschrittsabhängige Freischaltung der Spielmodi.** — Teilweise umgesetzt · [Moduswahl](game_modes.py). Endless und Expeditionen verwenden Fortschrittsbedingungen. Weitere Modi bleiben gesperrt und benötigen eine eigene Integration.
 
-- **MOD-08: Unterschiedliche Nexus-Builds in den Spielmodi sinnvoll einsetzen.** — Teilweise umgesetzt · [Build-Nachweis](reports/MOD_01_BUILD_AUSWERTUNG.md) und [Endless-Validierung](reports/MOD_01_IMPLEMENTIERUNG.md). Feste Begegnungsrezepte berücksichtigen Zielzahl, Druck und Ressourcen. Dominanz bleibt zu prüfen; Boss Rush, Fortress Defense und Anomalien benötigen eigene Validierung.
+- **MOD-08: Unterschiedliche Nexus-Builds in den Spielmodi sinnvoll einsetzen.** — Teilweise umgesetzt · [Build-Nachweis](reports/MOD_01_BUILD_AUSWERTUNG.md) und [Endless-Validierung](reports/MOD_01_WIRTSCHAFT.md). Feste Begegnungsrezepte berücksichtigen Zielzahl, Druck und Ressourcen. Logistikvorteil bei W100 bestätigt. Build-Balance der sechs Richtungen und 15 Paare mit vollständigen Schiffskonfigurationen, Ausfällen und ausgeschöpften Budgets bleibt offen. Boss Rush, Fortress Defense und Anomalien benötigen eigene Validierung.
 
 ### CHM – Champions und Summons
 
@@ -276,7 +276,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **TEC-04: Roadmap- und Dokumentationsverweise pflegen.** — Teilweise umgesetzt · [Nachweis oder Bezug](MASTER_ROADMAP.md). Zentrale Roadmap und Verweise sind angelegt. Laufende Pflege weiterer historischer Verweise bleibt erforderlich.
 
-- **TEC-05: RAM-Verbrauch optimieren.** — Teilweise umgesetzt · [Nachweis oder Bezug](campaign_backgrounds.py). Begrenzte Hintergrund-Caches sind implementiert. Eine vollständige RAM-Abnahme über alle Systeme fehlt.
+- **TEC-05: RAM-Verbrauch optimieren.** — Teilweise umgesetzt · [Hintergrund-Caches](campaign_backgrounds.py) sind begrenzt. [Endless am Desktop](reports/MOD_01_IMPLEMENTIERUNG.md) belegte im frühen Kampf rund 755–763 MiB für den Gesamtprozess. Mobile Speicheroptimierung bleibt offen. Cache-Spitzen und Speicherfreigabe über viele Bosswechsel, Wiederaufnahme und Ausfahrt messen. Eine vollständige RAM-Abnahme über alle Systeme fehlt.
 
 - **TEC-06: Startzeit optimieren.** — Offen · [Nachweis oder Bezug](README.md). Startanleitung vorhanden. Eine belegte Optimierung der Startzeit fehlt.
 

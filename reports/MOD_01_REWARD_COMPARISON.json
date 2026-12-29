@@ -1,0 +1,739 @@
+{
+  "archived_sections": [
+    {
+      "sector": 1,
+      "seed": 1901,
+      "tree": "none",
+      "waves": [
+        1,
+        10
+      ],
+      "seconds": 389.19,
+      "old": [
+        560,
+        1
+      ],
+      "new": [
+        560,
+        1
+      ],
+      "old_hour": [
+        5180,
+        9.25
+      ],
+      "light_credits_hour": 5180,
+      "new_hour": [
+        5180,
+        9.25
+      ]
+    },
+    {
+      "sector": 1,
+      "seed": 1901,
+      "tree": "none",
+      "waves": [
+        91,
+        91
+      ],
+      "seconds": 57.47,
+      "old": [
+        0,
+        0
+      ],
+      "new": [
+        0,
+        0
+      ],
+      "old_hour": [
+        0,
+        0.0
+      ],
+      "light_credits_hour": 0,
+      "new_hour": [
+        0,
+        0.0
+      ]
+    },
+    {
+      "sector": 7,
+      "seed": 1901,
+      "tree": "none",
+      "waves": [
+        1,
+        10
+      ],
+      "seconds": 484.3,
+      "old": [
+        2660,
+        1
+      ],
+      "new": [
+        2660,
+        1
+      ],
+      "old_hour": [
+        19773,
+        7.43
+      ],
+      "light_credits_hour": 19773,
+      "new_hour": [
+        19773,
+        7.43
+      ]
+    },
+    {
+      "sector": 7,
+      "seed": 1901,
+      "tree": "none",
+      "waves": [
+        91,
+        100
+      ],
+      "seconds": 787.27,
+      "old": [
+        2660,
+        1
+      ],
+      "new": [
+        5054,
+        2
+      ],
+      "old_hour": [
+        12164,
+        4.57
+      ],
+      "light_credits_hour": 19462,
+      "new_hour": [
+        23111,
+        9.15
+      ]
+    },
+    {
+      "sector": 15,
+      "seed": 1901,
+      "tree": "none",
+      "waves": [
+        1,
+        10
+      ],
+      "seconds": 527.17,
+      "old": [
+        4620,
+        1
+      ],
+      "new": [
+        4620,
+        1
+      ],
+      "old_hour": [
+        31550,
+        6.83
+      ],
+      "light_credits_hour": 31550,
+      "new_hour": [
+        31550,
+        6.83
+      ]
+    },
+    {
+      "sector": 15,
+      "seed": 1901,
+      "tree": "none",
+      "waves": [
+        91,
+        100
+      ],
+      "seconds": 758.27,
+      "old": [
+        4620,
+        1
+      ],
+      "new": [
+        8778,
+        2
+      ],
+      "old_hour": [
+        21934,
+        4.75
+      ],
+      "light_credits_hour": 35095,
+      "new_hour": [
+        41675,
+        9.5
+      ]
+    },
+    {
+      "sector": 7,
+      "seed": 1729,
+      "tree": "none",
+      "waves": [
+        1,
+        10
+      ],
+      "seconds": 479.34,
+      "old": [
+        2660,
+        1
+      ],
+      "new": [
+        2660,
+        1
+      ],
+      "old_hour": [
+        19977,
+        7.51
+      ],
+      "light_credits_hour": 19977,
+      "new_hour": [
+        19977,
+        7.51
+      ]
+    },
+    {
+      "sector": 7,
+      "seed": 1729,
+      "tree": "none",
+      "waves": [
+        91,
+        100
+      ],
+      "seconds": 772.93,
+      "old": [
+        2660,
+        1
+      ],
+      "new": [
+        5054,
+        2
+      ],
+      "old_hour": [
+        12389,
+        4.66
+      ],
+      "light_credits_hour": 19823,
+      "new_hour": [
+        23540,
+        9.32
+      ]
+    },
+    {
+      "sector": 15,
+      "seed": 1729,
+      "tree": "none",
+      "waves": [
+        1,
+        10
+      ],
+      "seconds": 458.73,
+      "old": [
+        4620,
+        1
+      ],
+      "new": [
+        4620,
+        1
+      ],
+      "old_hour": [
+        36257,
+        7.85
+      ],
+      "light_credits_hour": 36257,
+      "new_hour": [
+        36257,
+        7.85
+      ]
+    },
+    {
+      "sector": 15,
+      "seed": 1729,
+      "tree": "none",
+      "waves": [
+        91,
+        100
+      ],
+      "seconds": 791.15,
+      "old": [
+        4620,
+        1
+      ],
+      "new": [
+        8778,
+        2
+      ],
+      "old_hour": [
+        21023,
+        4.55
+      ],
+      "light_credits_hour": 33636,
+      "new_hour": [
+        39943,
+        9.1
+      ]
+    },
+    {
+      "sector": 15,
+      "seed": 1901,
+      "tree": "none",
+      "waves": [
+        191,
+        200
+      ],
+      "seconds": 760.04,
+      "old": [
+        4620,
+        1
+      ],
+      "new": [
+        9702,
+        2
+      ],
+      "old_hour": [
+        21883,
+        4.74
+      ],
+      "light_credits_hour": 35013,
+      "new_hour": [
+        45954,
+        9.47
+      ]
+    },
+    {
+      "sector": 15,
+      "seed": 1901,
+      "tree": "none",
+      "waves": [
+        201,
+        210
+      ],
+      "seconds": 811.64,
+      "old": [
+        5940,
+        2
+      ],
+      "new": [
+        9771,
+        2
+      ],
+      "old_hour": [
+        26347,
+        8.87
+      ],
+      "light_credits_hour": 32787,
+      "new_hour": [
+        43339,
+        8.87
+      ]
+    },
+    {
+      "sector": 15,
+      "seed": 1901,
+      "tree": "none",
+      "waves": [
+        491,
+        500
+      ],
+      "seconds": 892.63,
+      "old": [
+        5940,
+        2
+      ],
+      "new": [
+        12450,
+        2
+      ],
+      "old_hour": [
+        23956,
+        8.07
+      ],
+      "light_credits_hour": 29812,
+      "new_hour": [
+        50211,
+        8.07
+      ]
+    },
+    {
+      "sector": 15,
+      "seed": 1901,
+      "tree": "L",
+      "waves": [
+        91,
+        100
+      ],
+      "seconds": 756.55,
+      "old": [
+        5313,
+        1
+      ],
+      "new": [
+        10094,
+        2
+      ],
+      "old_hour": [
+        25282,
+        4.76
+      ],
+      "light_credits_hour": 40447,
+      "new_hour": [
+        48032,
+        9.52
+      ]
+    },
+    {
+      "sector": 15,
+      "seed": 1729,
+      "tree": "none",
+      "waves": [
+        201,
+        210
+      ],
+      "seconds": 809.11,
+      "old": [
+        5940,
+        2
+      ],
+      "new": [
+        9771,
+        2
+      ],
+      "old_hour": [
+        26429,
+        8.9
+      ],
+      "light_credits_hour": 32889,
+      "new_hour": [
+        43474,
+        8.9
+      ]
+    },
+    {
+      "sector": 7,
+      "seed": 1901,
+      "tree": "none",
+      "waves": [
+        41,
+        50
+      ],
+      "seconds": 653.44,
+      "old": [
+        2660,
+        1
+      ],
+      "new": [
+        4101,
+        2
+      ],
+      "old_hour": [
+        14655,
+        5.51
+      ],
+      "light_credits_hour": 18754,
+      "new_hour": [
+        22594,
+        11.02
+      ]
+    },
+    {
+      "sector": 15,
+      "seed": 1901,
+      "tree": "none",
+      "waves": [
+        41,
+        50
+      ],
+      "seconds": 634.22,
+      "old": [
+        4620,
+        1
+      ],
+      "new": [
+        7124,
+        2
+      ],
+      "old_hour": [
+        26224,
+        5.68
+      ],
+      "light_credits_hour": 33564,
+      "new_hour": [
+        40438,
+        11.35
+      ]
+    }
+  ],
+  "continuous": {
+    "sector": 15,
+    "seed": 1901,
+    "tree": "none",
+    "waves": [
+      1,
+      100
+    ],
+    "seconds": 6999.61,
+    "old": [
+      46200,
+      10
+    ],
+    "new": [
+      71132,
+      16
+    ],
+    "old_hour": [
+      23761,
+      5.14
+    ],
+    "light_credits_hour": 31173,
+    "new_hour": [
+      36584,
+      8.23
+    ]
+  },
+  "limits": {
+    "50": {
+      "gross": [
+        30552,
+        6
+      ],
+      "old_caps": [
+        30552,
+        6
+      ],
+      "paid": [
+        30552,
+        6
+      ]
+    },
+    "100": {
+      "gross": [
+        71132,
+        16
+      ],
+      "old_caps": [
+        71132,
+        12
+      ],
+      "paid": [
+        71132,
+        16
+      ]
+    },
+    "150": {
+      "gross": [
+        116406,
+        26
+      ],
+      "old_caps": [
+        100000,
+        12
+      ],
+      "paid": [
+        106250,
+        17
+      ]
+    },
+    "200": {
+      "gross": [
+        163990,
+        36
+      ],
+      "old_caps": [
+        100000,
+        12
+      ],
+      "paid": [
+        112500,
+        18
+      ]
+    },
+    "210": {
+      "gross": [
+        173761,
+        38
+      ],
+      "old_caps": [
+        100000,
+        12
+      ],
+      "paid": [
+        113750,
+        18
+      ]
+    },
+    "500": {
+      "gross": [
+        497296,
+        96
+      ],
+      "old_caps": [
+        100000,
+        12
+      ],
+      "paid": [
+        150000,
+        24
+      ]
+    }
+  },
+  "live_checks": [
+    {
+      "profile": "mid",
+      "tree": "none",
+      "bonus": 0.0,
+      "sector": 7,
+      "start": 91,
+      "seed": 1729,
+      "pressure": 0,
+      "risk": "standard",
+      "seconds": 772.93,
+      "credits": 5054,
+      "cores": 2
+    },
+    {
+      "profile": "late",
+      "tree": "L",
+      "bonus": 0.15,
+      "sector": 15,
+      "start": 91,
+      "seed": 1901,
+      "pressure": 0,
+      "risk": "standard",
+      "seconds": 756.55,
+      "credits": 10094,
+      "cores": 2
+    },
+    {
+      "profile": "late",
+      "tree": "none",
+      "bonus": 0.0,
+      "sector": 15,
+      "start": 201,
+      "seed": 1729,
+      "pressure": 0,
+      "risk": "standard",
+      "seconds": 809.11,
+      "credits": 9771,
+      "cores": 2
+    }
+  ],
+  "campaign": [
+    {
+      "profile": "mid",
+      "sector": 7,
+      "seed": 1901,
+      "stage": 3,
+      "win": true,
+      "seconds": 25.97,
+      "credits": 268,
+      "cores": 0,
+      "kills": {
+        "normal": 4,
+        "elite": 0,
+        "boss": 0
+      }
+    },
+    {
+      "profile": "mid",
+      "sector": 7,
+      "seed": 1901,
+      "stage": 15,
+      "win": true,
+      "seconds": 81.27,
+      "credits": 1756,
+      "cores": 1,
+      "kills": {
+        "normal": 1,
+        "elite": 0,
+        "boss": 1
+      }
+    },
+    {
+      "profile": "mid",
+      "sector": 7,
+      "seed": 1729,
+      "stage": 3,
+      "win": true,
+      "seconds": 25.33,
+      "credits": 268,
+      "cores": 1,
+      "kills": {
+        "normal": 4,
+        "elite": 0,
+        "boss": 0
+      }
+    },
+    {
+      "profile": "mid",
+      "sector": 7,
+      "seed": 1729,
+      "stage": 15,
+      "win": true,
+      "seconds": 81.77,
+      "credits": 1756,
+      "cores": 1,
+      "kills": {
+        "normal": 1,
+        "elite": 0,
+        "boss": 1
+      }
+    },
+    {
+      "profile": "late",
+      "sector": 15,
+      "seed": 1901,
+      "stage": 3,
+      "win": true,
+      "seconds": 38.2,
+      "credits": 1148,
+      "cores": 0,
+      "kills": {
+        "normal": 4,
+        "elite": 0,
+        "boss": 0
+      }
+    },
+    {
+      "profile": "late",
+      "sector": 15,
+      "seed": 1901,
+      "stage": 15,
+      "win": true,
+      "seconds": 15.33,
+      "credits": 3785,
+      "cores": 2,
+      "kills": {
+        "normal": 1,
+        "elite": 0,
+        "boss": 1
+      }
+    },
+    {
+      "profile": "late",
+      "sector": 15,
+      "seed": 1729,
+      "stage": 3,
+      "win": true,
+      "seconds": 37.43,
+      "credits": 804,
+      "cores": 0,
+      "kills": {
+        "normal": 4,
+        "elite": 0,
+        "boss": 0
+      }
+    },
+    {
+      "profile": "late",
+      "sector": 15,
+      "seed": 1729,
+      "stage": 15,
+      "win": true,
+      "seconds": 15.67,
+      "credits": 3785,
+      "cores": 1,
+      "kills": {
+        "normal": 1,
+        "elite": 0,
+        "boss": 1
+      }
+    }
+  ]
+}
