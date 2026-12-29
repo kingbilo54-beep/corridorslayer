@@ -1,0 +1,137 @@
+{
+  "suite": "campaign",
+  "results": [
+    {
+      "profile": "early",
+      "sector": 1,
+      "seed": 1901,
+      "stage": 3,
+      "result": "win",
+      "seconds": 38.1,
+      "credits": 30,
+      "cores": 0,
+      "hull_pct": 95.02
+    },
+    {
+      "profile": "early",
+      "sector": 1,
+      "seed": 1901,
+      "stage": 15,
+      "result": "loss",
+      "seconds": 88.27,
+      "credits": 0,
+      "cores": 0,
+      "hull_pct": 0.0
+    },
+    {
+      "profile": "early",
+      "sector": 1,
+      "seed": 1729,
+      "stage": 3,
+      "result": "win",
+      "seconds": 28.93,
+      "credits": 23,
+      "cores": 1,
+      "hull_pct": 97.99
+    },
+    {
+      "profile": "early",
+      "sector": 1,
+      "seed": 1729,
+      "stage": 15,
+      "result": "loss",
+      "seconds": 90.8,
+      "credits": 0,
+      "cores": 0,
+      "hull_pct": 0.0
+    },
+    {
+      "profile": "mid",
+      "sector": 7,
+      "seed": 1901,
+      "stage": 3,
+      "result": "win",
+      "seconds": 25.97,
+      "credits": 228,
+      "cores": 0,
+      "hull_pct": 100.0
+    },
+    {
+      "profile": "mid",
+      "sector": 7,
+      "seed": 1901,
+      "stage": 15,
+      "result": "win",
+      "seconds": 81.27,
+      "credits": 1514,
+      "cores": 1,
+      "hull_pct": 49.33
+    },
+    {
+      "profile": "mid",
+      "sector": 7,
+      "seed": 1729,
+      "stage": 3,
+      "result": "win",
+      "seconds": 25.33,
+      "credits": 228,
+      "cores": 0,
+      "hull_pct": 100.0
+    },
+    {
+      "profile": "mid",
+      "sector": 7,
+      "seed": 1729,
+      "stage": 15,
+      "result": "win",
+      "seconds": 81.77,
+      "credits": 1514,
+      "cores": 1,
+      "hull_pct": 48.69
+    },
+    {
+      "profile": "late",
+      "sector": 15,
+      "seed": 1901,
+      "stage": 3,
+      "result": "win",
+      "seconds": 38.2,
+      "credits": 732,
+      "cores": 0,
+      "hull_pct": 100.0
+    },
+    {
+      "profile": "late",
+      "sector": 15,
+      "seed": 1901,
+      "stage": 15,
+      "result": "win",
+      "seconds": 15.33,
+      "credits": 2426,
+      "cores": 1,
+      "hull_pct": 98.88
+    },
+    {
+      "profile": "late",
+      "sector": 15,
+      "seed": 1729,
+      "stage": 3,
+      "result": "win",
+      "seconds": 37.43,
+      "credits": 512,
+      "cores": 0,
+      "hull_pct": 100.0
+    },
+    {
+      "profile": "late",
+      "sector": 15,
+      "seed": 1729,
+      "stage": 15,
+      "result": "win",
+      "seconds": 15.67,
+      "credits": 2426,
+      "cores": 1,
+      "hull_pct": 98.89
+    }
+  ]
+}

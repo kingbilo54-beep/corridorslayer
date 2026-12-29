@@ -1,95 +1,100 @@
 # MOD-01 – Endless-Konzept
 
-**Status** · Konzept in Überarbeitung, keine produktive Implementierung. Die folgenden Beschlüsse ersetzen die zuvor vorgeschlagenen Obergrenzen der Schwierigkeit und die frühere Belohnungsverteilung. Mengen, Dropwahrscheinlichkeiten, Etappenabstände, Preise und Skalierungsfaktoren bleiben offen.
+**Stand** · Numerische Entscheidungsvorlage zur Freigabe. Die beschlossenen Grundregeln bleiben bestehen. Die folgenden Zahlen sind ein getesteter Vorschlag für den Messadapter. Eine produktive Umsetzung, Auszahlung oder Änderung von Spielständen ist noch nicht erfolgt.
 
-## Zugang und Ablauf
+## Ablauf und Freischaltung
 
-Endless wird nach dem ersten Abschluss von S1/15 in der vorhandenen Moduswahl zugänglich. Ein gespeicherter Sektorabschluss oder ein belegter freigeschalteter Sektor 2 genügt bei Altprofilen. Der Start wählt einen freigeschalteten NG+-Grad, Startsektor und eine verfügbare Druckstufe. Ausrüstung und wirksames Skillsystem werden für den Lauf festgehalten. Der bisherige Entwurf sieht keine Eintrittskosten vor.
+Nach dem ersten Abschluss von S1/15 wird Endless in der Moduswahl zugänglich. Bei Altprofilen genügt ein belegter Sektorabschluss oder ein belegter freigeschalteter Sektor 2. Der Spieler wählt einen bereits freigeschalteten Startsektor, NG+-Grad und Druckstufe. Es gibt keine Eintrittskosten. Startsektor und NG+ bleiben während des Laufs fest. Die gültigen Ausrüstungs-, Nexus-, Champion- und Interior-Einstellungen werden mit einer Inhalts- und Regelversion als Lauf-Signatur festgehalten.
 
-Der Lauf besteht aus aufeinanderfolgenden normalen Wellen und wiederkehrenden Bosswellen. An Boss-Prüfpunkten werden Abschnitte gesichert und Ausfahrt oder Fortsetzung angeboten. Die genauen Etappen- und Bossabstände bleiben offen. Zwischen Wellen bleiben Hülle, Abklingzeiten, Munition, Ladungen, temporäre Effekte und offene Schadensschuld erhalten. Auswahl und Pause halten die Simulation an. Kampagne und Expeditionen behalten ihre eigenen Fortschritte.
+Welle 1 beginnt im gewählten Sektor. Normale Gruppen folgen in angekündigten Teilwellen. Auf jeder zehnten Welle steht ein Boss mit Prüfpunkt, ab W205 auf jeder fünften. Nach der letzten besiegten Welle kann am Prüfpunkt sicher ausgefahren oder mit derselben Konfiguration fortgesetzt werden. Zwischen Wellen bleiben Hülle, Cooldowns, Munition, Ladungen, Effekte und offene Bastionsschuld erhalten. Schuld wird am Bossprüfpunkt zuerst beglichen. Pause, Auswahl und Hintergrundmenüs halten die Simulationszeit an.
 
-## Schwierigkeit und Gegnerauswahl
+Die Auswahl nutzt die regulären normalen Gegner des Startsektors ohne Boss- und Legacy-Datensätze. Für den festen Inhaltspool gilt die Referenzstufe min(60,12+3×(s−1)), unabhängig vom Spieler. Der Boss-Pool enthält nur bereits besiegte Archetypen. Pro Archetyp wird die letzte belegte Begegnung als Vorlage verwendet. Bei mehreren Kandidaten folgt die deterministische Reihenfolge aufeinander, eine direkte Wiederholung wird übersprungen. SHA-256 über kanonisches JSON aus Lauf-ID, Regelversion, NG+, Startsektor und sortierten Referenzen bildet den Seed. Getrennte Zufallsfolgen für Gruppen und Bosse verhindern gegenseitige Beeinflussung. Wiederaufnahme verändert keine bereits festgelegte Welle. Die Probe verwendet vereinfachte reproduzierbare Seeds und prüft noch keinen persistenten Laufbeleg. Ihre Referenzsektoren gelten als vollständig abgeschlossen.
 
-Die Schwierigkeit wächst ohne endgültige Obergrenze. Auch ein vollständig ausgebautes Endgame-Schiff soll bei fortgesetztem Lauf an seine Grenzen gelangen. Welle 1000 ist eine außergewöhnliche Langzeitleistung und kein reguläres Farmziel.
+## Vorgeschlagene Skalierung
 
-- Die spätere Kurve muss mit wachsender Welle auch über bisherige Endgame-Werte hinausgehen. Reine HP-Zunahme genügt nicht. Rohschaden, Angriffs- und Gruppendruck sowie taktische Anforderungen entwickeln sich ebenfalls weiter.
-- Der Entwurf nutzt abwechslungsreiche Gegnerrollen, Formationen, Angriffsabfolgen und Zeitfenster. Warnungen, erkennbare Trefferzonen und Gegenmaßnahmen bleiben lesbar. Begrenzungen gleichzeitig sichtbarer Akteure können technische Stabilität sichern und bilden keine endgültige Schwierigkeitsgrenze.
-- HP sollen zur jeweiligen Begegnung passen und keine monoton langen Trefferfolgen erzwingen. Angriff, Bewegung, Vorbereitung und Recovery bleiben an die vorhandenen individuellen PvE-Mechaniken gebunden. Gezielte Abfolge und Zusammensetzung erhöhen den Druck, ohne Angriffe unvorhersehbar zu machen.
-- Eine konkrete, überprüfbare Skalierungskurve und die Verteilung der Druckdimensionen werden erst anhand vollständiger Endless-Läufe festgelegt. Die alten begrenzten Faktoren im historischen Vergleich sind dafür keine Freigabe. Gegnerwerte dürfen von Welle, Regelversion, NG+ und Inhalt abhängen, nicht vom aktuellen Spieler-DPS oder der aktuellen Hülle.
+Alle Werte hängen von Welle, Druck, Startsektor, NG+ und Inhalt ab. Spielerschaden, Hülle und Ausrüstung sind keine Eingaben. Für Welle w ≥ 1 gelten k = (w−1)/100, z = ln(1+k), t = max(0,(w−150)/100), q = 0, 1 oder 2.
 
-Normale Gegner kommen aus dem freigegebenen Sektorenpool der regulären PvE-Gegner. Boss- und Legacy-Datensätze bleiben ausgeschlossen. Der Startsektor kann bis zum beim Start erreichten Kampagnenstand vorrücken. Bossauswahl und Referenzbegegnungen bleiben für den Lauf fest. Nur bereits besiegte Kampagnenarchetypen kommen in den Pool. Bei Altprofilen kann ein belegter freigeschalteter zweiter Sektor den ersten Abschluss nachweisen.
+- Normale HP-Faktor H = (1 + 0,35z + 0,65k^1,35) × (1 + 0,025t²) × (1 + 0,15q).
+- Normaler Schadensfaktor D = (1 + 0,30z + 0,85k^1,45) × (1 + 0,006t²) × (1 + 0,20q).
+- Bossfaktoren Hb = H × (1 + 0,025 floor(w/50)), Db = D × (1 + 0,06 floor(w/50)). Beide Formen werden proportional skaliert. Vorhandene individuelle Phasen- und Angriffsregeln bleiben erhalten.
+- Gegnerzahl N = min(24, 4 + floor(2,5 log₂(1+w/10)) + floor(w/100)). Gleichzeitig sichtbare Gegner A = min(6, 3 + floor(log₂(1+w/40))). Angriffsplätze S = min(4, 1 + floor(log₂(1+w/20)) + q). Startabstand der Spawns I = max(0,8 s, 2,4 s / (1 + 0,18 ln(1+w/20)) / (1+0,08q)). Ein neuer Angriff beginnt frühestens 0,45 s nach dem vorherigen. Warnungen und individuelle Trefferfenster bleiben unverändert. Slots und Sichtbarkeitsgrenzen sind technische Grenzen, keine Obergrenze für Schwierigkeit.
+- Druck 0 ist sofort verfügbar, Druck 1 nach erstmals abgeschlossener W50, Druck 2 nach W150. Freischaltungen bleiben profilbezogen. Die höhere Stufe ist freiwillig und erhält eine eigene Rekordklasse.
 
-Lauf-ID, Regelversion, NG+, Startsektor, sortierte Referenzen und Ausrüstung werden gespeichert. SHA-256 über kanonisches JSON liefert einen Startwert. Getrennte deterministische Zufallsfolgen für normale Wellen und Bosszyklen verhindern gegenseitige Beeinflussung. Bei mehreren Bosskandidaten wird eine direkte Wiederholung übersprungen. Wiederaufnahme und Variantenwechsel dürfen keine neue Auslosung für bereits festgelegte Wellen erzeugen.
+Normale Gegner verwenden als feste Basis die regulären Werte des Startsektors bei Referenzstufe 3. Die bestehende NG+-Skalierung bleibt erhalten. Für Bosse wird die gesamte Basis-HP des Referenzfinales im Startsektor mit b(s) = 0,05 + 0,95((s−1)/14)² multipliziert. Für den Einführungssektor gilt b(1) = 0,015. Die Tests mit 0,05 und 0,03 zeigten zu wenig Reserve am ersten Prüfpunkt. Der individuelle Faktor ist clamp(HP der gewählten Referenz / HP des Referenzfinales ihres Sektors, 0,8, 1,2). Für Schaden gilt entsprechend der feste Final-Basisschaden des Startsektors mal clamp(Referenzschaden / Final-Basisschaden des Referenzsektors, 0,8, 1,2). Darauf wirken Hb beziehungsweise Db und die regulären NG+- und Phasenfaktoren. So bleiben frühe Sektoren zugänglich und spätere Bosse erhalten feste, vergleichbare Budgets. Keine laufende Anpassung an den Spieler.
 
-### Herausforderungen
+| Welle | H | D | Hb | Db | N / A / S bei q0 | I | Boss |
+| ---: | ---: | ---: | ---: | ---: | --- | ---: | --- |
+| 10 | 1,06 | 1,05 | 1,06 | 1,05 | 6 / 3 / 1 | 2,24 s | ja |
+| 25 | 1,17 | 1,17 | 1,17 | 1,17 | 8 / 3 / 2 | 2,09 s | nein |
+| 50 | 1,39 | 1,42 | 1,42 | 1,51 | 10 / 4 / 2 | 1,96 s | ja |
+| 100 | 1,88 | 2,04 | 1,98 | 2,29 | 13 / 4 / 3 | 1,81 s | ja |
+| 200 | 3,05 | 3,64 | 3,35 | 4,51 | 16 / 5 / 4 | 1,68 s | ja |
+| 500 | 9,56 | 11,04 | 11,95 | 17,66 | 23 / 6 / 4 | 1,51 s | ja |
+| 1000 | 45,94 | 36,76 | 68,91 | 80,86 | 24 / 6 / 4 | 1,41 s | ja |
 
-Die sechs bisherigen Identitäten bleiben als Konzept erhalten. Die konkrete Stärke und Verfügbarkeit wird später validiert. Eine Wahl gilt für den nächsten Abschnitt, wird gespeichert und stapelt sich nicht mit anderen Herausforderungen. Standard bleibt wählbar.
+Die spätere Schwierigkeit wächst weiter. W1000 ist eine Langzeitmarke. Warnungen werden nicht verkürzt, und die Gegner verwenden ihre vorhandenen Angriffe, einschließlich Phasen und Immunitätsfenstern. Die vorhandenen Schiffssysteme, Fähigkeiten und Verbrauchsgrenzen gelten unverändert.
 
-| Herausforderung | Risiko und Vorteil |
+## Herausforderungen und Versorgung
+
+Eine Herausforderung gilt jeweils für den nächsten Abschnitt. Standard bleibt jederzeit wählbar. Bei fehlender Rolle bleibt die Option mit Begründung gesperrt. Keine Stapelung. Die folgenden Effekte sind die Messregeln, der Bonus gilt für wiederholbare Credits innerhalb des gemeinsamen Budgets.
+
+| Wahl | Wirkung und Abwägung |
 | --- | --- |
-| Sturmflotte | Mehr kleinere Gegner und dichterer Spawn. Flächenwirkung hilft gegen die geringere Einzelhülle. |
-| Panzerverband | Weniger Ziele mit höherer Einzelhülle. Einzelzielwaffen und Modulschaden gewinnen an Bedeutung. |
-| Fernfeuer | Vorhersagbarer Schwerpunkt auf Projektilgegnern. Passende Abwehr lässt sich gezielt einsetzen. |
-| Nahkampfdruck | Mehr Kontaktrollen und überlappende Nahkampffenster. Fernfeuerdruck sinkt. |
-| Wechselverband | Aufeinanderfolgende, vorhersehbare Gegnergruppen. Zeit zum Neuorientieren bei höherem Abstimmungsbedarf. |
-| Bossdruck | Kürzere normale Abschnitte und anspruchsvollere Bossbegegnungen. |
+| Sturmflotte | +4 Gegner bis 28, Einzel-HP ×0,90, Spawnabstand ×0,85 bis zur Untergrenze; Flächenwirkung hilft. |
+| Panzerverband | −2 Gegner, mindestens 2, normale HP ×1,25, Boss-HP ×1,15; Einzelzielschaden hilft. |
+| Fernfeuer | Zwei von drei Auswahlen aus dem Fernkampfpool, jede dritte aus dem Gesamtpool; Fernabwehr gewinnt an Wert. |
+| Nahkampfdruck | Zwei von drei Auswahlen aus dem Nahkampfpool, jede dritte aus dem Gesamtpool, +1 Angriffsplatz bis 4. |
+| Wechselverband | Zwei aufeinanderfolgende Rollenblöcke; Block 2 startet erst nach dem Räumen von Block 1. |
+| Bossdruck | −3 normale Gegner, mindestens 2, Boss-HP ×1,10 und Boss-Schaden ×1,12; weniger Gruppendruck. |
 
-Fehlt die benötigte Rolle, bleibt die Herausforderung mit Begründung gesperrt. Die Optionen sollen unterschiedliche Nexus-Builds und Innenraumkonfigurationen unterstützen. Schutz, Heilung, Schuld, Verbrauch und Abklingzeiten bleiben im bestehenden PvE-Pfad wirksam.
+Alle sechs Herausforderungen geben +10 % wiederholbare Credits. Ein Bossprüfpunkt begleicht zuerst offene Schadensschuld. Ein lebendes Schiff erhält 5 % Maximalhülle als Grundreparatur und wählt höchstens eine Option. Vorgeschlagen werden zusätzlich 10 % Maximalhülle, eine verbrauchte Verteidigungsladung, eine temporäre Einheit bereits ausgerüsteter Munition/Scan/Reparaturzelle oder 20 Kommandopunkte. Dieselbe Option ist frühestens am zweiten folgenden Bossprüfpunkt wieder verfügbar; keine Option überschreitet bestehende Kapazitäten. Leihgaben sind laufgebunden und verfallen am Ende. Keine Wiederbelebung und keine Rücksetzung von Cooldowns, Forschung, Sternen oder permanentem Bestand. Ist eine Option nicht nutzbar, bleibt die Wahl offen oder wird übersprungen. Die Probe wählt bei weniger als 70 % Hülle bevorzugt Reparatur, danach eine fehlende Verteidigungsladung, Zelle, Scan, Munition oder Kommandopunkte. Sie prüft nicht alle Optionen mit eigens dafür ausgerüsteten Profilen.
 
-## Belohnungen und Abrechnung
+## Vorgeschlagene Belohnungen und Abrechnung
 
-| Anlass | Vorgesehene Belohnung |
-| --- | --- |
-| Erstmaliger Abschluss jeder Welle | Premiumwährung, vorläufig Juwelen genannt |
-| Wiederholbare normale Wellen | Hauptsächlich Credits |
-| Etappen und Bosswellen | Primär Credits, Data Cores beziehungsweise Champion-Beschwörungen, gegebenenfalls Premiumwährung |
-| Besondere Endless-Meilensteine | Zusätzliche attraktive, einmalige Belohnungen und gegebenenfalls kosmetische Nachweise |
+B(s) = gerundet [40 + 25 × (s−1) − 15/16 × max(0,s−7)²] Credits, mit s als Startsektor und Rundung zur nächsten ganzen Zahl bei 0,5 aufwärts. Die Abflachung ab S8 begrenzt den späten Credit-Vorteil gegenüber der Kampagne. Normale Welle 1 B, Boss inklusive Prüfpunkt 5 B. Jeder erstmalige Abschluss gibt 1 Juwel. Wiederholung gibt keine weiteren Juwelen. Ein Bossprüfpunkt gibt zusätzlich 1 Data Core. Die folgenden einmaligen Meilensteine sind separat abholbar und gelten für das Profil über alle Varianten hinweg.
 
-Der erste Abschluss jeder Welle wird dauerhaft pro Profil belegt. Der Abschluss und die Juwelen-Gutschrift werden gemeinsam gespeichert, damit ein Neustart nach einer Welle keine Gutschrift verliert oder verdoppelt. Alternativ kann ein dauerhaft belegter, einmalig abholbarer Anspruch verwendet werden. NG+-Grad, Druckstufe, Herausforderung, Neustart und Regelversion setzen den Erstabschluss nicht zurück. Ein wiederholter Abschnitt gewährt keine zweite Erstabschlussprämie.
+| Welle | Credits | Cores | Juwelen zusätzlich |
+| ---: | ---: | ---: | ---: |
+| 25 | 2 B | 1 | 2 |
+| 50 | 4 B | 2 | 3 |
+| 100 | 8 B | 3 | 5 |
+| 200 | 12 B | 5 | 8 |
+| 500 | 20 B | 8 | 12 |
+| 1000 | 40 B | 12 | 20 |
 
-Wiederholbare Credits und weitere Etappenbelohnungen werden am Prüfpunkt über einen eindeutigen Schlüssel aus Slot, Lauf-ID und Abschnitt gebucht. Besondere Meilensteine und ihre Abholung besitzen eigene persistente Nachweise. Kampagnen-Kill-, Quest-, XP-, Forschungs- und Idle-Auszahlungen laufen im Endless nicht zusätzlich. Bestehende Summon-Funktionen und Wahrscheinlichkeiten bleiben erhalten, bis ein eigener Beschluss die offenen Dropregeln festlegt.
+Beispiel ohne Bonus bei zehn Wellen bis zum Prüfpunkt 9 × B + 5 × B = 14 B. Für S1/S7/S15 sind das 560/2.660/4.620 Credits, ein Core und bei zehn neuen Wellen zehn Juwelen. Nach W200 sind es 4 × B + 5 × B = 9 B je Fünferabschnitt, also 360/1.710/2.970 Credits. Dauer und höhere Gefahr ändern den tatsächlichen Ertrag pro Minute.
 
-Logistik behält einen wirtschaftlichen Vorteil bei wiederholbaren Credits. Der Bonus und die wiederholbaren Auszahlungen erhalten gemeinsame persistente Begrenzungen, die über Läufe und Varianten hinweg gelten. Der Bonus zählt zum Gesamtbudget. Die bisherigen Vorschläge für konkrete Budgetgrößen bleiben offen. L3-Idle und L4-Core-Procs erzeugen im Endless keine zusätzlichen dauerhaften Ressourcen. Kampagnen- und Radarboni werden nicht doppelt verrechnet. Die Kampagnenregeln und reguläre Kaufvorteile außerhalb des Modus bleiben bestehen.
+Wiederholbare Auszahlungen werden im Vorschlag auf 100.000 Credits und 12 Cores je rollierenden 24 Stunden pro Slot begrenzt. Logistik darf höchstens 15 % zusätzliche Credits auf die Abschnittsbasis geben. Der Bonus ist min(0,15, max(0, (Gesamt−Basis)/B)), wobei Gesamt und Basis aus der bestehenden Logistik-Creditberechnung für B und die Radarstufe stammen. Ohne Logistik ist er null. Herausforderung und Logistik addieren sich auf die Abschnittsbasis, danach wird einmal abgerundet. Beide zählen in dieselbe Grenze. L3-Idle und L4-Core-Procs erzeugen im Endless keine zusätzlichen dauerhaften Ressourcen. Einmalige Meilensteine bleiben getrennt und erhalten keinen Bonus. Die Grenze wird erst bei tatsächlicher Buchung belastet und gilt über Neustarts und Varianten hinweg. Bestehende Wirtschaft und Kampagnenpreise bleiben unverändert.
 
-Das vereinbarte Pay-to-Progress-Modell bleibt bestehen. Juwelen sind auch durch reguläres Spielen und über reguläre Meilensteine erhältlich. Preise, Mengen, Kaufangebote, Umtausch und Dropwahrscheinlichkeiten sind noch offen. Es werden hier keine Zahlungen oder neuen Spielwerte implementiert.
+Der erstmalige Abschluss und sein Juwel werden gemeinsam je Welle atomar gespeichert. Ein profilweiter Höchststand verhindert erneute Erstprämien bei NG+, Druckwechsel, Neustart oder Migration. Wiederholbare Abschnittserträge werden am Bossprüfpunkt mit Schlüssel aus Slot, Lauf-ID und Abschnitt genau einmal gebucht. Niederlage oder Aufgabe verwirft den ungesicherten Abschnitt. Meilensteinansprüche und Abholungen besitzen eigene dauerhafte Belege. Ein fehlgeschlagener Schreibvorgang behält den letzten gültigen Stand. Wiederaufnahme nutzt den gespeicherten Prüfpunkt samt Hülle, Cooldowns, Schuld, Verbrauch und Zufallszustand. Bei geänderter Ausrüstung bleibt nur sichere Ausfahrt. Lokale Uhrmanipulation ist ohne vertrauenswürdige Serverzeit nicht vollständig ausschließbar.
 
-### Prüfpunktversorgung
+## Oberfläche und Rekorde
 
-Nach dem Boss wird offene Bastionsschuld zuerst beglichen. Ein lebendes Schiff erhält begrenzte Grundreparatur und kann eine verfügbare Versorgung wählen. Vorgesehene Optionen sind Feldreparatur, Wiederherstellung einer verbrauchten Verteidigungsladung, eine temporäre Leihgabe für ausgerüstete Munition, Scan oder Reparaturzelle sowie Kommandopunkte. Kapazitäten, Sperren und Verbrauch bleiben erhalten. Leihgaben gelangen nicht in den dauerhaften Bestand und verfallen am Laufende. Keine Wiederbelebung, kein Zurücksetzen von Cooldowns, Forschungsreserven oder Fähigkeiten. Mengen und Sperrzeiten werden erst im Gesamttest festgelegt.
+Für regulär erspielbare Juwelen schlägt die Meilensteinoberfläche zusätzlich 1/2/3/4/5 Juwelen bei 15/45/75/120/180 erstmals abgeschlossenen Kampagnenmissionen vor. Die Ansprüche werden pro Slot getrennt von den Champion-Shards und den Endless-Ansprüchen geführt. Belegte Altfortschritte können einmalig abgeholt werden. Weitere Kategorien behalten ihre bestehenden beziehungsweise separat zu planenden Belohnungen. Juwelen eröffnen keine exklusiven Kampfvorteile.
 
-### Ausfahrt, Sicherheit und Rekorde
+Die Moduswahl öffnet Startsektor, Druck, Herausforderung und Laufstatus. Der Kampf zeigt Welle, nächste Bossmarke, Warnungen und verfügbare Versorgung. Am Prüfpunkt erscheinen Ausfahrt, Fortsetzen und die verfügbare Auswahl samt Sperrzeit. Der Rekord zählt vollständig besiegte Wellen, bei Gleichstand die kürzere aktive Zeit. Er bleibt auch nach Niederlage erhalten. Schlüssel sind Slot, Regelversion, Inhaltsstand, NG+, Startsektor, Druck und Standard beziehungsweise Herausforderung. Die gewählten Herausforderungen bleiben im Laufprotokoll sichtbar. Die eigenständige Meilensteinoberfläche erhält die Kategorien Kampagne, Endless, Schiffsausbau, Champions, Spielmodi und Langzeitziele mit scrollbaren Einträgen, Fortschritt, Belohnung und Abholung.
 
-Ausfahrt ist nach einem gesicherten Boss-Prüfpunkt möglich. Aufgabe oder Niederlage verwirft den ungesicherten Abschnitt gemäß bisherigem Entwurf. Bereits dauerhaft belegte Erstabschlüsse und abgeholte Meilensteine bleiben erhalten. Ein Prozessabbruch setzt am letzten Prüfpunkt mit identischem Seed und Zustand fort. Geänderte Ausrüstung verhindert die Fortsetzung dieses Prüfstands, eine sichere Ausfahrt bleibt möglich.
+## PvE-Prüfung
 
-Wallet, Abschnittsbeleg, Meilensteinansprüche, Budgets, Rekord und Prüfpunkt werden atomar im aktiven Slot gespeichert. Wiederholte Buchungen bleiben wirkungslos. Der Prüfpunkt enthält Hülle, Munition, Ladungen, Cooldowns, Effekte, Schuld und Versorgungszustand. Schreibfehler lassen den letzten gültigen Stand bestehen. Zeitfenster benötigen Schutz gegen zurückgestellte Uhren. Ohne vertrauenswürdige Serverzeit bleibt lokale Manipulation ein Restrisiko.
+Die [Probe](../tools/probe_mod01_v2.py) verwendet den tatsächlichen PvE-Updatepfad und die vorhandenen Gegneraktionen, Kollisionen und Phasen. Der Adapter setzt die vorgeschlagenen Werte nur im Prozess. Er nutzt leere temporäre Datenverzeichnisse. Gegner erscheinen für die Messung näher als im Spiel, das Schiff bleibt fest bei (100,270). Skills werden automatisch aktiviert. Manuelles Ausweichen, Touch-Bedienung, reale Ladezeiten und die spätere Buchung sind nicht simuliert. Die Rohwerte credits/cores in den JSON-Dateien stammen aus dem PvE-Killpfad und sind keine vorgeschlagenen Auszahlungen.
 
-Ein Rekord zählt nur vollständig besiegte Wellen, bei Gleichstand die kürzere aktive Zeit. Er bleibt nach Niederlage oder Aufgabe erhalten. Separate Rekorde gelten je Slot, Regelversion, NG+, Inhaltsstand, Startsektor und Druckstufe. Standardläufe und Läufe mit mindestens einer Herausforderung werden getrennt geführt. Risikoentscheidungen bleiben im Laufprotokoll nachvollziehbar.
+Profile sind früh R1, Module 1, Spielerlevel 5, S1; mittel R6, Kanone/Antrieb 7, Reaktor 6, Hangar 4, Schild/Panzerung/Reparatur/Radar 5, Spielerlevel 30, S7; spät R12, Module 15, Spielerlevel 60, S15. Einzelproben ohne SP laufen auf NG+0. Mittlere Einzelbäume verwenden 24 SP. Der späte 90-SP-Mischbuild nutzt NG+3, Hangar, Kommando, Energie und fünf maximale Champions. Für NG+0/1 dienen 66 SP aus Arsenal, Drohnenkommando und Bastion als zulässiger Mischbuild. Das späte Profil ist ein Endgame-Stresstest und kein frisches NG+0-Profil. Der Mehrwellenlauf trägt denselben PvE-Zustand weiter. Bossauswahl und Spawnfolge sind mit Seeds 1901 und 1729 reproduzierbar, jeweils 30 Hz. Ein Zeitlimit von 180 s je Probe dient nur dem Werkzeug.
 
-## Meilensteine
+Die [Einzelproben](MOD_01_PVE_V2_SAMPLES.json), [Mehrwellenläufe](MOD_01_PVE_V2_CONTINUOUS.json), [Herausforderungen](MOD_01_PVE_V2_CHALLENGES.json), [Kampagnenreferenzen](MOD_01_PVE_V2_CAMPAIGN.json) und [Langzeit-/NG+-Proben](MOD_01_PVE_V2_EXTENDED.json) sind getrennt abgelegt. Reproduktion mit `python -B tools/probe_mod01_v2.py --suite samples --workers 3 --out reports/MOD_01_PVE_V2_SAMPLES.json` und entsprechend `continuous`, `challenges`, `campaign` oder `extended` mit dem passenden Ausgabepfad. `python -B tools/summarize_mod01_v2.py` erstellt die [Auswertung](MOD_01_PVE_V2_AUSWERTUNG.md).
 
-Reguläre Meilensteine können ebenfalls Juwelen vergeben. Das eigenständige Menü gliedert sich in sechs Kategorien
+Die zusammenhängenden Läufe tragen die Hülle und Laufzeitzustände weiter. Der Messautomat repariert an Bossprüfpunkten nach obiger Regel. Der Vorschlag zur Abrechnung wurde rechnerisch auf die gesicherten Abschnitte angewandt. Die persistente Transaktion selbst ist noch zu implementieren und zu prüfen.
 
-- Kampagne
-- Endless
-- Schiffsausbau
-- Champions
-- Spielmodi
-- Langzeitziele
+- Früh überstanden beide Läufe den ersten Boss. Sie endeten nach 15 beziehungsweise 11 Siegen bei rund 380 und 293 Sekunden. Die isolierte W10 gelang zweimal mit im Median 90,7 % Resthülle. Der kumulierte Hüllenschaden bleibt relevant.
+- Mitte erreichte ein Lauf W100 mit 54,6 % Resthülle, der andere verlor in W100 nach 99 Siegen. Die Laufzeit lag bei etwa 44 bis 45 Minuten.
+- Spät erreichten beide NG+3-Mischbuilds W100 mit voller Hülle nach rund 34 bis 35 Minuten. In den vollständigen Ziel-1000-Läufen endeten sie nach W585 beziehungsweise W684. Das ist eine Spannweite zweier automatisierter Läufe, keine Prognose für alle Spieler.
+- Der Zeitproxy für wiederholbare Kill-Credits ergibt Mitte 685/678 und spät rund 1.353/1.508 Credits pro Minute für Kampagne/Endless. Der späte Vorteil von rund 11 % ist vor Freigabe zu bewerten. Die zunächst höhere S15-Basis von 390 Credits hätte rund 32 % Vorteil ergeben. Der Proxy verwendet ungeskillte NG+0-Referenzen und lässt Quests, Idle, einmalige Meilensteine und Logistik aus. Früh verloren beide die Kampagnen-Bossreferenz, daher ist dort kein fairer Vergleich möglich.
+- Bei 24 SP in der Mitte gewannen in W200 Arsenal und Überleben je eine Probe, die vier übrigen Einzelbäume verloren. Die beiden Seeds je Standardwelle und ein Seed je Baum reichen für Hinweise, nicht für belastbare Quoten. Der feste Schiffspunkt und automatische Einsatz können insbesondere defensive Builds benachteiligen.
 
-Jede Kategorie erhält scrollbare Einträge mit Fortschrittsanzeige, sichtbaren Belohnungen und Abholfunktion. Erfüllte, abholbare und bereits abgeholte Einträge sind eindeutig unterscheidbar. Das Menü erhält eine eigene Oberfläche ohne gewöhnlichen Hauptmenühintergrund. Fortschritt und einmalige Abholung werden profilbezogen geführt; wiederholtes Laden und Abholen darf keine zweite Gutschrift erzeugen. Bestehende belegbare Meilensteine und bereits ausgezahlte Belohnungen bleiben erhalten. Die Behandlung nicht belegbarer Altdaten ist vor einer Migration zu klären.
+65 Champion-Regressionstests und drei Tests der Vorschlagsregeln bestanden. Die vorherige vollständige Regression umfasste 947 bestandene Tests. Die manuelle Champion-Sichtabnahme bleibt offen. Endlose Buchung, Wiederaufnahme und UI sind Konzept und wurden noch nicht als produktive Funktionen getestet.
 
-## Systemanschluss und spätere Prüfung
+## Freigabe
 
-- [game_modes.py](../game_modes.py) liefert den Moduseintrag. Der spätere Endless-Adapter ergänzt Zugang, Auswahl und Prüfstände.
-- [pve_system.py](../pve_system.py), [boss_phases.py](../boss_phases.py) und [boss_progression.py](../boss_progression.py) liefern Kampfpfad, Formen und feste Referenzen. Normale Kampagnenbuchungen werden im Endless abgegrenzt.
-- [expedition_system.py](../expedition_system.py) und [expedition_checkpoint.py](../expedition_checkpoint.py) dienen als Vorbilder für Seed, Prüfstände und einmalige Buchung. Expeditionen bleiben ein eigener Modus.
-- Arsenal und Drohnenkommando behalten Treffer- und Salvenregeln. Bastion und Überleben behalten Schutz, Heilung und Schuld. Kommandant und Logistik behalten ihre Kampfregeln. Es gilt jeweils nur das aktive Legacy- oder v2-System.
-- Hangar, Kommando, Reaktor, Verteidigung, Forschung und Mannschaft behalten ihre Ausrüstungsregeln. Navigation zeigt die nächsten Rollen an. Endless-Siege gewähren keinen Forschungsfortschritt.
-- [milestone_system.py](../milestone_system.py) ist der Anschluss für die spätere Kategorien- und Abholoberfläche. [ROADMAP_2_BACKLOG.md](../ROADMAP_2_BACKLOG.md) hält die visuelle Überarbeitung zurückgestellt fest.
-
-Vor Umsetzung werden vollständige Läufe mit frühen, mittleren und maximalen Schiffen, allen sechs Nexus-Richtungen und unterschiedlichen Innenräumen geprüft. Besonders wichtig sind Überlebensgrenzen, Kampfdauer, Einnahmen, die Wirkung von Logistik und Versorgung sowie die außergewöhnliche Anforderung von W1000. Zusätzlich sind verschiedene FPS, NG+-Grade, echte Ausweichbewegungen, Wiederaufnahme, Erstabschlussbelege und doppelte Abholung zu prüfen.
-
-Die früheren Proben unten gelten ausschließlich für die damalige begrenzte Vergleichsvariante. Sie belegen keine unbeschränkte Skalierung, neue Premiumauszahlungen oder vollständige Endless-Läufe. Ihre Zahlen bleiben als historische Messbasis erhalten und sind keine verbindlichen Balancingwerte.
+Zur Entscheidung stehen die oben genannten Skalierungs-, Versorgungs- und Belohnungszahlen einschließlich des späten Credit-Vorteils. Die Grundregeln bleiben beschlossen. Vor produktiver Einführung sind insbesondere manuelles Ausweichen, die Bedienung und die atomare Buchung im tatsächlichen Modus zu prüfen. Es wurden keine produktiven Wirtschafts-, Champion- oder Spielstandwerte geändert.
 
 ## Historische Validierung des begrenzten Vorentwurfs
 

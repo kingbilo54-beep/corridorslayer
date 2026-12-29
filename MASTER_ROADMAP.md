@@ -8,7 +8,7 @@ Diese Datei ist die zentrale, verbindliche Entwicklungsroadmap. Die bisherige [R
 
 Das [Endless-Konzept](reports/MOD_01_ENDLESS_KONZEPT.md) enthält die beschlossenen Anforderungen an unbegrenzte Schwierigkeit, Erstabschluss-Juwelen und sichere Belohnungen. Die früheren [PvE-Proben](reports/MOD_01_PROBEMESSUNG.csv) beziehen sich auf den begrenzten Vorentwurf. Die Umsetzung von **MOD-01** steht aus. Die sichtbaren Außenmodule nach **INT-03, INT-07 und INT-16** sowie die abschließende Gesamtbalance bleiben zurückgestellt. MOD-02/04/05 bleiben offen.
 
-Champion V2 ist mit sechs Identitäten, fünf Mannschaftsplätzen und individuellen Fähigkeiten produktiv angebunden. Der [Implementierungsbericht](reports/CHAMPION_V2_IMPLEMENTIERUNG.md) dokumentiert die Änderungen und Prüfungen. Die manuelle Kontaktabnahme bleibt offen. Der nächste große Entwicklungsschritt ist **MOD-01 Endless**.
+Champion V2 ist technisch umgesetzt und mit sechs Identitäten, fünf Mannschaftsplätzen und individuellen Fähigkeiten produktiv angebunden. Der [Implementierungsbericht](reports/CHAMPION_V2_IMPLEMENTIERUNG.md) dokumentiert 947 bestandene Regressionstests und die Laufzeitproben. Die manuelle Sichtabnahme bewegter Kontakte und der mobilen Bedienung bleibt offen. Der nächste große Entwicklungsschritt ist **MOD-01 Endless**. Die [numerische Vorlage](reports/MOD_01_ENDLESS_KONZEPT.md) wartet auf Freigabe der Skalierung und Belohnungen.
 
 **Versionsbereinigung.** Der [Nachweis zur einheitlichen Nexus-V2-Laufzeit und sicheren Migration](reports/SPIELSTAND_VERSIONSBEREINIGUNG.md) dokumentiert die isolierte Prüfung. Persönliche Slots bleiben bis zur Freigabe unverändert. Unbelegte Altpreise bleiben gesperrt.
 
@@ -167,7 +167,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 ### MOD – Neue Spielmodi
 
-- **MOD-01: Endless-Modus.** — Analysiert · [Konzept](reports/MOD_01_ENDLESS_KONZEPT.md). Schwierigkeit ohne endgültige Obergrenze, taktischer Druck, außergewöhnliche W1000-Leistung, einmalige Juwelen je Welle, Herausforderungen, Versorgung, Logistik, sichere Abrechnung und getrennte Rekorde sind vorgesehen. Die frühere begrenzte Variante ist nur historische Messbasis. Faktoren und Mengen bleiben offen; Umsetzung und vollständige Läufe stehen aus.
+- **MOD-01: Endless-Modus.** — Analysiert · [Konzept](reports/MOD_01_ENDLESS_KONZEPT.md). Numerische Skalierung, sechs Herausforderungen, Prüfpunktversorgung, Belohnungen und Rekorde sind als Entscheidungsvorlage mit isolierten und zusammenhängenden PvE-Proben ausgearbeitet. Freigabe der Zahlen und produktive Umsetzung stehen aus.
 
 - **MOD-02: Boss Rush.** — Offen · [Nachweis oder Bezug](combat_test_arena.py). Die Testarena bietet Bossprüfungen. Ein regulärer Boss-Rush-Modus ist nicht nachgewiesen.
 
@@ -185,14 +185,16 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 ### CHM – Champions und Summons
 
-- **CHM-01: Gesamtkonzept für Champions und Summons.** — Umgesetzt · [V2-Implementierung](reports/CHAMPION_V2_IMPLEMENTIERUNG.md). Ein Kapitän und vier unterschiedliche Kampf-Champions.
-- **CHM-02: Individuelle Klassen und Fähigkeiten.** — Umgesetzt · [Kampfereignisse](champion_combat_v2.py) für sechs Identitäten mit sternabhängigen Fähigkeiten und Passiven.
+Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor vollständigen Regression mit 947 bestandenen Tests. Die manuelle Sichtabnahme im bewegten Kampf und auf mobilen Geräten bleibt offen.
+
+- **CHM-01: Gesamtkonzept für Champions und Summons.** — Umgesetzt · [V2-Implementierung](reports/CHAMPION_V2_IMPLEMENTIERUNG.md). Ein Kapitän und vier unterschiedliche Kampf-Champions, einschließlich sicherer Profilmigration.
+- **CHM-02: Individuelle Klassen und Fähigkeiten.** — Umgesetzt · [Kampfereignisse](champion_combat_v2.py) für sechs Identitäten mit sternabhängigen Fähigkeiten und Passiven. PvE-Ereignisse sind [geprüft](reports/CHM_V2_PVE_PROBE.json).
 - **CHM-03: Erste vollständige Champion-Auswahl.** — Umgesetzt · [Katalog](champions/registry.json) und [Regeln](champion_v2.py). Sechs Identitäten sind spielbar. Die historischen Originale bleiben im Archiv.
-- **CHM-04: Champion-Sprites und Animationen.** — Umgesetzt · [Renderer](champion_combat_v2_visuals.py) und [Laufzeitaufnahmen](artifacts/CHM_V2/). Vorhandene Clips steuern Kontakte und Effekte. Eine manuelle Sichtabnahme bleibt sinnvoll.
+- **CHM-04: Champion-Sprites und Animationen.** — Umgesetzt · [Renderer](champion_combat_v2_visuals.py) und [Laufzeitaufnahmen](artifacts/CHM_V2/). Vorhandene Clips steuern Kontakte und Effekte. Die manuelle Sichtabnahme bewegter Kontakte bleibt ausstehend.
 - **CHM-05: Aktive und passive Fähigkeiten.** — Umgesetzt · [Kampfregeln](champion_combat_v2.py). Je Champion eine vor dem Kampf gewählte aktive Fähigkeit, Passive ab Stern 1.
-- **CHM-06: Nexus-Synergien.** — Umgesetzt · [PvE-Anbindung](pve_system.py) und [Vergleichsmessung](reports/CHM_V2_PVE_PROBE.json). Schadensquellen, Schutz und Abklingzeiten bleiben getrennt.
+- **CHM-06: Nexus-Synergien.** — Umgesetzt · [PvE-Anbindung](pve_system.py), [Vergleichsmessung](reports/CHM_V2_PVE_PROBE.json) und [Regression](tests/test_champion_v2_live.py). Schadensquellen, Schutz und Abklingzeiten bleiben getrennt.
 - **CHM-07: Summon- und Championprogression ausbalancieren.** — Umgesetzt · [Modell](reports/CHM_V2_IMPLEMENTATION_MODEL.json) und [Bericht](reports/CHAMPION_V2_IMPLEMENTIERUNG.md). 4/36 Cores, feste 70er-Garantie, einmalige Shard-Meilensteine und gemeinsame EXP.
-- **CHM-08: Champion- und Summon-Oberfläche überarbeiten.** — Umgesetzt · [Pygame-Aufnahmen](artifacts/CHM_V2/). Sammlung, Details, Mannschaft, Auswahl, Meilensteine und fünf Kampfaktionen sind angebunden. Mobile Sichtabnahme bleibt offen.
+- **CHM-08: Champion- und Summon-Oberfläche überarbeiten.** — Umgesetzt · [Pygame-Aufnahmen](artifacts/CHM_V2/). Sammlung, Details, Mannschaft, Auswahl, Meilensteine und fünf Kampfaktionen sind angebunden. Manuelle mobile Sichtabnahme bleibt offen.
 
 - **QST-01: Daily Quests überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](quest_system.py). Tagesrotation und Fortschritt sind implementiert. Die geforderte Überarbeitung ist nicht separat abgenommen.
 

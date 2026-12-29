@@ -1,0 +1,650 @@
+{
+  "note": "Experimental real PvE updates; fixed ship position, automated skills, shortened normal approach, no manual dodge. Credits/cores are raw engine counters, not proposed payouts.",
+  "suite": "challenges",
+  "results": [
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1729,
+      "start": 49,
+      "end": 49,
+      "ng_plus": 0,
+      "risk": "armor",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 49,
+          "boss": false,
+          "result": "win",
+          "seconds": 24.4,
+          "hull_pct": 99.02,
+          "credits": 606,
+          "cores": 0
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1729,
+      "start": 49,
+      "end": 49,
+      "ng_plus": 0,
+      "risk": "boss",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 49,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.87,
+          "hull_pct": 99.25,
+          "credits": 549,
+          "cores": 0
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1729,
+      "start": 49,
+      "end": 49,
+      "ng_plus": 0,
+      "risk": "close",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 49,
+          "boss": false,
+          "result": "win",
+          "seconds": 25.2,
+          "hull_pct": 100.0,
+          "credits": 766,
+          "cores": 0
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1729,
+      "start": 49,
+      "end": 49,
+      "ng_plus": 0,
+      "risk": "ranged",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 49,
+          "boss": false,
+          "result": "win",
+          "seconds": 26.93,
+          "hull_pct": 99.11,
+          "credits": 820,
+          "cores": 1
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1729,
+      "start": 49,
+      "end": 49,
+      "ng_plus": 0,
+      "risk": "standard",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 49,
+          "boss": false,
+          "result": "win",
+          "seconds": 24.77,
+          "hull_pct": 100.0,
+          "credits": 753,
+          "cores": 0
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1729,
+      "start": 49,
+      "end": 49,
+      "ng_plus": 0,
+      "risk": "storm",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 49,
+          "boss": false,
+          "result": "win",
+          "seconds": 31.03,
+          "hull_pct": 100.0,
+          "credits": 1047,
+          "cores": 0
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1729,
+      "start": 49,
+      "end": 49,
+      "ng_plus": 0,
+      "risk": "switch",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 49,
+          "boss": false,
+          "result": "win",
+          "seconds": 31.7,
+          "hull_pct": 99.5,
+          "credits": 813,
+          "cores": 1
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1729,
+      "start": 50,
+      "end": 50,
+      "ng_plus": 0,
+      "risk": "armor",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 50,
+          "boss": true,
+          "result": "win",
+          "seconds": 29.77,
+          "hull_pct": 85.19,
+          "credits": 460,
+          "cores": 0
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1729,
+      "start": 50,
+      "end": 50,
+      "ng_plus": 0,
+      "risk": "boss",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 50,
+          "boss": true,
+          "result": "win",
+          "seconds": 29.63,
+          "hull_pct": 82.76,
+          "credits": 460,
+          "cores": 0
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1729,
+      "start": 50,
+      "end": 50,
+      "ng_plus": 0,
+      "risk": "close",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 50,
+          "boss": true,
+          "result": "win",
+          "seconds": 28.2,
+          "hull_pct": 84.75,
+          "credits": 460,
+          "cores": 0
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1729,
+      "start": 50,
+      "end": 50,
+      "ng_plus": 0,
+      "risk": "ranged",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 50,
+          "boss": true,
+          "result": "win",
+          "seconds": 28.2,
+          "hull_pct": 84.75,
+          "credits": 460,
+          "cores": 0
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1729,
+      "start": 50,
+      "end": 50,
+      "ng_plus": 0,
+      "risk": "standard",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 50,
+          "boss": true,
+          "result": "win",
+          "seconds": 28.2,
+          "hull_pct": 84.75,
+          "credits": 460,
+          "cores": 0
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1729,
+      "start": 50,
+      "end": 50,
+      "ng_plus": 0,
+      "risk": "storm",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 50,
+          "boss": true,
+          "result": "win",
+          "seconds": 28.2,
+          "hull_pct": 84.75,
+          "credits": 460,
+          "cores": 0
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1729,
+      "start": 50,
+      "end": 50,
+      "ng_plus": 0,
+      "risk": "switch",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 50,
+          "boss": true,
+          "result": "win",
+          "seconds": 28.2,
+          "hull_pct": 84.75,
+          "credits": 460,
+          "cores": 0
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1901,
+      "start": 49,
+      "end": 49,
+      "ng_plus": 0,
+      "risk": "armor",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 49,
+          "boss": false,
+          "result": "win",
+          "seconds": 22.6,
+          "hull_pct": 98.65,
+          "credits": 553,
+          "cores": 0
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1901,
+      "start": 49,
+      "end": 49,
+      "ng_plus": 0,
+      "risk": "boss",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 49,
+          "boss": false,
+          "result": "win",
+          "seconds": 19.13,
+          "hull_pct": 100.0,
+          "credits": 496,
+          "cores": 0
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1901,
+      "start": 49,
+      "end": 49,
+      "ng_plus": 0,
+      "risk": "close",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 49,
+          "boss": false,
+          "result": "win",
+          "seconds": 25.9,
+          "hull_pct": 100.0,
+          "credits": 744,
+          "cores": 0
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1901,
+      "start": 49,
+      "end": 49,
+      "ng_plus": 0,
+      "risk": "ranged",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 49,
+          "boss": false,
+          "result": "win",
+          "seconds": 27.3,
+          "hull_pct": 98.41,
+          "credits": 853,
+          "cores": 1
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1901,
+      "start": 49,
+      "end": 49,
+      "ng_plus": 0,
+      "risk": "standard",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 49,
+          "boss": false,
+          "result": "win",
+          "seconds": 24.63,
+          "hull_pct": 100.0,
+          "credits": 700,
+          "cores": 0
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1901,
+      "start": 49,
+      "end": 49,
+      "ng_plus": 0,
+      "risk": "storm",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 49,
+          "boss": false,
+          "result": "win",
+          "seconds": 31.03,
+          "hull_pct": 100.0,
+          "credits": 1023,
+          "cores": 0
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1901,
+      "start": 49,
+      "end": 49,
+      "ng_plus": 0,
+      "risk": "switch",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 49,
+          "boss": false,
+          "result": "win",
+          "seconds": 32.93,
+          "hull_pct": 98.36,
+          "credits": 824,
+          "cores": 0
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1901,
+      "start": 50,
+      "end": 50,
+      "ng_plus": 0,
+      "risk": "armor",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 50,
+          "boss": true,
+          "result": "win",
+          "seconds": 51.97,
+          "hull_pct": 80.38,
+          "credits": 572,
+          "cores": 0
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1901,
+      "start": 50,
+      "end": 50,
+      "ng_plus": 0,
+      "risk": "boss",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 50,
+          "boss": true,
+          "result": "win",
+          "seconds": 50.07,
+          "hull_pct": 76.06,
+          "credits": 572,
+          "cores": 0
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1901,
+      "start": 50,
+      "end": 50,
+      "ng_plus": 0,
+      "risk": "close",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 50,
+          "boss": true,
+          "result": "win",
+          "seconds": 46.27,
+          "hull_pct": 85.39,
+          "credits": 572,
+          "cores": 0
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1901,
+      "start": 50,
+      "end": 50,
+      "ng_plus": 0,
+      "risk": "ranged",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 50,
+          "boss": true,
+          "result": "win",
+          "seconds": 46.27,
+          "hull_pct": 85.39,
+          "credits": 572,
+          "cores": 0
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1901,
+      "start": 50,
+      "end": 50,
+      "ng_plus": 0,
+      "risk": "standard",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 50,
+          "boss": true,
+          "result": "win",
+          "seconds": 46.27,
+          "hull_pct": 85.39,
+          "credits": 572,
+          "cores": 0
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1901,
+      "start": 50,
+      "end": 50,
+      "ng_plus": 0,
+      "risk": "storm",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 50,
+          "boss": true,
+          "result": "win",
+          "seconds": 46.27,
+          "hull_pct": 85.39,
+          "credits": 572,
+          "cores": 0
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1901,
+      "start": 50,
+      "end": 50,
+      "ng_plus": 0,
+      "risk": "switch",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 50,
+          "boss": true,
+          "result": "win",
+          "seconds": 46.27,
+          "hull_pct": 85.39,
+          "credits": 572,
+          "cores": 0
+        }
+      ]
+    }
+  ]
+}

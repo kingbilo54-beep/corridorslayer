@@ -1,0 +1,4024 @@
+{
+  "note": "Experimental real PvE updates; fixed ship position, automated skills, shortened normal approach, no manual dodge. Credits/cores are raw engine counters, not proposed payouts.",
+  "suite": "continuous",
+  "results": [
+    {
+      "profile": "early",
+      "tree": "none",
+      "seed": 1729,
+      "start": 1,
+      "end": 100,
+      "ng_plus": 0,
+      "risk": "standard",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 1,
+          "boss": false,
+          "result": "win",
+          "seconds": 19.67,
+          "hull_pct": 97.81,
+          "credits": 33,
+          "cores": 0
+        },
+        {
+          "wave": 2,
+          "boss": false,
+          "result": "win",
+          "seconds": 13.03,
+          "hull_pct": 98.34,
+          "credits": 54,
+          "cores": 0
+        },
+        {
+          "wave": 3,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.8,
+          "hull_pct": 92.4,
+          "credits": 77,
+          "cores": 0
+        },
+        {
+          "wave": 4,
+          "boss": false,
+          "result": "win",
+          "seconds": 31.03,
+          "hull_pct": 81.22,
+          "credits": 111,
+          "cores": 0
+        },
+        {
+          "wave": 5,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.83,
+          "hull_pct": 75.18,
+          "credits": 143,
+          "cores": 0
+        },
+        {
+          "wave": 6,
+          "boss": false,
+          "result": "win",
+          "seconds": 16.6,
+          "hull_pct": 72.46,
+          "credits": 175,
+          "cores": 1
+        },
+        {
+          "wave": 7,
+          "boss": false,
+          "result": "win",
+          "seconds": 15.97,
+          "hull_pct": 72.75,
+          "credits": 205,
+          "cores": 1
+        },
+        {
+          "wave": 8,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.17,
+          "hull_pct": 70.11,
+          "credits": 236,
+          "cores": 1
+        },
+        {
+          "wave": 9,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.07,
+          "hull_pct": 67.45,
+          "credits": 267,
+          "cores": 1
+        },
+        {
+          "wave": 10,
+          "boss": true,
+          "result": "win",
+          "seconds": 21.9,
+          "hull_pct": 43.95,
+          "credits": 495,
+          "cores": 2,
+          "supply": "repair",
+          "next_hull_pct": 58.95
+        },
+        {
+          "wave": 11,
+          "boss": false,
+          "result": "win",
+          "seconds": 25.1,
+          "hull_pct": 52.72,
+          "credits": 541,
+          "cores": 2
+        },
+        {
+          "wave": 12,
+          "boss": false,
+          "result": "win",
+          "seconds": 18.5,
+          "hull_pct": 53.47,
+          "credits": 570,
+          "cores": 3
+        },
+        {
+          "wave": 13,
+          "boss": false,
+          "result": "win",
+          "seconds": 39.23,
+          "hull_pct": 36.01,
+          "credits": 619,
+          "cores": 3
+        },
+        {
+          "wave": 14,
+          "boss": false,
+          "result": "win",
+          "seconds": 34.7,
+          "hull_pct": 27.88,
+          "credits": 671,
+          "cores": 3
+        },
+        {
+          "wave": 15,
+          "boss": false,
+          "result": "win",
+          "seconds": 31.43,
+          "hull_pct": 14.13,
+          "credits": 723,
+          "cores": 3
+        },
+        {
+          "wave": 16,
+          "boss": false,
+          "result": "loss",
+          "seconds": 25.4,
+          "hull_pct": 0.0,
+          "credits": 742,
+          "cores": 3
+        }
+      ]
+    },
+    {
+      "profile": "early",
+      "tree": "none",
+      "seed": 1901,
+      "start": 1,
+      "end": 100,
+      "ng_plus": 0,
+      "risk": "standard",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 1,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.57,
+          "hull_pct": 90.75,
+          "credits": 23,
+          "cores": 0
+        },
+        {
+          "wave": 2,
+          "boss": false,
+          "result": "win",
+          "seconds": 14.7,
+          "hull_pct": 87.95,
+          "credits": 46,
+          "cores": 0
+        },
+        {
+          "wave": 3,
+          "boss": false,
+          "result": "win",
+          "seconds": 12.9,
+          "hull_pct": 88.46,
+          "credits": 67,
+          "cores": 0
+        },
+        {
+          "wave": 4,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.7,
+          "hull_pct": 84.35,
+          "credits": 101,
+          "cores": 0
+        },
+        {
+          "wave": 5,
+          "boss": false,
+          "result": "win",
+          "seconds": 24.27,
+          "hull_pct": 81.29,
+          "credits": 128,
+          "cores": 0
+        },
+        {
+          "wave": 6,
+          "boss": false,
+          "result": "win",
+          "seconds": 17.53,
+          "hull_pct": 78.31,
+          "credits": 155,
+          "cores": 0
+        },
+        {
+          "wave": 7,
+          "boss": false,
+          "result": "win",
+          "seconds": 24.37,
+          "hull_pct": 70.81,
+          "credits": 187,
+          "cores": 0
+        },
+        {
+          "wave": 8,
+          "boss": false,
+          "result": "win",
+          "seconds": 42.83,
+          "hull_pct": 45.64,
+          "credits": 236,
+          "cores": 0
+        },
+        {
+          "wave": 9,
+          "boss": false,
+          "result": "win",
+          "seconds": 27.43,
+          "hull_pct": 37.22,
+          "credits": 267,
+          "cores": 0
+        },
+        {
+          "wave": 10,
+          "boss": true,
+          "result": "win",
+          "seconds": 21.87,
+          "hull_pct": 15.54,
+          "credits": 495,
+          "cores": 1,
+          "supply": "repair",
+          "next_hull_pct": 30.54
+        },
+        {
+          "wave": 11,
+          "boss": false,
+          "result": "win",
+          "seconds": 38.13,
+          "hull_pct": 10.89,
+          "credits": 537,
+          "cores": 1
+        },
+        {
+          "wave": 12,
+          "boss": false,
+          "result": "loss",
+          "seconds": 25.03,
+          "hull_pct": 0.0,
+          "credits": 553,
+          "cores": 1
+        }
+      ]
+    },
+    {
+      "profile": "late",
+      "tree": "mixed90",
+      "seed": 1729,
+      "start": 1,
+      "end": 100,
+      "ng_plus": 3,
+      "risk": "standard",
+      "pressure": 0,
+      "fps": 30,
+      "champions": true,
+      "waves": [
+        {
+          "wave": 1,
+          "boss": false,
+          "result": "win",
+          "seconds": 9.5,
+          "hull_pct": 100.0,
+          "credits": 1714,
+          "cores": 0
+        },
+        {
+          "wave": 2,
+          "boss": false,
+          "result": "win",
+          "seconds": 9.57,
+          "hull_pct": 100.0,
+          "credits": 2978,
+          "cores": 0
+        },
+        {
+          "wave": 3,
+          "boss": false,
+          "result": "win",
+          "seconds": 9.27,
+          "hull_pct": 100.0,
+          "credits": 4361,
+          "cores": 0
+        },
+        {
+          "wave": 4,
+          "boss": false,
+          "result": "win",
+          "seconds": 15.2,
+          "hull_pct": 100.0,
+          "credits": 6061,
+          "cores": 0
+        },
+        {
+          "wave": 5,
+          "boss": false,
+          "result": "win",
+          "seconds": 17.03,
+          "hull_pct": 100.0,
+          "credits": 7596,
+          "cores": 0
+        },
+        {
+          "wave": 6,
+          "boss": false,
+          "result": "win",
+          "seconds": 13.07,
+          "hull_pct": 100.0,
+          "credits": 9461,
+          "cores": 0
+        },
+        {
+          "wave": 7,
+          "boss": false,
+          "result": "win",
+          "seconds": 13.3,
+          "hull_pct": 100.0,
+          "credits": 11325,
+          "cores": 0
+        },
+        {
+          "wave": 8,
+          "boss": false,
+          "result": "win",
+          "seconds": 14.77,
+          "hull_pct": 100.0,
+          "credits": 13387,
+          "cores": 0
+        },
+        {
+          "wave": 9,
+          "boss": false,
+          "result": "win",
+          "seconds": 14.77,
+          "hull_pct": 100.0,
+          "credits": 15403,
+          "cores": 0
+        },
+        {
+          "wave": 10,
+          "boss": true,
+          "result": "win",
+          "seconds": 12.13,
+          "hull_pct": 100.0,
+          "credits": 18825,
+          "cores": 1,
+          "supply": "command",
+          "next_hull_pct": 100.0
+        },
+        {
+          "wave": 11,
+          "boss": false,
+          "result": "win",
+          "seconds": 16.43,
+          "hull_pct": 100.0,
+          "credits": 21408,
+          "cores": 1
+        },
+        {
+          "wave": 12,
+          "boss": false,
+          "result": "win",
+          "seconds": 13.63,
+          "hull_pct": 100.0,
+          "credits": 22763,
+          "cores": 1
+        },
+        {
+          "wave": 13,
+          "boss": false,
+          "result": "win",
+          "seconds": 19.7,
+          "hull_pct": 100.0,
+          "credits": 25663,
+          "cores": 1
+        },
+        {
+          "wave": 14,
+          "boss": false,
+          "result": "win",
+          "seconds": 15.77,
+          "hull_pct": 100.0,
+          "credits": 28444,
+          "cores": 1
+        },
+        {
+          "wave": 15,
+          "boss": false,
+          "result": "win",
+          "seconds": 16.63,
+          "hull_pct": 100.0,
+          "credits": 30823,
+          "cores": 1
+        },
+        {
+          "wave": 16,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.03,
+          "hull_pct": 100.0,
+          "credits": 33652,
+          "cores": 1
+        },
+        {
+          "wave": 17,
+          "boss": false,
+          "result": "win",
+          "seconds": 16.03,
+          "hull_pct": 100.0,
+          "credits": 36433,
+          "cores": 1
+        },
+        {
+          "wave": 18,
+          "boss": false,
+          "result": "win",
+          "seconds": 15.57,
+          "hull_pct": 100.0,
+          "credits": 38646,
+          "cores": 2
+        },
+        {
+          "wave": 19,
+          "boss": false,
+          "result": "win",
+          "seconds": 14.07,
+          "hull_pct": 100.0,
+          "credits": 40363,
+          "cores": 2
+        },
+        {
+          "wave": 20,
+          "boss": true,
+          "result": "win",
+          "seconds": 17.43,
+          "hull_pct": 100.0,
+          "credits": 44463,
+          "cores": 3,
+          "supply": null,
+          "next_hull_pct": 100.0
+        },
+        {
+          "wave": 21,
+          "boss": false,
+          "result": "win",
+          "seconds": 22.43,
+          "hull_pct": 100.0,
+          "credits": 46899,
+          "cores": 3
+        },
+        {
+          "wave": 22,
+          "boss": false,
+          "result": "win",
+          "seconds": 17.4,
+          "hull_pct": 100.0,
+          "credits": 49547,
+          "cores": 3
+        },
+        {
+          "wave": 23,
+          "boss": false,
+          "result": "win",
+          "seconds": 18.83,
+          "hull_pct": 100.0,
+          "credits": 52479,
+          "cores": 3
+        },
+        {
+          "wave": 24,
+          "boss": false,
+          "result": "win",
+          "seconds": 17.37,
+          "hull_pct": 100.0,
+          "credits": 55008,
+          "cores": 3
+        },
+        {
+          "wave": 25,
+          "boss": false,
+          "result": "win",
+          "seconds": 17.23,
+          "hull_pct": 100.0,
+          "credits": 57207,
+          "cores": 3
+        },
+        {
+          "wave": 26,
+          "boss": false,
+          "result": "win",
+          "seconds": 16.3,
+          "hull_pct": 100.0,
+          "credits": 59643,
+          "cores": 3
+        },
+        {
+          "wave": 27,
+          "boss": false,
+          "result": "win",
+          "seconds": 19.63,
+          "hull_pct": 100.0,
+          "credits": 62906,
+          "cores": 3
+        },
+        {
+          "wave": 28,
+          "boss": false,
+          "result": "win",
+          "seconds": 18.63,
+          "hull_pct": 100.0,
+          "credits": 66548,
+          "cores": 3
+        },
+        {
+          "wave": 29,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.97,
+          "hull_pct": 100.0,
+          "credits": 69480,
+          "cores": 3
+        },
+        {
+          "wave": 30,
+          "boss": true,
+          "result": "win",
+          "seconds": 10.37,
+          "hull_pct": 100.0,
+          "credits": 70481,
+          "cores": 3,
+          "supply": "command",
+          "next_hull_pct": 100.0
+        },
+        {
+          "wave": 31,
+          "boss": false,
+          "result": "win",
+          "seconds": 25.63,
+          "hull_pct": 100.0,
+          "credits": 73398,
+          "cores": 3
+        },
+        {
+          "wave": 32,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.13,
+          "hull_pct": 100.0,
+          "credits": 76647,
+          "cores": 4
+        },
+        {
+          "wave": 33,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.47,
+          "hull_pct": 100.0,
+          "credits": 79328,
+          "cores": 4
+        },
+        {
+          "wave": 34,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.63,
+          "hull_pct": 100.0,
+          "credits": 82174,
+          "cores": 5
+        },
+        {
+          "wave": 35,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.0,
+          "hull_pct": 100.0,
+          "credits": 85306,
+          "cores": 5
+        },
+        {
+          "wave": 36,
+          "boss": false,
+          "result": "win",
+          "seconds": 19.87,
+          "hull_pct": 100.0,
+          "credits": 88271,
+          "cores": 5
+        },
+        {
+          "wave": 37,
+          "boss": false,
+          "result": "win",
+          "seconds": 18.97,
+          "hull_pct": 100.0,
+          "credits": 91235,
+          "cores": 5
+        },
+        {
+          "wave": 38,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.03,
+          "hull_pct": 100.0,
+          "credits": 95027,
+          "cores": 5
+        },
+        {
+          "wave": 39,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.0,
+          "hull_pct": 100.0,
+          "credits": 98204,
+          "cores": 5
+        },
+        {
+          "wave": 40,
+          "boss": true,
+          "result": "win",
+          "seconds": 14.77,
+          "hull_pct": 100.0,
+          "credits": 98397,
+          "cores": 5,
+          "supply": null,
+          "next_hull_pct": 100.0
+        },
+        {
+          "wave": 41,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.17,
+          "hull_pct": 100.0,
+          "credits": 101243,
+          "cores": 5
+        },
+        {
+          "wave": 42,
+          "boss": false,
+          "result": "win",
+          "seconds": 18.13,
+          "hull_pct": 100.0,
+          "credits": 104372,
+          "cores": 6
+        },
+        {
+          "wave": 43,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.23,
+          "hull_pct": 100.0,
+          "credits": 107488,
+          "cores": 6
+        },
+        {
+          "wave": 44,
+          "boss": false,
+          "result": "win",
+          "seconds": 19.77,
+          "hull_pct": 100.0,
+          "credits": 110485,
+          "cores": 6
+        },
+        {
+          "wave": 45,
+          "boss": false,
+          "result": "win",
+          "seconds": 19.6,
+          "hull_pct": 100.0,
+          "credits": 114262,
+          "cores": 6
+        },
+        {
+          "wave": 46,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.43,
+          "hull_pct": 100.0,
+          "credits": 116928,
+          "cores": 6
+        },
+        {
+          "wave": 47,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.5,
+          "hull_pct": 100.0,
+          "credits": 120824,
+          "cores": 6
+        },
+        {
+          "wave": 48,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.73,
+          "hull_pct": 100.0,
+          "credits": 124388,
+          "cores": 6
+        },
+        {
+          "wave": 49,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.5,
+          "hull_pct": 100.0,
+          "credits": 127385,
+          "cores": 6
+        },
+        {
+          "wave": 50,
+          "boss": true,
+          "result": "win",
+          "seconds": 13.67,
+          "hull_pct": 100.0,
+          "credits": 130028,
+          "cores": 6,
+          "supply": "command",
+          "next_hull_pct": 100.0
+        },
+        {
+          "wave": 51,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.47,
+          "hull_pct": 100.0,
+          "credits": 133309,
+          "cores": 6
+        },
+        {
+          "wave": 52,
+          "boss": false,
+          "result": "win",
+          "seconds": 22.7,
+          "hull_pct": 100.0,
+          "credits": 136756,
+          "cores": 6
+        },
+        {
+          "wave": 53,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.83,
+          "hull_pct": 100.0,
+          "credits": 140155,
+          "cores": 6
+        },
+        {
+          "wave": 54,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.6,
+          "hull_pct": 100.0,
+          "credits": 143436,
+          "cores": 6
+        },
+        {
+          "wave": 55,
+          "boss": false,
+          "result": "win",
+          "seconds": 22.4,
+          "hull_pct": 100.0,
+          "credits": 146763,
+          "cores": 6
+        },
+        {
+          "wave": 56,
+          "boss": false,
+          "result": "win",
+          "seconds": 24.8,
+          "hull_pct": 100.0,
+          "credits": 151107,
+          "cores": 6
+        },
+        {
+          "wave": 57,
+          "boss": false,
+          "result": "win",
+          "seconds": 22.4,
+          "hull_pct": 100.0,
+          "credits": 155215,
+          "cores": 6
+        },
+        {
+          "wave": 58,
+          "boss": false,
+          "result": "win",
+          "seconds": 24.73,
+          "hull_pct": 100.0,
+          "credits": 159511,
+          "cores": 6
+        },
+        {
+          "wave": 59,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.07,
+          "hull_pct": 100.0,
+          "credits": 162509,
+          "cores": 6
+        },
+        {
+          "wave": 60,
+          "boss": true,
+          "result": "win",
+          "seconds": 13.4,
+          "hull_pct": 100.0,
+          "credits": 166265,
+          "cores": 7,
+          "supply": null,
+          "next_hull_pct": 100.0
+        },
+        {
+          "wave": 61,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.3,
+          "hull_pct": 100.0,
+          "credits": 170477,
+          "cores": 7
+        },
+        {
+          "wave": 62,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.87,
+          "hull_pct": 100.0,
+          "credits": 173790,
+          "cores": 7
+        },
+        {
+          "wave": 63,
+          "boss": false,
+          "result": "win",
+          "seconds": 26.87,
+          "hull_pct": 100.0,
+          "credits": 178049,
+          "cores": 7
+        },
+        {
+          "wave": 64,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.1,
+          "hull_pct": 100.0,
+          "credits": 181526,
+          "cores": 7
+        },
+        {
+          "wave": 65,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.37,
+          "hull_pct": 100.0,
+          "credits": 185785,
+          "cores": 7
+        },
+        {
+          "wave": 66,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.7,
+          "hull_pct": 100.0,
+          "credits": 189429,
+          "cores": 7
+        },
+        {
+          "wave": 67,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.17,
+          "hull_pct": 100.0,
+          "credits": 194207,
+          "cores": 7
+        },
+        {
+          "wave": 68,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.47,
+          "hull_pct": 100.0,
+          "credits": 197804,
+          "cores": 7
+        },
+        {
+          "wave": 69,
+          "boss": false,
+          "result": "win",
+          "seconds": 24.27,
+          "hull_pct": 100.0,
+          "credits": 202181,
+          "cores": 7
+        },
+        {
+          "wave": 70,
+          "boss": true,
+          "result": "win",
+          "seconds": 13.0,
+          "hull_pct": 100.0,
+          "credits": 206638,
+          "cores": 8,
+          "supply": "command",
+          "next_hull_pct": 100.0
+        },
+        {
+          "wave": 71,
+          "boss": false,
+          "result": "win",
+          "seconds": 22.1,
+          "hull_pct": 100.0,
+          "credits": 211228,
+          "cores": 8
+        },
+        {
+          "wave": 72,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.47,
+          "hull_pct": 100.0,
+          "credits": 214329,
+          "cores": 8
+        },
+        {
+          "wave": 73,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.47,
+          "hull_pct": 100.0,
+          "credits": 217879,
+          "cores": 8
+        },
+        {
+          "wave": 74,
+          "boss": false,
+          "result": "win",
+          "seconds": 22.57,
+          "hull_pct": 100.0,
+          "credits": 220861,
+          "cores": 9
+        },
+        {
+          "wave": 75,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.47,
+          "hull_pct": 100.0,
+          "credits": 224530,
+          "cores": 10
+        },
+        {
+          "wave": 76,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.27,
+          "hull_pct": 100.0,
+          "credits": 228244,
+          "cores": 11
+        },
+        {
+          "wave": 77,
+          "boss": false,
+          "result": "win",
+          "seconds": 24.03,
+          "hull_pct": 100.0,
+          "credits": 231677,
+          "cores": 11
+        },
+        {
+          "wave": 78,
+          "boss": false,
+          "result": "win",
+          "seconds": 22.77,
+          "hull_pct": 100.0,
+          "credits": 234991,
+          "cores": 11
+        },
+        {
+          "wave": 79,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.1,
+          "hull_pct": 100.0,
+          "credits": 238872,
+          "cores": 11
+        },
+        {
+          "wave": 80,
+          "boss": true,
+          "result": "win",
+          "seconds": 16.47,
+          "hull_pct": 100.0,
+          "credits": 240193,
+          "cores": 11,
+          "supply": null,
+          "next_hull_pct": 100.0
+        },
+        {
+          "wave": 81,
+          "boss": false,
+          "result": "win",
+          "seconds": 26.17,
+          "hull_pct": 100.0,
+          "credits": 243956,
+          "cores": 11
+        },
+        {
+          "wave": 82,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.27,
+          "hull_pct": 100.0,
+          "credits": 247374,
+          "cores": 11
+        },
+        {
+          "wave": 83,
+          "boss": false,
+          "result": "win",
+          "seconds": 29.7,
+          "hull_pct": 100.0,
+          "credits": 251074,
+          "cores": 11
+        },
+        {
+          "wave": 84,
+          "boss": false,
+          "result": "win",
+          "seconds": 29.57,
+          "hull_pct": 100.0,
+          "credits": 256217,
+          "cores": 11
+        },
+        {
+          "wave": 85,
+          "boss": false,
+          "result": "win",
+          "seconds": 25.27,
+          "hull_pct": 100.0,
+          "credits": 260958,
+          "cores": 11
+        },
+        {
+          "wave": 86,
+          "boss": false,
+          "result": "win",
+          "seconds": 26.37,
+          "hull_pct": 100.0,
+          "credits": 265320,
+          "cores": 11
+        },
+        {
+          "wave": 87,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.0,
+          "hull_pct": 100.0,
+          "credits": 268949,
+          "cores": 11
+        },
+        {
+          "wave": 88,
+          "boss": false,
+          "result": "win",
+          "seconds": 27.3,
+          "hull_pct": 100.0,
+          "credits": 273075,
+          "cores": 11
+        },
+        {
+          "wave": 89,
+          "boss": false,
+          "result": "win",
+          "seconds": 27.3,
+          "hull_pct": 100.0,
+          "credits": 276871,
+          "cores": 13
+        },
+        {
+          "wave": 90,
+          "boss": true,
+          "result": "win",
+          "seconds": 14.03,
+          "hull_pct": 100.0,
+          "credits": 278059,
+          "cores": 13,
+          "supply": "command",
+          "next_hull_pct": 100.0
+        },
+        {
+          "wave": 91,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.17,
+          "hull_pct": 100.0,
+          "credits": 282256,
+          "cores": 13
+        },
+        {
+          "wave": 92,
+          "boss": false,
+          "result": "win",
+          "seconds": 22.77,
+          "hull_pct": 100.0,
+          "credits": 285343,
+          "cores": 13
+        },
+        {
+          "wave": 93,
+          "boss": false,
+          "result": "win",
+          "seconds": 24.97,
+          "hull_pct": 100.0,
+          "credits": 289540,
+          "cores": 13
+        },
+        {
+          "wave": 94,
+          "boss": false,
+          "result": "win",
+          "seconds": 24.1,
+          "hull_pct": 100.0,
+          "credits": 292957,
+          "cores": 13
+        },
+        {
+          "wave": 95,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.63,
+          "hull_pct": 100.0,
+          "credits": 296541,
+          "cores": 13
+        },
+        {
+          "wave": 96,
+          "boss": false,
+          "result": "win",
+          "seconds": 24.9,
+          "hull_pct": 100.0,
+          "credits": 300738,
+          "cores": 13
+        },
+        {
+          "wave": 97,
+          "boss": false,
+          "result": "win",
+          "seconds": 24.77,
+          "hull_pct": 100.0,
+          "credits": 305100,
+          "cores": 13
+        },
+        {
+          "wave": 98,
+          "boss": false,
+          "result": "win",
+          "seconds": 29.13,
+          "hull_pct": 100.0,
+          "credits": 309415,
+          "cores": 13
+        },
+        {
+          "wave": 99,
+          "boss": false,
+          "result": "win",
+          "seconds": 22.97,
+          "hull_pct": 100.0,
+          "credits": 313896,
+          "cores": 14
+        },
+        {
+          "wave": 100,
+          "boss": true,
+          "result": "win",
+          "seconds": 21.0,
+          "hull_pct": 100.0,
+          "credits": 316273,
+          "cores": 14,
+          "supply": null,
+          "next_hull_pct": 100.0
+        }
+      ]
+    },
+    {
+      "profile": "late",
+      "tree": "mixed90",
+      "seed": 1901,
+      "start": 1,
+      "end": 100,
+      "ng_plus": 3,
+      "risk": "standard",
+      "pressure": 0,
+      "fps": 30,
+      "champions": true,
+      "waves": [
+        {
+          "wave": 1,
+          "boss": false,
+          "result": "win",
+          "seconds": 9.43,
+          "hull_pct": 100.0,
+          "credits": 1383,
+          "cores": 0
+        },
+        {
+          "wave": 2,
+          "boss": false,
+          "result": "win",
+          "seconds": 9.57,
+          "hull_pct": 100.0,
+          "credits": 2483,
+          "cores": 0
+        },
+        {
+          "wave": 3,
+          "boss": false,
+          "result": "win",
+          "seconds": 13.83,
+          "hull_pct": 100.0,
+          "credits": 4031,
+          "cores": 1
+        },
+        {
+          "wave": 4,
+          "boss": false,
+          "result": "win",
+          "seconds": 13.27,
+          "hull_pct": 100.0,
+          "credits": 5896,
+          "cores": 1
+        },
+        {
+          "wave": 5,
+          "boss": false,
+          "result": "win",
+          "seconds": 14.07,
+          "hull_pct": 100.0,
+          "credits": 7265,
+          "cores": 1
+        },
+        {
+          "wave": 6,
+          "boss": false,
+          "result": "win",
+          "seconds": 11.8,
+          "hull_pct": 100.0,
+          "credits": 8800,
+          "cores": 1
+        },
+        {
+          "wave": 7,
+          "boss": false,
+          "result": "win",
+          "seconds": 12.97,
+          "hull_pct": 100.0,
+          "credits": 10500,
+          "cores": 1
+        },
+        {
+          "wave": 8,
+          "boss": false,
+          "result": "win",
+          "seconds": 18.17,
+          "hull_pct": 100.0,
+          "credits": 13344,
+          "cores": 1
+        },
+        {
+          "wave": 9,
+          "boss": false,
+          "result": "win",
+          "seconds": 16.17,
+          "hull_pct": 100.0,
+          "credits": 15076,
+          "cores": 1
+        },
+        {
+          "wave": 10,
+          "boss": true,
+          "result": "win",
+          "seconds": 14.53,
+          "hull_pct": 100.0,
+          "credits": 17719,
+          "cores": 2,
+          "supply": "command",
+          "next_hull_pct": 100.0
+        },
+        {
+          "wave": 11,
+          "boss": false,
+          "result": "win",
+          "seconds": 14.7,
+          "hull_pct": 100.0,
+          "credits": 20114,
+          "cores": 2
+        },
+        {
+          "wave": 12,
+          "boss": false,
+          "result": "win",
+          "seconds": 15.93,
+          "hull_pct": 100.0,
+          "credits": 22130,
+          "cores": 2
+        },
+        {
+          "wave": 13,
+          "boss": false,
+          "result": "win",
+          "seconds": 18.0,
+          "hull_pct": 100.0,
+          "credits": 24509,
+          "cores": 2
+        },
+        {
+          "wave": 14,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.2,
+          "hull_pct": 100.0,
+          "credits": 27857,
+          "cores": 2
+        },
+        {
+          "wave": 15,
+          "boss": false,
+          "result": "win",
+          "seconds": 17.37,
+          "hull_pct": 100.0,
+          "credits": 30237,
+          "cores": 2
+        },
+        {
+          "wave": 16,
+          "boss": false,
+          "result": "win",
+          "seconds": 18.0,
+          "hull_pct": 100.0,
+          "credits": 32782,
+          "cores": 2
+        },
+        {
+          "wave": 17,
+          "boss": false,
+          "result": "win",
+          "seconds": 14.07,
+          "hull_pct": 100.0,
+          "credits": 34831,
+          "cores": 2
+        },
+        {
+          "wave": 18,
+          "boss": false,
+          "result": "win",
+          "seconds": 16.37,
+          "hull_pct": 100.0,
+          "credits": 37211,
+          "cores": 2
+        },
+        {
+          "wave": 19,
+          "boss": false,
+          "result": "win",
+          "seconds": 17.77,
+          "hull_pct": 100.0,
+          "credits": 39544,
+          "cores": 2
+        },
+        {
+          "wave": 20,
+          "boss": true,
+          "result": "win",
+          "seconds": 13.83,
+          "hull_pct": 100.0,
+          "credits": 43300,
+          "cores": 3,
+          "supply": null,
+          "next_hull_pct": 100.0
+        },
+        {
+          "wave": 21,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.8,
+          "hull_pct": 100.0,
+          "credits": 47226,
+          "cores": 4
+        },
+        {
+          "wave": 22,
+          "boss": false,
+          "result": "win",
+          "seconds": 19.57,
+          "hull_pct": 100.0,
+          "credits": 50537,
+          "cores": 4
+        },
+        {
+          "wave": 23,
+          "boss": false,
+          "result": "win",
+          "seconds": 19.03,
+          "hull_pct": 100.0,
+          "credits": 53681,
+          "cores": 4
+        },
+        {
+          "wave": 24,
+          "boss": false,
+          "result": "win",
+          "seconds": 17.37,
+          "hull_pct": 100.0,
+          "credits": 56164,
+          "cores": 4
+        },
+        {
+          "wave": 25,
+          "boss": false,
+          "result": "win",
+          "seconds": 18.77,
+          "hull_pct": 100.0,
+          "credits": 58695,
+          "cores": 4
+        },
+        {
+          "wave": 26,
+          "boss": false,
+          "result": "win",
+          "seconds": 18.83,
+          "hull_pct": 100.0,
+          "credits": 61343,
+          "cores": 4
+        },
+        {
+          "wave": 27,
+          "boss": false,
+          "result": "win",
+          "seconds": 17.87,
+          "hull_pct": 100.0,
+          "credits": 64606,
+          "cores": 4
+        },
+        {
+          "wave": 28,
+          "boss": false,
+          "result": "win",
+          "seconds": 22.6,
+          "hull_pct": 100.0,
+          "credits": 66877,
+          "cores": 4
+        },
+        {
+          "wave": 29,
+          "boss": false,
+          "result": "win",
+          "seconds": 18.63,
+          "hull_pct": 100.0,
+          "credits": 69571,
+          "cores": 5
+        },
+        {
+          "wave": 30,
+          "boss": true,
+          "result": "win",
+          "seconds": 12.17,
+          "hull_pct": 100.0,
+          "credits": 74028,
+          "cores": 6,
+          "supply": "command",
+          "next_hull_pct": 100.0
+        },
+        {
+          "wave": 31,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.4,
+          "hull_pct": 100.0,
+          "credits": 76875,
+          "cores": 6
+        },
+        {
+          "wave": 32,
+          "boss": false,
+          "result": "win",
+          "seconds": 25.57,
+          "hull_pct": 100.0,
+          "credits": 80455,
+          "cores": 6
+        },
+        {
+          "wave": 33,
+          "boss": false,
+          "result": "win",
+          "seconds": 25.7,
+          "hull_pct": 100.0,
+          "credits": 84484,
+          "cores": 6
+        },
+        {
+          "wave": 34,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.33,
+          "hull_pct": 100.0,
+          "credits": 87850,
+          "cores": 7
+        },
+        {
+          "wave": 35,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.1,
+          "hull_pct": 100.0,
+          "credits": 91595,
+          "cores": 7
+        },
+        {
+          "wave": 36,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.97,
+          "hull_pct": 100.0,
+          "credits": 94725,
+          "cores": 7
+        },
+        {
+          "wave": 37,
+          "boss": false,
+          "result": "win",
+          "seconds": 25.3,
+          "hull_pct": 100.0,
+          "credits": 98256,
+          "cores": 7
+        },
+        {
+          "wave": 38,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.63,
+          "hull_pct": 100.0,
+          "credits": 101717,
+          "cores": 8
+        },
+        {
+          "wave": 39,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.9,
+          "hull_pct": 100.0,
+          "credits": 104801,
+          "cores": 8
+        },
+        {
+          "wave": 40,
+          "boss": true,
+          "result": "win",
+          "seconds": 15.23,
+          "hull_pct": 100.0,
+          "credits": 106122,
+          "cores": 9,
+          "supply": null,
+          "next_hull_pct": 100.0
+        },
+        {
+          "wave": 41,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.17,
+          "hull_pct": 100.0,
+          "credits": 108920,
+          "cores": 9
+        },
+        {
+          "wave": 42,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.77,
+          "hull_pct": 100.0,
+          "credits": 112049,
+          "cores": 10
+        },
+        {
+          "wave": 43,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.57,
+          "hull_pct": 100.0,
+          "credits": 115542,
+          "cores": 10
+        },
+        {
+          "wave": 44,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.37,
+          "hull_pct": 100.0,
+          "credits": 118823,
+          "cores": 10
+        },
+        {
+          "wave": 45,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.5,
+          "hull_pct": 100.0,
+          "credits": 122506,
+          "cores": 10
+        },
+        {
+          "wave": 46,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.43,
+          "hull_pct": 100.0,
+          "credits": 126070,
+          "cores": 10
+        },
+        {
+          "wave": 47,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.27,
+          "hull_pct": 100.0,
+          "credits": 128808,
+          "cores": 10
+        },
+        {
+          "wave": 48,
+          "boss": false,
+          "result": "win",
+          "seconds": 19.77,
+          "hull_pct": 100.0,
+          "credits": 131805,
+          "cores": 10
+        },
+        {
+          "wave": 49,
+          "boss": false,
+          "result": "win",
+          "seconds": 19.9,
+          "hull_pct": 100.0,
+          "credits": 134874,
+          "cores": 10
+        },
+        {
+          "wave": 50,
+          "boss": true,
+          "result": "win",
+          "seconds": 14.0,
+          "hull_pct": 100.0,
+          "credits": 136062,
+          "cores": 10,
+          "supply": "command",
+          "next_hull_pct": 100.0
+        },
+        {
+          "wave": 51,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.2,
+          "hull_pct": 100.0,
+          "credits": 139579,
+          "cores": 11
+        },
+        {
+          "wave": 52,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.77,
+          "hull_pct": 100.0,
+          "credits": 143476,
+          "cores": 11
+        },
+        {
+          "wave": 53,
+          "boss": false,
+          "result": "win",
+          "seconds": 22.57,
+          "hull_pct": 100.0,
+          "credits": 146474,
+          "cores": 11
+        },
+        {
+          "wave": 54,
+          "boss": false,
+          "result": "win",
+          "seconds": 22.5,
+          "hull_pct": 100.0,
+          "credits": 150157,
+          "cores": 12
+        },
+        {
+          "wave": 55,
+          "boss": false,
+          "result": "win",
+          "seconds": 24.7,
+          "hull_pct": 100.0,
+          "credits": 154620,
+          "cores": 12
+        },
+        {
+          "wave": 56,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.2,
+          "hull_pct": 100.0,
+          "credits": 157451,
+          "cores": 12
+        },
+        {
+          "wave": 57,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.87,
+          "hull_pct": 100.0,
+          "credits": 161915,
+          "cores": 12
+        },
+        {
+          "wave": 58,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.3,
+          "hull_pct": 100.0,
+          "credits": 165858,
+          "cores": 12
+        },
+        {
+          "wave": 59,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.13,
+          "hull_pct": 100.0,
+          "credits": 168194,
+          "cores": 12
+        },
+        {
+          "wave": 60,
+          "boss": true,
+          "result": "win",
+          "seconds": 19.73,
+          "hull_pct": 100.0,
+          "credits": 170571,
+          "cores": 12,
+          "supply": null,
+          "next_hull_pct": 100.0
+        },
+        {
+          "wave": 61,
+          "boss": false,
+          "result": "win",
+          "seconds": 25.1,
+          "hull_pct": 100.0,
+          "credits": 174500,
+          "cores": 12
+        },
+        {
+          "wave": 62,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.37,
+          "hull_pct": 100.0,
+          "credits": 177930,
+          "cores": 12
+        },
+        {
+          "wave": 63,
+          "boss": false,
+          "result": "win",
+          "seconds": 27.2,
+          "hull_pct": 100.0,
+          "credits": 182425,
+          "cores": 12
+        },
+        {
+          "wave": 64,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.9,
+          "hull_pct": 100.0,
+          "credits": 185407,
+          "cores": 12
+        },
+        {
+          "wave": 65,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.5,
+          "hull_pct": 100.0,
+          "credits": 188720,
+          "cores": 12
+        },
+        {
+          "wave": 66,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.5,
+          "hull_pct": 100.0,
+          "credits": 192270,
+          "cores": 12
+        },
+        {
+          "wave": 67,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.0,
+          "hull_pct": 100.0,
+          "credits": 196032,
+          "cores": 12
+        },
+        {
+          "wave": 68,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.17,
+          "hull_pct": 100.0,
+          "credits": 200125,
+          "cores": 12
+        },
+        {
+          "wave": 69,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.43,
+          "hull_pct": 100.0,
+          "credits": 204574,
+          "cores": 12
+        },
+        {
+          "wave": 70,
+          "boss": true,
+          "result": "win",
+          "seconds": 17.07,
+          "hull_pct": 99.76,
+          "credits": 205400,
+          "cores": 12,
+          "supply": "command",
+          "next_hull_pct": 100.0
+        },
+        {
+          "wave": 71,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.17,
+          "hull_pct": 100.0,
+          "credits": 209374,
+          "cores": 12
+        },
+        {
+          "wave": 72,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.13,
+          "hull_pct": 100.0,
+          "credits": 213538,
+          "cores": 12
+        },
+        {
+          "wave": 73,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.17,
+          "hull_pct": 100.0,
+          "credits": 217916,
+          "cores": 13
+        },
+        {
+          "wave": 74,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.1,
+          "hull_pct": 100.0,
+          "credits": 221797,
+          "cores": 13
+        },
+        {
+          "wave": 75,
+          "boss": false,
+          "result": "win",
+          "seconds": 24.7,
+          "hull_pct": 100.0,
+          "credits": 226175,
+          "cores": 13
+        },
+        {
+          "wave": 76,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.17,
+          "hull_pct": 100.0,
+          "credits": 230433,
+          "cores": 13
+        },
+        {
+          "wave": 77,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.07,
+          "hull_pct": 100.0,
+          "credits": 233745,
+          "cores": 13
+        },
+        {
+          "wave": 78,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.2,
+          "hull_pct": 100.0,
+          "credits": 236845,
+          "cores": 13
+        },
+        {
+          "wave": 79,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.27,
+          "hull_pct": 100.0,
+          "credits": 240726,
+          "cores": 13
+        },
+        {
+          "wave": 80,
+          "boss": true,
+          "result": "win",
+          "seconds": 10.93,
+          "hull_pct": 100.0,
+          "credits": 245682,
+          "cores": 14,
+          "supply": null,
+          "next_hull_pct": 100.0
+        },
+        {
+          "wave": 81,
+          "boss": false,
+          "result": "win",
+          "seconds": 22.7,
+          "hull_pct": 100.0,
+          "credits": 249610,
+          "cores": 14
+        },
+        {
+          "wave": 82,
+          "boss": false,
+          "result": "win",
+          "seconds": 29.5,
+          "hull_pct": 100.0,
+          "credits": 253997,
+          "cores": 14
+        },
+        {
+          "wave": 83,
+          "boss": false,
+          "result": "win",
+          "seconds": 29.8,
+          "hull_pct": 100.0,
+          "credits": 258690,
+          "cores": 14
+        },
+        {
+          "wave": 84,
+          "boss": false,
+          "result": "win",
+          "seconds": 27.43,
+          "hull_pct": 100.0,
+          "credits": 264047,
+          "cores": 14
+        },
+        {
+          "wave": 85,
+          "boss": false,
+          "result": "win",
+          "seconds": 24.0,
+          "hull_pct": 100.0,
+          "credits": 268811,
+          "cores": 14
+        },
+        {
+          "wave": 86,
+          "boss": false,
+          "result": "win",
+          "seconds": 25.37,
+          "hull_pct": 100.0,
+          "credits": 272889,
+          "cores": 14
+        },
+        {
+          "wave": 87,
+          "boss": false,
+          "result": "win",
+          "seconds": 29.53,
+          "hull_pct": 100.0,
+          "credits": 277867,
+          "cores": 15
+        },
+        {
+          "wave": 88,
+          "boss": false,
+          "result": "win",
+          "seconds": 27.43,
+          "hull_pct": 100.0,
+          "credits": 281781,
+          "cores": 15
+        },
+        {
+          "wave": 89,
+          "boss": false,
+          "result": "win",
+          "seconds": 29.57,
+          "hull_pct": 100.0,
+          "credits": 286592,
+          "cores": 15
+        },
+        {
+          "wave": 90,
+          "boss": true,
+          "result": "win",
+          "seconds": 12.9,
+          "hull_pct": 100.0,
+          "credits": 290014,
+          "cores": 16,
+          "supply": "command",
+          "next_hull_pct": 100.0
+        },
+        {
+          "wave": 91,
+          "boss": false,
+          "result": "win",
+          "seconds": 29.5,
+          "hull_pct": 100.0,
+          "credits": 294826,
+          "cores": 16
+        },
+        {
+          "wave": 92,
+          "boss": false,
+          "result": "win",
+          "seconds": 22.9,
+          "hull_pct": 100.0,
+          "credits": 298623,
+          "cores": 17
+        },
+        {
+          "wave": 93,
+          "boss": false,
+          "result": "win",
+          "seconds": 29.23,
+          "hull_pct": 100.0,
+          "credits": 303718,
+          "cores": 17
+        },
+        {
+          "wave": 94,
+          "boss": false,
+          "result": "win",
+          "seconds": 29.53,
+          "hull_pct": 100.0,
+          "credits": 307752,
+          "cores": 17
+        },
+        {
+          "wave": 95,
+          "boss": false,
+          "result": "win",
+          "seconds": 24.9,
+          "hull_pct": 100.0,
+          "credits": 312397,
+          "cores": 17
+        },
+        {
+          "wave": 96,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.03,
+          "hull_pct": 100.0,
+          "credits": 317493,
+          "cores": 17
+        },
+        {
+          "wave": 97,
+          "boss": false,
+          "result": "win",
+          "seconds": 26.9,
+          "hull_pct": 100.0,
+          "credits": 322092,
+          "cores": 17
+        },
+        {
+          "wave": 98,
+          "boss": false,
+          "result": "win",
+          "seconds": 25.03,
+          "hull_pct": 100.0,
+          "credits": 327117,
+          "cores": 17
+        },
+        {
+          "wave": 99,
+          "boss": false,
+          "result": "win",
+          "seconds": 25.93,
+          "hull_pct": 100.0,
+          "credits": 331267,
+          "cores": 18
+        },
+        {
+          "wave": 100,
+          "boss": true,
+          "result": "win",
+          "seconds": 19.93,
+          "hull_pct": 100.0,
+          "credits": 335367,
+          "cores": 19,
+          "supply": null,
+          "next_hull_pct": 100.0
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1729,
+      "start": 1,
+      "end": 100,
+      "ng_plus": 0,
+      "risk": "standard",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 1,
+          "boss": false,
+          "result": "win",
+          "seconds": 14.7,
+          "hull_pct": 100.0,
+          "credits": 336,
+          "cores": 0
+        },
+        {
+          "wave": 2,
+          "boss": false,
+          "result": "win",
+          "seconds": 13.87,
+          "hull_pct": 100.0,
+          "credits": 619,
+          "cores": 0
+        },
+        {
+          "wave": 3,
+          "boss": false,
+          "result": "win",
+          "seconds": 13.9,
+          "hull_pct": 100.0,
+          "credits": 944,
+          "cores": 0
+        },
+        {
+          "wave": 4,
+          "boss": false,
+          "result": "win",
+          "seconds": 17.83,
+          "hull_pct": 100.0,
+          "credits": 1324,
+          "cores": 0
+        },
+        {
+          "wave": 5,
+          "boss": false,
+          "result": "win",
+          "seconds": 15.67,
+          "hull_pct": 100.0,
+          "credits": 1662,
+          "cores": 0
+        },
+        {
+          "wave": 6,
+          "boss": false,
+          "result": "win",
+          "seconds": 16.33,
+          "hull_pct": 100.0,
+          "credits": 2022,
+          "cores": 0
+        },
+        {
+          "wave": 7,
+          "boss": false,
+          "result": "win",
+          "seconds": 16.43,
+          "hull_pct": 100.0,
+          "credits": 2417,
+          "cores": 0
+        },
+        {
+          "wave": 8,
+          "boss": false,
+          "result": "win",
+          "seconds": 19.83,
+          "hull_pct": 100.0,
+          "credits": 2911,
+          "cores": 0
+        },
+        {
+          "wave": 9,
+          "boss": false,
+          "result": "win",
+          "seconds": 19.4,
+          "hull_pct": 100.0,
+          "credits": 3372,
+          "cores": 0
+        },
+        {
+          "wave": 10,
+          "boss": true,
+          "result": "win",
+          "seconds": 19.7,
+          "hull_pct": 88.12,
+          "credits": 3648,
+          "cores": 0,
+          "supply": null,
+          "next_hull_pct": 93.12
+        },
+        {
+          "wave": 11,
+          "boss": false,
+          "result": "win",
+          "seconds": 17.07,
+          "hull_pct": 97.94,
+          "credits": 4078,
+          "cores": 0
+        },
+        {
+          "wave": 12,
+          "boss": false,
+          "result": "win",
+          "seconds": 18.27,
+          "hull_pct": 100.0,
+          "credits": 4442,
+          "cores": 0
+        },
+        {
+          "wave": 13,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.1,
+          "hull_pct": 100.0,
+          "credits": 4980,
+          "cores": 0
+        },
+        {
+          "wave": 14,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.8,
+          "hull_pct": 100.0,
+          "credits": 5518,
+          "cores": 0
+        },
+        {
+          "wave": 15,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.13,
+          "hull_pct": 99.87,
+          "credits": 6078,
+          "cores": 0
+        },
+        {
+          "wave": 16,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.53,
+          "hull_pct": 100.0,
+          "credits": 6647,
+          "cores": 0
+        },
+        {
+          "wave": 17,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.53,
+          "hull_pct": 100.0,
+          "credits": 7165,
+          "cores": 0
+        },
+        {
+          "wave": 18,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.97,
+          "hull_pct": 100.0,
+          "credits": 7727,
+          "cores": 0
+        },
+        {
+          "wave": 19,
+          "boss": false,
+          "result": "win",
+          "seconds": 19.77,
+          "hull_pct": 100.0,
+          "credits": 8214,
+          "cores": 0
+        },
+        {
+          "wave": 20,
+          "boss": true,
+          "result": "win",
+          "seconds": 36.87,
+          "hull_pct": 93.76,
+          "credits": 8786,
+          "cores": 0,
+          "supply": null,
+          "next_hull_pct": 98.76
+        },
+        {
+          "wave": 21,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.1,
+          "hull_pct": 100.0,
+          "credits": 9308,
+          "cores": 0
+        },
+        {
+          "wave": 22,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.53,
+          "hull_pct": 100.0,
+          "credits": 9914,
+          "cores": 0
+        },
+        {
+          "wave": 23,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.37,
+          "hull_pct": 100.0,
+          "credits": 10509,
+          "cores": 0
+        },
+        {
+          "wave": 24,
+          "boss": false,
+          "result": "win",
+          "seconds": 22.93,
+          "hull_pct": 100.0,
+          "credits": 11150,
+          "cores": 0
+        },
+        {
+          "wave": 25,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.9,
+          "hull_pct": 100.0,
+          "credits": 11714,
+          "cores": 0
+        },
+        {
+          "wave": 26,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.47,
+          "hull_pct": 100.0,
+          "credits": 12258,
+          "cores": 0
+        },
+        {
+          "wave": 27,
+          "boss": false,
+          "result": "win",
+          "seconds": 24.6,
+          "hull_pct": 100.0,
+          "credits": 12886,
+          "cores": 0
+        },
+        {
+          "wave": 28,
+          "boss": false,
+          "result": "win",
+          "seconds": 26.37,
+          "hull_pct": 100.0,
+          "credits": 13574,
+          "cores": 1
+        },
+        {
+          "wave": 29,
+          "boss": false,
+          "result": "win",
+          "seconds": 22.77,
+          "hull_pct": 100.0,
+          "credits": 14204,
+          "cores": 3
+        },
+        {
+          "wave": 30,
+          "boss": true,
+          "result": "win",
+          "seconds": 22.53,
+          "hull_pct": 90.2,
+          "credits": 14423,
+          "cores": 3,
+          "supply": null,
+          "next_hull_pct": 95.2
+        },
+        {
+          "wave": 31,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.3,
+          "hull_pct": 100.0,
+          "credits": 15121,
+          "cores": 3
+        },
+        {
+          "wave": 32,
+          "boss": false,
+          "result": "win",
+          "seconds": 25.93,
+          "hull_pct": 100.0,
+          "credits": 15802,
+          "cores": 3
+        },
+        {
+          "wave": 33,
+          "boss": false,
+          "result": "win",
+          "seconds": 27.97,
+          "hull_pct": 100.0,
+          "credits": 16454,
+          "cores": 3
+        },
+        {
+          "wave": 34,
+          "boss": false,
+          "result": "win",
+          "seconds": 27.23,
+          "hull_pct": 100.0,
+          "credits": 17139,
+          "cores": 3
+        },
+        {
+          "wave": 35,
+          "boss": false,
+          "result": "win",
+          "seconds": 28.3,
+          "hull_pct": 100.0,
+          "credits": 17807,
+          "cores": 3
+        },
+        {
+          "wave": 36,
+          "boss": false,
+          "result": "win",
+          "seconds": 27.73,
+          "hull_pct": 100.0,
+          "credits": 18470,
+          "cores": 3
+        },
+        {
+          "wave": 37,
+          "boss": false,
+          "result": "win",
+          "seconds": 28.97,
+          "hull_pct": 100.0,
+          "credits": 19166,
+          "cores": 3
+        },
+        {
+          "wave": 38,
+          "boss": false,
+          "result": "win",
+          "seconds": 29.6,
+          "hull_pct": 100.0,
+          "credits": 19946,
+          "cores": 3
+        },
+        {
+          "wave": 39,
+          "boss": false,
+          "result": "win",
+          "seconds": 26.13,
+          "hull_pct": 100.0,
+          "credits": 20695,
+          "cores": 3
+        },
+        {
+          "wave": 40,
+          "boss": true,
+          "result": "win",
+          "seconds": 24.47,
+          "hull_pct": 92.05,
+          "credits": 20789,
+          "cores": 3,
+          "supply": null,
+          "next_hull_pct": 97.05
+        },
+        {
+          "wave": 41,
+          "boss": false,
+          "result": "win",
+          "seconds": 25.83,
+          "hull_pct": 100.0,
+          "credits": 21496,
+          "cores": 3
+        },
+        {
+          "wave": 42,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.77,
+          "hull_pct": 100.0,
+          "credits": 22225,
+          "cores": 3
+        },
+        {
+          "wave": 43,
+          "boss": false,
+          "result": "win",
+          "seconds": 26.37,
+          "hull_pct": 99.8,
+          "credits": 22956,
+          "cores": 3
+        },
+        {
+          "wave": 44,
+          "boss": false,
+          "result": "win",
+          "seconds": 25.7,
+          "hull_pct": 99.78,
+          "credits": 23698,
+          "cores": 3
+        },
+        {
+          "wave": 45,
+          "boss": false,
+          "result": "win",
+          "seconds": 25.73,
+          "hull_pct": 99.57,
+          "credits": 24491,
+          "cores": 3
+        },
+        {
+          "wave": 46,
+          "boss": false,
+          "result": "win",
+          "seconds": 26.7,
+          "hull_pct": 100.0,
+          "credits": 25235,
+          "cores": 3
+        },
+        {
+          "wave": 47,
+          "boss": false,
+          "result": "win",
+          "seconds": 26.03,
+          "hull_pct": 100.0,
+          "credits": 26050,
+          "cores": 3
+        },
+        {
+          "wave": 48,
+          "boss": false,
+          "result": "win",
+          "seconds": 26.27,
+          "hull_pct": 100.0,
+          "credits": 26860,
+          "cores": 3
+        },
+        {
+          "wave": 49,
+          "boss": false,
+          "result": "win",
+          "seconds": 26.2,
+          "hull_pct": 99.7,
+          "credits": 27613,
+          "cores": 4
+        },
+        {
+          "wave": 50,
+          "boss": true,
+          "result": "win",
+          "seconds": 26.93,
+          "hull_pct": 84.34,
+          "credits": 28073,
+          "cores": 5,
+          "supply": null,
+          "next_hull_pct": 89.34
+        },
+        {
+          "wave": 51,
+          "boss": false,
+          "result": "win",
+          "seconds": 26.53,
+          "hull_pct": 95.78,
+          "credits": 28826,
+          "cores": 5
+        },
+        {
+          "wave": 52,
+          "boss": false,
+          "result": "win",
+          "seconds": 27.47,
+          "hull_pct": 99.1,
+          "credits": 29544,
+          "cores": 5
+        },
+        {
+          "wave": 53,
+          "boss": false,
+          "result": "win",
+          "seconds": 24.07,
+          "hull_pct": 100.0,
+          "credits": 30275,
+          "cores": 5
+        },
+        {
+          "wave": 54,
+          "boss": false,
+          "result": "win",
+          "seconds": 25.73,
+          "hull_pct": 100.0,
+          "credits": 31061,
+          "cores": 5
+        },
+        {
+          "wave": 55,
+          "boss": false,
+          "result": "win",
+          "seconds": 27.53,
+          "hull_pct": 100.0,
+          "credits": 31880,
+          "cores": 5
+        },
+        {
+          "wave": 56,
+          "boss": false,
+          "result": "win",
+          "seconds": 25.97,
+          "hull_pct": 99.01,
+          "credits": 32706,
+          "cores": 5
+        },
+        {
+          "wave": 57,
+          "boss": false,
+          "result": "win",
+          "seconds": 27.17,
+          "hull_pct": 99.18,
+          "credits": 33587,
+          "cores": 5
+        },
+        {
+          "wave": 58,
+          "boss": false,
+          "result": "win",
+          "seconds": 24.8,
+          "hull_pct": 100.0,
+          "credits": 34399,
+          "cores": 5
+        },
+        {
+          "wave": 59,
+          "boss": false,
+          "result": "win",
+          "seconds": 28.03,
+          "hull_pct": 99.6,
+          "credits": 35161,
+          "cores": 6
+        },
+        {
+          "wave": 60,
+          "boss": true,
+          "result": "win",
+          "seconds": 26.97,
+          "hull_pct": 68.68,
+          "credits": 36033,
+          "cores": 7,
+          "supply": null,
+          "next_hull_pct": 73.68
+        },
+        {
+          "wave": 61,
+          "boss": false,
+          "result": "win",
+          "seconds": 27.47,
+          "hull_pct": 79.17,
+          "credits": 36885,
+          "cores": 7
+        },
+        {
+          "wave": 62,
+          "boss": false,
+          "result": "win",
+          "seconds": 27.83,
+          "hull_pct": 85.89,
+          "credits": 37750,
+          "cores": 7
+        },
+        {
+          "wave": 63,
+          "boss": false,
+          "result": "win",
+          "seconds": 29.1,
+          "hull_pct": 91.85,
+          "credits": 38655,
+          "cores": 7
+        },
+        {
+          "wave": 64,
+          "boss": false,
+          "result": "win",
+          "seconds": 28.1,
+          "hull_pct": 99.78,
+          "credits": 39533,
+          "cores": 7
+        },
+        {
+          "wave": 65,
+          "boss": false,
+          "result": "win",
+          "seconds": 31.2,
+          "hull_pct": 100.0,
+          "credits": 40449,
+          "cores": 7
+        },
+        {
+          "wave": 66,
+          "boss": false,
+          "result": "win",
+          "seconds": 27.73,
+          "hull_pct": 100.0,
+          "credits": 41323,
+          "cores": 7
+        },
+        {
+          "wave": 67,
+          "boss": false,
+          "result": "win",
+          "seconds": 27.7,
+          "hull_pct": 100.0,
+          "credits": 42232,
+          "cores": 7
+        },
+        {
+          "wave": 68,
+          "boss": false,
+          "result": "win",
+          "seconds": 28.77,
+          "hull_pct": 99.19,
+          "credits": 43053,
+          "cores": 8
+        },
+        {
+          "wave": 69,
+          "boss": false,
+          "result": "win",
+          "seconds": 28.87,
+          "hull_pct": 97.74,
+          "credits": 43949,
+          "cores": 8
+        },
+        {
+          "wave": 70,
+          "boss": true,
+          "result": "win",
+          "seconds": 38.47,
+          "hull_pct": 67.31,
+          "credits": 45463,
+          "cores": 9,
+          "supply": null,
+          "next_hull_pct": 72.31
+        },
+        {
+          "wave": 71,
+          "boss": false,
+          "result": "win",
+          "seconds": 31.73,
+          "hull_pct": 74.83,
+          "credits": 46366,
+          "cores": 9
+        },
+        {
+          "wave": 72,
+          "boss": false,
+          "result": "win",
+          "seconds": 27.83,
+          "hull_pct": 80.31,
+          "credits": 47134,
+          "cores": 9
+        },
+        {
+          "wave": 73,
+          "boss": false,
+          "result": "win",
+          "seconds": 28.37,
+          "hull_pct": 83.48,
+          "credits": 47891,
+          "cores": 9
+        },
+        {
+          "wave": 74,
+          "boss": false,
+          "result": "win",
+          "seconds": 27.53,
+          "hull_pct": 90.0,
+          "credits": 48725,
+          "cores": 9
+        },
+        {
+          "wave": 75,
+          "boss": false,
+          "result": "win",
+          "seconds": 27.4,
+          "hull_pct": 95.22,
+          "credits": 49493,
+          "cores": 9
+        },
+        {
+          "wave": 76,
+          "boss": false,
+          "result": "win",
+          "seconds": 28.3,
+          "hull_pct": 100.0,
+          "credits": 50351,
+          "cores": 9
+        },
+        {
+          "wave": 77,
+          "boss": false,
+          "result": "win",
+          "seconds": 30.1,
+          "hull_pct": 100.0,
+          "credits": 51159,
+          "cores": 9
+        },
+        {
+          "wave": 78,
+          "boss": false,
+          "result": "win",
+          "seconds": 32.23,
+          "hull_pct": 97.23,
+          "credits": 51989,
+          "cores": 9
+        },
+        {
+          "wave": 79,
+          "boss": false,
+          "result": "win",
+          "seconds": 29.3,
+          "hull_pct": 100.0,
+          "credits": 52788,
+          "cores": 9
+        },
+        {
+          "wave": 80,
+          "boss": true,
+          "result": "win",
+          "seconds": 28.17,
+          "hull_pct": 75.12,
+          "credits": 53064,
+          "cores": 9,
+          "supply": null,
+          "next_hull_pct": 80.12
+        },
+        {
+          "wave": 81,
+          "boss": false,
+          "result": "win",
+          "seconds": 29.27,
+          "hull_pct": 84.48,
+          "credits": 53894,
+          "cores": 10
+        },
+        {
+          "wave": 82,
+          "boss": false,
+          "result": "win",
+          "seconds": 31.2,
+          "hull_pct": 89.38,
+          "credits": 54750,
+          "cores": 10
+        },
+        {
+          "wave": 83,
+          "boss": false,
+          "result": "win",
+          "seconds": 31.37,
+          "hull_pct": 96.91,
+          "credits": 55586,
+          "cores": 10
+        },
+        {
+          "wave": 84,
+          "boss": false,
+          "result": "win",
+          "seconds": 33.57,
+          "hull_pct": 99.96,
+          "credits": 56557,
+          "cores": 10
+        },
+        {
+          "wave": 85,
+          "boss": false,
+          "result": "win",
+          "seconds": 34.6,
+          "hull_pct": 98.05,
+          "credits": 57550,
+          "cores": 10
+        },
+        {
+          "wave": 86,
+          "boss": false,
+          "result": "win",
+          "seconds": 31.77,
+          "hull_pct": 96.74,
+          "credits": 58483,
+          "cores": 10
+        },
+        {
+          "wave": 87,
+          "boss": false,
+          "result": "win",
+          "seconds": 31.57,
+          "hull_pct": 98.75,
+          "credits": 59416,
+          "cores": 11
+        },
+        {
+          "wave": 88,
+          "boss": false,
+          "result": "win",
+          "seconds": 36.27,
+          "hull_pct": 96.8,
+          "credits": 60334,
+          "cores": 11
+        },
+        {
+          "wave": 89,
+          "boss": false,
+          "result": "win",
+          "seconds": 32.8,
+          "hull_pct": 98.23,
+          "credits": 61230,
+          "cores": 11
+        },
+        {
+          "wave": 90,
+          "boss": true,
+          "result": "win",
+          "seconds": 55.87,
+          "hull_pct": 48.01,
+          "credits": 61802,
+          "cores": 11,
+          "supply": "repair",
+          "next_hull_pct": 63.01
+        },
+        {
+          "wave": 91,
+          "boss": false,
+          "result": "win",
+          "seconds": 32.47,
+          "hull_pct": 66.58,
+          "credits": 62711,
+          "cores": 11
+        },
+        {
+          "wave": 92,
+          "boss": false,
+          "result": "win",
+          "seconds": 30.33,
+          "hull_pct": 73.37,
+          "credits": 63556,
+          "cores": 11
+        },
+        {
+          "wave": 93,
+          "boss": false,
+          "result": "win",
+          "seconds": 33.0,
+          "hull_pct": 77.19,
+          "credits": 64478,
+          "cores": 11
+        },
+        {
+          "wave": 94,
+          "boss": false,
+          "result": "win",
+          "seconds": 31.1,
+          "hull_pct": 84.54,
+          "credits": 65336,
+          "cores": 11
+        },
+        {
+          "wave": 95,
+          "boss": false,
+          "result": "win",
+          "seconds": 32.93,
+          "hull_pct": 83.87,
+          "credits": 66199,
+          "cores": 11
+        },
+        {
+          "wave": 96,
+          "boss": false,
+          "result": "win",
+          "seconds": 32.87,
+          "hull_pct": 87.94,
+          "credits": 67154,
+          "cores": 11
+        },
+        {
+          "wave": 97,
+          "boss": false,
+          "result": "win",
+          "seconds": 32.27,
+          "hull_pct": 92.85,
+          "credits": 68087,
+          "cores": 11
+        },
+        {
+          "wave": 98,
+          "boss": false,
+          "result": "win",
+          "seconds": 32.63,
+          "hull_pct": 99.65,
+          "credits": 69022,
+          "cores": 11
+        },
+        {
+          "wave": 99,
+          "boss": false,
+          "result": "win",
+          "seconds": 33.53,
+          "hull_pct": 97.4,
+          "credits": 69964,
+          "cores": 11
+        },
+        {
+          "wave": 100,
+          "boss": true,
+          "result": "win",
+          "seconds": 27.53,
+          "hull_pct": 54.57,
+          "credits": 70183,
+          "cores": 11,
+          "supply": null,
+          "next_hull_pct": 59.57
+        }
+      ]
+    },
+    {
+      "profile": "mid",
+      "tree": "none",
+      "seed": 1901,
+      "start": 1,
+      "end": 100,
+      "ng_plus": 0,
+      "risk": "standard",
+      "pressure": 0,
+      "fps": 30,
+      "champions": false,
+      "waves": [
+        {
+          "wave": 1,
+          "boss": false,
+          "result": "win",
+          "seconds": 14.0,
+          "hull_pct": 100.0,
+          "credits": 283,
+          "cores": 0
+        },
+        {
+          "wave": 2,
+          "boss": false,
+          "result": "win",
+          "seconds": 12.67,
+          "hull_pct": 100.0,
+          "credits": 564,
+          "cores": 0
+        },
+        {
+          "wave": 3,
+          "boss": false,
+          "result": "win",
+          "seconds": 14.07,
+          "hull_pct": 100.0,
+          "credits": 880,
+          "cores": 0
+        },
+        {
+          "wave": 4,
+          "boss": false,
+          "result": "win",
+          "seconds": 16.97,
+          "hull_pct": 99.8,
+          "credits": 1282,
+          "cores": 0
+        },
+        {
+          "wave": 5,
+          "boss": false,
+          "result": "win",
+          "seconds": 15.7,
+          "hull_pct": 100.0,
+          "credits": 1631,
+          "cores": 0
+        },
+        {
+          "wave": 6,
+          "boss": false,
+          "result": "win",
+          "seconds": 15.83,
+          "hull_pct": 100.0,
+          "credits": 1969,
+          "cores": 0
+        },
+        {
+          "wave": 7,
+          "boss": false,
+          "result": "win",
+          "seconds": 17.9,
+          "hull_pct": 100.0,
+          "credits": 2340,
+          "cores": 0
+        },
+        {
+          "wave": 8,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.07,
+          "hull_pct": 100.0,
+          "credits": 2828,
+          "cores": 1
+        },
+        {
+          "wave": 9,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.03,
+          "hull_pct": 100.0,
+          "credits": 3300,
+          "cores": 1
+        },
+        {
+          "wave": 10,
+          "boss": true,
+          "result": "win",
+          "seconds": 23.07,
+          "hull_pct": 94.3,
+          "credits": 3760,
+          "cores": 1,
+          "supply": null,
+          "next_hull_pct": 99.3
+        },
+        {
+          "wave": 11,
+          "boss": false,
+          "result": "win",
+          "seconds": 20.37,
+          "hull_pct": 100.0,
+          "credits": 4259,
+          "cores": 2
+        },
+        {
+          "wave": 12,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.8,
+          "hull_pct": 100.0,
+          "credits": 4729,
+          "cores": 2
+        },
+        {
+          "wave": 13,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.33,
+          "hull_pct": 99.45,
+          "credits": 5289,
+          "cores": 2
+        },
+        {
+          "wave": 14,
+          "boss": false,
+          "result": "win",
+          "seconds": 19.7,
+          "hull_pct": 100.0,
+          "credits": 5864,
+          "cores": 2
+        },
+        {
+          "wave": 15,
+          "boss": false,
+          "result": "win",
+          "seconds": 22.63,
+          "hull_pct": 99.26,
+          "credits": 6422,
+          "cores": 2
+        },
+        {
+          "wave": 16,
+          "boss": false,
+          "result": "win",
+          "seconds": 22.07,
+          "hull_pct": 100.0,
+          "credits": 7013,
+          "cores": 2
+        },
+        {
+          "wave": 17,
+          "boss": false,
+          "result": "win",
+          "seconds": 22.1,
+          "hull_pct": 100.0,
+          "credits": 7529,
+          "cores": 2
+        },
+        {
+          "wave": 18,
+          "boss": false,
+          "result": "win",
+          "seconds": 22.97,
+          "hull_pct": 99.37,
+          "credits": 8087,
+          "cores": 2
+        },
+        {
+          "wave": 19,
+          "boss": false,
+          "result": "win",
+          "seconds": 23.27,
+          "hull_pct": 100.0,
+          "credits": 8612,
+          "cores": 2
+        },
+        {
+          "wave": 20,
+          "boss": true,
+          "result": "win",
+          "seconds": 23.97,
+          "hull_pct": 84.58,
+          "credits": 9484,
+          "cores": 2,
+          "supply": null,
+          "next_hull_pct": 89.58
+        },
+        {
+          "wave": 21,
+          "boss": false,
+          "result": "win",
+          "seconds": 25.77,
+          "hull_pct": 95.18,
+          "credits": 10139,
+          "cores": 2
+        },
+        {
+          "wave": 22,
+          "boss": false,
+          "result": "win",
+          "seconds": 25.47,
+          "hull_pct": 100.0,
+          "credits": 10796,
+          "cores": 2
+        },
+        {
+          "wave": 23,
+          "boss": false,
+          "result": "win",
+          "seconds": 22.6,
+          "hull_pct": 100.0,
+          "credits": 11424,
+          "cores": 2
+        },
+        {
+          "wave": 24,
+          "boss": false,
+          "result": "win",
+          "seconds": 22.33,
+          "hull_pct": 100.0,
+          "credits": 11997,
+          "cores": 2
+        },
+        {
+          "wave": 25,
+          "boss": false,
+          "result": "win",
+          "seconds": 24.77,
+          "hull_pct": 100.0,
+          "credits": 12612,
+          "cores": 4
+        },
+        {
+          "wave": 26,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.73,
+          "hull_pct": 100.0,
+          "credits": 13242,
+          "cores": 4
+        },
+        {
+          "wave": 27,
+          "boss": false,
+          "result": "win",
+          "seconds": 22.93,
+          "hull_pct": 100.0,
+          "credits": 13826,
+          "cores": 4
+        },
+        {
+          "wave": 28,
+          "boss": false,
+          "result": "win",
+          "seconds": 21.13,
+          "hull_pct": 100.0,
+          "credits": 14326,
+          "cores": 4
+        },
+        {
+          "wave": 29,
+          "boss": false,
+          "result": "win",
+          "seconds": 22.7,
+          "hull_pct": 99.6,
+          "credits": 14967,
+          "cores": 4
+        },
+        {
+          "wave": 30,
+          "boss": true,
+          "result": "win",
+          "seconds": 31.67,
+          "hull_pct": 87.04,
+          "credits": 16481,
+          "cores": 5,
+          "supply": null,
+          "next_hull_pct": 92.04
+        },
+        {
+          "wave": 31,
+          "boss": false,
+          "result": "win",
+          "seconds": 29.7,
+          "hull_pct": 99.53,
+          "credits": 17120,
+          "cores": 5
+        },
+        {
+          "wave": 32,
+          "boss": false,
+          "result": "win",
+          "seconds": 26.1,
+          "hull_pct": 100.0,
+          "credits": 17836,
+          "cores": 5
+        },
+        {
+          "wave": 33,
+          "boss": false,
+          "result": "win",
+          "seconds": 27.83,
+          "hull_pct": 99.5,
+          "credits": 18583,
+          "cores": 5
+        },
+        {
+          "wave": 34,
+          "boss": false,
+          "result": "win",
+          "seconds": 26.23,
+          "hull_pct": 100.0,
+          "credits": 19270,
+          "cores": 5
+        },
+        {
+          "wave": 35,
+          "boss": false,
+          "result": "win",
+          "seconds": 29.4,
+          "hull_pct": 100.0,
+          "credits": 19997,
+          "cores": 5
+        },
+        {
+          "wave": 36,
+          "boss": false,
+          "result": "win",
+          "seconds": 26.0,
+          "hull_pct": 100.0,
+          "credits": 20715,
+          "cores": 5
+        },
+        {
+          "wave": 37,
+          "boss": false,
+          "result": "win",
+          "seconds": 24.63,
+          "hull_pct": 100.0,
+          "credits": 21415,
+          "cores": 5
+        },
+        {
+          "wave": 38,
+          "boss": false,
+          "result": "win",
+          "seconds": 28.47,
+          "hull_pct": 100.0,
+          "credits": 22120,
+          "cores": 5
+        },
+        {
+          "wave": 39,
+          "boss": false,
+          "result": "win",
+          "seconds": 26.87,
+          "hull_pct": 100.0,
+          "credits": 22781,
+          "cores": 5
+        },
+        {
+          "wave": 40,
+          "boss": true,
+          "result": "win",
+          "seconds": 24.03,
+          "hull_pct": 89.86,
+          "credits": 23057,
+          "cores": 5,
+          "supply": null,
+          "next_hull_pct": 94.86
+        },
+        {
+          "wave": 41,
+          "boss": false,
+          "result": "win",
+          "seconds": 22.43,
+          "hull_pct": 100.0,
+          "credits": 23722,
+          "cores": 5
+        },
+        {
+          "wave": 42,
+          "boss": false,
+          "result": "win",
+          "seconds": 26.73,
+          "hull_pct": 100.0,
+          "credits": 24431,
+          "cores": 5
+        },
+        {
+          "wave": 43,
+          "boss": false,
+          "result": "win",
+          "seconds": 25.6,
+          "hull_pct": 99.55,
+          "credits": 25171,
+          "cores": 5
+        },
+        {
+          "wave": 44,
+          "boss": false,
+          "result": "win",
+          "seconds": 25.0,
+          "hull_pct": 100.0,
+          "credits": 25880,
+          "cores": 5
+        },
+        {
+          "wave": 45,
+          "boss": false,
+          "result": "win",
+          "seconds": 25.33,
+          "hull_pct": 100.0,
+          "credits": 26611,
+          "cores": 5
+        },
+        {
+          "wave": 46,
+          "boss": false,
+          "result": "win",
+          "seconds": 27.17,
+          "hull_pct": 100.0,
+          "credits": 27377,
+          "cores": 5
+        },
+        {
+          "wave": 47,
+          "boss": false,
+          "result": "win",
+          "seconds": 24.3,
+          "hull_pct": 100.0,
+          "credits": 28057,
+          "cores": 5
+        },
+        {
+          "wave": 48,
+          "boss": false,
+          "result": "win",
+          "seconds": 25.83,
+          "hull_pct": 99.58,
+          "credits": 28799,
+          "cores": 5
+        },
+        {
+          "wave": 49,
+          "boss": false,
+          "result": "win",
+          "seconds": 25.07,
+          "hull_pct": 100.0,
+          "credits": 29499,
+          "cores": 5
+        },
+        {
+          "wave": 50,
+          "boss": true,
+          "result": "win",
+          "seconds": 47.2,
+          "hull_pct": 78.84,
+          "credits": 30071,
+          "cores": 5,
+          "supply": null,
+          "next_hull_pct": 83.84
+        },
+        {
+          "wave": 51,
+          "boss": false,
+          "result": "win",
+          "seconds": 25.37,
+          "hull_pct": 90.99,
+          "credits": 30839,
+          "cores": 5
+        },
+        {
+          "wave": 52,
+          "boss": false,
+          "result": "win",
+          "seconds": 26.83,
+          "hull_pct": 96.46,
+          "credits": 31628,
+          "cores": 5
+        },
+        {
+          "wave": 53,
+          "boss": false,
+          "result": "win",
+          "seconds": 26.83,
+          "hull_pct": 99.23,
+          "credits": 32357,
+          "cores": 5
+        },
+        {
+          "wave": 54,
+          "boss": false,
+          "result": "win",
+          "seconds": 26.07,
+          "hull_pct": 100.0,
+          "credits": 33121,
+          "cores": 5
+        },
+        {
+          "wave": 55,
+          "boss": false,
+          "result": "win",
+          "seconds": 29.2,
+          "hull_pct": 97.0,
+          "credits": 33914,
+          "cores": 6
+        },
+        {
+          "wave": 56,
+          "boss": false,
+          "result": "win",
+          "seconds": 25.73,
+          "hull_pct": 100.0,
+          "credits": 34636,
+          "cores": 6
+        },
+        {
+          "wave": 57,
+          "boss": false,
+          "result": "win",
+          "seconds": 25.73,
+          "hull_pct": 99.54,
+          "credits": 35420,
+          "cores": 6
+        },
+        {
+          "wave": 58,
+          "boss": false,
+          "result": "win",
+          "seconds": 29.03,
+          "hull_pct": 98.83,
+          "credits": 36257,
+          "cores": 6
+        },
+        {
+          "wave": 59,
+          "boss": false,
+          "result": "win",
+          "seconds": 24.17,
+          "hull_pct": 100.0,
+          "credits": 36946,
+          "cores": 6
+        },
+        {
+          "wave": 60,
+          "boss": true,
+          "result": "win",
+          "seconds": 24.2,
+          "hull_pct": 77.47,
+          "credits": 37165,
+          "cores": 6,
+          "supply": null,
+          "next_hull_pct": 82.47
+        },
+        {
+          "wave": 61,
+          "boss": false,
+          "result": "win",
+          "seconds": 30.03,
+          "hull_pct": 88.68,
+          "credits": 37982,
+          "cores": 6
+        },
+        {
+          "wave": 62,
+          "boss": false,
+          "result": "win",
+          "seconds": 28.27,
+          "hull_pct": 95.53,
+          "credits": 38860,
+          "cores": 6
+        },
+        {
+          "wave": 63,
+          "boss": false,
+          "result": "win",
+          "seconds": 29.97,
+          "hull_pct": 98.24,
+          "credits": 39778,
+          "cores": 7
+        },
+        {
+          "wave": 64,
+          "boss": false,
+          "result": "win",
+          "seconds": 27.5,
+          "hull_pct": 100.0,
+          "credits": 40524,
+          "cores": 7
+        },
+        {
+          "wave": 65,
+          "boss": false,
+          "result": "win",
+          "seconds": 28.47,
+          "hull_pct": 100.0,
+          "credits": 41323,
+          "cores": 7
+        },
+        {
+          "wave": 66,
+          "boss": false,
+          "result": "win",
+          "seconds": 27.0,
+          "hull_pct": 100.0,
+          "credits": 42047,
+          "cores": 7
+        },
+        {
+          "wave": 67,
+          "boss": false,
+          "result": "win",
+          "seconds": 29.67,
+          "hull_pct": 100.0,
+          "credits": 42857,
+          "cores": 8
+        },
+        {
+          "wave": 68,
+          "boss": false,
+          "result": "win",
+          "seconds": 28.73,
+          "hull_pct": 99.48,
+          "credits": 43764,
+          "cores": 8
+        },
+        {
+          "wave": 69,
+          "boss": false,
+          "result": "win",
+          "seconds": 28.7,
+          "hull_pct": 99.38,
+          "credits": 44574,
+          "cores": 8
+        },
+        {
+          "wave": 70,
+          "boss": true,
+          "result": "win",
+          "seconds": 28.53,
+          "hull_pct": 87.45,
+          "credits": 44668,
+          "cores": 8,
+          "supply": null,
+          "next_hull_pct": 92.45
+        },
+        {
+          "wave": 71,
+          "boss": false,
+          "result": "win",
+          "seconds": 30.2,
+          "hull_pct": 93.61,
+          "credits": 45608,
+          "cores": 8
+        },
+        {
+          "wave": 72,
+          "boss": false,
+          "result": "win",
+          "seconds": 31.6,
+          "hull_pct": 98.84,
+          "credits": 46484,
+          "cores": 8
+        },
+        {
+          "wave": 73,
+          "boss": false,
+          "result": "win",
+          "seconds": 29.37,
+          "hull_pct": 99.85,
+          "credits": 47367,
+          "cores": 8
+        },
+        {
+          "wave": 74,
+          "boss": false,
+          "result": "win",
+          "seconds": 28.7,
+          "hull_pct": 100.0,
+          "credits": 48199,
+          "cores": 8
+        },
+        {
+          "wave": 75,
+          "boss": false,
+          "result": "win",
+          "seconds": 29.83,
+          "hull_pct": 97.83,
+          "credits": 49060,
+          "cores": 8
+        },
+        {
+          "wave": 76,
+          "boss": false,
+          "result": "win",
+          "seconds": 30.57,
+          "hull_pct": 98.19,
+          "credits": 50000,
+          "cores": 8
+        },
+        {
+          "wave": 77,
+          "boss": false,
+          "result": "win",
+          "seconds": 27.73,
+          "hull_pct": 100.0,
+          "credits": 50790,
+          "cores": 8
+        },
+        {
+          "wave": 78,
+          "boss": false,
+          "result": "win",
+          "seconds": 27.8,
+          "hull_pct": 99.66,
+          "credits": 51604,
+          "cores": 8
+        },
+        {
+          "wave": 79,
+          "boss": false,
+          "result": "win",
+          "seconds": 30.23,
+          "hull_pct": 98.91,
+          "credits": 52469,
+          "cores": 8
+        },
+        {
+          "wave": 80,
+          "boss": true,
+          "result": "win",
+          "seconds": 29.3,
+          "hull_pct": 79.96,
+          "credits": 52929,
+          "cores": 8,
+          "supply": null,
+          "next_hull_pct": 84.96
+        },
+        {
+          "wave": 81,
+          "boss": false,
+          "result": "win",
+          "seconds": 32.07,
+          "hull_pct": 86.21,
+          "credits": 53770,
+          "cores": 9
+        },
+        {
+          "wave": 82,
+          "boss": false,
+          "result": "win",
+          "seconds": 29.87,
+          "hull_pct": 92.03,
+          "credits": 54606,
+          "cores": 10
+        },
+        {
+          "wave": 83,
+          "boss": false,
+          "result": "win",
+          "seconds": 34.0,
+          "hull_pct": 93.75,
+          "credits": 55581,
+          "cores": 11
+        },
+        {
+          "wave": 84,
+          "boss": false,
+          "result": "win",
+          "seconds": 35.97,
+          "hull_pct": 86.68,
+          "credits": 56581,
+          "cores": 11
+        },
+        {
+          "wave": 85,
+          "boss": false,
+          "result": "win",
+          "seconds": 31.13,
+          "hull_pct": 88.71,
+          "credits": 57505,
+          "cores": 11
+        },
+        {
+          "wave": 86,
+          "boss": false,
+          "result": "win",
+          "seconds": 32.3,
+          "hull_pct": 97.83,
+          "credits": 58482,
+          "cores": 11
+        },
+        {
+          "wave": 87,
+          "boss": false,
+          "result": "win",
+          "seconds": 34.2,
+          "hull_pct": 96.75,
+          "credits": 59389,
+          "cores": 11
+        },
+        {
+          "wave": 88,
+          "boss": false,
+          "result": "win",
+          "seconds": 32.4,
+          "hull_pct": 97.36,
+          "credits": 60276,
+          "cores": 11
+        },
+        {
+          "wave": 89,
+          "boss": false,
+          "result": "win",
+          "seconds": 33.1,
+          "hull_pct": 99.97,
+          "credits": 61264,
+          "cores": 11
+        },
+        {
+          "wave": 90,
+          "boss": true,
+          "result": "win",
+          "seconds": 31.17,
+          "hull_pct": 52.24,
+          "credits": 62136,
+          "cores": 11,
+          "supply": "repair",
+          "next_hull_pct": 67.24
+        },
+        {
+          "wave": 91,
+          "boss": false,
+          "result": "win",
+          "seconds": 36.3,
+          "hull_pct": 63.16,
+          "credits": 63085,
+          "cores": 11
+        },
+        {
+          "wave": 92,
+          "boss": false,
+          "result": "win",
+          "seconds": 33.27,
+          "hull_pct": 65.82,
+          "credits": 63946,
+          "cores": 12
+        },
+        {
+          "wave": 93,
+          "boss": false,
+          "result": "win",
+          "seconds": 33.43,
+          "hull_pct": 69.22,
+          "credits": 64866,
+          "cores": 12
+        },
+        {
+          "wave": 94,
+          "boss": false,
+          "result": "win",
+          "seconds": 32.63,
+          "hull_pct": 69.54,
+          "credits": 65718,
+          "cores": 12
+        },
+        {
+          "wave": 95,
+          "boss": false,
+          "result": "win",
+          "seconds": 32.9,
+          "hull_pct": 74.21,
+          "credits": 66728,
+          "cores": 12
+        },
+        {
+          "wave": 96,
+          "boss": false,
+          "result": "win",
+          "seconds": 34.3,
+          "hull_pct": 73.15,
+          "credits": 67679,
+          "cores": 12
+        },
+        {
+          "wave": 97,
+          "boss": false,
+          "result": "win",
+          "seconds": 33.7,
+          "hull_pct": 76.86,
+          "credits": 68623,
+          "cores": 12
+        },
+        {
+          "wave": 98,
+          "boss": false,
+          "result": "win",
+          "seconds": 34.1,
+          "hull_pct": 71.76,
+          "credits": 69572,
+          "cores": 12
+        },
+        {
+          "wave": 99,
+          "boss": false,
+          "result": "win",
+          "seconds": 32.37,
+          "hull_pct": 74.71,
+          "credits": 70441,
+          "cores": 13
+        },
+        {
+          "wave": 100,
+          "boss": true,
+          "result": "loss",
+          "seconds": 35.6,
+          "hull_pct": 0.0,
+          "credits": 70441,
+          "cores": 13
+        }
+      ]
+    }
+  ]
+}
