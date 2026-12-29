@@ -167,7 +167,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 ### MOD – Neue Spielmodi
 
-- **MOD-01: Endless-Modus.** — Analysiert · [Konzept](reports/MOD_01_ENDLESS_KONZEPT.md). Numerische Skalierung, sechs Herausforderungen, Prüfpunktversorgung, Belohnungen und Rekorde sind als Entscheidungsvorlage mit isolierten und zusammenhängenden PvE-Proben ausgearbeitet. Freigabe der Zahlen und produktive Umsetzung stehen aus.
+- **MOD-01: Endless-Modus.** — Analysiert · [Konzept](reports/MOD_01_ENDLESS_KONZEPT.md). Numerische Skalierung, sechs Herausforderungen, Prüfpunktversorgung, Belohnungen und Rekorde sind als Entscheidungsvorlage ausgearbeitet. Die [Build-Proben](reports/MOD_01_BUILD_AUSWERTUNG.md) vergleichen sechs Einzelbäume und 15 Paare mit gleichem SP-Budget. Freigabe der Zahlen und produktive Umsetzung stehen aus.
 
 - **MOD-02: Boss Rush.** — Offen · [Nachweis oder Bezug](combat_test_arena.py). Die Testarena bietet Bossprüfungen. Ein regulärer Boss-Rush-Modus ist nicht nachgewiesen.
 
@@ -181,7 +181,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **MOD-07: Fortschrittsabhängige Freischaltung der Spielmodi.** — Offen · [Nachweis oder Bezug](upgrade_unlocks.py). Kampagnen- und Werftfreischaltungen bestehen. Die geplanten Spielmodi haben keine eigenen Freischaltungen.
 
-- **MOD-08: Unterschiedliche Nexus-Builds in den Spielmodi sinnvoll einsetzen.** — Offen · [Nachweis oder Bezug](tests/test_nexus_fullscreen.py). Nexus-Builds existieren. Ein Vergleich in den geplanten neuen Modi fehlt.
+- **MOD-08: Unterschiedliche Nexus-Builds in den Spielmodi sinnvoll einsetzen.** — Offen · Verbindliches Prinzip ist der natürliche Nutzen aus Gegnerzusammensetzung, Angriffstakten, Zielzahl, Ressourcen und Versorgung. Keine adaptiven Konter oder klassenspezifischen Schadensboni. Endless vergleicht sechs Bäume und 15 Paare im [Build-Nachweis](reports/MOD_01_BUILD_AUSWERTUNG.md). Boss Rush, Fortress Defense und Anomalien benötigen jeweils eigene, ebenfalls feste Begegnungsanforderungen und eine separate Validierung.
 
 ### CHM – Champions und Summons
 

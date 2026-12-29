@@ -34,6 +34,55 @@ Normale Gegner verwenden als feste Basis die regulären Werte des Startsektors b
 
 Die spätere Schwierigkeit wächst weiter. W1000 ist eine Langzeitmarke. Warnungen werden nicht verkürzt, und die Gegner verwenden ihre vorhandenen Angriffe, einschließlich Phasen und Immunitätsfenstern. Die vorhandenen Schiffssysteme, Fähigkeiten und Verbrauchsgrenzen gelten unverändert.
 
+## Verbindliches Ziel für Build-Diversität
+
+Endless soll unterschiedliche Spezialisierungen durch die Begegnungen wertvoll machen. Die Gegnerauswahl kennt weder investierte SP noch Ausrüstung, Flotte oder Kapitän. Es gibt keine Klassenboni gegen bestimmte Gegner und keine adaptiven Konter. Die folgenden Rezepte konkretisieren den vorhandenen Vorschlag. Die Produktionsfreigabe der Zahlen steht weiter aus.
+
+| Wellentyp | Festes Begegnungsrezept | Taktische Entscheidung |
+| --- | --- | --- |
+| Schwarm | N+4 bis 28, Einzel-HP ×0,90, Schwerpunkt auf den zwei bis drei schwächeren verfügbaren Grundtypen | Flächenwirkung und schnelle Zielwechsel gegen viele Ziele. Einzelzielwaffen müssen nacheinander räumen. |
+| Belagerung | N aus den zwei Typen mit höchster Grund-HP, normale Angriffstakte und Slots | Zähe Ziele und längerer Druck begünstigen Durchschlag, Belagerungsdrohnen und konzentriertes Feuer. |
+| Elite | Jeder dritte Gegner stammt aus den zwei schwersten Typen und erhält HP ×1,8, dazwischen reguläre Gegner | Priorisierung und gezielte Fähigkeiten konkurrieren mit dem Räumen der Begleiter. Es werden vorhandene Angriffe verwendet. |
+| Störung | Zwei von drei Gegnern aus dem vorhandenen Projektilpool, jeder dritte aus dem Gesamtpool | Fernfeuer belastet Abwehr und Aufmerksamkeit. Ohne Fernkampfpool gilt der Gesamtpool. Zusätzliche unsichtbare Störeffekte sind nicht vorgesehen. |
+| Boss | Ein deterministisch ausgewählter, bereits besiegter Boss mit seinen Phasen und Modulen, Skalierung Hb/Db | Längere Einzelzielprüfung mit angekündigten Angriffen, begrenzten Abwehrladungen und Zielwahl. |
+| Gemischt | Regulärer Gesamtpool mit den bestehenden Angriffs- und Sichtbarkeitsgrenzen | Wechselnde Ziele und Druckarten verlangen flexible Entscheidungen ohne erzwungenen Umbau. |
+
+Außer Bosswellen rotiert der Typ über den Index der **Nichtbosswellen**. Dadurch bleiben alle fünf Typen auch bei Bossen alle fünf Wellen erhalten. Die nächste Zusammensetzung und ihre Warnung werden vor Beginn angezeigt. Bei fehlenden Typen wird deterministisch aus dem zulässigen Sektorpool ergänzt. Die sechs optionalen Herausforderungen bleiben eine getrennte Wahl und verändern keine Spielerwerte. Die Probe testet die Typen ohne zusätzlichen Herausforderungsbonus.
+
+### Spezialisierungen und Kombinationen
+
+Arsenal (A) verkürzt durch Hauptwaffenwirkung die Exposition. Drohnenkommando (D) verbessert fortlaufenden Drohnendruck und Interzeption. Bastion (B) nutzt abgewehrte Treffer und Gegenentladungen. Überleben (U) wirkt über Heilung und Reserven. Kommandant (K) nutzt Zielmarkierung, gezielte Unterbrechung und Ausweichfenster. Logistik (L) bietet begrenzten Ertrag und Ladungen innerhalb derselben Auszahlungsgrenzen. Jeder Baum bleibt auch ohne seine bevorzugte Wellenart nutzbar.
+
+| Paar | Möglicher Vorteil | Zielkonflikt |
+| --- | --- | --- |
+| A+D | Hauptkanone und stetige Drohnen ergänzen sich | Wenig direkte Hüllensicherung |
+| A+B | Kurze Gefechte und Rückwirkung abgewehrter Treffer | Weniger Heilungsreserve |
+| A+U | Schaden mit Erholung zwischen Druckspitzen | Heilung ersetzt keine gezielte Abwehr |
+| A+K | Präzise Haupttreffer auf markierte Ziele | Markierung bindet Zielwahl |
+| A+L | Schnelle Abschlüsse mit begrenztem Mehrertrag | Wirtschaftspunkte fehlen bei Schutz und Kontrolle |
+| D+B | Drohnenabfang und Bastion gegen Druckspitzen | Abfangereignisse können Bastion seltener aufladen |
+| D+U | Laufender Drohnenschaden und Erholung | Unterstützungsrollen kosten offensive Drohnenplätze |
+| D+K | Gemeinsame Zielwahl und Unterbrechung | Kontrolle verlangt passende Angriffsfenster |
+| D+L | Kontinuierlicher Schaden und Wirtschaftsbonus | Obergrenzen gelten auch bei vielen Abschüssen |
+| B+U | Schadensaufnahme und anschließende Heilung | Weniger Tempo bei zähen Einzelzielen |
+| B+K | Schutz, Konter und gezielte Unterbrechung | Ausweichen kann Konterfenster verkürzen |
+| B+L | Ausdauer und gesicherte Abschnittserträge | Mehrertrag entsteht erst bei erfolgreicher Abrechnung |
+| U+K | Erholung und kontrollierte Angriffslücken | Weniger unmittelbarer offensiver Druck |
+| U+L | Lange Versorgung und begrenzte Effizienz | Ressourcenlimits bleiben gemeinsam wirksam |
+| K+L | Zielkontrolle und planbare Abschnittsgewinne | Markierung und Wirtschaft benötigen Zeit oder Kills |
+
+Rumpf und Panzerung erhöhen die Reserve, Kanone und Antrieb verkürzen die Exposition. Schild und Reaktor verändern die verfügbaren Schutz- und Schadensfenster. Jäger liefern gleichmäßigen Einzelschaden, Bomber profitieren von Gruppen, Belagerungsdrohnen von Modulen. Schutz-, Stör- und Technikdrohnen belegen reguläre Plätze. Champion-Kapitän und Team, Forschung und Fertigung, Energieverteilung und Kommandobefehle bleiben bestehende Systeme mit ihren Grenzen. Es entstehen keine zusätzlichen Kampfboni aus der Wellenklassifikation.
+
+Der Vergleich [Build-Diversität](MOD_01_BUILD_AUSWERTUNG.md) enthält gleiche SP-Budgets, Einzelwellen und fortgesetzte Abschnitte. Reichweite, Tempo und wiederholbarer Ertrag werden getrennt bewertet. Eine universelle Dominanz ist erst nach längeren Läufen mit manueller Steuerung auszuschließen. Bei Gleichstand oder abgeschnittenen Abschnitten bleibt die Rangfolge offen. Spätere Modi erhalten nach MOD-08 eigene Begegnungsanforderungen.
+
+Die 30-Hz-Proben mit 24 SP je Build zeigen bei R9/W500 in der ursprünglichen Kurve 6/12 Einzelsiege für Arsenal und 7/12 für Arsenal+Überleben. Die übrigen Einzelbäume gewinnen dort keine Probe. Die 12 Fälle umfassen sechs Typen und zwei Seeds. Diese Kurve bevorzugt in diesem Vergleich schnellen Schaden deutlich. Bei R12/W491 erreichen dagegen alle Builds die Grenze von 20 Testwellen. Arsenal benötigt im Mittel 695,5 s für den Abschnitt, die Referenz 752,9 s. Arsenal+Logistik erzielt rechnerisch rund 53.061 wiederholbare Credits/h gegenüber 51.242 für Arsenal und 47.339 ohne SP. Die Erträge setzen die vorgeschlagene Prüfpunktabrechnung voraus und sind keine tatsächlich gebuchten Ressourcen.
+
+Feste Abflachungen der späten Druckkurve wurden zusätzlich im Messwerkzeug geprüft. Für t=max(0,(w−150)/100) werden H und Hb durch 1+a·t und D und Db durch 1+b·t geteilt. V1 verwendet a=0,07 und b=0,17, V2 a=0,15 und b=0,45. V3 und V4 verwenden V2 und teilen zusätzlich Hb durch 1+c·t und Db durch 1+0,60t, mit c=0,12 beziehungsweise 0,35. Die Kurven wachsen weiter und gelten für jeden Build gleich. Die [Auswertung](MOD_01_BUILD_AUSWERTUNG.md) stellt die Varianten für R9/W500 und zusammenhängende Abschnitte W491–510 gegenüber. Die Varianten sind noch keine freigegebenen Produktionswerte.
+
+V4 erlaubt in der isolierten R9/W500-Bossprobe 17/44 Siege. Im Abschnitt ab W491 schafft Arsenal in beiden Seeds vier Siege, Arsenal+Überleben jeweils neun. Arsenal ist im Vergleich am schnellsten je Sieg, Arsenal+Überleben führt bei Reichweite und gesicherten Credits/h. Das macht diese Kombination zu einem Prüfpunkt für Dominanz. Kein Lauf erreichte W510. Für eine Freigabe müssen längere Läufe, andere Bossarchetypen und manuelle Abwehr und Bewegung die Grenzen bestätigen. Die Daten belegen noch keine dauerhaft ausgeglichene Verteilung.
+
+Die vollständige Regression wurde wegen des Speicherbedarfs der Grafiktests in 32 isolierten Teilgruppen ausgeführt. Alle 955 Tests bestanden, ohne Fehler oder übersprungene Tests.
+
 ## Herausforderungen und Versorgung
 
 Eine Herausforderung gilt jeweils für den nächsten Abschnitt. Standard bleibt jederzeit wählbar. Bei fehlender Rolle bleibt die Option mit Begründung gesperrt. Keine Stapelung. Die folgenden Effekte sind die Messregeln, der Bonus gilt für wiederholbare Credits innerhalb des gemeinsamen Budgets.

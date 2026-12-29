@@ -1,0 +1,5848 @@
+{
+  "note": "Isolated W500 r12, seed 1901; energy and equipment vary together. This does not isolate individual effects.",
+  "results": [
+    {
+      "gear": "r12",
+      "build": "A",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 14.233,
+      "hull_pct": 97.98,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 1,
+        "activate_hangar_tech": 1,
+        "raw": 29872,
+        "applied": 5046.613030399999,
+        "prevented": 24825.3869696,
+        "hits": 4
+      },
+      "damage": {
+        "cannon": 367415,
+        "drone": 1827,
+        "research_delayed": 25176.42636286904,
+        "champion_v2": 65640
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 7,
+          "critical_salvos": 2,
+          "main_fired": 7,
+          "side_fired": 14,
+          "successful_salvos": 6,
+          "main_hits": 6,
+          "main_damage": 211629,
+          "critical_hits": 3,
+          "side_hits": 12,
+          "side_damage": 155786,
+          "cadence_salvos": 1
+        },
+        "drone_runtime": {
+          "shots": 7,
+          "shots_0": 4,
+          "shots_1": 1,
+          "shots_2": 2,
+          "hits": 5,
+          "damage": 1827
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 945,
+          "bomber_damage": 189,
+          "siege_damage": 693,
+          "barriers": 1,
+          "prevented": 14954.483712000001
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1375,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "druck",
+      "research_metrics": {
+        "ammo_fired": 1,
+        "research_delayed_damage": 25176.42636286904,
+        "mines_launched": 1
+      },
+      "energy_allocation": [
+        4,
+        2,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "A",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 45.3,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 4,
+        "healing": 0.0
+      },
+      "damage": {
+        "cannon": 771508,
+        "arsenal_splash": 30570,
+        "arsenal_pierce": 15285
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 21,
+          "critical_salvos": 10,
+          "main_fired": 21,
+          "side_fired": 42,
+          "successful_salvos": 21,
+          "main_hits": 19,
+          "main_damage": 222910.17212102853,
+          "critical_hits": 15,
+          "side_hits": 10,
+          "side_damage": 113499.34352397053,
+          "arsenal_splash_damage": 27851.776455499465,
+          "arsenal_pierce_damage": 14697.113413694215,
+          "cadence_salvos": 4
+        },
+        "drone_runtime": {},
+        "interior_hangar": {},
+        "command_room": {},
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 275,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "druck",
+      "research_metrics": {
+        "ammo_fired": 3
+      },
+      "energy_allocation": [
+        4,
+        2,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "AD",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 14.5,
+      "hull_pct": 97.99,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 1,
+        "activate_hangar_tech": 1,
+        "raw": 29872,
+        "applied": 5046.613030399999,
+        "prevented": 24825.3869696,
+        "hits": 4
+      },
+      "damage": {
+        "cannon": 326228,
+        "drone": 3415,
+        "research_delayed": 25176.42636286904,
+        "champion_v2": 72388,
+        "research_mine": 16036.893571006714
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 7,
+          "critical_salvos": 1,
+          "main_fired": 7,
+          "side_fired": 7,
+          "successful_salvos": 7,
+          "main_hits": 7,
+          "main_damage": 238819,
+          "critical_hits": 2,
+          "side_hits": 7,
+          "side_damage": 76919.883892446
+        },
+        "drone_runtime": {
+          "shots": 8,
+          "shots_0": 4,
+          "shots_1": 2,
+          "shots_2": 2,
+          "hits": 7,
+          "damage": 3415
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 1706,
+          "bomber_damage": 205,
+          "siege_damage": 1504,
+          "barriers": 1,
+          "prevented": 14954.483712000001
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1375,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "druck",
+      "research_metrics": {
+        "ammo_fired": 1,
+        "research_delayed_damage": 25176.42636286904,
+        "mines_launched": 1,
+        "mine_detonations": 1,
+        "research_mine_damage": 16036.893571006714
+      },
+      "energy_allocation": [
+        4,
+        2,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "AD",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 45.3,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 4,
+        "healing": 0.0
+      },
+      "damage": {
+        "cannon": 908703,
+        "drone": 570,
+        "arsenal_pierce": 17769
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 26,
+          "critical_salvos": 12,
+          "main_fired": 26,
+          "side_fired": 26,
+          "successful_salvos": 26,
+          "main_hits": 26,
+          "main_damage": 312864.29210049857,
+          "critical_hits": 13,
+          "side_hits": 5,
+          "side_damage": 47755.11341369421,
+          "arsenal_pierce_damage": 17769
+        },
+        "drone_runtime": {
+          "shots": 3,
+          "shots_0": 1,
+          "shots_1": 1,
+          "shots_2": 1,
+          "hits": 1,
+          "damage": 570
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "siege_damage": 570
+        },
+        "command_room": {},
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 275,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "druck",
+      "research_metrics": {
+        "ammo_fired": 3
+      },
+      "energy_allocation": [
+        4,
+        2,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "B",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 16.733,
+      "hull_pct": 99.35,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 1,
+        "activate_hangar_tech": 1,
+        "raw": 31710.581584430554,
+        "applied": 1886.5024491361746,
+        "prevented": 29824.079135294374,
+        "hits": 8
+      },
+      "damage": {
+        "drone": 3339,
+        "cannon": 297179,
+        "research_delayed": 22503.76963644982,
+        "champion_v2": 106467,
+        "research_mine": 15933.976721158022
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 10,
+          "critical_salvos": 1,
+          "main_fired": 10,
+          "side_fired": 0,
+          "successful_salvos": 10,
+          "main_hits": 10,
+          "main_damage": 284511.4574687139,
+          "critical_hits": 1
+        },
+        "drone_runtime": {
+          "shots": 11,
+          "shots_0": 6,
+          "shots_1": 3,
+          "shots_2": 2,
+          "hits": 9,
+          "damage": 3339
+        },
+        "bastion_runtime": {
+          "energy_stored": 0.6000000000000002,
+          "energy_overflow": 0.0,
+          "shield_activations": 1,
+          "raw": 31710.581584430554,
+          "prevented": 12842.785541694373,
+          "absorbed": 0.0,
+          "barrier_absorbed": 0.0,
+          "hp_lost": 1886.502449136111
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 1575,
+          "bomber_damage": 378,
+          "siege_damage": 1386,
+          "barriers": 1,
+          "prevented": 16783.156992000004
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1375,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "druck",
+      "research_metrics": {
+        "ammo_fired": 1,
+        "research_delayed_damage": 22503.76963644982,
+        "mines_launched": 1,
+        "mine_detonations": 1,
+        "research_mine_damage": 15933.976721158022
+      },
+      "energy_allocation": [
+        4,
+        2,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "B",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 46.533,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 11,
+        "healing": 0.0,
+        "activate_interior_command": 2,
+        "activate_bastion_discharge": 1
+      },
+      "damage": {
+        "drone": 17767,
+        "cannon": 801980,
+        "drone_splash": 1048,
+        "bastion": 3181.0021317038504
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 28,
+          "critical_salvos": 10,
+          "main_fired": 28,
+          "side_fired": 0,
+          "successful_salvos": 28,
+          "main_hits": 28,
+          "main_damage": 356962.4033824889,
+          "critical_hits": 10
+        },
+        "drone_runtime": {
+          "shots": 51,
+          "shots_0": 23,
+          "shots_1": 16,
+          "shots_2": 12,
+          "hits": 45,
+          "damage": 17767
+        },
+        "bastion_runtime": {
+          "energy_stored": 1.6533333333333444,
+          "energy_overflow": 0.0,
+          "energy_discarded_on_discharge": 0.0,
+          "energy_paid": 1.503333333333341,
+          "discharge_p_s": 1.503333333333341,
+          "discharges": 1,
+          "discharge_damage": 3181.0021317038504
+        },
+        "interior_hangar": {
+          "jam_shots": 3,
+          "hunter_damage": 5891,
+          "bomber_damage": 2592,
+          "siege_damage": 9284,
+          "splash_damage": 1048,
+          "jams": 1,
+          "delay_seconds": 2.0
+        },
+        "command_room": {
+          "casts_focus": 2
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 275,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "druck",
+      "research_metrics": {
+        "ammo_fired": 3
+      },
+      "energy_allocation": [
+        4,
+        2,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "BK",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 16.733,
+      "hull_pct": 98.91,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 1,
+        "activate_hangar_tech": 1,
+        "activate_dodge": 1,
+        "raw": 31710.581584430554,
+        "applied": 3017.553196746944,
+        "prevented": 28693.028387683607,
+        "hits": 8
+      },
+      "damage": {
+        "drone": 3448,
+        "cannon": 303281,
+        "research_delayed": 22503.76963644982,
+        "champion_v2": 106467,
+        "research_mine": 15933.976721158022
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 10,
+          "critical_salvos": 1,
+          "main_fired": 10,
+          "side_fired": 0,
+          "successful_salvos": 10,
+          "main_hits": 10,
+          "main_damage": 284402.4574687139,
+          "critical_hits": 1
+        },
+        "drone_runtime": {
+          "shots": 11,
+          "shots_0": 6,
+          "shots_1": 3,
+          "shots_2": 2,
+          "hits": 9,
+          "damage": 3448
+        },
+        "bastion_runtime": {
+          "energy_stored": 0.6000000000000002,
+          "energy_overflow": 0.0,
+          "shield_activations": 1,
+          "raw": 31710.581584430554,
+          "prevented": 12050.021002083606,
+          "absorbed": 0.0,
+          "barrier_absorbed": 0.0,
+          "hp_lost": 3017.5531967469724
+        },
+        "commander_runtime": {
+          "champion_activations": 5,
+          "champion_cooldown_total": 96.29629629629628,
+          "marks": 1,
+          "marked_seconds": 3.9999999999999996,
+          "manual_inputs": 2,
+          "dodge_activations": 1
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 1623,
+          "bomber_damage": 385,
+          "siege_damage": 1440,
+          "barriers": 1,
+          "prevented": 16173.599232000002
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1375,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "druck",
+      "research_metrics": {
+        "ammo_fired": 1,
+        "research_delayed_damage": 22503.76963644982,
+        "mines_launched": 1,
+        "mine_detonations": 1,
+        "research_mine_damage": 15933.976721158022
+      },
+      "energy_allocation": [
+        4,
+        2,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "BK",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 46.533,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 11,
+        "healing": 0.0,
+        "activate_interior_command": 2,
+        "activate_bastion_discharge": 1
+      },
+      "damage": {
+        "drone": 18001,
+        "cannon": 787533,
+        "drone_splash": 1048,
+        "bastion": 3173.948911899613
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 28,
+          "critical_salvos": 9,
+          "main_fired": 28,
+          "side_fired": 0,
+          "successful_salvos": 28,
+          "main_hits": 28,
+          "main_damage": 356735.4566022931,
+          "critical_hits": 9
+        },
+        "drone_runtime": {
+          "shots": 51,
+          "shots_0": 23,
+          "shots_1": 16,
+          "shots_2": 12,
+          "hits": 45,
+          "damage": 18001
+        },
+        "bastion_runtime": {
+          "energy_stored": 1.6500000000000035,
+          "energy_overflow": 0.0033333333333408063,
+          "energy_discarded_on_discharge": 0.0,
+          "energy_paid": 1.5,
+          "discharge_p_s": 1.5,
+          "discharges": 1,
+          "discharge_damage": 3173.948911899613
+        },
+        "commander_runtime": {
+          "champion_activations": 11,
+          "champion_cooldown_total": 207.40740740740736,
+          "marks": 4,
+          "marked_seconds": 1.7666666666666688
+        },
+        "interior_hangar": {
+          "jam_shots": 3,
+          "hunter_damage": 5963,
+          "bomber_damage": 2627,
+          "siege_damage": 9411,
+          "splash_damage": 1048,
+          "jams": 1,
+          "delay_seconds": 2.0
+        },
+        "command_room": {
+          "casts_focus": 2
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 275,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "druck",
+      "research_metrics": {
+        "ammo_fired": 3
+      },
+      "energy_allocation": [
+        4,
+        2,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "D",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 16.733,
+      "hull_pct": 97.91,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 2,
+        "activate_hangar_tech": 1,
+        "raw": 31389.3794074737,
+        "applied": 5298.613030399999,
+        "prevented": 26090.7663770737,
+        "hits": 8
+      },
+      "damage": {
+        "drone": 5934,
+        "cannon": 297179,
+        "research_delayed": 22503.76963644982,
+        "champion_v2": 106467,
+        "research_mine": 16066.298385249198
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 10,
+          "critical_salvos": 1,
+          "main_fired": 10,
+          "side_fired": 0,
+          "successful_salvos": 10,
+          "main_hits": 10,
+          "main_damage": 281784.1358046228,
+          "critical_hits": 1
+        },
+        "drone_runtime": {
+          "shots": 11,
+          "shots_0": 6,
+          "shots_1": 3,
+          "shots_2": 2,
+          "hits": 11,
+          "damage": 5934
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 2792,
+          "bomber_damage": 837,
+          "siege_damage": 2305,
+          "barriers": 1,
+          "prevented": 14954.483712000001,
+          "charges_gained": 1,
+          "gain_shield": 1
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1375,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "druck",
+      "research_metrics": {
+        "ammo_fired": 1,
+        "research_delayed_damage": 22503.76963644982,
+        "mines_launched": 1,
+        "mine_detonations": 1,
+        "research_mine_damage": 16066.298385249198
+      },
+      "energy_allocation": [
+        4,
+        2,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "D",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 46.633,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 11,
+        "healing": 0.0,
+        "activate_interior_command": 2
+      },
+      "damage": {
+        "drone": 20271,
+        "cannon": 780800,
+        "drone_splash": 1160
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 28,
+          "critical_salvos": 9,
+          "main_fired": 28,
+          "side_fired": 0,
+          "successful_salvos": 28,
+          "main_hits": 28,
+          "main_damage": 357527.4055141927,
+          "critical_hits": 9
+        },
+        "drone_runtime": {
+          "shots": 56,
+          "shots_0": 26,
+          "shots_1": 18,
+          "shots_2": 12,
+          "hits": 51,
+          "damage": 20271,
+          "sync_salvos": 1
+        },
+        "interior_hangar": {
+          "jam_shots": 3,
+          "hunter_damage": 7739,
+          "bomber_damage": 3990,
+          "siege_damage": 8542,
+          "splash_damage": 1160,
+          "jams": 1,
+          "delay_seconds": 2.0
+        },
+        "command_room": {
+          "casts_focus": 2
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 275,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "druck",
+      "research_metrics": {
+        "ammo_fired": 3
+      },
+      "energy_allocation": [
+        4,
+        2,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "DL",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 16.733,
+      "hull_pct": 97.91,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 2,
+        "activate_hangar_tech": 1,
+        "raw": 31389.3794074737,
+        "applied": 5298.613030399999,
+        "prevented": 26090.7663770737,
+        "hits": 8,
+        "activate_logistics": 1
+      },
+      "damage": {
+        "drone": 5806,
+        "cannon": 297179,
+        "research_delayed": 22503.76963644982,
+        "champion_v2": 106467,
+        "research_mine": 16036.893571006714,
+        "logistics": 539.5713150229342
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 10,
+          "critical_salvos": 1,
+          "main_fired": 10,
+          "side_fired": 0,
+          "successful_salvos": 10,
+          "main_hits": 10,
+          "main_damage": 281401.9693038423,
+          "critical_hits": 1
+        },
+        "drone_runtime": {
+          "shots": 11,
+          "shots_0": 6,
+          "shots_1": 3,
+          "shots_2": 2,
+          "hits": 11,
+          "damage": 5806
+        },
+        "logistics_runtime": {
+          "supply_seconds": 0.0,
+          "charges_gained": 1,
+          "charges_spent": 1,
+          "spend_activations": 1,
+          "damage": 539.5713150229342,
+          "eligible_kills": 1,
+          "bonus_cores": 0
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 2730,
+          "bomber_damage": 820,
+          "siege_damage": 2256,
+          "barriers": 1,
+          "prevented": 14954.483712000001,
+          "charges_gained": 1,
+          "gain_shield": 1
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1443,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "druck",
+      "research_metrics": {
+        "ammo_fired": 1,
+        "research_delayed_damage": 22503.76963644982,
+        "mines_launched": 1,
+        "mine_detonations": 1,
+        "research_mine_damage": 16036.893571006714
+      },
+      "energy_allocation": [
+        4,
+        2,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "DL",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 46.8,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 11,
+        "healing": 0.0,
+        "activate_interior_command": 2,
+        "activate_logistics": 5
+      },
+      "damage": {
+        "drone": 18963,
+        "cannon": 801980,
+        "logistics": 10791.426300458683,
+        "drone_splash": 1278,
+        "research_mine": 1991.5182857489413
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 27,
+          "critical_salvos": 11,
+          "main_fired": 27,
+          "side_fired": 0,
+          "successful_salvos": 27,
+          "main_hits": 27,
+          "main_damage": 345934.4609279851,
+          "critical_hits": 11
+        },
+        "drone_runtime": {
+          "shots": 55,
+          "shots_0": 26,
+          "shots_1": 17,
+          "shots_2": 12,
+          "hits": 50,
+          "damage": 18963
+        },
+        "logistics_runtime": {
+          "supply_seconds": 0.0,
+          "eligible_kills": 27,
+          "charges_gained": 18,
+          "bonus_cores": 0,
+          "charges_rate_limited": 9,
+          "charges_spent": 17,
+          "spend_activations": 5,
+          "damage": 10791.426300458683
+        },
+        "interior_hangar": {
+          "jam_shots": 3,
+          "hunter_damage": 6904,
+          "bomber_damage": 2878,
+          "siege_damage": 9181,
+          "splash_damage": 1278
+        },
+        "command_room": {
+          "casts_focus": 2
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 288,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "druck",
+      "research_metrics": {
+        "ammo_fired": 3,
+        "mines_launched": 1,
+        "mine_detonations": 1,
+        "research_mine_damage": 1991.5182857489413
+      },
+      "energy_allocation": [
+        4,
+        2,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "K",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 16.733,
+      "hull_pct": 97.89,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 2,
+        "activate_hangar_tech": 1,
+        "activate_dodge": 1,
+        "raw": 31710.581584430554,
+        "applied": 5351.613030399999,
+        "prevented": 26358.968554030555,
+        "hits": 8
+      },
+      "damage": {
+        "drone": 3502,
+        "commander": 674.4641437786678,
+        "cannon": 306332,
+        "research_delayed": 22503.76963644982,
+        "champion_v2": 106467,
+        "research_mine": 15933.976721158022
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 10,
+          "critical_salvos": 1,
+          "main_fired": 10,
+          "side_fired": 0,
+          "successful_salvos": 10,
+          "main_hits": 10,
+          "main_damage": 283673.99332493526,
+          "critical_hits": 1
+        },
+        "drone_runtime": {
+          "shots": 11,
+          "shots_0": 6,
+          "shots_1": 3,
+          "shots_2": 2,
+          "hits": 9,
+          "damage": 3502
+        },
+        "commander_runtime": {
+          "champion_activations": 5,
+          "champion_cooldown_total": 89.65517241379311,
+          "marks": 1,
+          "marked_seconds": 3.9999999999999996,
+          "manual_inputs": 3,
+          "dodge_activations": 1,
+          "chain_triggers": 1,
+          "chain_damage": 674.4641437786678
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 1647,
+          "bomber_damage": 389,
+          "siege_damage": 1466,
+          "barriers": 1,
+          "prevented": 14954.483712000001,
+          "charges_gained": 1,
+          "gain_shield": 1
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1375,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "druck",
+      "research_metrics": {
+        "ammo_fired": 1,
+        "research_delayed_damage": 22503.76963644982,
+        "mines_launched": 1,
+        "mine_detonations": 1,
+        "research_mine_damage": 15933.976721158022
+      },
+      "energy_allocation": [
+        4,
+        2,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "K",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 46.533,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 12,
+        "healing": 0.0,
+        "activate_interior_command": 2
+      },
+      "damage": {
+        "drone": 18115,
+        "commander": 3173.948911899613,
+        "cannon": 790902,
+        "drone_splash": 1048
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 28,
+          "critical_salvos": 9,
+          "main_fired": 28,
+          "side_fired": 0,
+          "successful_salvos": 28,
+          "main_hits": 28,
+          "main_damage": 356621.4566022931,
+          "critical_hits": 9
+        },
+        "drone_runtime": {
+          "shots": 51,
+          "shots_0": 23,
+          "shots_1": 16,
+          "shots_2": 12,
+          "hits": 45,
+          "damage": 18115
+        },
+        "commander_runtime": {
+          "champion_activations": 12,
+          "champion_cooldown_total": 213.79310344827587,
+          "marks": 4,
+          "marked_seconds": 1.7666666666666688,
+          "chain_triggers": 4,
+          "chain_damage": 3173.948911899613
+        },
+        "interior_hangar": {
+          "jam_shots": 3,
+          "hunter_damage": 5998,
+          "bomber_damage": 2643,
+          "siege_damage": 9474,
+          "splash_damage": 1048,
+          "jams": 1,
+          "delay_seconds": 2.0
+        },
+        "command_room": {
+          "casts_focus": 2
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 275,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "druck",
+      "research_metrics": {
+        "ammo_fired": 3
+      },
+      "energy_allocation": [
+        4,
+        2,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "L",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 16.733,
+      "hull_pct": 97.89,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 2,
+        "activate_hangar_tech": 1,
+        "raw": 31710.581584430554,
+        "applied": 5351.613030399999,
+        "prevented": 26358.968554030555,
+        "hits": 8,
+        "activate_logistics": 1
+      },
+      "damage": {
+        "drone": 3339,
+        "cannon": 297179,
+        "research_delayed": 22503.76963644982,
+        "champion_v2": 106467,
+        "research_mine": 15933.976721158022,
+        "logistics": 1438.8568400611578
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 10,
+          "critical_salvos": 1,
+          "main_fired": 10,
+          "side_fired": 0,
+          "successful_salvos": 10,
+          "main_hits": 10,
+          "main_damage": 283072.6006286528,
+          "critical_hits": 1
+        },
+        "drone_runtime": {
+          "shots": 11,
+          "shots_0": 6,
+          "shots_1": 3,
+          "shots_2": 2,
+          "hits": 9,
+          "damage": 3339
+        },
+        "logistics_runtime": {
+          "supply_seconds": 0.0,
+          "charges_gained": 1,
+          "salvage_windows": 1,
+          "charges_spent": 1,
+          "spend_activations": 1,
+          "damage": 1438.8568400611578,
+          "eligible_kills": 1,
+          "bonus_cores": 0
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 1575,
+          "bomber_damage": 378,
+          "siege_damage": 1386,
+          "barriers": 1,
+          "prevented": 14954.483712000001,
+          "charges_gained": 1,
+          "gain_shield": 1
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1514,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "druck",
+      "research_metrics": {
+        "ammo_fired": 1,
+        "research_delayed_damage": 22503.76963644982,
+        "mines_launched": 1,
+        "mine_detonations": 1,
+        "research_mine_damage": 15933.976721158022
+      },
+      "energy_allocation": [
+        4,
+        2,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "L",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 46.567,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 11,
+        "healing": 0.0,
+        "activate_interior_command": 2,
+        "activate_logistics": 5
+      },
+      "damage": {
+        "drone": 14913,
+        "cannon": 836927,
+        "logistics": 12589.99735053513,
+        "drone_splash": 1048
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 27,
+          "critical_salvos": 13,
+          "main_fired": 27,
+          "side_fired": 0,
+          "successful_salvos": 27,
+          "main_hits": 27,
+          "main_damage": 350407.4081636576,
+          "critical_hits": 13
+        },
+        "drone_runtime": {
+          "shots": 51,
+          "shots_0": 23,
+          "shots_1": 16,
+          "shots_2": 12,
+          "hits": 43,
+          "damage": 14913
+        },
+        "logistics_runtime": {
+          "supply_seconds": 0.0,
+          "eligible_kills": 27,
+          "charges_gained": 18,
+          "bonus_cores": 0,
+          "charges_rate_limited": 9,
+          "charges_spent": 17,
+          "spend_activations": 5,
+          "damage": 12589.99735053513
+        },
+        "interior_hangar": {
+          "jam_shots": 3,
+          "hunter_damage": 5413,
+          "bomber_damage": 2083,
+          "siege_damage": 7417,
+          "splash_damage": 1048,
+          "jams": 1,
+          "delay_seconds": 2.0
+        },
+        "command_room": {
+          "casts_focus": 2
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 302,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "druck",
+      "research_metrics": {
+        "ammo_fired": 3
+      },
+      "energy_allocation": [
+        4,
+        2,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "U",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 16.733,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 5351.6130304009,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 2,
+        "activate_hangar_tech": 1,
+        "raw": 31710.581584430554,
+        "applied": 5351.613030399999,
+        "prevented": 26358.968554030555,
+        "hits": 8
+      },
+      "damage": {
+        "drone": 3339,
+        "cannon": 297179,
+        "survival": 2398.880118726345,
+        "research_delayed": 22503.76963644982,
+        "champion_v2": 106467,
+        "research_mine": 15933.976721158022
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 10,
+          "critical_salvos": 1,
+          "main_fired": 10,
+          "side_fired": 0,
+          "successful_salvos": 10,
+          "main_hits": 10,
+          "main_damage": 282112.5773499876,
+          "critical_hits": 1
+        },
+        "drone_runtime": {
+          "shots": 11,
+          "shots_0": 6,
+          "shots_1": 3,
+          "shots_2": 2,
+          "hits": 9,
+          "damage": 3339
+        },
+        "survival_runtime": {
+          "requested": 47606.698961460264,
+          "regen_requested": 527.1000000000032,
+          "actual": 5351.6130304009,
+          "regen_actual": 81.89999999999988,
+          "excess": 42255.08593105915,
+          "regen_excess": 445.2000000000032,
+          "energy_stored": 2.139330879174703,
+          "energy_overflow": 0.25099612037478036,
+          "champion_requested": 32325.6119918592,
+          "champion_actual": 0.0,
+          "champion_excess": 32325.6119918592,
+          "drone_requested": 11963.5869696,
+          "drone_actual": 2479.3130304008955,
+          "drone_excess": 9484.273939199105,
+          "leech_discarded": 597.3766288,
+          "leech_requested": 2790.4,
+          "leech_actual": 2790.4,
+          "leech_excess": 0.0,
+          "energy_paid": 1.3337700051518018,
+          "energy_discarded": 0.8,
+          "pulse_units": 1.3337700051518018,
+          "pulse_damage": 2398.880118726345,
+          "incoming_raw": 31710.581584430554,
+          "hp_lost": 5351.613030400011
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 1575,
+          "bomber_damage": 378,
+          "siege_damage": 1386,
+          "barriers": 1,
+          "prevented": 14954.483712000001,
+          "charges_gained": 1,
+          "gain_shield": 1
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1375,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "druck",
+      "research_metrics": {
+        "ammo_fired": 1,
+        "research_delayed_damage": 22503.76963644982,
+        "mines_launched": 1,
+        "mine_detonations": 1,
+        "research_mine_damage": 15933.976721158022
+      },
+      "energy_allocation": [
+        4,
+        2,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "U",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 46.533,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 11,
+        "healing": 0.0,
+        "activate_interior_command": 2
+      },
+      "damage": {
+        "drone": 17767,
+        "cannon": 801980,
+        "survival": 7617.477388559071,
+        "drone_splash": 1048
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 28,
+          "critical_salvos": 10,
+          "main_fired": 28,
+          "side_fired": 0,
+          "successful_salvos": 28,
+          "main_hits": 28,
+          "main_damage": 352525.9281256336,
+          "critical_hits": 10
+        },
+        "drone_runtime": {
+          "shots": 51,
+          "shots_0": 23,
+          "shots_1": 16,
+          "shots_2": 12,
+          "hits": 45,
+          "damage": 17767
+        },
+        "survival_runtime": {
+          "requested": 99016.88815012207,
+          "regen_requested": 1465.7999999999627,
+          "actual": 0.0,
+          "regen_actual": 0.0,
+          "excess": 99016.88815012207,
+          "regen_excess": 1465.7999999999627,
+          "energy_stored": 7.5198743723289585,
+          "energy_overflow": 0.7529883611243411,
+          "champion_requested": 64651.2239837184,
+          "champion_actual": 0.0,
+          "champion_excess": 64651.2239837184,
+          "drone_requested": 32899.8641664,
+          "drone_actual": 0.0,
+          "drone_excess": 32899.8641664,
+          "leech_discarded": 0.0,
+          "leech_requested": 0.0,
+          "leech_actual": 0.0,
+          "leech_excess": 0.0,
+          "energy_paid": 3.5999999999999996,
+          "energy_discarded": 2.4000000000000004,
+          "pulse_units": 3.5999999999999996,
+          "pulse_damage": 7617.477388559071
+        },
+        "interior_hangar": {
+          "jam_shots": 3,
+          "hunter_damage": 5891,
+          "bomber_damage": 2592,
+          "siege_damage": 9284,
+          "splash_damage": 1048,
+          "jams": 1,
+          "delay_seconds": 2.0
+        },
+        "command_room": {
+          "casts_focus": 2
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 275,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "druck",
+      "research_metrics": {
+        "ammo_fired": 3
+      },
+      "energy_allocation": [
+        4,
+        2,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "A",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 14.067,
+      "hull_pct": 98.23,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 1,
+        "activate_hangar_tech": 1,
+        "raw": 29872,
+        "applied": 4441.019466752,
+        "prevented": 25430.980533248003,
+        "hits": 4
+      },
+      "damage": {
+        "cannon": 429871,
+        "drone": 2205,
+        "champion_v2": 28831
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 10,
+          "critical_salvos": 5,
+          "main_fired": 10,
+          "side_fired": 20,
+          "successful_salvos": 10,
+          "main_hits": 10,
+          "main_damage": 239013.20382632175,
+          "critical_hits": 13,
+          "side_hits": 18,
+          "side_damage": 162706,
+          "cadence_salvos": 2
+        },
+        "drone_runtime": {
+          "shots": 7,
+          "shots_0": 3,
+          "shots_1": 2,
+          "shots_2": 2,
+          "hits": 6,
+          "damage": 2205
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 945,
+          "bomber_damage": 567,
+          "siege_damage": 693,
+          "barriers": 1,
+          "prevented": 14954.483712000001
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1375,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "schutz",
+      "research_metrics": {},
+      "energy_allocation": [
+        2,
+        2,
+        4
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "A",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 45.367,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 4,
+        "healing": 0.0
+      },
+      "damage": {
+        "cannon": 499323,
+        "arsenal_splash": 36236,
+        "arsenal_pierce": 11364
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 43,
+          "critical_salvos": 19,
+          "main_fired": 43,
+          "side_fired": 86,
+          "successful_salvos": 28,
+          "main_hits": 22,
+          "main_damage": 257353.98120028077,
+          "critical_hits": 11,
+          "side_hits": 17,
+          "side_damage": 76258.53444471832,
+          "arsenal_splash_damage": 36236,
+          "cadence_salvos": 6,
+          "arsenal_pierce_damage": 9109.88986919368
+        },
+        "drone_runtime": {},
+        "interior_hangar": {},
+        "command_room": {},
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 275,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "schutz",
+      "research_metrics": {},
+      "energy_allocation": [
+        2,
+        2,
+        4
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "AD",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 14.433,
+      "hull_pct": 98.23,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 1,
+        "activate_hangar_tech": 1,
+        "raw": 29872,
+        "applied": 4441.019466752,
+        "prevented": 25430.980533248003,
+        "hits": 4
+      },
+      "damage": {
+        "cannon": 362886,
+        "drone": 3483,
+        "champion_v2": 72388
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 11,
+          "critical_salvos": 5,
+          "main_fired": 11,
+          "side_fired": 11,
+          "successful_salvos": 11,
+          "main_hits": 11,
+          "main_damage": 271806.20382632175,
+          "critical_hits": 9,
+          "side_hits": 10,
+          "side_damage": 85078
+        },
+        "drone_runtime": {
+          "shots": 9,
+          "shots_0": 4,
+          "shots_1": 3,
+          "shots_2": 2,
+          "hits": 8,
+          "damage": 3483
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 1364,
+          "bomber_damage": 615,
+          "siege_damage": 1504,
+          "barriers": 1,
+          "prevented": 14954.483712000001
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1375,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "schutz",
+      "research_metrics": {},
+      "energy_allocation": [
+        2,
+        2,
+        4
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "AD",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 45.433,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 7,
+        "healing": 0.0,
+        "activate_interior_command": 1
+      },
+      "damage": {
+        "cannon": 595659,
+        "arsenal_pierce": 16472,
+        "drone": 1813,
+        "drone_splash": 142
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 47,
+          "critical_salvos": 20,
+          "main_fired": 47,
+          "side_fired": 47,
+          "successful_salvos": 29,
+          "main_hits": 25,
+          "main_damage": 286413.28553472273,
+          "critical_hits": 18,
+          "side_hits": 14,
+          "side_damage": 74118.11997947001,
+          "arsenal_pierce_damage": 16472
+        },
+        "drone_runtime": {
+          "shots": 6,
+          "shots_0": 2,
+          "shots_1": 2,
+          "shots_2": 2,
+          "hits": 4,
+          "damage": 1813
+        },
+        "interior_hangar": {
+          "jam_shots": 2,
+          "hunter_damage": 518,
+          "splash_damage": 142,
+          "bomber_damage": 155,
+          "siege_damage": 1140
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 275,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "schutz",
+      "research_metrics": {},
+      "energy_allocation": [
+        2,
+        2,
+        4
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "B",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 17.067,
+      "hull_pct": 99.32,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 2,
+        "activate_hangar_tech": 1,
+        "raw": 38581.99401051104,
+        "applied": 1978.0477645373462,
+        "prevented": 36603.9462459737,
+        "hits": 9
+      },
+      "damage": {
+        "cannon": 327405,
+        "drone": 4536,
+        "champion_v2": 106467,
+        "bastion": 693.85926490362
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 18,
+          "critical_salvos": 4,
+          "main_fired": 18,
+          "side_fired": 0,
+          "successful_salvos": 17,
+          "main_hits": 17,
+          "main_damage": 321058.34456141817,
+          "critical_hits": 4
+        },
+        "drone_runtime": {
+          "shots": 12,
+          "shots_0": 6,
+          "shots_1": 4,
+          "shots_2": 2,
+          "hits": 12,
+          "damage": 4536
+        },
+        "bastion_runtime": {
+          "energy_stored": 0.819880923087089,
+          "energy_overflow": 0.0,
+          "shield_activations": 2,
+          "raw": 38581.99401051104,
+          "prevented": 15625.707574256976,
+          "absorbed": 3727.2112920434483,
+          "barrier_absorbed": 0.0,
+          "hp_lost": 1978.0477645373321,
+          "reflection_requested": 816.3050175336706,
+          "reflection_damage": 693.85926490362
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 2205,
+          "bomber_damage": 945,
+          "siege_damage": 1386,
+          "barriers": 1,
+          "prevented": 16783.156992000004,
+          "charges_gained": 1,
+          "gain_shield": 1
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1375,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "schutz",
+      "research_metrics": {},
+      "energy_allocation": [
+        2,
+        2,
+        4
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "B",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 46.267,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 11,
+        "healing": 0.0,
+        "activate_interior_command": 2,
+        "activate_bastion_discharge": 1
+      },
+      "damage": {
+        "cannon": 661998,
+        "drone": 15536,
+        "drone_splash": 786,
+        "bastion": 3173.948911899629
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 49,
+          "critical_salvos": 22,
+          "main_fired": 49,
+          "side_fired": 0,
+          "successful_salvos": 38,
+          "main_hits": 38,
+          "main_damage": 359462.45660229307,
+          "critical_hits": 16
+        },
+        "drone_runtime": {
+          "shots": 52,
+          "shots_0": 24,
+          "shots_1": 16,
+          "shots_2": 12,
+          "hits": 45,
+          "damage": 15536
+        },
+        "bastion_runtime": {
+          "energy_stored": 1.7366666666666797,
+          "energy_overflow": 0.0,
+          "energy_discarded_on_discharge": 0.0,
+          "energy_paid": 1.5000000000000075,
+          "discharge_p_s": 1.5000000000000075,
+          "discharges": 1,
+          "discharge_damage": 3173.948911899629
+        },
+        "interior_hangar": {
+          "jam_shots": 3,
+          "hunter_damage": 5975,
+          "bomber_damage": 2723,
+          "siege_damage": 6838,
+          "splash_damage": 786,
+          "jams": 1,
+          "delay_seconds": 2.0
+        },
+        "command_room": {
+          "casts_focus": 2
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 275,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "schutz",
+      "research_metrics": {},
+      "energy_allocation": [
+        2,
+        2,
+        4
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "BK",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 17.067,
+      "hull_pct": 98.89,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 2,
+        "activate_hangar_tech": 1,
+        "activate_dodge": 1,
+        "raw": 38581.99401051104,
+        "applied": 3071.119747275683,
+        "prevented": 35510.87426323536,
+        "hits": 9
+      },
+      "damage": {
+        "cannon": 335218,
+        "drone": 4659,
+        "champion_v2": 106467,
+        "bastion": 386.3678499138373
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 18,
+          "critical_salvos": 4,
+          "main_fired": 18,
+          "side_fired": 0,
+          "successful_salvos": 17,
+          "main_hits": 17,
+          "main_damage": 321242.8359764079,
+          "critical_hits": 4
+        },
+        "drone_runtime": {
+          "shots": 12,
+          "shots_0": 6,
+          "shots_1": 4,
+          "shots_2": 2,
+          "hits": 12,
+          "damage": 4659
+        },
+        "bastion_runtime": {
+          "energy_stored": 0.8300646134894512,
+          "energy_overflow": 0.0,
+          "shield_activations": 2,
+          "raw": 38581.99401051104,
+          "prevented": 14661.157723994194,
+          "absorbed": 3787.920097194484,
+          "barrier_absorbed": 0.0,
+          "hp_lost": 3071.119747275661,
+          "reflection_requested": 454.550411663338,
+          "reflection_damage": 386.3678499138373
+        },
+        "commander_runtime": {
+          "champion_activations": 5,
+          "champion_cooldown_total": 96.29629629629628,
+          "marks": 1,
+          "marked_seconds": 3.9999999999999996,
+          "manual_inputs": 3,
+          "dodge_activations": 1
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 2253,
+          "bomber_damage": 966,
+          "siege_damage": 1440,
+          "barriers": 1,
+          "prevented": 16173.599232000002,
+          "charges_gained": 1,
+          "gain_shield": 1
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1375,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "schutz",
+      "research_metrics": {},
+      "energy_allocation": [
+        2,
+        2,
+        4
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "BK",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 46.267,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 11,
+        "healing": 0.0,
+        "activate_interior_command": 2,
+        "activate_bastion_discharge": 1
+      },
+      "damage": {
+        "cannon": 665532,
+        "drone": 15706,
+        "drone_splash": 786,
+        "bastion": 3173.948911899613
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 49,
+          "critical_salvos": 21,
+          "main_fired": 49,
+          "side_fired": 0,
+          "successful_salvos": 38,
+          "main_hits": 38,
+          "main_damage": 359292.45660229307,
+          "critical_hits": 16
+        },
+        "drone_runtime": {
+          "shots": 52,
+          "shots_0": 24,
+          "shots_1": 16,
+          "shots_2": 12,
+          "hits": 45,
+          "damage": 15706
+        },
+        "bastion_runtime": {
+          "energy_stored": 1.7366666666666721,
+          "energy_overflow": 7.47275505363909e-15,
+          "energy_discarded_on_discharge": 0.0,
+          "energy_paid": 1.5,
+          "discharge_p_s": 1.5,
+          "discharges": 1,
+          "discharge_damage": 3173.948911899613
+        },
+        "commander_runtime": {
+          "champion_activations": 11,
+          "champion_cooldown_total": 207.40740740740736,
+          "marks": 4,
+          "marked_seconds": 1.8000000000000023
+        },
+        "interior_hangar": {
+          "jam_shots": 3,
+          "hunter_damage": 6017,
+          "bomber_damage": 2757,
+          "siege_damage": 6932,
+          "splash_damage": 786,
+          "jams": 1,
+          "delay_seconds": 2.0
+        },
+        "command_room": {
+          "casts_focus": 2
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 275,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "schutz",
+      "research_metrics": {},
+      "energy_allocation": [
+        2,
+        2,
+        4
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "D",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 17.433,
+      "hull_pct": 96.51,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 2,
+        "activate_hangar_tech": 1,
+        "raw": 38295.19212876455,
+        "applied": 8810.219466752,
+        "prevented": 29484.97266201256,
+        "hits": 8
+      },
+      "damage": {
+        "cannon": 327404,
+        "drone": 7819,
+        "champion_v2": 106467
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 18,
+          "critical_salvos": 3,
+          "main_fired": 18,
+          "side_fired": 0,
+          "successful_salvos": 18,
+          "main_hits": 18,
+          "main_damage": 318469.20382632175,
+          "critical_hits": 3
+        },
+        "drone_runtime": {
+          "shots": 14,
+          "shots_0": 7,
+          "shots_1": 4,
+          "shots_2": 3,
+          "hits": 14,
+          "damage": 7819
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 3141,
+          "bomber_damage": 836,
+          "siege_damage": 3842,
+          "barriers": 1,
+          "prevented": 14954.483712000001,
+          "charges_gained": 1,
+          "gain_shield": 1
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1375,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "schutz",
+      "research_metrics": {},
+      "energy_allocation": [
+        2,
+        2,
+        4
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "D",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 46.3,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 11,
+        "healing": 0.0,
+        "activate_interior_command": 2
+      },
+      "damage": {
+        "cannon": 650218,
+        "drone": 16311,
+        "drone_splash": 870
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 50,
+          "critical_salvos": 17,
+          "main_fired": 50,
+          "side_fired": 0,
+          "successful_salvos": 38,
+          "main_hits": 38,
+          "main_damage": 361777.4055141927,
+          "critical_hits": 15
+        },
+        "drone_runtime": {
+          "shots": 55,
+          "shots_0": 26,
+          "shots_1": 17,
+          "shots_2": 12,
+          "hits": 47,
+          "damage": 16311,
+          "sync_salvos": 1
+        },
+        "interior_hangar": {
+          "jam_shots": 3,
+          "hunter_damage": 7301,
+          "bomber_damage": 3180,
+          "siege_damage": 5830,
+          "splash_damage": 870,
+          "jams": 1,
+          "delay_seconds": 2.0
+        },
+        "command_room": {
+          "casts_focus": 2
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 275,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "schutz",
+      "research_metrics": {},
+      "energy_allocation": [
+        2,
+        2,
+        4
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "DL",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 17.433,
+      "hull_pct": 96.51,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 2,
+        "activate_hangar_tech": 1,
+        "raw": 38295.19212876455,
+        "applied": 8810.219466752,
+        "prevented": 29484.97266201256,
+        "hits": 8,
+        "activate_logistics": 1
+      },
+      "damage": {
+        "cannon": 327404,
+        "drone": 7651,
+        "champion_v2": 106467,
+        "logistics": 539.5713150229342
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 18,
+          "critical_salvos": 3,
+          "main_fired": 18,
+          "side_fired": 0,
+          "successful_salvos": 18,
+          "main_hits": 18,
+          "main_damage": 318097.6325112988,
+          "critical_hits": 3
+        },
+        "drone_runtime": {
+          "shots": 14,
+          "shots_0": 7,
+          "shots_1": 4,
+          "shots_2": 3,
+          "hits": 14,
+          "damage": 7651
+        },
+        "logistics_runtime": {
+          "supply_seconds": 0.0,
+          "charges_gained": 1,
+          "charges_spent": 1,
+          "spend_activations": 1,
+          "damage": 539.5713150229342,
+          "eligible_kills": 1,
+          "bonus_cores": 0
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 3071,
+          "bomber_damage": 820,
+          "siege_damage": 3760,
+          "barriers": 1,
+          "prevented": 14954.483712000001,
+          "charges_gained": 1,
+          "gain_shield": 1
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1443,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "schutz",
+      "research_metrics": {},
+      "energy_allocation": [
+        2,
+        2,
+        4
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "DL",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 46.4,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 11,
+        "healing": 0.0,
+        "activate_interior_command": 2,
+        "activate_logistics": 5
+      },
+      "damage": {
+        "cannon": 573063,
+        "drone": 18018,
+        "logistics": 11426.216082838606,
+        "drone_splash": 852
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 49,
+          "critical_salvos": 17,
+          "main_fired": 49,
+          "side_fired": 0,
+          "successful_salvos": 34,
+          "main_hits": 34,
+          "main_damage": 348798.23514717957,
+          "critical_hits": 13
+        },
+        "drone_runtime": {
+          "shots": 56,
+          "shots_0": 26,
+          "shots_1": 17,
+          "shots_2": 13,
+          "hits": 48,
+          "damage": 18018
+        },
+        "logistics_runtime": {
+          "supply_seconds": 0.0,
+          "eligible_kills": 26,
+          "charges_gained": 20,
+          "bonus_cores": 1,
+          "charges_spent": 18,
+          "spend_activations": 5,
+          "damage": 11290.17036701313,
+          "charges_rate_limited": 5,
+          "charges_discarded": 1
+        },
+        "interior_hangar": {
+          "jam_shots": 3,
+          "hunter_damage": 6359,
+          "bomber_damage": 3105,
+          "siege_damage": 8554,
+          "splash_damage": 852,
+          "jams": 2,
+          "delay_seconds": 4.0
+        },
+        "command_room": {
+          "casts_focus": 2
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 288,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "schutz",
+      "research_metrics": {},
+      "energy_allocation": [
+        2,
+        2,
+        4
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "K",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 16.7,
+      "hull_pct": 98.16,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 2,
+        "activate_hangar_tech": 1,
+        "activate_dodge": 1,
+        "raw": 31502.994010511044,
+        "applied": 4678.619466752001,
+        "prevented": 26824.374543759055,
+        "hits": 8
+      },
+      "damage": {
+        "cannon": 323599,
+        "commander": 1348.9282875573356,
+        "drone": 3902,
+        "champion_v2": 106467
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 17,
+          "critical_salvos": 4,
+          "main_fired": 17,
+          "side_fired": 0,
+          "successful_salvos": 16,
+          "main_hits": 16,
+          "main_damage": 321037.2755387644,
+          "critical_hits": 4
+        },
+        "drone_runtime": {
+          "shots": 12,
+          "shots_0": 6,
+          "shots_1": 4,
+          "shots_2": 2,
+          "hits": 10,
+          "damage": 3902
+        },
+        "commander_runtime": {
+          "champion_activations": 5,
+          "champion_cooldown_total": 89.65517241379311,
+          "marks": 1,
+          "marked_seconds": 3.9999999999999996,
+          "chain_triggers": 1,
+          "chain_damage": 1348.9282875573356,
+          "manual_inputs": 3,
+          "dodge_activations": 1
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 1647,
+          "bomber_damage": 789,
+          "siege_damage": 1466,
+          "barriers": 1,
+          "prevented": 14954.483712000001,
+          "charges_gained": 1,
+          "gain_shield": 1
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1375,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "schutz",
+      "research_metrics": {},
+      "energy_allocation": [
+        2,
+        2,
+        4
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "K",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 46.267,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 12,
+        "healing": 0.0,
+        "activate_interior_command": 2
+      },
+      "damage": {
+        "cannon": 667298,
+        "drone": 15791,
+        "drone_splash": 786,
+        "commander": 2380.4616839247096
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 49,
+          "critical_salvos": 21,
+          "main_fired": 49,
+          "side_fired": 0,
+          "successful_salvos": 38,
+          "main_hits": 38,
+          "main_damage": 360000.943830268,
+          "critical_hits": 16
+        },
+        "drone_runtime": {
+          "shots": 52,
+          "shots_0": 24,
+          "shots_1": 16,
+          "shots_2": 12,
+          "hits": 45,
+          "damage": 15791
+        },
+        "commander_runtime": {
+          "champion_activations": 12,
+          "champion_cooldown_total": 213.79310344827587,
+          "marks": 4,
+          "marked_seconds": 1.8000000000000023,
+          "chain_triggers": 3,
+          "chain_damage": 2380.4616839247096
+        },
+        "interior_hangar": {
+          "jam_shots": 3,
+          "hunter_damage": 6038,
+          "bomber_damage": 2773,
+          "siege_damage": 6980,
+          "splash_damage": 786,
+          "jams": 1,
+          "delay_seconds": 2.0
+        },
+        "command_room": {
+          "casts_focus": 2
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 275,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "schutz",
+      "research_metrics": {},
+      "energy_allocation": [
+        2,
+        2,
+        4
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "L",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 17.067,
+      "hull_pct": 96.49,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 2,
+        "activate_hangar_tech": 1,
+        "raw": 38581.99401051104,
+        "applied": 8851.579466752002,
+        "prevented": 29730.414543759056,
+        "hits": 9,
+        "activate_logistics": 1
+      },
+      "damage": {
+        "cannon": 327405,
+        "drone": 4536,
+        "champion_v2": 106467,
+        "logistics": 1438.8568400611578
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 18,
+          "critical_salvos": 4,
+          "main_fired": 18,
+          "side_fired": 0,
+          "successful_salvos": 17,
+          "main_hits": 17,
+          "main_damage": 320313.3469862606,
+          "critical_hits": 4
+        },
+        "drone_runtime": {
+          "shots": 12,
+          "shots_0": 6,
+          "shots_1": 4,
+          "shots_2": 2,
+          "hits": 12,
+          "damage": 4536
+        },
+        "logistics_runtime": {
+          "supply_seconds": 0.0,
+          "charges_gained": 1,
+          "salvage_windows": 1,
+          "charges_spent": 1,
+          "spend_activations": 1,
+          "damage": 1438.8568400611578,
+          "eligible_kills": 1,
+          "bonus_cores": 0
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 2205,
+          "bomber_damage": 945,
+          "siege_damage": 1386,
+          "barriers": 1,
+          "prevented": 14954.483712000001,
+          "charges_gained": 1,
+          "gain_shield": 1
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1514,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "schutz",
+      "research_metrics": {},
+      "energy_allocation": [
+        2,
+        2,
+        4
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "L",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 46.6,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 11,
+        "healing": 0.0,
+        "activate_interior_command": 2,
+        "activate_logistics": 5
+      },
+      "damage": {
+        "cannon": 650216,
+        "drone": 14768,
+        "logistics": 14071.173509421616,
+        "drone_splash": 655
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 51,
+          "critical_salvos": 17,
+          "main_fired": 51,
+          "side_fired": 0,
+          "successful_salvos": 40,
+          "main_hits": 40,
+          "main_damage": 349464.23200477107,
+          "critical_hits": 13
+        },
+        "drone_runtime": {
+          "shots": 50,
+          "shots_0": 23,
+          "shots_1": 16,
+          "shots_2": 11,
+          "hits": 48,
+          "damage": 14768
+        },
+        "logistics_runtime": {
+          "supply_seconds": 0.0,
+          "eligible_kills": 27,
+          "charges_gained": 20,
+          "bonus_cores": 0,
+          "charges_spent": 19,
+          "spend_activations": 5,
+          "damage": 14071.173509421616,
+          "charges_rate_limited": 7
+        },
+        "interior_hangar": {
+          "jam_shots": 3,
+          "hunter_damage": 5736,
+          "bomber_damage": 2720,
+          "siege_damage": 6312,
+          "splash_damage": 655,
+          "jams": 2,
+          "delay_seconds": 4.0
+        },
+        "command_room": {
+          "casts_focus": 2
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 302,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "schutz",
+      "research_metrics": {},
+      "energy_allocation": [
+        2,
+        2,
+        4
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "U",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 17.067,
+      "hull_pct": 98.4,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 4853.748116257395,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 2,
+        "activate_hangar_tech": 1,
+        "raw": 38581.99401051104,
+        "applied": 8851.579466752002,
+        "prevented": 29730.414543759056,
+        "hits": 9
+      },
+      "damage": {
+        "cannon": 327405,
+        "drone": 4536,
+        "survival": 2945.057846141135,
+        "champion_v2": 106467
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 18,
+          "critical_salvos": 4,
+          "main_fired": 18,
+          "side_fired": 0,
+          "successful_salvos": 17,
+          "main_hits": 17,
+          "main_damage": 318807.14598018065,
+          "critical_hits": 4
+        },
+        "drone_runtime": {
+          "shots": 12,
+          "shots_0": 6,
+          "shots_1": 4,
+          "shots_2": 2,
+          "hits": 12,
+          "damage": 4536
+        },
+        "survival_runtime": {
+          "requested": 48378.69935336481,
+          "regen_requested": 537.6000000000028,
+          "actual": 4853.748116257395,
+          "regen_actual": 83.99999999999987,
+          "excess": 43524.95123710719,
+          "regen_excess": 453.60000000000326,
+          "energy_stored": 2.445026160256491,
+          "energy_overflow": 0.25099612037478036,
+          "champion_requested": 32325.6119918592,
+          "champion_actual": 0.0,
+          "champion_excess": 32325.6119918592,
+          "drone_requested": 11963.5869696,
+          "drone_actual": 1217.847724352876,
+          "drone_excess": 10745.739245247125,
+          "leech_discarded": 500.95325760000003,
+          "leech_requested": 3551.9003919045163,
+          "leech_actual": 3551.9003919045163,
+          "leech_excess": 0.0,
+          "energy_paid": 1.6374431502252618,
+          "energy_discarded": 0.8,
+          "pulse_units": 1.6374431502252618,
+          "pulse_damage": 2945.057846141135,
+          "incoming_raw": 38581.99401051104,
+          "hp_lost": 8851.57946675198
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 2205,
+          "bomber_damage": 945,
+          "siege_damage": 1386,
+          "barriers": 1,
+          "prevented": 14954.483712000001,
+          "charges_gained": 1,
+          "gain_shield": 1
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1375,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "schutz",
+      "research_metrics": {},
+      "energy_allocation": [
+        2,
+        2,
+        4
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "U",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 46.267,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 11,
+        "healing": 0.0,
+        "activate_interior_command": 2
+      },
+      "damage": {
+        "cannon": 661998,
+        "drone": 15536,
+        "drone_splash": 786,
+        "survival": 9205.154430104363
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 49,
+          "critical_salvos": 22,
+          "main_fired": 49,
+          "side_fired": 0,
+          "successful_salvos": 38,
+          "main_hits": 38,
+          "main_damage": 353431.25108408835,
+          "critical_hits": 16
+        },
+        "drone_runtime": {
+          "shots": 52,
+          "shots_0": 24,
+          "shots_1": 16,
+          "shots_2": 12,
+          "hits": 45,
+          "damage": 15536
+        },
+        "survival_runtime": {
+          "requested": 99008.48815012205,
+          "regen_requested": 1457.399999999963,
+          "actual": 0.0,
+          "regen_actual": 0.0,
+          "excess": 99008.48815012205,
+          "regen_excess": 1457.399999999963,
+          "energy_stored": 7.76884835669541,
+          "energy_overflow": 0.5019922407495607,
+          "champion_requested": 64651.2239837184,
+          "champion_actual": 0.0,
+          "champion_excess": 64651.2239837184,
+          "drone_requested": 32899.8641664,
+          "drone_actual": 0.0,
+          "drone_excess": 32899.8641664,
+          "leech_discarded": 0.0,
+          "leech_requested": 0.0,
+          "leech_actual": 0.0,
+          "leech_excess": 0.0,
+          "energy_paid": 4.35033204012493,
+          "energy_discarded": 1.9006640802498553,
+          "pulse_units": 4.35033204012493,
+          "pulse_damage": 9205.154430104363
+        },
+        "interior_hangar": {
+          "jam_shots": 3,
+          "hunter_damage": 5975,
+          "bomber_damage": 2723,
+          "siege_damage": 6838,
+          "splash_damage": 786,
+          "jams": 1,
+          "delay_seconds": 2.0
+        },
+        "command_room": {
+          "casts_focus": 2
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 275,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "schutz",
+      "research_metrics": {},
+      "energy_allocation": [
+        2,
+        2,
+        4
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "A",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 13.733,
+      "hull_pct": 97.98,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 1,
+        "activate_hangar_tech": 1,
+        "raw": 29872,
+        "applied": 5046.613030399999,
+        "prevented": 24825.3869696,
+        "hits": 4
+      },
+      "damage": {
+        "cannon": 413628,
+        "drone": 2381,
+        "champion_v2": 28831
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 9,
+          "critical_salvos": 4,
+          "main_fired": 9,
+          "side_fired": 18,
+          "successful_salvos": 9,
+          "main_hits": 9,
+          "main_damage": 251034,
+          "critical_hits": 11,
+          "side_hits": 17,
+          "side_damage": 150509.20382632175,
+          "cadence_salvos": 2
+        },
+        "drone_runtime": {
+          "shots": 6,
+          "shots_0": 3,
+          "shots_1": 2,
+          "shots_2": 1,
+          "hits": 6,
+          "damage": 2381
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 1020,
+          "bomber_damage": 612,
+          "siege_damage": 749,
+          "barriers": 1,
+          "prevented": 14954.483712000001
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1375,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "standard",
+      "research_metrics": {},
+      "energy_allocation": [
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "A",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 45.367,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 4,
+        "healing": 0.0
+      },
+      "damage": {
+        "cannon": 544259,
+        "arsenal_splash": 39138,
+        "arsenal_pierce": 8182
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 44,
+          "critical_salvos": 20,
+          "main_fired": 44,
+          "side_fired": 88,
+          "successful_salvos": 29,
+          "main_hits": 22,
+          "main_damage": 248314.98120028077,
+          "critical_hits": 12,
+          "side_hits": 17,
+          "side_damage": 84218.31090021778,
+          "arsenal_splash_damage": 39138,
+          "cadence_salvos": 6,
+          "arsenal_pierce_damage": 7287.113413694215
+        },
+        "drone_runtime": {},
+        "interior_hangar": {},
+        "command_room": {},
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 275,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "standard",
+      "research_metrics": {},
+      "energy_allocation": [
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "AD",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 14.433,
+      "hull_pct": 97.99,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 1,
+        "activate_hangar_tech": 1,
+        "raw": 29872,
+        "applied": 5046.613030399999,
+        "prevented": 24825.3869696,
+        "hits": 4
+      },
+      "damage": {
+        "cannon": 391914,
+        "drone": 3764,
+        "champion_v2": 72388
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 11,
+          "critical_salvos": 5,
+          "main_fired": 11,
+          "side_fired": 11,
+          "successful_salvos": 11,
+          "main_hits": 11,
+          "main_damage": 264721.20382632175,
+          "critical_hits": 9,
+          "side_hits": 10,
+          "side_damage": 91882
+        },
+        "drone_runtime": {
+          "shots": 9,
+          "shots_0": 4,
+          "shots_1": 3,
+          "shots_2": 2,
+          "hits": 8,
+          "damage": 3764
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 1476,
+          "bomber_damage": 664,
+          "siege_damage": 1624,
+          "barriers": 1,
+          "prevented": 14954.483712000001
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1375,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "standard",
+      "research_metrics": {},
+      "energy_allocation": [
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "AD",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 45.433,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 7,
+        "healing": 0.0,
+        "activate_interior_command": 1
+      },
+      "damage": {
+        "cannon": 643326,
+        "arsenal_pierce": 17790,
+        "drone": 1960,
+        "drone_splash": 154
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 47,
+          "critical_salvos": 20,
+          "main_fired": 47,
+          "side_fired": 47,
+          "successful_salvos": 29,
+          "main_hits": 25,
+          "main_damage": 287673.28553472273,
+          "critical_hits": 18,
+          "side_hits": 14,
+          "side_damage": 71381.11997947001,
+          "arsenal_pierce_damage": 17790
+        },
+        "drone_runtime": {
+          "shots": 6,
+          "shots_0": 2,
+          "shots_1": 2,
+          "shots_2": 2,
+          "hits": 4,
+          "damage": 1960
+        },
+        "interior_hangar": {
+          "jam_shots": 2,
+          "hunter_damage": 560,
+          "splash_damage": 154,
+          "bomber_damage": 168,
+          "siege_damage": 1232
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 275,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "standard",
+      "research_metrics": {},
+      "energy_allocation": [
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "B",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 16.7,
+      "hull_pct": 99.51,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 2,
+        "activate_hangar_tech": 1,
+        "raw": 31502.994010511044,
+        "applied": 1447.500600610621,
+        "prevented": 30055.493409900428,
+        "hits": 8
+      },
+      "damage": {
+        "cannon": 336842,
+        "drone": 4014,
+        "champion_v2": 106467,
+        "bastion": 64.35939737686346
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 17,
+          "critical_salvos": 4,
+          "main_fired": 17,
+          "side_fired": 0,
+          "successful_salvos": 16,
+          "main_hits": 16,
+          "main_damage": 322209.84442894487,
+          "critical_hits": 4
+        },
+        "drone_runtime": {
+          "shots": 12,
+          "shots_0": 6,
+          "shots_1": 4,
+          "shots_2": 2,
+          "hits": 10,
+          "damage": 4014
+        },
+        "bastion_runtime": {
+          "energy_stored": 0.6124568593844504,
+          "energy_overflow": 0.0,
+          "shield_activations": 2,
+          "raw": 31502.994010511044,
+          "prevented": 12758.712574256975,
+          "absorbed": 315.4872420434483,
+          "barrier_absorbed": 0.0,
+          "hp_lost": 1447.5006006105687,
+          "reflection_requested": 75.71693809042759,
+          "reflection_damage": 64.35939737686346
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 1700,
+          "bomber_damage": 816,
+          "siege_damage": 1498,
+          "barriers": 1,
+          "prevented": 16783.156992000004,
+          "charges_gained": 1,
+          "gain_shield": 1
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1375,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "standard",
+      "research_metrics": {},
+      "energy_allocation": [
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "B",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 46.267,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 11,
+        "healing": 0.0,
+        "activate_interior_command": 2,
+        "activate_bastion_discharge": 1
+      },
+      "damage": {
+        "cannon": 714976,
+        "drone": 16781,
+        "drone_splash": 852,
+        "bastion": 3173.948911899629
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 49,
+          "critical_salvos": 22,
+          "main_fired": 49,
+          "side_fired": 0,
+          "successful_salvos": 38,
+          "main_hits": 38,
+          "main_damage": 358151.45660229307,
+          "critical_hits": 16
+        },
+        "drone_runtime": {
+          "shots": 52,
+          "shots_0": 24,
+          "shots_1": 16,
+          "shots_2": 12,
+          "hits": 45,
+          "damage": 16781
+        },
+        "bastion_runtime": {
+          "energy_stored": 1.7366666666666797,
+          "energy_overflow": 0.0,
+          "energy_discarded_on_discharge": 0.0,
+          "energy_paid": 1.5000000000000075,
+          "discharge_p_s": 1.5000000000000075,
+          "discharges": 1,
+          "discharge_damage": 3173.948911899629
+        },
+        "interior_hangar": {
+          "jam_shots": 3,
+          "hunter_damage": 6450,
+          "bomber_damage": 2945,
+          "siege_damage": 7386,
+          "splash_damage": 852,
+          "jams": 1,
+          "delay_seconds": 2.0
+        },
+        "command_room": {
+          "casts_focus": 2
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 275,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "standard",
+      "research_metrics": {},
+      "energy_allocation": [
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "BK",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 16.333,
+      "hull_pct": 99.07,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 2,
+        "activate_hangar_tech": 1,
+        "activate_dodge": 1,
+        "raw": 31502.994010511044,
+        "applied": 2568.2230037223676,
+        "prevented": 28934.771006788676,
+        "hits": 8
+      },
+      "damage": {
+        "cannon": 326896,
+        "drone": 4148,
+        "champion_v2": 106467,
+        "bastion": 32.703841513837254
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 16,
+          "critical_salvos": 4,
+          "main_fired": 16,
+          "side_fired": 0,
+          "successful_salvos": 15,
+          "main_hits": 15,
+          "main_damage": 322107.4999848079,
+          "critical_hits": 4
+        },
+        "drone_runtime": {
+          "shots": 10,
+          "shots_0": 5,
+          "shots_1": 3,
+          "shots_2": 2,
+          "hits": 10,
+          "damage": 4148
+        },
+        "bastion_runtime": {
+          "energy_stored": 0.5766521842034088,
+          "energy_overflow": 0.0,
+          "shield_activations": 2,
+          "raw": 31502.994010511044,
+          "prevented": 11971.137723994194,
+          "absorbed": 320.6258971944829,
+          "barrier_absorbed": 0.0,
+          "hp_lost": 2568.2230037224363,
+          "reflection_requested": 38.475107663337944,
+          "reflection_damage": 32.703841513837254
+        },
+        "commander_runtime": {
+          "champion_activations": 5,
+          "champion_cooldown_total": 96.29629629629628,
+          "marks": 1,
+          "marked_seconds": 3.9999999999999996,
+          "manual_inputs": 3,
+          "dodge_activations": 1
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 1752,
+          "bomber_damage": 840,
+          "siege_damage": 1556,
+          "barriers": 1,
+          "prevented": 16173.599232000002,
+          "charges_gained": 1,
+          "gain_shield": 1
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1375,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "standard",
+      "research_metrics": {},
+      "energy_allocation": [
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "BK",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 46.267,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 11,
+        "healing": 0.0,
+        "activate_interior_command": 2,
+        "activate_bastion_discharge": 1
+      },
+      "damage": {
+        "cannon": 718792,
+        "drone": 16964,
+        "drone_splash": 852,
+        "bastion": 3173.948911899613
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 49,
+          "critical_salvos": 21,
+          "main_fired": 49,
+          "side_fired": 0,
+          "successful_salvos": 38,
+          "main_hits": 38,
+          "main_damage": 357968.45660229307,
+          "critical_hits": 16
+        },
+        "drone_runtime": {
+          "shots": 52,
+          "shots_0": 24,
+          "shots_1": 16,
+          "shots_2": 12,
+          "hits": 45,
+          "damage": 16964
+        },
+        "bastion_runtime": {
+          "energy_stored": 1.7366666666666721,
+          "energy_overflow": 7.47275505363909e-15,
+          "energy_discarded_on_discharge": 0.0,
+          "energy_paid": 1.5,
+          "discharge_p_s": 1.5,
+          "discharges": 1,
+          "discharge_damage": 3173.948911899613
+        },
+        "commander_runtime": {
+          "champion_activations": 11,
+          "champion_cooldown_total": 207.40740740740736,
+          "marks": 4,
+          "marked_seconds": 1.8000000000000023
+        },
+        "interior_hangar": {
+          "jam_shots": 3,
+          "hunter_damage": 6495,
+          "bomber_damage": 2981,
+          "siege_damage": 7488,
+          "splash_damage": 852,
+          "jams": 1,
+          "delay_seconds": 2.0
+        },
+        "command_room": {
+          "casts_focus": 2
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 275,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "standard",
+      "research_metrics": {},
+      "energy_allocation": [
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "D",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 17.067,
+      "hull_pct": 97.92,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 2,
+        "activate_hangar_tech": 1,
+        "raw": 31216.192128764553,
+        "applied": 5269.613030399999,
+        "prevented": 25946.579098364553,
+        "hits": 7
+      },
+      "damage": {
+        "cannon": 336842,
+        "drone": 6033,
+        "champion_v2": 106467
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 18,
+          "critical_salvos": 3,
+          "main_fired": 18,
+          "side_fired": 0,
+          "successful_salvos": 17,
+          "main_hits": 17,
+          "main_damage": 320255.20382632175,
+          "critical_hits": 3
+        },
+        "drone_runtime": {
+          "shots": 14,
+          "shots_0": 7,
+          "shots_1": 4,
+          "shots_2": 3,
+          "hits": 12,
+          "damage": 6033
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 2639,
+          "bomber_damage": 904,
+          "siege_damage": 2490,
+          "barriers": 1,
+          "prevented": 14954.483712000001,
+          "charges_gained": 1,
+          "gain_shield": 1
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1375,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "standard",
+      "research_metrics": {},
+      "energy_allocation": [
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "D",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 46.3,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 11,
+        "healing": 0.0,
+        "activate_interior_command": 2
+      },
+      "damage": {
+        "cannon": 702254,
+        "drone": 17604,
+        "drone_splash": 942
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 50,
+          "critical_salvos": 17,
+          "main_fired": 50,
+          "side_fired": 0,
+          "successful_salvos": 38,
+          "main_hits": 38,
+          "main_damage": 360412.4055141927,
+          "critical_hits": 15
+        },
+        "drone_runtime": {
+          "shots": 55,
+          "shots_0": 26,
+          "shots_1": 17,
+          "shots_2": 12,
+          "hits": 47,
+          "damage": 17604,
+          "sync_salvos": 1
+        },
+        "interior_hangar": {
+          "jam_shots": 3,
+          "hunter_damage": 7879,
+          "bomber_damage": 3425,
+          "siege_damage": 6300,
+          "splash_damage": 942,
+          "jams": 1,
+          "delay_seconds": 2.0
+        },
+        "command_room": {
+          "casts_focus": 2
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 275,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "standard",
+      "research_metrics": {},
+      "energy_allocation": [
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "DL",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 16.7,
+      "hull_pct": 97.92,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 2,
+        "activate_hangar_tech": 1,
+        "raw": 31216.192128764553,
+        "applied": 5269.613030399999,
+        "prevented": 25946.579098364553,
+        "hits": 7,
+        "activate_logistics": 1
+      },
+      "damage": {
+        "cannon": 320081,
+        "drone": 5903,
+        "champion_v2": 106467,
+        "logistics": 539.5713150229342
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 17,
+          "critical_salvos": 3,
+          "main_fired": 17,
+          "side_fired": 0,
+          "successful_salvos": 16,
+          "main_hits": 16,
+          "main_damage": 319845.6325112988,
+          "critical_hits": 3
+        },
+        "drone_runtime": {
+          "shots": 12,
+          "shots_0": 6,
+          "shots_1": 4,
+          "shots_2": 2,
+          "hits": 12,
+          "damage": 5903
+        },
+        "logistics_runtime": {
+          "supply_seconds": 0.0,
+          "charges_gained": 1,
+          "charges_spent": 1,
+          "spend_activations": 1,
+          "damage": 539.5713150229342,
+          "eligible_kills": 1,
+          "bonus_cores": 0
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 2583,
+          "bomber_damage": 884,
+          "siege_damage": 2436,
+          "barriers": 1,
+          "prevented": 14954.483712000001,
+          "charges_gained": 1,
+          "gain_shield": 1
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1443,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "standard",
+      "research_metrics": {},
+      "energy_allocation": [
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "DL",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 46.4,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 11,
+        "healing": 0.0,
+        "activate_interior_command": 2,
+        "activate_logistics": 5
+      },
+      "damage": {
+        "cannon": 618925,
+        "drone": 19474,
+        "logistics": 11426.216082838606,
+        "drone_splash": 924
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 49,
+          "critical_salvos": 17,
+          "main_fired": 49,
+          "side_fired": 0,
+          "successful_salvos": 34,
+          "main_hits": 34,
+          "main_damage": 348246.23514717957,
+          "critical_hits": 13
+        },
+        "drone_runtime": {
+          "shots": 56,
+          "shots_0": 26,
+          "shots_1": 17,
+          "shots_2": 13,
+          "hits": 48,
+          "damage": 19474
+        },
+        "logistics_runtime": {
+          "supply_seconds": 0.0,
+          "eligible_kills": 26,
+          "charges_gained": 20,
+          "bonus_cores": 1,
+          "charges_spent": 18,
+          "spend_activations": 5,
+          "damage": 10314.17036701313,
+          "charges_rate_limited": 5,
+          "charges_discarded": 1
+        },
+        "interior_hangar": {
+          "jam_shots": 3,
+          "hunter_damage": 6874,
+          "bomber_damage": 3360,
+          "siege_damage": 9240,
+          "splash_damage": 924,
+          "jams": 2,
+          "delay_seconds": 4.0
+        },
+        "command_room": {
+          "casts_focus": 2
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 288,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "standard",
+      "research_metrics": {},
+      "energy_allocation": [
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "K",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 16.333,
+      "hull_pct": 97.9,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 2,
+        "activate_hangar_tech": 1,
+        "activate_dodge": 1,
+        "raw": 31502.994010511044,
+        "applied": 5316.613030399999,
+        "prevented": 26186.380980111044,
+        "hits": 8
+      },
+      "damage": {
+        "cannon": 331111,
+        "commander": 1348.9282875573356,
+        "drone": 4216,
+        "champion_v2": 106467
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 16,
+          "critical_salvos": 4,
+          "main_fired": 16,
+          "side_fired": 0,
+          "successful_salvos": 15,
+          "main_hits": 15,
+          "main_damage": 320723.2755387644,
+          "critical_hits": 4
+        },
+        "drone_runtime": {
+          "shots": 10,
+          "shots_0": 5,
+          "shots_1": 3,
+          "shots_2": 2,
+          "hits": 10,
+          "damage": 4216
+        },
+        "commander_runtime": {
+          "champion_activations": 5,
+          "champion_cooldown_total": 89.65517241379311,
+          "marks": 1,
+          "marked_seconds": 3.9999999999999996,
+          "chain_triggers": 1,
+          "chain_damage": 1348.9282875573356,
+          "manual_inputs": 3,
+          "dodge_activations": 1
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 1780,
+          "bomber_damage": 852,
+          "siege_damage": 1584,
+          "barriers": 1,
+          "prevented": 14954.483712000001,
+          "charges_gained": 1,
+          "gain_shield": 1
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1375,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "standard",
+      "research_metrics": {},
+      "energy_allocation": [
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "K",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 46.333,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 12,
+        "healing": 0.0,
+        "activate_interior_command": 2
+      },
+      "damage": {
+        "cannon": 643224,
+        "drone": 16183,
+        "drone_splash": 1278,
+        "commander": 1586.9744559498065
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 49,
+          "critical_salvos": 16,
+          "main_fired": 49,
+          "side_fired": 0,
+          "successful_salvos": 37,
+          "main_hits": 37,
+          "main_damage": 360259.8048725236,
+          "critical_hits": 11
+        },
+        "drone_runtime": {
+          "shots": 54,
+          "shots_0": 25,
+          "shots_1": 17,
+          "shots_2": 12,
+          "hits": 46,
+          "damage": 16183
+        },
+        "commander_runtime": {
+          "champion_activations": 12,
+          "champion_cooldown_total": 213.79310344827587,
+          "marks": 4,
+          "marked_seconds": 1.3666666666666676,
+          "chain_triggers": 2,
+          "chain_damage": 1586.9744559498065
+        },
+        "interior_hangar": {
+          "jam_shots": 3,
+          "hunter_damage": 6754,
+          "bomber_damage": 3129,
+          "siege_damage": 6300,
+          "splash_damage": 1278,
+          "jams": 2,
+          "delay_seconds": 4.0
+        },
+        "command_room": {
+          "casts_focus": 2
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 275,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "standard",
+      "research_metrics": {},
+      "energy_allocation": [
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "L",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 16.7,
+      "hull_pct": 97.9,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 2,
+        "activate_hangar_tech": 1,
+        "raw": 31502.994010511044,
+        "applied": 5316.613030399999,
+        "prevented": 26186.380980111044,
+        "hits": 8,
+        "activate_logistics": 1
+      },
+      "damage": {
+        "cannon": 336842,
+        "drone": 4014,
+        "champion_v2": 106467,
+        "logistics": 1438.8568400611578
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 17,
+          "critical_salvos": 4,
+          "main_fired": 17,
+          "side_fired": 0,
+          "successful_salvos": 16,
+          "main_hits": 16,
+          "main_damage": 320835.3469862606,
+          "critical_hits": 4
+        },
+        "drone_runtime": {
+          "shots": 12,
+          "shots_0": 6,
+          "shots_1": 4,
+          "shots_2": 2,
+          "hits": 10,
+          "damage": 4014
+        },
+        "logistics_runtime": {
+          "supply_seconds": 0.0,
+          "charges_gained": 1,
+          "salvage_windows": 1,
+          "charges_spent": 1,
+          "spend_activations": 1,
+          "damage": 1438.8568400611578,
+          "eligible_kills": 1,
+          "bonus_cores": 0
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 1700,
+          "bomber_damage": 816,
+          "siege_damage": 1498,
+          "barriers": 1,
+          "prevented": 14954.483712000001,
+          "charges_gained": 1,
+          "gain_shield": 1
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1514,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "standard",
+      "research_metrics": {},
+      "energy_allocation": [
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "L",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 46.633,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 11,
+        "healing": 0.0,
+        "activate_interior_command": 2,
+        "activate_logistics": 5
+      },
+      "damage": {
+        "cannon": 651366,
+        "drone": 16628,
+        "logistics": 14071.173509421616,
+        "drone_splash": 852
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 51,
+          "critical_salvos": 14,
+          "main_fired": 51,
+          "side_fired": 0,
+          "successful_salvos": 39,
+          "main_hits": 39,
+          "main_damage": 347612.11859107687,
+          "critical_hits": 10
+        },
+        "drone_runtime": {
+          "shots": 50,
+          "shots_0": 23,
+          "shots_1": 16,
+          "shots_2": 11,
+          "hits": 47,
+          "damage": 16628
+        },
+        "logistics_runtime": {
+          "supply_seconds": 0.0,
+          "eligible_kills": 27,
+          "charges_gained": 20,
+          "bonus_cores": 0,
+          "charges_spent": 19,
+          "spend_activations": 5,
+          "damage": 14071.173509421616,
+          "charges_rate_limited": 7
+        },
+        "interior_hangar": {
+          "jam_shots": 3,
+          "hunter_damage": 5987.113413694215,
+          "bomber_damage": 2480,
+          "siege_damage": 7956,
+          "splash_damage": 852,
+          "jams": 2,
+          "delay_seconds": 4.0
+        },
+        "command_room": {
+          "casts_focus": 2
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 302,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "standard",
+      "research_metrics": {},
+      "energy_allocation": [
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "U",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 16.7,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 5316.613030400971,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 2,
+        "activate_hangar_tech": 1,
+        "raw": 31502.994010511044,
+        "applied": 5316.613030399999,
+        "prevented": 26186.380980111044,
+        "hits": 8
+      },
+      "damage": {
+        "cannon": 336842,
+        "drone": 4014,
+        "survival": 2682.2689650890784,
+        "champion_v2": 106467
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 17,
+          "critical_salvos": 4,
+          "main_fired": 17,
+          "side_fired": 0,
+          "successful_salvos": 16,
+          "main_hits": 16,
+          "main_damage": 319591.9348612327,
+          "critical_hits": 4
+        },
+        "drone_runtime": {
+          "shots": 12,
+          "shots_0": 6,
+          "shots_1": 4,
+          "shots_2": 2,
+          "hits": 10,
+          "damage": 4014
+        },
+        "survival_runtime": {
+          "requested": 48225.170703860276,
+          "regen_requested": 526.0500000000033,
+          "actual": 5316.613030400971,
+          "regen_actual": 81.89999999999988,
+          "excess": 42908.55767345907,
+          "regen_excess": 444.15000000000316,
+          "energy_stored": 2.2966414435475815,
+          "energy_overflow": 0.25099612037478036,
+          "champion_requested": 32325.6119918592,
+          "champion_actual": 0.0,
+          "champion_excess": 32325.6119918592,
+          "drone_requested": 11963.5869696,
+          "drone_actual": 1824.791288000968,
+          "drone_excess": 10138.795681599033,
+          "leech_discarded": 780.3282576,
+          "leech_requested": 3409.9217424000003,
+          "leech_actual": 3409.9217424000003,
+          "leech_excess": 0.0,
+          "energy_paid": 1.4913333365257213,
+          "energy_discarded": 0.8,
+          "pulse_units": 1.4913333365257213,
+          "pulse_damage": 2682.2689650890784,
+          "incoming_raw": 31502.994010511044,
+          "hp_lost": 5316.613030400011
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 1700,
+          "bomber_damage": 816,
+          "siege_damage": 1498,
+          "barriers": 1,
+          "prevented": 14954.483712000001,
+          "charges_gained": 1,
+          "gain_shield": 1
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1375,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "standard",
+      "research_metrics": {},
+      "energy_allocation": [
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "U",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 46.267,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 11,
+        "healing": 0.0,
+        "activate_interior_command": 2
+      },
+      "damage": {
+        "cannon": 714976,
+        "drone": 16781,
+        "drone_splash": 852,
+        "survival": 9205.154430104363
+      },
+      "runtimes": {
+        "arsenal_runtime": {
+          "salvos": 49,
+          "critical_salvos": 22,
+          "main_fired": 49,
+          "side_fired": 0,
+          "successful_salvos": 38,
+          "main_hits": 38,
+          "main_damage": 352120.25108408835,
+          "critical_hits": 16
+        },
+        "drone_runtime": {
+          "shots": 52,
+          "shots_0": 24,
+          "shots_1": 16,
+          "shots_2": 12,
+          "hits": 45,
+          "damage": 16781
+        },
+        "survival_runtime": {
+          "requested": 99008.48815012205,
+          "regen_requested": 1457.399999999963,
+          "actual": 0.0,
+          "regen_actual": 0.0,
+          "excess": 99008.48815012205,
+          "regen_excess": 1457.399999999963,
+          "energy_stored": 7.76884835669541,
+          "energy_overflow": 0.5019922407495607,
+          "champion_requested": 64651.2239837184,
+          "champion_actual": 0.0,
+          "champion_excess": 64651.2239837184,
+          "drone_requested": 32899.8641664,
+          "drone_actual": 0.0,
+          "drone_excess": 32899.8641664,
+          "leech_discarded": 0.0,
+          "leech_requested": 0.0,
+          "leech_actual": 0.0,
+          "leech_excess": 0.0,
+          "energy_paid": 4.35033204012493,
+          "energy_discarded": 1.9006640802498553,
+          "pulse_units": 4.35033204012493,
+          "pulse_damage": 9205.154430104363
+        },
+        "interior_hangar": {
+          "jam_shots": 3,
+          "hunter_damage": 6450,
+          "bomber_damage": 2945,
+          "siege_damage": 7386,
+          "splash_damage": 852,
+          "jams": 1,
+          "delay_seconds": 2.0
+        },
+        "command_room": {
+          "casts_focus": 2
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 275,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "standard",
+      "research_metrics": {},
+      "energy_allocation": [
+        3,
+        3,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "A",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 16.3,
+      "hull_pct": 97.9,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 2,
+        "activate_hangar_tech": 1,
+        "raw": 31502.994010511044,
+        "applied": 5316.613030399999,
+        "prevented": 26186.380980111044,
+        "hits": 8
+      },
+      "damage": {
+        "research_beam": 332800.885984175,
+        "drone": 3871,
+        "champion_v2": 106467,
+        "research_mine": 16129.224687728114
+      },
+      "runtimes": {
+        "arsenal_runtime": {},
+        "drone_runtime": {
+          "shots": 9,
+          "shots_0": 5,
+          "shots_1": 2,
+          "shots_2": 2,
+          "hits": 9,
+          "damage": 3871
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 1825,
+          "bomber_damage": 438,
+          "siege_damage": 1608,
+          "barriers": 1,
+          "prevented": 14954.483712000001,
+          "charges_gained": 1,
+          "gain_shield": 1
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1375,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "strahl",
+      "research_metrics": {
+        "research_beam_damage": 332800.885984175,
+        "mines_launched": 1,
+        "mine_detonations": 1,
+        "research_mine_damage": 16129.224687728114
+      },
+      "energy_allocation": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "A",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 45.233,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 4,
+        "healing": 0.0
+      },
+      "damage": {
+        "research_beam": 540042.005653834
+      },
+      "runtimes": {
+        "arsenal_runtime": {},
+        "drone_runtime": {},
+        "interior_hangar": {},
+        "command_room": {},
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 275,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "strahl",
+      "research_metrics": {
+        "research_beam_damage": 378958.40551419277
+      },
+      "energy_allocation": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "AD",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 16.2,
+      "hull_pct": 97.91,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 2,
+        "activate_hangar_tech": 1,
+        "raw": 31216.192128764553,
+        "applied": 5269.613030399999,
+        "prevented": 25946.579098364553,
+        "hits": 7
+      },
+      "damage": {
+        "research_beam": 332800.88598417514,
+        "drone": 5467,
+        "champion_v2": 79136,
+        "research_mine": 16248.608233552599
+      },
+      "runtimes": {
+        "arsenal_runtime": {},
+        "drone_runtime": {
+          "shots": 11,
+          "shots_0": 6,
+          "shots_1": 3,
+          "shots_2": 2,
+          "hits": 9,
+          "damage": 5467
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 2377,
+          "bomber_damage": 474,
+          "siege_damage": 2616,
+          "barriers": 1,
+          "prevented": 14954.483712000001,
+          "charges_gained": 1,
+          "gain_shield": 1
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1375,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "strahl",
+      "research_metrics": {
+        "research_beam_damage": 331903.5955927693,
+        "mines_launched": 1,
+        "mine_detonations": 1,
+        "research_mine_damage": 16248.608233552599
+      },
+      "energy_allocation": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "AD",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 45.233,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 4,
+        "healing": 0.0
+      },
+      "damage": {
+        "research_beam": 540042.005653834
+      },
+      "runtimes": {
+        "arsenal_runtime": {},
+        "drone_runtime": {},
+        "interior_hangar": {},
+        "command_room": {},
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 275,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "strahl",
+      "research_metrics": {
+        "research_beam_damage": 378958.40551419277
+      },
+      "energy_allocation": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "B",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 17.467,
+      "hull_pct": 99.33,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 2,
+        "activate_hangar_tech": 1,
+        "raw": 38581.99401051104,
+        "applied": 1974.7309668673256,
+        "prevented": 36607.26304364372,
+        "hits": 9
+      },
+      "damage": {
+        "research_beam": 307729.3498777459,
+        "drone": 4674,
+        "champion_v2": 106467,
+        "research_mine": 16129.224687728114,
+        "bastion": 749.5615839872522
+      },
+      "runtimes": {
+        "arsenal_runtime": {},
+        "drone_runtime": {
+          "shots": 12,
+          "shots_0": 6,
+          "shots_1": 3,
+          "shots_2": 3,
+          "hits": 11,
+          "damage": 4674
+        },
+        "bastion_runtime": {
+          "energy_stored": 0.8735471534902063,
+          "energy_overflow": 0.0,
+          "shield_activations": 2,
+          "raw": 38581.99401051104,
+          "prevented": 15625.707574256976,
+          "absorbed": 4000.261875786744,
+          "barrier_absorbed": 0.0,
+          "hp_lost": 1974.730966867297,
+          "reflection_requested": 881.8371576320615,
+          "reflection_damage": 749.5615839872522
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 2190,
+          "bomber_damage": 876,
+          "siege_damage": 1608,
+          "barriers": 1,
+          "prevented": 16783.156992000004,
+          "charges_gained": 1,
+          "gain_shield": 1
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1375,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "strahl",
+      "research_metrics": {
+        "research_beam_damage": 304735.41755460633,
+        "mines_launched": 1,
+        "mine_detonations": 1,
+        "research_mine_damage": 16129.224687728114
+      },
+      "energy_allocation": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "B",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 46.467,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 11,
+        "healing": 0.0,
+        "activate_interior_command": 2
+      },
+      "damage": {
+        "research_beam": 482712.7056905816,
+        "drone": 15636,
+        "drone_splash": 608
+      },
+      "runtimes": {
+        "arsenal_runtime": {},
+        "drone_runtime": {
+          "shots": 50,
+          "shots_0": 22,
+          "shots_1": 16,
+          "shots_2": 12,
+          "hits": 38,
+          "damage": 15636
+        },
+        "bastion_runtime": {
+          "energy_stored": 1.3533333333333375,
+          "energy_overflow": 0.0
+        },
+        "interior_hangar": {
+          "jam_shots": 3,
+          "hunter_damage": 5542,
+          "bomber_damage": 2128.631185712078,
+          "siege_damage": 6528.631185712078,
+          "splash_damage": 608,
+          "jams": 1,
+          "delay_seconds": 2.0
+        },
+        "command_room": {
+          "casts_focus": 2
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 275,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "strahl",
+      "research_metrics": {
+        "research_beam_damage": 364151.1431427685
+      },
+      "energy_allocation": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "BK",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 17.2,
+      "hull_pct": 98.84,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 2,
+        "activate_hangar_tech": 1,
+        "activate_dodge": 1,
+        "raw": 38581.99401051104,
+        "applied": 3212.4107729775474,
+        "prevented": 35369.5832375335,
+        "hits": 9
+      },
+      "damage": {
+        "research_beam": 305623.67495189625,
+        "drone": 4800,
+        "champion_v2": 106467,
+        "research_mine": 16129.224687728114,
+        "bastion": 414.67264904980897
+      },
+      "runtimes": {
+        "arsenal_runtime": {},
+        "drone_runtime": {
+          "shots": 11,
+          "shots_0": 6,
+          "shots_1": 3,
+          "shots_2": 2,
+          "hits": 11,
+          "damage": 4800
+        },
+        "bastion_runtime": {
+          "energy_stored": 0.857810220954349,
+          "energy_overflow": 0.0,
+          "shield_activations": 2,
+          "raw": 38581.99401051104,
+          "prevented": 14661.157723994194,
+          "absorbed": 4065.4181279393038,
+          "barrier_absorbed": 0.0,
+          "hp_lost": 3212.4107729775715,
+          "reflection_requested": 487.8501753527164,
+          "reflection_damage": 414.67264904980897
+        },
+        "commander_runtime": {
+          "champion_activations": 5,
+          "champion_cooldown_total": 96.29629629629628,
+          "marks": 1,
+          "marked_seconds": 3.9999999999999996,
+          "manual_inputs": 3,
+          "dodge_activations": 1
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 2246,
+          "bomber_damage": 884,
+          "siege_damage": 1670,
+          "barriers": 1,
+          "prevented": 16173.599232000002,
+          "charges_gained": 1,
+          "gain_shield": 1
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1375,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "strahl",
+      "research_metrics": {
+        "research_beam_damage": 304944.3064895439,
+        "mines_launched": 1,
+        "mine_detonations": 1,
+        "research_mine_damage": 16129.224687728114
+      },
+      "energy_allocation": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "BK",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 46.467,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 11,
+        "healing": 0.0,
+        "activate_interior_command": 2
+      },
+      "damage": {
+        "research_beam": 471954.2993467446,
+        "drone": 15376,
+        "drone_splash": 608
+      },
+      "runtimes": {
+        "arsenal_runtime": {},
+        "drone_runtime": {
+          "shots": 49,
+          "shots_0": 21,
+          "shots_1": 16,
+          "shots_2": 12,
+          "hits": 37,
+          "damage": 15376
+        },
+        "bastion_runtime": {
+          "energy_stored": 1.3300000000000036,
+          "energy_overflow": 0.0
+        },
+        "commander_runtime": {
+          "champion_activations": 11,
+          "champion_cooldown_total": 207.40740740740736,
+          "marks": 4,
+          "marked_seconds": 1.3000000000000007
+        },
+        "interior_hangar": {
+          "jam_shots": 3,
+          "hunter_damage": 5282,
+          "bomber_damage": 2128.631185712078,
+          "siege_damage": 6528.631185712078,
+          "splash_damage": 608,
+          "jams": 1,
+          "delay_seconds": 2.0
+        },
+        "command_room": {
+          "casts_focus": 2
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 275,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "strahl",
+      "research_metrics": {
+        "research_beam_damage": 364411.1431427685
+      },
+      "energy_allocation": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "D",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 17.467,
+      "hull_pct": 96.02,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 2,
+        "activate_hangar_tech": 1,
+        "raw": 38295.19212876455,
+        "applied": 10011.6130304,
+        "prevented": 28283.579098364553,
+        "hits": 8
+      },
+      "damage": {
+        "research_beam": 307729.3498777459,
+        "drone": 7939,
+        "champion_v2": 106467,
+        "research_mine": 16282.71781807388
+      },
+      "runtimes": {
+        "arsenal_runtime": {},
+        "drone_runtime": {
+          "shots": 13,
+          "shots_0": 7,
+          "shots_1": 3,
+          "shots_2": 3,
+          "hits": 13,
+          "damage": 7939
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 3645,
+          "bomber_damage": 729,
+          "siege_damage": 3565,
+          "barriers": 1,
+          "prevented": 14954.483712000001,
+          "charges_gained": 1,
+          "gain_shield": 1
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1375,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "strahl",
+      "research_metrics": {
+        "research_beam_damage": 302066.4860082478,
+        "mines_launched": 1,
+        "mine_detonations": 1,
+        "research_mine_damage": 16282.71781807388
+      },
+      "energy_allocation": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "D",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 46.4,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 11,
+        "healing": 0.0,
+        "activate_interior_command": 2
+      },
+      "damage": {
+        "research_beam": 511732.09122329985,
+        "drone": 16157,
+        "drone_splash": 845
+      },
+      "runtimes": {
+        "arsenal_runtime": {},
+        "drone_runtime": {
+          "shots": 50,
+          "shots_0": 21,
+          "shots_1": 17,
+          "shots_2": 12,
+          "hits": 42,
+          "damage": 16157,
+          "sync_salvos": 1
+        },
+        "interior_hangar": {
+          "jam_shots": 3,
+          "hunter_damage": 6758,
+          "bomber_damage": 3251.315592856039,
+          "siege_damage": 6084,
+          "splash_damage": 845
+        },
+        "command_room": {
+          "casts_focus": 2
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 275,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "strahl",
+      "research_metrics": {
+        "research_beam_damage": 362020.08992133656
+      },
+      "energy_allocation": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "DL",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 17.467,
+      "hull_pct": 96.02,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 2,
+        "activate_hangar_tech": 1,
+        "raw": 38295.19212876455,
+        "applied": 10011.6130304,
+        "prevented": 28283.579098364553,
+        "hits": 8,
+        "activate_logistics": 1
+      },
+      "damage": {
+        "research_beam": 307729.3498777459,
+        "drone": 7765,
+        "champion_v2": 106467,
+        "research_mine": 16248.608233552599,
+        "logistics": 539.5713150229342
+      },
+      "runtimes": {
+        "arsenal_runtime": {},
+        "drone_runtime": {
+          "shots": 13,
+          "shots_0": 7,
+          "shots_1": 3,
+          "shots_2": 3,
+          "hits": 13,
+          "damage": 7765
+        },
+        "logistics_runtime": {
+          "supply_seconds": 0.0,
+          "charges_gained": 1,
+          "charges_spent": 1,
+          "spend_activations": 1,
+          "damage": 539.5713150229342,
+          "eligible_kills": 1,
+          "bonus_cores": 0
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 3566,
+          "bomber_damage": 711,
+          "siege_damage": 3488,
+          "barriers": 1,
+          "prevented": 14954.483712000001,
+          "charges_gained": 1,
+          "gain_shield": 1
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1443,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "strahl",
+      "research_metrics": {
+        "research_beam_damage": 301735.02427774615,
+        "mines_launched": 1,
+        "mine_detonations": 1,
+        "research_mine_damage": 16248.608233552599
+      },
+      "energy_allocation": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "DL",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 46.233,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 11,
+        "healing": 0.0,
+        "activate_interior_command": 2,
+        "activate_logistics": 5
+      },
+      "damage": {
+        "research_beam": 465371.85336005484,
+        "drone": 16048,
+        "drone_splash": 1650,
+        "logistics": 11426.216082838606
+      },
+      "runtimes": {
+        "arsenal_runtime": {},
+        "drone_runtime": {
+          "shots": 50,
+          "shots_0": 22,
+          "shots_1": 16,
+          "shots_2": 12,
+          "hits": 37,
+          "damage": 16048
+        },
+        "logistics_runtime": {
+          "supply_seconds": 0.0,
+          "eligible_kills": 27,
+          "charges_gained": 19,
+          "bonus_cores": 1,
+          "charges_rate_limited": 8,
+          "charges_spent": 18,
+          "spend_activations": 5,
+          "damage": 11426.216082838606
+        },
+        "interior_hangar": {
+          "jam_shots": 3,
+          "hunter_damage": 6170.819505141599,
+          "bomber_damage": 2161,
+          "siege_damage": 7282,
+          "splash_damage": 1650
+        },
+        "command_room": {
+          "casts_focus": 2
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 288,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "strahl",
+      "research_metrics": {
+        "research_beam_damage": 350268.3699262125
+      },
+      "energy_allocation": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "K",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 17.2,
+      "hull_pct": 96.0,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 2,
+        "activate_hangar_tech": 1,
+        "activate_dodge": 1,
+        "raw": 38581.99401051104,
+        "applied": 10058.6130304,
+        "prevented": 28523.380980111044,
+        "hits": 9
+      },
+      "damage": {
+        "research_beam": 309233.40339620993,
+        "drone": 4865,
+        "commander": 674.4641437786678,
+        "champion_v2": 106467,
+        "research_mine": 16129.224687728114
+      },
+      "runtimes": {
+        "arsenal_runtime": {},
+        "drone_runtime": {
+          "shots": 11,
+          "shots_0": 6,
+          "shots_1": 3,
+          "shots_2": 2,
+          "hits": 11,
+          "damage": 4865
+        },
+        "commander_runtime": {
+          "champion_activations": 5,
+          "champion_cooldown_total": 89.65517241379311,
+          "marks": 1,
+          "marked_seconds": 3.9999999999999996,
+          "manual_inputs": 3,
+          "dodge_activations": 1,
+          "chain_triggers": 1,
+          "chain_damage": 674.4641437786678
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 2274,
+          "bomber_damage": 889,
+          "siege_damage": 1702,
+          "barriers": 1,
+          "prevented": 14954.483712000001,
+          "charges_gained": 1,
+          "gain_shield": 1
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1375,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "strahl",
+      "research_metrics": {
+        "research_beam_damage": 304619.514994815,
+        "mines_launched": 1,
+        "mine_detonations": 1,
+        "research_mine_damage": 16129.224687728114
+      },
+      "energy_allocation": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "K",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 46.467,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 12,
+        "healing": 0.0,
+        "activate_interior_command": 2
+      },
+      "damage": {
+        "research_beam": 473652.99508524523,
+        "drone": 15384,
+        "drone_splash": 608,
+        "commander": 793.4872279749032
+      },
+      "runtimes": {
+        "arsenal_runtime": {},
+        "drone_runtime": {
+          "shots": 49,
+          "shots_0": 21,
+          "shots_1": 16,
+          "shots_2": 12,
+          "hits": 37,
+          "damage": 15384
+        },
+        "commander_runtime": {
+          "champion_activations": 12,
+          "champion_cooldown_total": 213.79310344827587,
+          "marks": 4,
+          "marked_seconds": 1.3000000000000007,
+          "chain_triggers": 1,
+          "chain_damage": 793.4872279749032
+        },
+        "interior_hangar": {
+          "jam_shots": 3,
+          "hunter_damage": 5290,
+          "bomber_damage": 2128.631185712078,
+          "siege_damage": 6528.631185712078,
+          "splash_damage": 608,
+          "jams": 1,
+          "delay_seconds": 2.0
+        },
+        "command_room": {
+          "casts_focus": 2
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 275,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "strahl",
+      "research_metrics": {
+        "research_beam_damage": 363609.65591479355
+      },
+      "energy_allocation": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "L",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 17.467,
+      "hull_pct": 96.01,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 0.0,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 2,
+        "activate_hangar_tech": 1,
+        "raw": 38581.99401051104,
+        "applied": 10058.6130304,
+        "prevented": 28523.380980111044,
+        "hits": 9,
+        "activate_logistics": 1
+      },
+      "damage": {
+        "research_beam": 307729.3498777459,
+        "drone": 4674,
+        "champion_v2": 106467,
+        "research_mine": 16129.224687728114,
+        "logistics": 1438.8568400611578
+      },
+      "runtimes": {
+        "arsenal_runtime": {},
+        "drone_runtime": {
+          "shots": 12,
+          "shots_0": 6,
+          "shots_1": 3,
+          "shots_2": 3,
+          "hits": 11,
+          "damage": 4674
+        },
+        "logistics_runtime": {
+          "supply_seconds": 0.0,
+          "charges_gained": 1,
+          "salvage_windows": 1,
+          "charges_spent": 1,
+          "spend_activations": 1,
+          "damage": 1438.8568400611578,
+          "eligible_kills": 1,
+          "bonus_cores": 0
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 2190,
+          "bomber_damage": 876,
+          "siege_damage": 1608,
+          "barriers": 1,
+          "prevented": 14954.483712000001,
+          "charges_gained": 1,
+          "gain_shield": 1
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1514,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "strahl",
+      "research_metrics": {
+        "research_beam_damage": 304046.12229853246,
+        "mines_launched": 1,
+        "mine_detonations": 1,
+        "research_mine_damage": 16129.224687728114
+      },
+      "energy_allocation": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "L",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 46.467,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 11,
+        "healing": 0.0,
+        "activate_interior_command": 2,
+        "activate_logistics": 5
+      },
+      "damage": {
+        "research_beam": 490498.3944920426,
+        "drone": 17081,
+        "drone_splash": 1368,
+        "logistics": 12589.99735053513
+      },
+      "runtimes": {
+        "arsenal_runtime": {},
+        "drone_runtime": {
+          "shots": 49,
+          "shots_0": 22,
+          "shots_1": 15,
+          "shots_2": 12,
+          "hits": 38,
+          "damage": 17081
+        },
+        "logistics_runtime": {
+          "supply_seconds": 0.0,
+          "eligible_kills": 27,
+          "charges_gained": 18,
+          "bonus_cores": 0,
+          "charges_rate_limited": 9,
+          "charges_spent": 17,
+          "spend_activations": 5,
+          "damage": 12589.99735053513
+        },
+        "interior_hangar": {
+          "jam_shots": 3,
+          "hunter_damage": 5942.631185712078,
+          "bomber_damage": 2160,
+          "siege_damage": 7599.315592856039,
+          "splash_damage": 1368
+        },
+        "command_room": {
+          "casts_focus": 2
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 302,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "strahl",
+      "research_metrics": {
+        "research_beam_damage": 349298.4613850894
+      },
+      "energy_allocation": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "U",
+      "type": "boss",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 17.467,
+      "hull_pct": 97.22,
+      "metrics": {
+        "activate_champ_skill": 5,
+        "healing": 3118.9967424000083,
+        "activate_interior_command": 1,
+        "activate_shield_guard": 2,
+        "activate_hangar_tech": 1,
+        "raw": 38581.99401051104,
+        "applied": 10058.6130304,
+        "prevented": 28523.380980111044,
+        "hits": 9
+      },
+      "damage": {
+        "research_beam": 307729.3498777459,
+        "drone": 4674,
+        "survival": 3076.6648003704204,
+        "champion_v2": 106467,
+        "research_mine": 16129.224687728114
+      },
+      "runtimes": {
+        "arsenal_runtime": {},
+        "drone_runtime": {
+          "shots": 12,
+          "shots_0": 6,
+          "shots_1": 3,
+          "shots_2": 3,
+          "hits": 11,
+          "damage": 4674
+        },
+        "survival_runtime": {
+          "requested": 44839.398961460334,
+          "regen_requested": 550.2000000000022,
+          "actual": 3118.9967424000083,
+          "regen_actual": 128.09999999999977,
+          "excess": 41720.40221905998,
+          "regen_excess": 422.1000000000029,
+          "energy_stored": 2.510616214043724,
+          "energy_overflow": 0.25099612037478036,
+          "champion_requested": 32325.6119918592,
+          "champion_actual": 0.0,
+          "champion_excess": 32325.6119918592,
+          "drone_requested": 11963.5869696,
+          "drone_actual": 2990.8967424,
+          "drone_excess": 8972.6902272,
+          "energy_paid": 1.7106162140437255,
+          "energy_discarded": 0.8,
+          "pulse_units": 1.7106162140437255,
+          "pulse_damage": 3076.6648003704204,
+          "incoming_raw": 38581.99401051104,
+          "hp_lost": 10058.61303040001,
+          "cascade_triggers": 1
+        },
+        "interior_hangar": {
+          "jam_shots": 1,
+          "tech_uses": 1,
+          "tech_shield": 1,
+          "hunter_damage": 2190,
+          "bomber_damage": 876,
+          "siege_damage": 1608,
+          "barriers": 1,
+          "prevented": 14954.483712000001,
+          "charges_gained": 1,
+          "gain_shield": 1
+        },
+        "command_room": {
+          "casts_focus": 1
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 1375,
+      "repeat_core_nominal": 1,
+      "first_gem_nominal": 1,
+      "variant": "strahl",
+      "research_metrics": {
+        "research_beam_damage": 302408.3143382232,
+        "mines_launched": 1,
+        "mine_detonations": 1,
+        "research_mine_damage": 16129.224687728114
+      },
+      "energy_allocation": [
+        2,
+        4,
+        2
+      ]
+    },
+    {
+      "gear": "r12",
+      "build": "U",
+      "type": "swarm",
+      "seed": 1901,
+      "wave": 500,
+      "win": true,
+      "result": "win",
+      "seconds": 46.333,
+      "hull_pct": 100.0,
+      "metrics": {
+        "activate_champ_skill": 11,
+        "healing": 0.0,
+        "activate_interior_command": 2
+      },
+      "damage": {
+        "research_beam": 511732.09122329985,
+        "drone": 16235,
+        "drone_splash": 1368,
+        "survival": 7617.477388559071
+      },
+      "runtimes": {
+        "arsenal_runtime": {},
+        "drone_runtime": {
+          "shots": 50,
+          "shots_0": 20,
+          "shots_1": 18,
+          "shots_2": 12,
+          "hits": 40,
+          "damage": 16235
+        },
+        "survival_runtime": {
+          "requested": 99010.58815012206,
+          "regen_requested": 1459.499999999963,
+          "actual": 0.0,
+          "regen_actual": 0.0,
+          "excess": 99010.58815012206,
+          "regen_excess": 1459.499999999963,
+          "energy_stored": 7.518357770322712,
+          "energy_overflow": 0.7529883611243411,
+          "champion_requested": 64651.2239837184,
+          "champion_actual": 0.0,
+          "champion_excess": 64651.2239837184,
+          "drone_requested": 32899.8641664,
+          "drone_actual": 0.0,
+          "drone_excess": 32899.8641664,
+          "energy_paid": 3.5999999999999996,
+          "energy_discarded": 2.4000000000000004,
+          "pulse_units": 3.5999999999999996,
+          "pulse_damage": 7617.477388559071
+        },
+        "interior_hangar": {
+          "jam_shots": 3,
+          "hunter_damage": 6251,
+          "bomber_damage": 2294.631185712078,
+          "siege_damage": 7658,
+          "splash_damage": 1368,
+          "jams": 1,
+          "delay_seconds": 2.0
+        },
+        "command_room": {
+          "casts_focus": 2
+        },
+        "energy_room": {}
+      },
+      "resources": {
+        "repair_cells": 0,
+        "command_debt": 0.0
+      },
+      "repeat_credit_nominal": 275,
+      "repeat_core_nominal": 0,
+      "first_gem_nominal": 1,
+      "variant": "strahl",
+      "research_metrics": {
+        "research_beam_damage": 353769.29693992145
+      },
+      "energy_allocation": [
+        2,
+        4,
+        2
+      ]
+    }
+  ]
+}
