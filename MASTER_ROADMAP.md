@@ -6,7 +6,9 @@ Diese Datei ist die zentrale, verbindliche Entwicklungsroadmap. Die bisherige [R
 
 **MOD-03 und Interior** sind über die gemeinsame Moduswahl und die vorhandenen Räume integriert. Die [Abschlussprüfung](reports/MOD03_INTERIOR_ABSCHLUSS.md) dokumentiert die acht funktionalen Räume und ihre verbleibenden Aufgaben. Die [zweite Roadmap](ROADMAP_2_BACKLOG.md) sammelt zurückgestellte Darstellungs- und Bedienungswünsche.
 
-Das [Endless-Konzept](reports/MOD_01_ENDLESS_KONZEPT.md) enthält die beschlossenen Anforderungen an unbegrenzte Schwierigkeit, Erstabschluss-Juwelen und sichere Belohnungen. Die früheren [PvE-Proben](reports/MOD_01_PROBEMESSUNG.csv) beziehen sich auf den begrenzten Vorentwurf. **MOD-01** ist produktiv integriert. Der [Implementierungsbericht](reports/MOD_01_IMPLEMENTIERUNG.md) dokumentiert Tests und offene Balancefragen. Die sichtbaren Außenmodule nach **INT-03, INT-07 und INT-16** sowie die abschließende Gesamtbalance bleiben zurückgestellt. MOD-02/04/05 bleiben offen.
+**MOD-01** ist im produktiven Umfang technisch abgeschlossen. Das [Endless-Konzept](reports/MOD_01_ENDLESS_KONZEPT.md), der [Implementierungsbericht](reports/MOD_01_IMPLEMENTIERUNG.md) und die [Wirtschaftskorrektur](reports/MOD_01_WIRTSCHAFT.md) ergänzen die früheren [PvE-Proben](reports/MOD_01_PROBEMESSUNG.csv). Der GitHub-Stand des technischen Abschlusses wurde auf `codex/combat-campaign-revamp` bei `745e3db` bestätigt. Die verbleibende Abnahme steht unter MOD-01, MOD-06, MOD-08, TEC-05 und TEC-09.
+
+**Nächster Schritt** – MOD-04 Fortress Defense. Die sichtbaren Außenmodule nach **INT-03, INT-07 und INT-16** sowie die abschließende Gesamtbalance bleiben zurückgestellt.
 
 Champion V2 ist technisch umgesetzt und mit sechs Identitäten, fünf Mannschaftsplätzen und individuellen Fähigkeiten produktiv angebunden. Der [Implementierungsbericht](reports/CHAMPION_V2_IMPLEMENTIERUNG.md) dokumentiert 947 bestandene Regressionstests und die Laufzeitproben. Die manuelle Sichtabnahme bewegter Kontakte und der mobilen Bedienung bleibt offen. Die manuelle Sichtabnahme von Endless und Champion-Kontakten bleibt offen. Die [numerische Vorlage](reports/MOD_01_ENDLESS_KONZEPT.md) bildet die Grundlage der produktiven V4-Regeln.
 
@@ -20,7 +22,7 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 
 | Status | Anzahl |
 | --- | ---: |
-| Offen | 35 |
+| Offen | 34 |
 | Analysiert | 3 |
 | Teilweise umgesetzt | 29 |
 | Prüfung ausstehend | 4 |
@@ -28,7 +30,7 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 | Umgesetzt | 18 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
-| Technisch abgeschlossen | 1 |
+| Technisch abgeschlossen | 2 |
 | Zurückgestellt | 9 |
 | **Gesamt** | **120** |
 
@@ -167,9 +169,9 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 ### MOD – Neue Spielmodi
 
-- **MOD-01: Endless-Modus.** — Umgesetzt · [Implementierung und Messungen](reports/MOD_01_IMPLEMENTIERUNG.md) · [Wirtschaftskorrektur](reports/MOD_01_WIRTSCHAFT.md). V4, deterministische Begegnungen, Prüfpunktversorgung, Wiederaufnahme und profilbezogene Abrechnung sind integriert. W1–100 zusammenhängend bei NG+0 geprüft. Offen bleiben manuelle Langzeitläufe über W205 mit Unterbrechung und Ausfahrt sowie Ertrag, Verlustrisiko und Dauer bei höheren NG+-Graden und Druckstufen.
+- **MOD-01: Endless-Modus.** — Technisch abgeschlossen · [Implementierung und Messungen](reports/MOD_01_IMPLEMENTIERUNG.md) · [Wirtschaftskorrektur](reports/MOD_01_WIRTSCHAFT.md). V4, deterministische Begegnungen, Prüfpunktversorgung, Wiederaufnahme und profilbezogene Abrechnung sind integriert. W1–100 zusammenhängend bei NG+0 geprüft. Manuelle Abnahme ausstehend für Langzeitlauf über W205, Unterbrechung, sichere Ausfahrt und Touch. In höheren NG+-Graden und Druckstufen Dauer, Ausfälle und Erträge messen. Tiefe Einzelproben ersetzen keinen Lauf bis W500/1000. Build-Balance, Limits und mobile Speicheroptimierung siehe MOD-06, MOD-08 und TEC-05/09.
 
-- **MOD-02: Boss Rush.** — Offen · [Nachweis oder Bezug](combat_test_arena.py). Die Testarena bietet Bossprüfungen. Ein regulärer Boss-Rush-Modus ist nicht nachgewiesen.
+- **MOD-02: Boss Rush.** — Umgesetzt · [Boss Rush](boss_rush.py) · [Entscheidungsvorlage](reports/MOD_02_BOSS_RUSH_KONZEPT.md) · [Regression](tests/test_boss_rush.py). Drei Routen, vier Grade, Siegel, Versorgung, Prüfpunkte, Wiederaufnahme und getrennte Rekorde. Duell Normal im temporären Slot mit drei Siegeln in 133,7 s abgeschlossen. 82 gezielte Tests bestanden. Manuelle Abnahme, Arsenal-Dominanz, K15, Belagerung und Langzeitertrag offen.
 
 - **MOD-03: Expeditionen.** — Umgesetzt · [Gemeinsamer Expeditionskern](expedition_system.py) · [Moduswahl und Abschlussprüfung](reports/MOD03_INTERIOR_ABSCHLUSS.md). Die zentrale Moduswahl und die Schiffsmap öffnen dieselbe Navigation mit Routen, Zielen, Prüfständen und Abrechnung. Weitere Modi bleiben in Vorbereitung.
 

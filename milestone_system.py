@@ -59,13 +59,23 @@ MILESTONES += tuple({"id":f"campaign_unique_{n}", "metric":"campaign_unique", "g
     "name":f"KAMPAGNE {n}", "desc":f"{n} verschiedene Missionen abschließen",
     "rewards":{"quantum":q}} for n,q in ((15,1),(45,2),(75,3),(120,4),(180,5)))
 
+import boss_rush
+
+MILESTONES += tuple(
+    dict(id=f"rush_{route}_{grade}", metric="boss_rush", goal=1,
+         name=f"{name} · {difficulty.name}", desc="Boss Rush · Automatisch bei Abschluss",
+         rewards=dict(zip(("credits", "cores", "quantum"), boss_rush.FIRST[route][grade])))
+    for route, (name, *_) in enumerate(boss_rush.ROUTES)
+    for grade, difficulty in enumerate(boss_rush.GRADES))
+
+
 def category(item):
     metric = item["metric"]
     if metric == "endless_wave": return "Endless"
     if metric in ("stage_clears","campaign_unique"): return "Kampagne"
     if metric == "upgrades": return "Schiffsausbau"
     if metric in ("summons","champion_ranks"): return "Champions"
-    if metric in ("boss_kills","kills"): return "Spielmodi"
+    if metric in ("boss_kills","kills","boss_rush"): return "Spielmodi"
     return "Langzeitziele"
 
 _BY_ID = {item["id"]: item for item in MILESTONES}
@@ -107,7 +117,7 @@ class MilestoneSystem:
 
     def claimable(self, milestone_id):
         item = _BY_ID.get(milestone_id)
-        return bool(item and milestone_id not in self.claimed
+        return bool(item and item["metric"] != "boss_rush" and milestone_id not in self.claimed
                     and self.progress_of(item) >= item["goal"])
 
     def claim(self, milestone_id):

@@ -1,0 +1,235 @@
+"""Profile-local settlement and recovery for finite PvE series."""
+from collections import Counter
+from copy import deepcopy
+import random
+
+import boss_rush as rush
+import endless_combat as combat
+from endless_system import seed_for
+
+MODES = {rush.KEY: rush}
+WINDOW = 86400
+
+
+def empty():
+    return dict(version=1, serial=0, clock=0, awards=[], clears={}, records={}, pending=None)
+
+
+def clean(raw):
+    if raw is None:
+        return empty()
+    if not isinstance(raw, dict) or raw.get("version") != 1:
+        raise ValueError("Unbekannter Modus-Spielstand.")
+    data = deepcopy(raw)
+    for key in ("serial", "clock"):
+        if type(data.get(key)) is not int or data[key] < 0:
+            raise ValueError("Ungültiger Laufzähler.")
+    if not isinstance(data.get("awards"), list) or any(
+            not isinstance(a, list) or len(a) != 3 or any(type(n) is not int or n < 0 for n in a)
+            for a in data["awards"]):
+        raise ValueError("Ungültige Modusabrechnung.")
+    if not isinstance(data.get("records"), dict) or not isinstance(data.get("clears"), dict):
+        raise ValueError("Ungültige Rekorde.")
+    if any(type(n) is not int or n < 0 for n in data["clears"].values()):
+        raise ValueError("Ungültige Abschlusszahl.")
+    run = data.get("pending")
+    if run is not None:
+        if not isinstance(run, dict) or run.get("mode") not in MODES:
+            raise ValueError("Unbekannter Einsatz.")
+        mode = MODES[run["mode"]]
+        for key in ("route", "grade", "position", "id", "banked", "seals", "kept", "supplies"):
+            if type(run.get(key)) is not int or run[key] < 0:
+                raise ValueError("Ungültiger Einsatzfortschritt.")
+        if (run["route"] >= len(mode.ROUTES) or run["grade"] >= len(mode.GRADES)
+                or run["id"] != data["serial"] or not isinstance(run.get("signature"), str)
+                or not isinstance(run.get("fights"), list) or not isinstance(run.get("snapshot"), dict)
+                or run["position"] != len(run["fights"])+1
+                or run["position"] > len(mode.ROUTES[run["route"]][4])
+                or not 0 <= run["kept"] <= run["seals"] <= len(run["fights"])
+                or run.get("state") not in ("fight", "choice", "stop")
+                or run.get("version") != mode.VERSION):
+            raise ValueError("Ungültiger Einsatzprüfpunkt.")
+    return data
+
+
+def sectors(modules):
+    result = set(modules.completed_campaigns) | set(range(1, modules.highest_campaign))
+    result.update(s for s, stage in modules.completed_stages if stage == 15)
+    if modules.ng_plus > 0:
+        result.update(range(1, 16))
+    return result
+
+
+def begin(ledger, mode, route, grade, completed, signature, snapshot, bonus):
+    if ledger["pending"]:
+        raise ValueError("Ein Einsatz ist bereits gespeichert.")
+    error = mode.unlock(ledger, route, grade, completed)
+    if error:
+        raise ValueError(error)
+    ledger["serial"] += 1
+    run = dict(mode=mode.KEY, version=mode.VERSION, id=ledger["serial"], route=route, grade=grade,
+               sector=mode.ROUTES[route][1], ng=0, position=1, signature=signature, snapshot=snapshot,
+               bonus=min(.15, max(0., bonus)), seed=seed_for(mode.KEY, route, grade, mode.VERSION),
+               state="fight", fights=[], seals=0, kept=0, supplies=0, restored=False, banked=0,
+               credits=0, cores=0, jewels=0, resumed=False, spent=0, elapsed=0., payments=[])
+    ledger["pending"] = run
+    return run
+
+
+def key(run):
+    return f"{run['route']}/{run['grade']}"
+
+
+def remaining(ledger, mode, now):
+    cutoff = max(ledger["clock"], int(now)) - WINDOW
+    used = [a for a in ledger["awards"] if a[0] > cutoff]
+    return tuple(max(0, limit - sum(a[i] for a in used)) for i, limit in enumerate(mode.LIMITS, 1))
+
+
+def bank(ledger, run, now, final):
+    mode = MODES[run["mode"]]
+    wins = len(run["fights"])
+    if (ledger["pending"] is not run or run["state"] != "choice"
+            or final != (wins == len(mode.ROUTES[run["route"]][4]))
+            or (not final and wins % 2) or any(a[0] == wins for a in run["payments"])):
+        raise ValueError("Prüfpunkt bereits abgerechnet oder ungültig.")
+    ledger["clock"] = max(ledger["clock"], int(now))
+    ledger["awards"] = [a for a in ledger["awards"] if a[0] > ledger["clock"] - WINDOW]
+    route, grade = run["route"], run["grade"]
+    gross = mode.credits(route, grade, wins, run["kept"], run["bonus"])
+    credits = gross - run["banked"]
+    cores = 0
+    first = (0, 0, 0)
+    if final:
+        count = ledger["clears"].get(key(run), 0) + 1
+        ledger["clears"][key(run)] = count
+        cores = mode.cores(route, grade, count)
+        if count == 1:
+            first = mode.FIRST[route][grade]
+    credit_left, core_left = remaining(ledger, mode, now)
+    paid = min(credits, credit_left), min(cores, core_left)
+    if any(paid):
+        ledger["awards"].append([ledger["clock"], *paid])
+    run["banked"] = gross
+    run["payments"].append([wins, *paid])
+    run["state"] = "finished" if final else "stop"
+    total = paid[0] + first[0], paid[1] + first[1], first[2]
+    for name, value in zip(("credits", "cores", "jewels"), total):
+        run[name] += value
+    return total
+
+
+def finish(ledger, run, outcome):
+    if ledger["pending"] is not run or (outcome == "win") != (run["state"] == "finished"):
+        raise ValueError("Ungültiger Abschluss.")
+    row = dict(outcome=outcome, seconds=run["elapsed"], seals=run["seals"], wins=sum(f["won"] for f in run["fights"]),
+               loss=sum(f["loss"] for f in run["fights"]), fights=run["fights"],
+               credits=run["credits"], cores=run["cores"], jewels=run["jewels"],
+               resumed=run["resumed"], supplies=run["supplies"])
+    if run["mode"] == rush.KEY and outcome == "win":
+        count = len(run["fights"])
+        medal = "Gold" if run["seals"] == count else "Silber" if run["seals"] >= (2, 4, 5)[run["route"]] else "Bronze"
+        row["medal"] = medal
+    keys = ledger["records"].setdefault(f"{key(run)}/v{run['version']}", {})
+    rankings = {"progress": (-row["wins"], row["seconds"] if not run["resumed"] else 1e30)}
+    if outcome == "win":
+        tie = (row["seconds"],) if not run["resumed"] else (1e30,)
+        rankings.update(precision=(-row["seals"], *tie), hull=(row["loss"], *tie))
+        if not run["resumed"]:
+            rankings["time"] = (row["seconds"],)
+    for label, score in rankings.items():
+        if label not in keys or list(score) < keys[label]["score"]:
+            keys[label] = dict(row, score=list(score))
+    if "medal" in row:
+        keys["medal"] = max(keys.get("medal", 0), ("Bronze", "Silber", "Gold").index(medal)+1)
+    ledger["pending"] = None
+    return row
+
+
+class Director(combat.Director):
+    """Reuse the Endless PvE hooks and deterministic random scope for finite encounters."""
+    def __init__(self, run):
+        self.run = run
+        self.position = run["position"]
+        self.mode = MODES[run["mode"]]
+        self.route = run["route"]
+        self.grade = run["grade"]
+        self.roster = [("boss", self.mode.ROUTES[self.route][4][self.position-1])]
+        self.rules = dict(boss=True, active=1, slots=1, interval=0.)
+        self.index = 0
+        self.next_attack = 0.
+        self.rng = random.Random(seed_for(run["seed"], self.position))
+        self.metrics = Counter()
+        self.sources = Counter()
+        self.abilities = Counter()
+        self.originals = {}
+        self.elapsed = 0.
+        self.precision = None
+        self.modules = Counter()
+        self.loss = 0.
+        self.started_at = 0.
+        self.interruptions = 0
+
+    def start(self, c):
+        super().start(c)
+        del c.endless_director
+        c.series_director = self
+        self.started_at = c.combat_time
+        self.initial_hp = c.player_hp
+        self.resources_before = self.start_resources(c)
+        self.command_start = c.commander_runtime.metrics["interruptions"] if c.commander_runtime else 0
+
+    def stop(self, c):
+        super().stop(c)
+        if getattr(c, "series_director", None) is self:
+            del c.series_director
+
+    def spawn(self, c):
+        sector, stage = self.roster[0][1]
+        c.campaign_id, c.stage_id = sector, stage
+        c._spawn_single_enemy()
+        boss = c.enemies[-1]
+        self.index += 1
+        boss._endless_spawn_index = 0
+        boss.hp, boss.damage = self.mode.stats(self.route, self.grade, self.position)
+        boss.max_hp = boss.hp
+        level = rush.GRADES[self.grade]
+        boss.rush_grade = self.grade
+        boss.rush_pause = level.pause
+        boss.rush_opening = level.opening
+        boss.rush_reload = level.reload
+        boss.rush_stomp = level.stomp
+        for module in boss.boss_modules:
+            module.hp = module.max_hp = boss.hp * combat.pve.SPIRE_WALKER_COMBAT["module_hp_fraction"]
+        self.precision = rush.Precision(boss, c.max_player_hp)
+
+    def module_hit(self, enemy, source, applied):
+        self.modules[source] += applied
+
+    def body_hit(self, enemy, applied, now):
+        if self.precision and enemy is self.precision.boss:
+            self.precision.strike(applied, now - self.started_at)
+
+    def incoming(self, loss, source, debt, command):
+        total = loss + (max(0., command.debt-debt) if command else 0.)
+        self.loss += total
+        if self.precision and source is self.precision.boss:
+            self.precision.incoming(total)
+
+    def observe(self, c):
+        if c.commander_runtime:
+            self.interruptions = c.commander_runtime.metrics["interruptions"] - self.command_start
+        self.elapsed = c.combat_time - self.started_at
+        if self.precision:
+            self.precision.observe(self.elapsed)
+
+    def result_row(self, c, won):
+        objective = self.precision
+        seal = bool(won and objective and objective.result())
+        return dict(position=self.position, seconds=self.elapsed, hp=c.player_hp, loss=self.loss/c.max_player_hp,
+                    damage=self.loss, sources=dict(self.sources), modules=dict(self.modules),
+                    abilities=dict(self.abilities), healing=self.metrics["healing"],
+                    resources=max(0, self.resources_before-self.start_resources(c)), seal=seal,
+                    fallback=bool(seal and objective.fallback), phase2=objective.phase_time if objective else None,
+                    disabled=objective.module_time if objective else None, energy=objective.energy if objective else 0,
+                    interruptions=self.interruptions, won=won)

@@ -2313,6 +2313,9 @@ class PvECombat:
             if enemy.enemy_type == "spire_walker" and applied:
                 enemy.spire_module_reaction_t = .35
             self.module_damage_dealt += applied
+            director = getattr(self, "series_director", None)
+            if director:
+                director.module_hit(enemy, source, applied)
             recorder = getattr(self, "record_module_damage", None)
             if callable(recorder): recorder(applied)
             if module.hp <= 0:
@@ -2375,6 +2378,9 @@ class PvECombat:
                        else max(1, int(raw * multiplier)))
             if self.crew_room and source == "drone" and not self.is_idle:
                 applied += min(max(0., enemy.hp - applied), self.crew_room.drone_bonus(enemy, applied))
+            director = getattr(self, "series_director", None)
+            if director:
+                director.body_hit(enemy, min(enemy.hp, applied), self.combat_time)
             enemy.hp = max(0.0, enemy.hp - applied)
             if self.logistics_runtime and enemy.hp <= 0 and applied > 0:
                 enemy._logistics_recursive = source == "logistics"
@@ -3295,6 +3301,9 @@ class PvECombat:
         state = enemy.dreadmaw_state
         if not state or state.stage not in ("prepare", "active"):
             return
+        director = getattr(self, "series_director", None)
+        if director and state.action == "absorb":
+            director.precision.passed = True
         state.interrupt()
         enemy.active_attack = None
         enemy.boss_attack_phase = "recovery"
@@ -3305,7 +3314,7 @@ class PvECombat:
 
     def _start_dreadmaw_special(self, enemy, cx, cy):
         state = enemy.dreadmaw_state
-        if state.rotation < dreadmaw.CONFIG.attacks_between_specials:
+        if state.rotation < (1 if getattr(enemy, "rush_grade", 0) >= 2 else dreadmaw.CONFIG.attacks_between_specials):
             return False
         available = []
         if enemy.boss_phase == 1 and state.absorb_cd <= 0:
@@ -3397,7 +3406,7 @@ class PvECombat:
                 state.clear_action()
                 enemy.active_attack = None
                 enemy.boss_attack_phase = "rest"
-                enemy.boss_sequence_wait = random.uniform(*BOSS_TYPE_CFG[enemy.enemy_type]["cadence"])
+                enemy.boss_sequence_wait = self._sequence_delay(enemy)
                 break
             state.elapsed = 0.
         if state.draining:
@@ -3428,7 +3437,7 @@ class PvECombat:
                 state.stage = ""
                 e.boss_sequence_facing_right = None
                 e.vx = e.vy = 0.
-                e.boss_sequence_wait = random.uniform(*BOSS_TYPE_CFG[e.enemy_type]["cadence"])
+                e.boss_sequence_wait = self._sequence_delay(e)
             else:
                 e.x += dx / distance * step
                 e.y += dy / distance * step
@@ -3455,11 +3464,16 @@ class PvECombat:
             else:
                 state.stage = ""
                 e.boss_attack_phase = "rest"
-                e.boss_sequence_wait = random.uniform(*BOSS_TYPE_CFG[e.enemy_type]["cadence"])
+                e.boss_sequence_wait = self._sequence_delay(e)
                 break
             if remaining <= 1e-9:
                 break
         return True
+
+    @staticmethod
+    def _sequence_delay(enemy):
+        delay = random.uniform(*BOSS_TYPE_CFG.get(enemy.enemy_type, {}).get("cadence", (1.5, 2.0)))
+        return delay * getattr(enemy, "rush_pause", 1.)
 
     def _update_authored_boss(self, e, cx, cy, dt):
         """Advance the body clip and its one associated combat action."""
@@ -3484,6 +3498,9 @@ class PvECombat:
             e.speed += 8.
             emit_combat_event(e, "phase_start", payload={"phase": 2})
         profiles = authored_bosses.sequences_for(e)
+        if getattr(e, "rush_grade", 0):
+            import boss_rush
+            profiles = boss_rush.sequence_order(e, e.rush_grade)
         if not profiles:
             return
         action = authored_bosses.current_sequence(e)
@@ -3493,7 +3510,7 @@ class PvECombat:
                     or not self._in_player_range(e)):
                 return
             if (ms and e.boss_phase == 1 and not ms.follow_up and ms.stage != "triggered"
-                    and ms.cooldown <= 0 and ms.attacks >= mantis.CONFIG.attacks_before_counter):
+                    and ms.cooldown <= 0 and ms.attacks >= (1 if getattr(e, "rush_grade", 0) >= 2 else mantis.CONFIG.attacks_before_counter)):
                 ms.begin_guard()
                 e.boss_attack_phase = "telegraph"
                 return
@@ -3767,7 +3784,7 @@ class PvECombat:
                 e.boss_sequence_facing_right = None
             e.boss_attack_phase = "rest"
             e.boss_sequence_wait = (0. if ms and (ms.follow_up or ms.stage == "retreat") else
-                random.uniform(*BOSS_TYPE_CFG.get(e.enemy_type, {}).get("cadence", (1.5, 2.0))))
+                self._sequence_delay(e))
             if ms and e.boss_phase == 2:
                 e.boss_sequence_wait *= mantis.CONFIG.phase2_cadence_multiplier
             emit_combat_event(e, "attack_complete", attack=action.key)
@@ -3977,12 +3994,12 @@ class PvECombat:
                     active.recovery_left = cfg["weapon_recovery_seconds"]
                 enemy.spire_state = "recovery"
                 enemy.spire_timer = cfg["weapon_recovery_seconds"]
-                enemy.spire_attack_cooldown = cfg["weapon_cooldown_seconds"]
+                enemy.spire_attack_cooldown = getattr(enemy, "rush_reload", cfg["weapon_cooldown_seconds"])
                 return
             if isinstance(active, InterruptibleAttack) and active.result == "interrupted":
                 enemy.spire_state = "recovery"
                 enemy.spire_timer = cfg["weapon_recovery_seconds"]
-                enemy.spire_attack_cooldown = cfg["weapon_cooldown_seconds"]
+                enemy.spire_attack_cooldown = getattr(enemy, "rush_reload", cfg["weapon_cooldown_seconds"])
                 enemy.spire_emp_cancelled = True
                 return
             if isinstance(active, InterruptibleAttack) and active.result == "released":
@@ -4021,7 +4038,7 @@ class PvECombat:
                         del self.hit_events[:-16]
                 enemy.spire_state = "recovery"
                 enemy.spire_timer = cfg["stomp_recovery_seconds"]
-                enemy.spire_attack_cooldown = cfg["weapon_cooldown_seconds"]
+                enemy.spire_attack_cooldown = getattr(enemy, "rush_reload", cfg["weapon_cooldown_seconds"])
             elif enemy.spire_timer <= 0.0:
                 if enemy.spire_state == "recovery":
                     enemy.spire_state = "rest"
@@ -4030,7 +4047,7 @@ class PvECombat:
                 else:
                     enemy.spire_state = "recovery"
                     enemy.spire_timer = cfg["weapon_recovery_seconds"]
-                    enemy.spire_attack_cooldown = cfg["weapon_cooldown_seconds"]
+                    enemy.spire_attack_cooldown = getattr(enemy, "rush_reload", cfg["weapon_cooldown_seconds"])
         elif enemy.spire_state == "rest":
             enemy.spire_attack_cooldown = max(0.0, enemy.spire_attack_cooldown - dt)
             enemy.spire_secondary_cooldown = max(0.0, enemy.spire_secondary_cooldown - dt)
@@ -4044,7 +4061,7 @@ class PvECombat:
                 begin_attack_occurrence(enemy, "spire_leg_stomp")
                 enemy.spire_timer = cfg["stomp_telegraph_seconds"]
                 enemy.spire_stomp_x, enemy.spire_stomp_y = float(cx), float(cy)
-                enemy.spire_secondary_cooldown = cfg["stomp_cooldown_seconds"]
+                enemy.spire_secondary_cooldown = getattr(enemy, "rush_stomp", cfg["stomp_cooldown_seconds"])
                 self._record_arena_attack()
 
     def _record_spire_event(self, event, amount=0.0):
@@ -4282,7 +4299,7 @@ class PvECombat:
 
     # ---------------- PAKET 8.8c: GLUTBOMBEN & EISSPIESSE ----------------
     def _hostile_source(self, owner_id):
-        if owner_id is None or not (self.bastion_runtime or self.command_room):
+        if owner_id is None or not (self.bastion_runtime or self.command_room or getattr(self, "series_director", None)):
             return None
         return next((e for e in self.enemies if id(e) == owner_id and e.hp > 0), None)
 
@@ -4467,6 +4484,8 @@ class PvECombat:
             return applied
         if u and not bastion and not u.claim(("damage", event_id) if event_id is not None else None):
             return 0.
+        director = getattr(self, "series_director", None)
+        debt = self.command_room.debt if director and self.command_room else 0.
         if bastion:
             if attack_id is None and source is not None:
                 attack_id = (id(source), int(getattr(source, "animation_attack_occurrence", 0)))
@@ -4524,6 +4543,8 @@ class PvECombat:
             if hostile and not rescued and bastion.after_hit(before, self.player_hp, self.max_player_hp):
                 bastion.effect('barrier', (x, y), value=bastion.barrier_hp, duration=.6)
             bastion.metrics['hp_lost'] += max(0., before - after_damage)
+            if director:
+                director.incoming(loss, source, debt, self.command_room)
             recorder = getattr(self, "record_player_damage_taken", None)
             if callable(recorder): recorder(raw_amount, loss)
             self._record_collision_debug("player_damage", x=float(x), y=float(y), damage=float(loss))
@@ -4572,6 +4593,8 @@ class PvECombat:
                 self.player_hp = max(1.0, self.max_player_hp * 0.30)
                 self._spawn_damage(x, y - 80, "LETZTER WILLE!", (77, 255, 181), big=True)
                 SFX.play("upgrade", 0.6)
+        if director:
+            director.incoming(applied, source, debt, self.command_room)
         recorder = getattr(self, "record_player_damage_taken", None)
         if callable(recorder):
             recorder(raw_amount, applied)
@@ -4889,7 +4912,7 @@ class PvECombat:
                 enemy.armadillo_state = "recovery"
                 emit_combat_event(enemy, "attack_recovery",
                                   attack="armadillo_roll")
-                enemy.armadillo_timer = cfg["recovery_duration"]
+                enemy.armadillo_timer = getattr(enemy, "rush_opening", cfg["recovery_duration"])
                 enemy.x = enemy.armadillo_roll_target_x
             return True
 
@@ -5181,7 +5204,7 @@ class PvECombat:
                     self.projectiles.append(retaliation)
                     self._record_arena_projectile("player", True)
             
-        director = getattr(self, "endless_director", None)
+        director = getattr(self, "endless_director", None) or getattr(self, "series_director", None)
         if self.spawn_queue > 0:
             self.spawn_timer -= dt
             if self.spawn_timer <= 0 and (not director or director.can_spawn(self)):
@@ -6077,6 +6100,8 @@ class PvECombat:
                 if enemy.is_boss and enemy.enemy_type == "spire_walker":
                     self._update_spire_walker(enemy, cx, cy, dt)
 
+        if getattr(self, "series_director", None):
+            self.series_director.observe(self)
         # NEU: Stufe abgeschlossen, aber NICHT automatisch die nächste starten!
         if (not self.is_idle and not self.enemies and self.spawn_queue == 0
                 and not self.normal_deaths):
@@ -6100,6 +6125,12 @@ class PvECombat:
                                 getattr(enemy,"_endless_spawn_index",id(enemy))),
                                boss=enemy.is_boss, eligible=enemy.reward > 0,
                                recursive=getattr(enemy,"_logistics_recursive",False))
+            return
+        if getattr(self, "series_director", None):
+            if self.logistics_runtime:
+                self.logistics_runtime.kill((self.series_director.position, enemy._endless_spawn_index),
+                                            boss=enemy.is_boss, eligible=enemy.reward > 0,
+                                            recursive=getattr(enemy, "_logistics_recursive", False))
             return
         if self.is_idle or self.expedition_mode:
             return

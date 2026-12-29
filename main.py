@@ -192,6 +192,7 @@ import interior_energy as energy_room
 from interior_energy_ui import EnergyUI
 from interior_ops_ui import InteriorOpsUI, OPS_ROOMS
 from endless_ui import EndlessUI
+from mode_series_ui import SeriesUI
 import interior_crew as crew_room
 import ship_hardpoints
 import shipyard_preview
@@ -3612,7 +3613,7 @@ def _draw_shield_guard_fx(surface, center, scale, active_timer,
              (cx, cy + int(76 * scale)), anchor="midtop")
 
 
-class Game(EnergyUI, InteriorOpsUI, EndlessUI):
+class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
     STAGE_CLEAR = "stage_clear"
     VICTORY = "victory"          # AUFTRAG 6: Endscreen nach Kampagne 5 (+ NG+)
     INTRO = "intro"
@@ -4020,6 +4021,7 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI):
                 return False
         self._endless_active = False
         self._endless_director = None
+        self._series_director = None
         self.active_slot = None
         if self._slot_lock:
             self._slot_lock.close()
@@ -4325,6 +4327,13 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI):
         """Enter the existing room through the same access checks as the ship map."""
         if key == "endless":
             return self._endless_open()
+        if key in game_modes.mode_series.MODES:
+            if not game_modes.entry_available(key, self.modules.ship_hull_level, self.modules.fortress_rooms,
+                    self.modules.highest_campaign, self.modules.completed_stages,
+                    self.modules.completed_campaigns, self.modules.ng_plus):
+                return False
+            self._series_open(key)
+            return True
         if not game_modes.entry_available(key, self.modules.ship_hull_level,
                                           self.modules.fortress_rooms):
             return False
@@ -4720,6 +4729,12 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI):
         SFX.play("upgrade", 0.35)
 
     def _use_repair_cell(self, fraction=None):
+        if self._series_director and self.state == self.PLAYING:
+            try:
+                return self._series_cell(fortress_room_system.REPAIR_CELL_HULL_FRACTION if fraction is None else fraction)
+            except (OSError, ValueError) as exc:
+                self.show_message(str(exc))
+                return False
         if getattr(self,"_endless_active",False) and self.state == self.PLAYING:
             d = self._endless_director
             run = self.modules.endless["pending"]
@@ -4897,7 +4912,13 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI):
                 self._slot_lock = None
             self.running = False
             return
-        if getattr(self,"_endless_active",False):
+        if self._series_director:
+            try:
+                self._series_suspend()
+            except (OSError, ValueError) as exc:
+                self.show_message(str(exc))
+                return
+        if getattr(self,"_endless_active",False) or self.state == self.SERIES:
             # The last committed wave boundary is the recovery point.
             if self._slot_lock:
                 self._slot_lock.close()
@@ -5205,6 +5226,9 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI):
             self._command_hud_key = None
             self._command_aiming = False
             return
+        if self.state == self.SERIES:
+            self._series_action("series_back")
+            return
         if self.state in (self.ENDLESS_SETUP,self.ENDLESS_CHECKPOINT,self.ENDLESS_RESULT,self.ENDLESS_RECORDS):
             self._endless_active = False
             self._endless_director = None
@@ -5421,8 +5445,8 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI):
                 self.idle_combat.update(dt, center, mounted_cannons)
             else:
                 run = getattr(self, "_expedition", None)
-                if getattr(self,"_endless_active",False):
-                    director = self._endless_director
+                if self._series_director or getattr(self,"_endless_active",False):
+                    director = self._series_director or self._endless_director
                     if director and not self.pve.stage_cleared and not self.pve.is_defeated:
                         with director.random_scope():
                             self.pve.update(dt,center,mounted_cannons)
@@ -5449,6 +5473,9 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI):
                 dt,
                 combat.player_hp / max(1.0, combat.max_player_hp),
                 (ship_wx, ship_wy))
+            if self._series_director:
+                self._series_advance()
+                return
             if getattr(self,"_endless_active",False):
                 self._endless_advance(dt)
                 return
@@ -5580,6 +5607,9 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI):
             return
         st = self.state
 
+        if st == self.SERIES:
+            self._series_action(bid)
+            return
         if st in (self.ENDLESS_SETUP,self.ENDLESS_CHECKPOINT,self.ENDLESS_RESULT,self.ENDLESS_RECORDS):
             self._endless_action(bid)
             return
@@ -5679,6 +5709,8 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI):
                 self._milestone_scroll = 0
             elif bid.startswith("ms_claim_"):
                 milestone_id = bid[len("ms_claim_"):]
+                if milestone_id.startswith("rush_"):
+                    return
                 if milestone_id.startswith(("endless_","campaign_unique_")):
                     try:
                         def claim():
@@ -6044,6 +6076,12 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI):
             elif bid == "pau_sound":
                 self._toggle_sound()
             elif bid == "pau_giveup":
+                if self._series_director:
+                    try:
+                        self._series_suspend()
+                    except (OSError, ValueError) as exc:
+                        self.show_message(str(exc))
+                    return
                 if getattr(self,"_endless_active",False):
                     self._endless_detach_director()
                     self._endless_active = False
@@ -6691,10 +6729,12 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI):
             bid = "mode_" + mode.key
             available = game_modes.entry_available(mode.key, self.modules.ship_hull_level,
                                                    self.modules.fortress_rooms,
-                                                   self.modules.highest_campaign,self.modules.completed_stages)
+                                                   self.modules.highest_campaign,self.modules.completed_stages,
+                    self.modules.completed_campaigns,self.modules.ng_plus)
             buttons[bid] = Btn(bid, pygame.Rect(x, u(66) + i * (height + gap), width, height),
                 mode.name.upper(), game_modes.entry_hint(mode.key, self.modules.ship_hull_level,
-                    self.modules.fortress_rooms,self.modules.highest_campaign,self.modules.completed_stages),
+                    self.modules.fortress_rooms,self.modules.highest_campaign,self.modules.completed_stages,
+                    self.modules.completed_campaigns,self.modules.ng_plus),
                 CYAN if available else VIOLET, enabled=available)
         buttons["modes_back"] = Btn("modes_back", pygame.Rect(x, H - u(56), width, u(42)),
                                     "ZURÜCK", "HAUPTMENÜ", CYAN)
@@ -8374,7 +8414,7 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI):
             ("pau_resume", "FORTSETZEN", "", GREEN),
             ("pau_settings", "EINSTELLUNGEN", "", VIOLET),
             ("pau_sound", "SOUND: " + ("AUS" if SFX.muted else "AN"), "", CYAN),
-            ("pau_giveup", "ZUM HAUPTMENÜ" if self.idle_mode else "AUFGEBEN", "", RED),
+            ("pau_giveup", "UNTERBRECHEN" if self._series_director else "ZUM HAUPTMENÜ" if self.idle_mode else "AUFGEBEN", "", RED),
         ]
         if self.skill_v2_profile is not None and self.skill_v2_profile.ranks and not self.idle_mode:
             labels.insert(1, ("pau_v2", "SKILL-FÄHIGKEITEN", "Aktive Fähigkeiten", VIOLET))
@@ -10543,6 +10583,10 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI):
                 continue
             claimed = self.milestones.is_claimed(item["id"])
             progress = self.milestones.progress_of(item)
+            if item["id"].startswith("rush_"):
+                _, route, grade = item["id"].split("_")
+                claimed = bool(self.modules.series["clears"].get(f"{route}/{grade}"))
+                progress = int(claimed)
             complete = progress >= item["goal"]
             ready = complete and not claimed
             btn.enabled = ready
@@ -11056,6 +11100,8 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI):
                 self.draw_menu()
             elif st == self.MODES:
                 self.draw_modes()
+            elif st == self.SERIES:
+                self.draw_series(SCREEN)
             elif st in (self.ENDLESS_SETUP,self.ENDLESS_CHECKPOINT,self.ENDLESS_RESULT,self.ENDLESS_RECORDS):
                 self.draw_endless(SCREEN)
             elif st == self.RESEARCH:
@@ -11077,6 +11123,7 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI):
                 self.draw_playing()
                 if st == self.PLAYING:
                     self.draw_endless_hud(SCREEN)
+                    self.draw_series_hud(SCREEN)
             if st == self.PAUSED:
                 self.draw_pause_menu()
             if st == self.STAGE_CLEAR:

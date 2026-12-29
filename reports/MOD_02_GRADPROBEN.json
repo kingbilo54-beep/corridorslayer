@@ -1,0 +1,2495 @@
+[
+  {
+    "build": "A",
+    "sp": {
+      "A": 36
+    },
+    "grade": "Normal",
+    "siege": true,
+    "aim": true,
+    "maximum": 368039,
+    "fights": [
+      {
+        "index": 5,
+        "boss": "spire_walker",
+        "phase_hp": 594000,
+        "base": 5040,
+        "outcome": "win",
+        "seconds": 28.27,
+        "phase2": 19.13,
+        "disabled": 11.57,
+        "hp_in": 100.0,
+        "hp_out": 100.0,
+        "stats": {
+          "lunara": 2,
+          "lyra": 1,
+          "nova": 2,
+          "kuroi": 1,
+          "beam": 1,
+          "raw": 9202.88
+        },
+        "damage": {
+          "cannon": 1158028.0,
+          "drone": 8213.0,
+          "champion_v2": 21759
+        },
+        "modules": {
+          "champion_v2": 59400.0,
+          "cannon": 57988.0,
+          "drone": 1412.0
+        },
+        "events": [
+          [
+            9.73,
+            1,
+            "charging"
+          ],
+          [
+            12.87,
+            1,
+            "stomp_telegraph"
+          ],
+          [
+            22.5,
+            2,
+            "stomp_telegraph"
+          ]
+        ],
+        "precision_trace": {
+          "loss_form1": 0
+        }
+      },
+      {
+        "index": 6,
+        "boss": "dreadmaw_behemoth",
+        "phase_hp": 627000,
+        "base": 5320,
+        "outcome": "win",
+        "seconds": 22.87,
+        "phase2": 14.3,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 98.71,
+        "stats": {
+          "lyra": 1,
+          "shock": 1,
+          "kuroi": 1,
+          "raw": 24337.5,
+          "taken": 4918.4,
+          "lunara": 1,
+          "nova": 1
+        },
+        "damage": {
+          "drone": 10444.0,
+          "cannon": 1205711.0,
+          "champion_v2": 37845
+        },
+        "modules": {},
+        "events": [
+          [
+            8.0,
+            1,
+            "dreadmaw_bite"
+          ],
+          [
+            12.03,
+            1,
+            "dreadmaw_claw"
+          ],
+          [
+            14.63,
+            2,
+            "dreadmaw_p2_slam"
+          ],
+          [
+            19.0,
+            2,
+            "dreadmaw_p2_discharge"
+          ]
+        ],
+        "precision_trace": {
+          "max_energy": 0,
+          "loss_form1": 0
+        }
+      },
+      {
+        "index": 7,
+        "boss": "astral_centaur",
+        "phase_hp": 660000,
+        "base": 5600,
+        "outcome": "win",
+        "seconds": 20.0,
+        "phase2": 11.93,
+        "disabled": null,
+        "hp_in": 98.71,
+        "hp_out": 96.99,
+        "stats": {
+          "lyra": 1,
+          "lunara": 1,
+          "raw": 29408.82,
+          "taken": 6834.6,
+          "kuroi": 1,
+          "nova": 1
+        },
+        "damage": {
+          "cannon": 1248193.0,
+          "drone": 10378.0,
+          "champion_v2": 61429
+        },
+        "modules": {},
+        "events": [
+          [
+            6.2,
+            1,
+            "astral_lances"
+          ],
+          [
+            9.67,
+            1,
+            "centaur_charge"
+          ],
+          [
+            12.27,
+            2,
+            "astral_lances"
+          ],
+          [
+            15.4,
+            2,
+            "centaur_charge"
+          ]
+        ],
+        "precision_trace": {
+          "loss_form1": 0,
+          "p2charge": 1,
+          "charge_end": 16.2833,
+          "first_charge_contact": 1,
+          "loss_charge": 2693.0,
+          "counter_delay": 0.6833
+        }
+      }
+    ],
+    "commander": {},
+    "energy": {
+      "activated_beam": 1,
+      "activated_shock": 1,
+      "prevented_shock": 0.0
+    },
+    "cells_left": 3,
+    "damage": 11753.0,
+    "time": 71.14
+  },
+  {
+    "build": "A",
+    "sp": {
+      "A": 36
+    },
+    "grade": "Meister",
+    "siege": true,
+    "aim": true,
+    "maximum": 368039,
+    "fights": [
+      {
+        "index": 5,
+        "boss": "spire_walker",
+        "phase_hp": 736560,
+        "base": 12600,
+        "outcome": "win",
+        "seconds": 32.33,
+        "phase2": 21.0,
+        "disabled": 12.2,
+        "hp_in": 100.0,
+        "hp_out": 96.25,
+        "stats": {
+          "lunara": 2,
+          "lyra": 2,
+          "nova": 2,
+          "kuroi": 2,
+          "beam": 1,
+          "raw": 59323.12,
+          "taken": 14252.4
+        },
+        "damage": {
+          "drone": 12131.0,
+          "cannon": 1402962.0,
+          "champion_v2": 58027
+        },
+        "modules": {
+          "champion_v2": 59960,
+          "cannon": 86833.0,
+          "drone": 519.0
+        },
+        "events": [
+          [
+            9.73,
+            1,
+            "charging"
+          ],
+          [
+            13.37,
+            1,
+            "stomp_telegraph"
+          ],
+          [
+            22.1,
+            2,
+            "stomp_telegraph"
+          ],
+          [
+            27.27,
+            2,
+            "stomp_telegraph"
+          ]
+        ],
+        "precision_trace": {
+          "loss_form1": 4642.4
+        }
+      },
+      {
+        "index": 6,
+        "boss": "dreadmaw_behemoth",
+        "phase_hp": 777480,
+        "base": 13300,
+        "outcome": "win",
+        "seconds": 29.3,
+        "phase2": 21.9,
+        "disabled": null,
+        "hp_in": 96.25,
+        "hp_out": 93.11,
+        "stats": {
+          "pause_ticks": 45,
+          "shock": 1,
+          "lunara": 2,
+          "raw": 54530.0,
+          "taken": 12296.8,
+          "nova": 1,
+          "lyra": 1,
+          "kuroi": 1
+        },
+        "damage": {
+          "drone": 17276.0,
+          "cannon": 1442490.0,
+          "champion_v2": 95194
+        },
+        "modules": {},
+        "events": [
+          [
+            8.0,
+            1,
+            "dreadmaw_bite"
+          ],
+          [
+            10.97,
+            1,
+            "absorb_prepare"
+          ],
+          [
+            12.47,
+            1,
+            "absorb_active"
+          ],
+          [
+            15.47,
+            1,
+            "absorb_discharge"
+          ],
+          [
+            16.8,
+            1,
+            "absorb_recovery"
+          ],
+          [
+            22.23,
+            2,
+            "dreadmaw_p2_slam"
+          ],
+          [
+            25.4,
+            2,
+            "drain_prepare"
+          ]
+        ],
+        "precision_trace": {
+          "max_energy": 0,
+          "loss_form1": 0,
+          "prepare": 1,
+          "active": 1,
+          "discharge": 1,
+          "recovery": 1
+        }
+      },
+      {
+        "index": 7,
+        "boss": "astral_centaur",
+        "phase_hp": 818400,
+        "base": 14000,
+        "outcome": "win",
+        "seconds": 23.33,
+        "phase2": 16.6,
+        "disabled": null,
+        "hp_in": 93.11,
+        "hp_out": 85.34,
+        "stats": {
+          "nova": 1,
+          "raw": 132417.25,
+          "taken": 29192.85,
+          "lunara": 1,
+          "lyra": 1,
+          "kuroi": 1
+        },
+        "damage": {
+          "cannon": 1587928.0,
+          "drone": 12929.0,
+          "champion_v2": 35943
+        },
+        "modules": {},
+        "events": [
+          [
+            6.2,
+            1,
+            "astral_lances"
+          ],
+          [
+            8.8,
+            1,
+            "centaur_charge"
+          ],
+          [
+            11.27,
+            1,
+            "centaur_sweep"
+          ],
+          [
+            13.67,
+            1,
+            "astral_lances"
+          ],
+          [
+            16.93,
+            2,
+            "centaur_charge"
+          ],
+          [
+            19.47,
+            2,
+            "astral_lances"
+          ]
+        ],
+        "precision_trace": {
+          "loss_form1": 18837.6542,
+          "p2charge": 1,
+          "charge_end": 17.8167,
+          "first_charge_contact": 1,
+          "loss_charge": 0,
+          "counter_delay": 0.0833
+        }
+      }
+    ],
+    "commander": {},
+    "energy": {
+      "activated_beam": 1,
+      "activated_shock": 1,
+      "prevented_shock": 0.0
+    },
+    "cells_left": 3,
+    "damage": 55742.05,
+    "time": 84.96
+  },
+  {
+    "build": "K",
+    "sp": {
+      "K": 36
+    },
+    "grade": "Meister",
+    "siege": true,
+    "aim": true,
+    "maximum": 368039,
+    "fights": [
+      {
+        "index": 5,
+        "boss": "spire_walker",
+        "phase_hp": 736560,
+        "base": 12600,
+        "outcome": "win",
+        "seconds": 48.73,
+        "phase2": 30.83,
+        "disabled": 13.67,
+        "hp_in": 100.0,
+        "hp_out": 92.69,
+        "stats": {
+          "lunara": 3,
+          "lyra": 2,
+          "nova": 3,
+          "kuroi": 2,
+          "beam": 1,
+          "shock": 1,
+          "raw": 83196.56,
+          "taken": 27743.4
+        },
+        "damage": {
+          "commander": 3852.03,
+          "cannon": 1319547.97,
+          "drone": 27017.0,
+          "champion_v2": 122703
+        },
+        "modules": {
+          "champion_v2": 59960,
+          "cannon": 82976.0,
+          "commander": 1080,
+          "drone": 3296.0
+        },
+        "events": [
+          [
+            9.73,
+            1,
+            "charging"
+          ],
+          [
+            13.6,
+            1,
+            "spire_melee"
+          ],
+          [
+            15.6,
+            1,
+            "stomp_telegraph"
+          ],
+          [
+            20.77,
+            1,
+            "stomp_telegraph"
+          ],
+          [
+            25.93,
+            1,
+            "stomp_telegraph"
+          ],
+          [
+            33.73,
+            2,
+            "stomp_telegraph"
+          ],
+          [
+            38.9,
+            2,
+            "stomp_telegraph"
+          ],
+          [
+            44.07,
+            2,
+            "stomp_telegraph"
+          ]
+        ],
+        "precision_trace": {
+          "loss_form1": 10445.4
+        }
+      },
+      {
+        "index": 6,
+        "boss": "dreadmaw_behemoth",
+        "phase_hp": 777480,
+        "base": 13300,
+        "outcome": "win",
+        "seconds": 45.9,
+        "phase2": 27.03,
+        "disabled": null,
+        "hp_in": 92.69,
+        "hp_out": 95.85,
+        "stats": {
+          "pause_ticks": 1,
+          "lyra": 2,
+          "lunara": 3,
+          "kuroi": 2,
+          "raw": 169907.5,
+          "taken": 52182.4,
+          "nova": 2,
+          "ingenieur": 1
+        },
+        "damage": {
+          "drone": 25583.0,
+          "commander": 6588.23,
+          "cannon": 1332400.77,
+          "champion_v2": 190388
+        },
+        "modules": {},
+        "events": [
+          [
+            8.0,
+            1,
+            "dreadmaw_bite"
+          ],
+          [
+            11.0,
+            1,
+            "absorb_prepare"
+          ],
+          [
+            14.57,
+            1,
+            "dreadmaw_claw"
+          ],
+          [
+            17.4,
+            1,
+            "dreadmaw_slam"
+          ],
+          [
+            20.23,
+            1,
+            "dreadmaw_discharge"
+          ],
+          [
+            23.0,
+            1,
+            "dreadmaw_bite"
+          ],
+          [
+            27.37,
+            2,
+            "dreadmaw_p2_slam"
+          ],
+          [
+            30.5,
+            2,
+            "drain_prepare"
+          ],
+          [
+            34.3,
+            2,
+            "dreadmaw_p2_discharge"
+          ],
+          [
+            36.83,
+            2,
+            "dreadmaw_p2_slam"
+          ],
+          [
+            40.27,
+            2,
+            "dreadmaw_p2_discharge"
+          ],
+          [
+            43.0,
+            2,
+            "dreadmaw_p2_slam"
+          ]
+        ],
+        "precision_trace": {
+          "max_energy": 0,
+          "loss_form1": 21440.4,
+          "prepare": 1
+        }
+      },
+      {
+        "index": 7,
+        "boss": "astral_centaur",
+        "phase_hp": 818400,
+        "base": 14000,
+        "outcome": "win",
+        "seconds": 39.67,
+        "phase2": 23.53,
+        "disabled": null,
+        "hp_in": 95.85,
+        "hp_out": 93.62,
+        "stats": {
+          "lyra": 2,
+          "raw": 280304.5,
+          "taken": 78721.38,
+          "nova": 2,
+          "lunara": 2,
+          "kuroi": 2,
+          "ingenieur": 1
+        },
+        "damage": {
+          "drone": 29687.0,
+          "commander": 6065.24,
+          "cannon": 1432990.76,
+          "champion_v2": 168057
+        },
+        "modules": {},
+        "events": [
+          [
+            6.2,
+            1,
+            "astral_lances"
+          ],
+          [
+            8.8,
+            1,
+            "centaur_charge"
+          ],
+          [
+            11.33,
+            1,
+            "centaur_sweep"
+          ],
+          [
+            13.83,
+            1,
+            "astral_lances"
+          ],
+          [
+            16.47,
+            1,
+            "centaur_charge"
+          ],
+          [
+            19.0,
+            1,
+            "centaur_sweep"
+          ],
+          [
+            21.5,
+            1,
+            "astral_lances"
+          ],
+          [
+            23.87,
+            2,
+            "centaur_charge"
+          ],
+          [
+            26.23,
+            2,
+            "astral_lances"
+          ],
+          [
+            28.63,
+            2,
+            "centaur_sweep"
+          ],
+          [
+            31.23,
+            2,
+            "centaur_charge"
+          ],
+          [
+            33.67,
+            2,
+            "astral_lances"
+          ],
+          [
+            36.17,
+            2,
+            "centaur_sweep"
+          ]
+        ],
+        "precision_trace": {
+          "loss_form1": 28025.7234,
+          "p2charge": 2,
+          "charge_end": 24.75,
+          "first_charge_contact": 1,
+          "loss_charge": 26940.0,
+          "counter_delay": 0.9167
+        }
+      }
+    ],
+    "commander": {
+      "champion_activations": 29,
+      "champion_cooldown_total": 484.4827586206897,
+      "marks": 9,
+      "marked_seconds": 29.60000000000065,
+      "manual_inputs": 18,
+      "paused_projectiles": 0,
+      "interruptions": 3,
+      "signal_damage": 3765.523326345531,
+      "tactical_success": 3,
+      "chain_triggers": 9,
+      "chain_damage": 9797.981730872749,
+      "superiority_triggers": 2,
+      "superiority_damage": 4022.003035407879
+    },
+    "energy": {
+      "activated_beam": 1,
+      "activated_shock": 1,
+      "prevented_shock": 0.0
+    },
+    "cells_left": 3,
+    "damage": 158647.18,
+    "time": 134.3
+  },
+  {
+    "build": "D",
+    "sp": {
+      "D": 36
+    },
+    "grade": "Meister",
+    "siege": true,
+    "aim": true,
+    "maximum": 368039,
+    "fights": [
+      {
+        "index": 5,
+        "boss": "spire_walker",
+        "phase_hp": 736560,
+        "base": 12600,
+        "outcome": "win",
+        "seconds": 52.33,
+        "phase2": 32.83,
+        "disabled": 14.03,
+        "hp_in": 100.0,
+        "hp_out": 95.33,
+        "stats": {
+          "lunara": 3,
+          "lyra": 2,
+          "nova": 3,
+          "kuroi": 2,
+          "beam": 1,
+          "raw": 90992.81,
+          "taken": 18133.4
+        },
+        "damage": {
+          "cannon": 1340967.0,
+          "drone": 45048.0,
+          "champion_v2": 84384.0,
+          "drone_strike": 2721
+        },
+        "modules": {
+          "champion_v2": 59960,
+          "cannon": 82446.0,
+          "drone": 4181.0,
+          "drone_strike": 725
+        },
+        "events": [
+          [
+            9.73,
+            1,
+            "charging"
+          ],
+          [
+            14.03,
+            1,
+            "stomp_telegraph"
+          ],
+          [
+            19.2,
+            1,
+            "stomp_telegraph"
+          ],
+          [
+            24.37,
+            1,
+            "stomp_telegraph"
+          ],
+          [
+            33.07,
+            2,
+            "stomp_telegraph"
+          ],
+          [
+            38.23,
+            2,
+            "stomp_telegraph"
+          ],
+          [
+            43.4,
+            2,
+            "stomp_telegraph"
+          ],
+          [
+            48.57,
+            2,
+            "stomp_telegraph"
+          ]
+        ],
+        "precision_trace": {
+          "loss_form1": 10445.4
+        }
+      },
+      {
+        "index": 6,
+        "boss": "dreadmaw_behemoth",
+        "phase_hp": 777480,
+        "base": 13300,
+        "outcome": "win",
+        "seconds": 50.73,
+        "phase2": 33.57,
+        "disabled": null,
+        "hp_in": 95.33,
+        "hp_out": 89.69,
+        "stats": {
+          "pause_ticks": 90,
+          "lyra": 2,
+          "shock": 1,
+          "lunara": 3,
+          "kuroi": 2,
+          "raw": 130740.66,
+          "taken": 22056.41,
+          "nova": 2
+        },
+        "damage": {
+          "drone": 44951.0,
+          "cannon": 1298100.31,
+          "champion_v2": 210134,
+          "drone_strike": 4115
+        },
+        "modules": {},
+        "events": [
+          [
+            8.0,
+            1,
+            "dreadmaw_bite"
+          ],
+          [
+            11.0,
+            1,
+            "absorb_prepare"
+          ],
+          [
+            12.5,
+            1,
+            "absorb_active"
+          ],
+          [
+            15.5,
+            1,
+            "absorb_discharge"
+          ],
+          [
+            16.83,
+            1,
+            "absorb_recovery"
+          ],
+          [
+            20.63,
+            1,
+            "dreadmaw_claw"
+          ],
+          [
+            23.67,
+            1,
+            "absorb_prepare"
+          ],
+          [
+            25.17,
+            1,
+            "absorb_active"
+          ],
+          [
+            28.17,
+            1,
+            "absorb_discharge"
+          ],
+          [
+            29.5,
+            1,
+            "absorb_recovery"
+          ],
+          [
+            33.9,
+            2,
+            "dreadmaw_p2_slam"
+          ],
+          [
+            37.1,
+            2,
+            "drain_prepare"
+          ],
+          [
+            38.6,
+            2,
+            "drain_active"
+          ],
+          [
+            41.6,
+            2,
+            "drain_recovery"
+          ],
+          [
+            45.23,
+            2,
+            "dreadmaw_p2_discharge"
+          ],
+          [
+            47.9,
+            2,
+            "dreadmaw_p2_slam"
+          ]
+        ],
+        "precision_trace": {
+          "max_energy": 0,
+          "loss_form1": 2004.8,
+          "prepare": 2,
+          "active": 2,
+          "discharge": 2,
+          "recovery": 2,
+          "loss_drain": 4680.6141
+        }
+      },
+      {
+        "index": 7,
+        "boss": "astral_centaur",
+        "phase_hp": 818400,
+        "base": 14000,
+        "outcome": "win",
+        "seconds": 40.2,
+        "phase2": 24.87,
+        "disabled": null,
+        "hp_in": 89.69,
+        "hp_out": 87.65,
+        "stats": {
+          "lyra": 2,
+          "raw": 272569.5,
+          "taken": 73915.58,
+          "kuroi": 2,
+          "lunara": 2,
+          "nova": 2,
+          "ingenieur": 1
+        },
+        "damage": {
+          "drone": 43320.0,
+          "cannon": 1431543.0,
+          "champion_v2": 160139.0,
+          "drone_strike": 1798
+        },
+        "modules": {},
+        "events": [
+          [
+            6.2,
+            1,
+            "astral_lances"
+          ],
+          [
+            8.8,
+            1,
+            "centaur_charge"
+          ],
+          [
+            11.33,
+            1,
+            "centaur_sweep"
+          ],
+          [
+            13.97,
+            1,
+            "astral_lances"
+          ],
+          [
+            16.4,
+            1,
+            "centaur_charge"
+          ],
+          [
+            18.87,
+            1,
+            "centaur_sweep"
+          ],
+          [
+            21.3,
+            1,
+            "astral_lances"
+          ],
+          [
+            25.2,
+            2,
+            "centaur_charge"
+          ],
+          [
+            27.6,
+            2,
+            "astral_lances"
+          ],
+          [
+            30.17,
+            2,
+            "centaur_sweep"
+          ],
+          [
+            32.7,
+            2,
+            "centaur_charge"
+          ],
+          [
+            35.3,
+            2,
+            "astral_lances"
+          ],
+          [
+            37.93,
+            2,
+            "centaur_sweep"
+          ]
+        ],
+        "precision_trace": {
+          "loss_form1": 37405.7234,
+          "p2charge": 2,
+          "charge_end": 26.0833,
+          "first_charge_contact": 1,
+          "loss_charge": 4857.6542,
+          "counter_delay": 0.8833
+        }
+      }
+    ],
+    "commander": {},
+    "energy": {
+      "activated_beam": 1,
+      "activated_shock": 1,
+      "prevented_shock": 0.0
+    },
+    "cells_left": 3,
+    "damage": 114105.39,
+    "time": 143.26
+  },
+  {
+    "build": "BU",
+    "sp": {
+      "B": 24,
+      "U": 12
+    },
+    "grade": "Meister",
+    "siege": true,
+    "aim": true,
+    "maximum": 413044,
+    "fights": [
+      {
+        "index": 5,
+        "boss": "spire_walker",
+        "phase_hp": 736560,
+        "base": 12600,
+        "outcome": "win",
+        "seconds": 50.17,
+        "phase2": 31.57,
+        "disabled": 13.67,
+        "hp_in": 100.0,
+        "hp_out": 100.0,
+        "stats": {
+          "lunara": 3,
+          "lyra": 2,
+          "nova": 3,
+          "kuroi": 2,
+          "beam": 1,
+          "raw": 90992.81,
+          "taken": 16105.61
+        },
+        "damage": {
+          "cannon": 1357802.74,
+          "survival": 3408.22,
+          "drone": 26705.0,
+          "champion_v2": 79786,
+          "bastion": 5418.04
+        },
+        "modules": {
+          "champion_v2": 59960,
+          "cannon": 84182.0,
+          "drone": 3170.0
+        },
+        "events": [
+          [
+            9.73,
+            1,
+            "charging"
+          ],
+          [
+            13.67,
+            1,
+            "stomp_telegraph"
+          ],
+          [
+            18.83,
+            1,
+            "stomp_telegraph"
+          ],
+          [
+            24.0,
+            1,
+            "stomp_telegraph"
+          ],
+          [
+            32.73,
+            2,
+            "stomp_telegraph"
+          ],
+          [
+            37.9,
+            2,
+            "stomp_telegraph"
+          ],
+          [
+            43.07,
+            2,
+            "stomp_telegraph"
+          ]
+        ],
+        "precision_trace": {
+          "loss_form1": 9277.5375
+        }
+      },
+      {
+        "index": 6,
+        "boss": "dreadmaw_behemoth",
+        "phase_hp": 777480,
+        "base": 13300,
+        "outcome": "win",
+        "seconds": 52.73,
+        "phase2": 33.7,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 100.0,
+        "stats": {
+          "pause_ticks": 90,
+          "lyra": 2,
+          "shock": 1,
+          "lunara": 3,
+          "kuroi": 2,
+          "raw": 153683.16,
+          "taken": 10118.68,
+          "nova": 2
+        },
+        "damage": {
+          "drone": 36117.0,
+          "cannon": 1295926.27,
+          "bastion": 9087.87,
+          "champion_v2": 210134,
+          "survival": 5773.19
+        },
+        "modules": {},
+        "events": [
+          [
+            8.0,
+            1,
+            "dreadmaw_bite"
+          ],
+          [
+            11.0,
+            1,
+            "absorb_prepare"
+          ],
+          [
+            12.5,
+            1,
+            "absorb_active"
+          ],
+          [
+            15.5,
+            1,
+            "absorb_discharge"
+          ],
+          [
+            16.83,
+            1,
+            "absorb_recovery"
+          ],
+          [
+            20.57,
+            1,
+            "dreadmaw_claw"
+          ],
+          [
+            23.43,
+            1,
+            "absorb_prepare"
+          ],
+          [
+            24.93,
+            1,
+            "absorb_active"
+          ],
+          [
+            27.93,
+            1,
+            "absorb_discharge"
+          ],
+          [
+            29.27,
+            1,
+            "absorb_recovery"
+          ],
+          [
+            34.03,
+            2,
+            "dreadmaw_p2_slam"
+          ],
+          [
+            37.43,
+            2,
+            "drain_prepare"
+          ],
+          [
+            38.93,
+            2,
+            "drain_active"
+          ],
+          [
+            41.93,
+            2,
+            "drain_recovery"
+          ],
+          [
+            45.5,
+            2,
+            "dreadmaw_p2_discharge"
+          ],
+          [
+            48.1,
+            2,
+            "dreadmaw_p2_slam"
+          ]
+        ],
+        "precision_trace": {
+          "max_energy": 0,
+          "loss_form1": 1353.2085,
+          "prepare": 2,
+          "active": 2,
+          "discharge": 2,
+          "recovery": 2,
+          "loss_drain": 4156.6648
+        }
+      },
+      {
+        "index": 7,
+        "boss": "astral_centaur",
+        "phase_hp": 818400,
+        "base": 14000,
+        "outcome": "win",
+        "seconds": 39.8,
+        "phase2": 24.43,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 91.42,
+        "stats": {
+          "lyra": 2,
+          "kuroi": 2,
+          "raw": 272569.5,
+          "taken": 58626.49,
+          "lunara": 2,
+          "nova": 2
+        },
+        "damage": {
+          "cannon": 1456835.82,
+          "drone": 34230.0,
+          "survival": 1918.17,
+          "champion_v2": 132114,
+          "bastion": 11702.0
+        },
+        "modules": {},
+        "events": [
+          [
+            6.2,
+            1,
+            "astral_lances"
+          ],
+          [
+            8.8,
+            1,
+            "centaur_charge"
+          ],
+          [
+            11.33,
+            1,
+            "centaur_sweep"
+          ],
+          [
+            13.83,
+            1,
+            "astral_lances"
+          ],
+          [
+            16.47,
+            1,
+            "centaur_charge"
+          ],
+          [
+            19.0,
+            1,
+            "centaur_sweep"
+          ],
+          [
+            21.4,
+            1,
+            "astral_lances"
+          ],
+          [
+            24.77,
+            2,
+            "centaur_charge"
+          ],
+          [
+            27.17,
+            2,
+            "astral_lances"
+          ],
+          [
+            29.77,
+            2,
+            "centaur_sweep"
+          ],
+          [
+            32.23,
+            2,
+            "centaur_charge"
+          ],
+          [
+            34.87,
+            2,
+            "astral_lances"
+          ],
+          [
+            37.5,
+            2,
+            "centaur_sweep"
+          ]
+        ],
+        "precision_trace": {
+          "loss_form1": 20749.1474,
+          "p2charge": 2,
+          "charge_end": 25.65,
+          "first_charge_contact": 1,
+          "loss_charge": 0.0,
+          "counter_delay": 0.9167
+        }
+      }
+    ],
+    "commander": {},
+    "energy": {
+      "activated_beam": 1,
+      "activated_shock": 1,
+      "prevented_shock": 0.0
+    },
+    "cells_left": 3,
+    "damage": 84850.78,
+    "time": 142.7
+  },
+  {
+    "build": "D",
+    "sp": {
+      "D": 36
+    },
+    "grade": "Meister",
+    "siege": false,
+    "aim": true,
+    "maximum": 368039,
+    "fights": [
+      {
+        "index": 5,
+        "boss": "spire_walker",
+        "phase_hp": 736560,
+        "base": 12600,
+        "outcome": "win",
+        "seconds": 49.47,
+        "phase2": 31.2,
+        "disabled": 14.03,
+        "hp_in": 100.0,
+        "hp_out": 95.31,
+        "stats": {
+          "lunara": 3,
+          "lyra": 2,
+          "nova": 2,
+          "kuroi": 2,
+          "beam": 1,
+          "raw": 90992.81,
+          "taken": 18133.4
+        },
+        "damage": {
+          "cannon": 1353417.0,
+          "drone": 37196.0,
+          "champion_v2": 79786,
+          "drone_strike": 2721
+        },
+        "modules": {
+          "champion_v2": 59960,
+          "cannon": 83602.0,
+          "drone": 3025.0,
+          "drone_strike": 725
+        },
+        "events": [
+          [
+            9.73,
+            1,
+            "charging"
+          ],
+          [
+            14.03,
+            1,
+            "stomp_telegraph"
+          ],
+          [
+            19.2,
+            1,
+            "stomp_telegraph"
+          ],
+          [
+            24.37,
+            1,
+            "stomp_telegraph"
+          ],
+          [
+            33.1,
+            2,
+            "stomp_telegraph"
+          ],
+          [
+            38.27,
+            2,
+            "stomp_telegraph"
+          ],
+          [
+            43.43,
+            2,
+            "stomp_telegraph"
+          ]
+        ],
+        "precision_trace": {
+          "loss_form1": 10445.4
+        }
+      }
+    ],
+    "commander": {},
+    "energy": {
+      "activated_beam": 1
+    },
+    "cells_left": 3,
+    "damage": 18133.4,
+    "time": 49.47
+  },
+  {
+    "build": "AK",
+    "sp": {
+      "A": 36,
+      "K": 36
+    },
+    "grade": "Meister",
+    "siege": true,
+    "aim": true,
+    "maximum": 368039,
+    "fights": [
+      {
+        "index": 1,
+        "boss": "corrupted_gryphon",
+        "phase_hp": 572880,
+        "base": 9800,
+        "outcome": "win",
+        "seconds": 16.33,
+        "phase2": 9.47,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 96.72,
+        "stats": {
+          "lyra": 1,
+          "shock": 1,
+          "lunara": 1,
+          "nova": 1,
+          "kuroi": 1,
+          "raw": 41451.75,
+          "taken": 12230.4
+        },
+        "damage": {
+          "cannon": 1117904.0,
+          "commander": 4066.42,
+          "drone": 7154.0,
+          "champion_v2": 16635.58
+        },
+        "modules": {},
+        "events": [
+          [
+            5.13,
+            1,
+            "talon_dive"
+          ],
+          [
+            7.23,
+            1,
+            "wing_sweep"
+          ],
+          [
+            9.8,
+            2,
+            "talon_dive"
+          ],
+          [
+            11.87,
+            2,
+            "talon_sweep"
+          ],
+          [
+            13.97,
+            2,
+            "wing_sweep"
+          ]
+        ],
+        "precision_trace": {
+          "loss_form1": 0
+        }
+      },
+      {
+        "index": 2,
+        "boss": "colossal_armadillo",
+        "phase_hp": 613800,
+        "base": 10500,
+        "outcome": "win",
+        "seconds": 35.0,
+        "phase2": 16.7,
+        "disabled": null,
+        "hp_in": 96.72,
+        "hp_out": 91.92,
+        "stats": {
+          "lyra": 2,
+          "lunara": 2,
+          "nova": 2,
+          "kuroi": 1,
+          "raw": 109613.25,
+          "taken": 18565.0
+        },
+        "damage": {
+          "drone": 7592.0,
+          "commander": 648.81,
+          "cannon": 1176933.19,
+          "champion_v2": 42426
+        },
+        "modules": {},
+        "events": [
+          [
+            17.03,
+            2,
+            "armadillo_shell_bash"
+          ],
+          [
+            20.23,
+            2,
+            "armadillo_shell_bash"
+          ],
+          [
+            23.33,
+            2,
+            "armadillo_shell_bash"
+          ],
+          [
+            26.17,
+            2,
+            "armadillo_shell_bash"
+          ],
+          [
+            29.33,
+            2,
+            "armadillo_shell_bash"
+          ],
+          [
+            32.57,
+            2,
+            "armadillo_shell_bash"
+          ]
+        ],
+        "precision_trace": {
+          "loss_form1": 0
+        }
+      },
+      {
+        "index": 3,
+        "boss": "shadow_weave",
+        "phase_hp": 654720,
+        "base": 11200,
+        "outcome": "win",
+        "seconds": 21.17,
+        "phase2": 14.43,
+        "disabled": null,
+        "hp_in": 91.92,
+        "hp_out": 88.39,
+        "stats": {
+          "lunara": 1,
+          "kuroi": 1,
+          "raw": 55865.38,
+          "taken": 13507.2,
+          "nova": 1,
+          "lyra": 1
+        },
+        "damage": {
+          "drone": 11520.0,
+          "commander": 3531.97,
+          "cannon": 1265557.03,
+          "champion_v2": 28831
+        },
+        "modules": {},
+        "events": [
+          [
+            6.03,
+            1,
+            "web_ambush"
+          ],
+          [
+            9.17,
+            1,
+            "web_combo"
+          ],
+          [
+            14.77,
+            2,
+            "web_p2_attack"
+          ],
+          [
+            18.13,
+            2,
+            "web_p2_attack"
+          ]
+        ],
+        "precision_trace": {
+          "loss_form1": 13507.2
+        }
+      },
+      {
+        "index": 4,
+        "boss": "obsidian_mantis",
+        "phase_hp": 695640,
+        "base": 11900,
+        "outcome": "win",
+        "seconds": 22.2,
+        "phase2": 16.87,
+        "disabled": null,
+        "hp_in": 88.39,
+        "hp_out": 88.55,
+        "stats": {
+          "pause_ticks": 30,
+          "lunara": 1,
+          "raw": 46231.5,
+          "kuroi": 1,
+          "nova": 1,
+          "lyra": 1
+        },
+        "damage": {
+          "cannon": 1301069.32,
+          "drone": 13493.0,
+          "champion_v2": 75412,
+          "commander": 1305.68
+        },
+        "modules": {},
+        "events": [
+          [
+            5.83,
+            1,
+            "blade_slash_1"
+          ],
+          [
+            17.2,
+            2,
+            "mantis_p2_dash"
+          ],
+          [
+            19.2,
+            2,
+            "mantis_p2_slash"
+          ]
+        ],
+        "precision_trace": {
+          "loss_form1": 0
+        }
+      },
+      {
+        "index": 5,
+        "boss": "spire_walker",
+        "phase_hp": 736560,
+        "base": 12600,
+        "outcome": "win",
+        "seconds": 31.63,
+        "phase2": 23.43,
+        "disabled": 13.07,
+        "hp_in": 88.55,
+        "hp_out": 87.5,
+        "stats": {
+          "lunara": 2,
+          "beam": 1,
+          "kuroi": 1,
+          "raw": 31669.69,
+          "taken": 4642.4,
+          "nova": 1,
+          "lyra": 1
+        },
+        "damage": {
+          "commander": 2502.02,
+          "cannon": 1403022.98,
+          "drone": 9568.0,
+          "champion_v2": 58027
+        },
+        "modules": {
+          "champion_v2": 17406,
+          "drone": 2417.0,
+          "commander": 720,
+          "cannon": 126769.0
+        },
+        "events": [
+          [
+            9.73,
+            1,
+            "charging"
+          ],
+          [
+            13.07,
+            1,
+            "stomp_telegraph"
+          ],
+          [
+            18.23,
+            1,
+            "stomp_telegraph"
+          ],
+          [
+            26.33,
+            2,
+            "stomp_telegraph"
+          ]
+        ],
+        "precision_trace": {
+          "loss_form1": 4642.4
+        }
+      },
+      {
+        "index": 6,
+        "boss": "dreadmaw_behemoth",
+        "phase_hp": 777480,
+        "base": 13300,
+        "outcome": "win",
+        "seconds": 24.63,
+        "phase2": 16.97,
+        "disabled": null,
+        "hp_in": 87.5,
+        "hp_out": 87.13,
+        "stats": {
+          "pause_ticks": 1,
+          "lunara": 1,
+          "nova": 1,
+          "kuroi": 1,
+          "raw": 52867.5,
+          "taken": 2004.8,
+          "lyra": 1
+        },
+        "damage": {
+          "drone": 11545.0,
+          "commander": 4873.11,
+          "cannon": 1443347.89,
+          "champion_v2": 95194
+        },
+        "modules": {},
+        "events": [
+          [
+            8.0,
+            1,
+            "dreadmaw_bite"
+          ],
+          [
+            11.0,
+            1,
+            "absorb_prepare"
+          ],
+          [
+            14.57,
+            1,
+            "dreadmaw_claw"
+          ],
+          [
+            17.3,
+            2,
+            "dreadmaw_p2_slam"
+          ],
+          [
+            20.73,
+            2,
+            "drain_prepare"
+          ]
+        ],
+        "precision_trace": {
+          "max_energy": 0,
+          "loss_form1": 2004.8,
+          "prepare": 1
+        }
+      },
+      {
+        "index": 7,
+        "boss": "astral_centaur",
+        "phase_hp": 818400,
+        "base": 14000,
+        "outcome": "win",
+        "seconds": 22.43,
+        "phase2": 15.07,
+        "disabled": null,
+        "hp_in": 87.13,
+        "hp_out": 77.54,
+        "stats": {
+          "lunara": 1,
+          "nova": 1,
+          "kuroi": 1,
+          "lyra": 1,
+          "raw": 118417.25,
+          "taken": 35870.05,
+          "ingenieur": 1
+        },
+        "damage": {
+          "cannon": 1519719.16,
+          "drone": 10444.0,
+          "commander": 2675.84,
+          "champion_v2": 103961
+        },
+        "modules": {},
+        "events": [
+          [
+            6.2,
+            1,
+            "astral_lances"
+          ],
+          [
+            8.8,
+            1,
+            "centaur_charge"
+          ],
+          [
+            11.27,
+            1,
+            "centaur_sweep"
+          ],
+          [
+            15.4,
+            2,
+            "centaur_charge"
+          ],
+          [
+            17.87,
+            2,
+            "astral_lances"
+          ],
+          [
+            20.27,
+            2,
+            "centaur_sweep"
+          ]
+        ],
+        "precision_trace": {
+          "loss_form1": 8930.0542,
+          "p2charge": 1,
+          "charge_end": 16.2833,
+          "first_charge_contact": 1,
+          "loss_charge": 26940.0,
+          "counter_delay": 0.6167
+        }
+      }
+    ],
+    "commander": {
+      "champion_activations": 33,
+      "champion_cooldown_total": 546.5517241379312,
+      "marks": 12,
+      "marked_seconds": 33.13333333333404,
+      "manual_inputs": 19,
+      "chain_triggers": 12,
+      "chain_damage": 11987.554816419204,
+      "superiority_triggers": 3,
+      "superiority_damage": 5877.540595384082,
+      "paused_projectiles": 0,
+      "interruptions": 2,
+      "signal_damage": 2458.7663729105525,
+      "tactical_success": 2
+    },
+    "energy": {
+      "activated_shock": 1,
+      "prevented_shock": 0.0,
+      "activated_beam": 1
+    },
+    "cells_left": 3,
+    "damage": 86819.85,
+    "time": 173.39
+  },
+  {
+    "control": "reserve_shield_p2",
+    "build": "BU",
+    "sp": {
+      "B": 24,
+      "U": 12
+    },
+    "grade": "Meister",
+    "siege": true,
+    "aim": true,
+    "maximum": 413044,
+    "fights": [
+      {
+        "index": 5,
+        "boss": "spire_walker",
+        "phase_hp": 736560,
+        "base": 12600,
+        "outcome": "win",
+        "seconds": 50.17,
+        "phase2": 31.57,
+        "disabled": 13.67,
+        "hp_in": 100.0,
+        "hp_out": 100.0,
+        "stats": {
+          "lunara": 3,
+          "lyra": 2,
+          "nova": 3,
+          "kuroi": 2,
+          "beam": 1,
+          "raw": 90992.81,
+          "taken": 16105.61
+        },
+        "damage": {
+          "cannon": 1357802.74,
+          "survival": 3408.22,
+          "drone": 26705.0,
+          "champion_v2": 79786,
+          "bastion": 5418.04
+        },
+        "modules": {
+          "champion_v2": 59960,
+          "cannon": 84182.0,
+          "drone": 3170.0
+        },
+        "events": [
+          [
+            9.73,
+            1,
+            "charging"
+          ],
+          [
+            13.67,
+            1,
+            "stomp_telegraph"
+          ],
+          [
+            18.83,
+            1,
+            "stomp_telegraph"
+          ],
+          [
+            24.0,
+            1,
+            "stomp_telegraph"
+          ],
+          [
+            32.73,
+            2,
+            "stomp_telegraph"
+          ],
+          [
+            37.9,
+            2,
+            "stomp_telegraph"
+          ],
+          [
+            43.07,
+            2,
+            "stomp_telegraph"
+          ]
+        ],
+        "precision_trace": {
+          "loss_form1": 9277.5375
+        }
+      },
+      {
+        "index": 6,
+        "boss": "dreadmaw_behemoth",
+        "phase_hp": 777480,
+        "base": 13300,
+        "outcome": "win",
+        "seconds": 51.3,
+        "phase2": 33.7,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 96.22,
+        "stats": {
+          "pause_ticks": 90,
+          "lyra": 2,
+          "shock": 1,
+          "lunara": 3,
+          "kuroi": 2,
+          "raw": 154945.0,
+          "taken": 30669.94,
+          "nova": 2
+        },
+        "damage": {
+          "drone": 33969.0,
+          "cannon": 1297347.66,
+          "bastion": 8508.36,
+          "champion_v2": 210134,
+          "survival": 5000.98
+        },
+        "modules": {},
+        "events": [
+          [
+            8.0,
+            1,
+            "dreadmaw_bite"
+          ],
+          [
+            11.0,
+            1,
+            "absorb_prepare"
+          ],
+          [
+            12.5,
+            1,
+            "absorb_active"
+          ],
+          [
+            15.5,
+            1,
+            "absorb_discharge"
+          ],
+          [
+            16.83,
+            1,
+            "absorb_recovery"
+          ],
+          [
+            20.57,
+            1,
+            "dreadmaw_claw"
+          ],
+          [
+            23.43,
+            1,
+            "absorb_prepare"
+          ],
+          [
+            24.93,
+            1,
+            "absorb_active"
+          ],
+          [
+            27.93,
+            1,
+            "absorb_discharge"
+          ],
+          [
+            29.27,
+            1,
+            "absorb_recovery"
+          ],
+          [
+            34.03,
+            2,
+            "dreadmaw_p2_slam"
+          ],
+          [
+            37.43,
+            2,
+            "drain_prepare"
+          ],
+          [
+            41.17,
+            2,
+            "dreadmaw_p2_discharge"
+          ],
+          [
+            43.8,
+            2,
+            "dreadmaw_p2_slam"
+          ],
+          [
+            46.97,
+            2,
+            "dreadmaw_p2_discharge"
+          ]
+        ],
+        "precision_trace": {
+          "max_energy": 0,
+          "loss_form1": 1353.2085,
+          "prepare": 2,
+          "active": 2,
+          "discharge": 2,
+          "recovery": 2,
+          "targeted_guard": 1
+        }
+      },
+      {
+        "index": 7,
+        "boss": "astral_centaur",
+        "phase_hp": 818400,
+        "base": 14000,
+        "outcome": "win",
+        "seconds": 39.5,
+        "phase2": 25.17,
+        "disabled": null,
+        "hp_in": 96.22,
+        "hp_out": 100.0,
+        "stats": {
+          "lyra": 2,
+          "raw": 272569.5,
+          "taken": 82973.21,
+          "kuroi": 2,
+          "lunara": 2,
+          "nova": 2,
+          "ingenieur": 1
+        },
+        "damage": {
+          "cannon": 1512204.31,
+          "drone": 33584.0,
+          "champion_v2": 85660,
+          "bastion": 5351.69
+        },
+        "modules": {},
+        "events": [
+          [
+            6.2,
+            1,
+            "astral_lances"
+          ],
+          [
+            8.8,
+            1,
+            "centaur_charge"
+          ],
+          [
+            11.33,
+            1,
+            "centaur_sweep"
+          ],
+          [
+            13.83,
+            1,
+            "astral_lances"
+          ],
+          [
+            16.47,
+            1,
+            "centaur_charge"
+          ],
+          [
+            19.0,
+            1,
+            "centaur_sweep"
+          ],
+          [
+            21.4,
+            1,
+            "astral_lances"
+          ],
+          [
+            25.5,
+            2,
+            "centaur_charge"
+          ],
+          [
+            27.97,
+            2,
+            "astral_lances"
+          ],
+          [
+            30.4,
+            2,
+            "centaur_sweep"
+          ],
+          [
+            32.77,
+            2,
+            "centaur_charge"
+          ],
+          [
+            35.37,
+            2,
+            "astral_lances"
+          ]
+        ],
+        "precision_trace": {
+          "loss_form1": 34620.6799,
+          "p2charge": 2,
+          "charge_end": 26.3833,
+          "first_charge_contact": 1,
+          "loss_charge": 0.0,
+          "counter_delay": 0.8833
+        }
+      }
+    ],
+    "commander": {},
+    "energy": {
+      "activated_beam": 1,
+      "activated_shock": 1,
+      "prevented_shock": 0.0
+    },
+    "cells_left": 3,
+    "damage": 129748.76,
+    "time": 140.97
+  },
+  {
+    "build": "AK",
+    "sp": {
+      "A": 36,
+      "K": 36
+    },
+    "grade": "Meister",
+    "siege": true,
+    "aim": true,
+    "maximum": 368039,
+    "fights": [
+      {
+        "index": 1,
+        "boss": "corrupted_gryphon",
+        "phase_hp": 572880,
+        "base": 9800,
+        "outcome": "win",
+        "seconds": 10.4,
+        "phase2": 7.47,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 100.0,
+        "stats": {
+          "lyra": 1,
+          "shock": 1,
+          "lunara": 1,
+          "nova": 1,
+          "kuroi": 1,
+          "raw": 15213.38
+        },
+        "damage": {
+          "cannon": 1136453.8,
+          "commander": 2451.2,
+          "drone": 6855.0
+        },
+        "modules": {},
+        "events": [
+          [
+            5.13,
+            1,
+            "talon_dive"
+          ],
+          [
+            7.8,
+            2,
+            "talon_dive"
+          ]
+        ],
+        "precision_trace": {}
+      },
+      {
+        "index": 2,
+        "boss": "colossal_armadillo",
+        "phase_hp": 613800,
+        "base": 10500,
+        "outcome": "win",
+        "seconds": 18.6,
+        "phase2": 14.03,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 100.0,
+        "stats": {
+          "lunara": 1,
+          "lyra": 1,
+          "raw": 16300.12,
+          "nova": 1
+        },
+        "damage": {
+          "drone": 2220.0,
+          "commander": 448.46,
+          "cannon": 1224931.54
+        },
+        "modules": {},
+        "events": [
+          [
+            14.37,
+            2,
+            "armadillo_shell_bash"
+          ]
+        ],
+        "precision_trace": {}
+      },
+      {
+        "index": 3,
+        "boss": "shadow_weave",
+        "phase_hp": 654720,
+        "base": 11200,
+        "outcome": "win",
+        "seconds": 13.97,
+        "phase2": 10.23,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 100.0,
+        "stats": {
+          "kuroi": 1,
+          "lunara": 1
+        },
+        "damage": {
+          "cannon": 1299205.36,
+          "commander": 2367.64,
+          "drone": 7867.0
+        },
+        "modules": {},
+        "events": [
+          [
+            6.03,
+            1,
+            "web_ambush"
+          ],
+          [
+            10.57,
+            2,
+            "web_p2_attack"
+          ]
+        ],
+        "precision_trace": {}
+      },
+      {
+        "index": 4,
+        "boss": "obsidian_mantis",
+        "phase_hp": 695640,
+        "base": 11900,
+        "outcome": "win",
+        "seconds": 13.0,
+        "phase2": 9.2,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 100.0,
+        "stats": {
+          "lyra": 1,
+          "nova": 1,
+          "raw": 13387.5
+        },
+        "damage": {
+          "cannon": 1377921.17,
+          "commander": 6467.83,
+          "drone": 6891.0
+        },
+        "modules": {},
+        "events": [
+          [
+            5.83,
+            1,
+            "blade_slash_1"
+          ],
+          [
+            9.53,
+            2,
+            "mantis_p2_dash"
+          ]
+        ],
+        "precision_trace": {
+          "loss_form1": 0
+        }
+      },
+      {
+        "index": 5,
+        "boss": "spire_walker",
+        "phase_hp": 736560,
+        "base": 12600,
+        "outcome": "win",
+        "seconds": 21.0,
+        "phase2": 15.6,
+        "disabled": 10.33,
+        "hp_in": 100.0,
+        "hp_out": 100.0,
+        "stats": {
+          "lunara": 2,
+          "kuroi": 1,
+          "beam": 1,
+          "lyra": 1,
+          "nova": 1
+        },
+        "damage": {
+          "commander": 1990.67,
+          "cannon": 1467619.33,
+          "drone": 3510.0
+        },
+        "modules": {
+          "champion_v2": 73656.0,
+          "cannon": 73656.0
+        },
+        "events": [
+          [
+            9.73,
+            1,
+            "charging"
+          ],
+          [
+            11.53,
+            1,
+            "stomp_telegraph"
+          ]
+        ],
+        "precision_trace": {}
+      },
+      {
+        "index": 6,
+        "boss": "dreadmaw_behemoth",
+        "phase_hp": 777480,
+        "base": 13300,
+        "outcome": "win",
+        "seconds": 15.07,
+        "phase2": 12.03,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 100.0,
+        "stats": {
+          "kuroi": 1,
+          "raw": 14962.5,
+          "lunara": 1
+        },
+        "damage": {
+          "drone": 5890.0,
+          "commander": 4045.72,
+          "cannon": 1545024.28
+        },
+        "modules": {},
+        "events": [
+          [
+            8.0,
+            1,
+            "dreadmaw_bite"
+          ],
+          [
+            12.37,
+            2,
+            "dreadmaw_p2_slam"
+          ]
+        ],
+        "precision_trace": {
+          "max_energy": 0,
+          "loss_form1": 0
+        }
+      },
+      {
+        "index": 7,
+        "boss": "astral_centaur",
+        "phase_hp": 818400,
+        "base": 14000,
+        "outcome": "win",
+        "seconds": 12.17,
+        "phase2": 9.53,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 100.0,
+        "stats": {
+          "lyra": 1,
+          "nova": 1,
+          "raw": 14000.0
+        },
+        "damage": {
+          "cannon": 1628390.07,
+          "commander": 2311.93,
+          "drone": 6098.0
+        },
+        "modules": {},
+        "events": [
+          [
+            6.2,
+            1,
+            "astral_lances"
+          ],
+          [
+            9.87,
+            2,
+            "centaur_charge"
+          ]
+        ],
+        "precision_trace": {
+          "loss_form1": 0,
+          "p2charge": 1,
+          "charge_end": 10.75
+        }
+      }
+    ],
+    "commander": {
+      "champion_activations": 20,
+      "champion_cooldown_total": 325.86206896551727,
+      "marks": 7,
+      "marked_seconds": 7.999999999999981,
+      "manual_inputs": 10,
+      "chain_triggers": 6,
+      "chain_damage": 11246.741273101661,
+      "superiority_triggers": 2,
+      "superiority_damage": 6846.030902364093,
+      "paused_projectiles": 0,
+      "interruptions": 1,
+      "signal_damage": 1990.6722768537904,
+      "tactical_success": 1
+    },
+    "energy": {
+      "activated_shock": 1,
+      "activated_beam": 1
+    },
+    "cells_left": 3,
+    "damage": 0,
+    "time": 104.21,
+    "cannon": 15
+  }
+]

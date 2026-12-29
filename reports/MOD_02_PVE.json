@@ -1,0 +1,1626 @@
+[
+  {
+    "tier": 1,
+    "build": "A",
+    "single": false,
+    "seed": 1901,
+    "aim": true,
+    "guard": true,
+    "siege": true,
+    "captain": null,
+    "setup": "standard",
+    "hull": 6,
+    "hp": 4075,
+    "drones": [
+      "hunter",
+      "hunter",
+      "hunter"
+    ],
+    "cells_left": 3,
+    "commander": {},
+    "energy": {},
+    "fights": [
+      {
+        "index": 1,
+        "boss": "corrupted_gryphon",
+        "phase_hp": 10800,
+        "base": 108,
+        "outcome": "win",
+        "seconds": 22.67,
+        "phase2": 12.97,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 92.71,
+        "stats": {
+          "raw": 867.38,
+          "taken": 488
+        },
+        "damage": {
+          "cannon": 20009.0,
+          "drone": 1591
+        },
+        "modules": {}
+      },
+      {
+        "index": 2,
+        "boss": "dreadmaw_behemoth",
+        "phase_hp": 11400,
+        "base": 114,
+        "outcome": "win",
+        "seconds": 32.33,
+        "phase2": 22.8,
+        "disabled": null,
+        "hp_in": 92.71,
+        "hp_out": 89.96,
+        "stats": {
+          "pause_ticks": 45,
+          "raw": 649.0,
+          "taken": 484
+        },
+        "damage": {
+          "drone": 1961,
+          "cannon": 20839.0
+        },
+        "modules": {}
+      },
+      {
+        "index": 3,
+        "boss": "obsidian_mantis",
+        "phase_hp": 12000,
+        "base": 120,
+        "outcome": "win",
+        "seconds": 24.47,
+        "phase2": 15.37,
+        "disabled": null,
+        "hp_in": 89.96,
+        "hp_out": 80.32,
+        "stats": {
+          "pause_ticks": 1,
+          "raw": 870.0,
+          "taken": 674
+        },
+        "damage": {
+          "drone": 1486,
+          "cannon": 22514.0
+        },
+        "modules": {}
+      }
+    ]
+  },
+  {
+    "tier": 2,
+    "build": "U",
+    "single": false,
+    "seed": 1901,
+    "aim": true,
+    "guard": true,
+    "siege": true,
+    "captain": null,
+    "setup": "standard",
+    "hull": 9,
+    "hp": 24831,
+    "drones": [
+      "siege",
+      "hunter",
+      "hunter",
+      "hunter",
+      "hunter",
+      "hunter"
+    ],
+    "cells_left": 3,
+    "commander": {},
+    "energy": {},
+    "fights": [
+      {
+        "index": 1,
+        "boss": "primordial_serpent",
+        "phase_hp": 38400,
+        "base": 368,
+        "outcome": "win",
+        "seconds": 32.97,
+        "phase2": 18.73,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 100.0,
+        "stats": {
+          "raw": 3452.99,
+          "taken": 1735.58
+        },
+        "damage": {
+          "drone": 8526,
+          "cannon": 65293.4,
+          "survival": 2980.6
+        },
+        "modules": {}
+      },
+      {
+        "index": 2,
+        "boss": "corrupted_gryphon",
+        "phase_hp": 40800,
+        "base": 391,
+        "outcome": "win",
+        "seconds": 30.4,
+        "phase2": 17.37,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 100.0,
+        "stats": {
+          "raw": 4185.0,
+          "taken": 2062
+        },
+        "damage": {
+          "drone": 8614,
+          "cannon": 70153.17,
+          "survival": 2832.83
+        },
+        "modules": {}
+      },
+      {
+        "index": 3,
+        "boss": "obsidian_mantis",
+        "phase_hp": 43200,
+        "base": 414,
+        "outcome": "win",
+        "seconds": 32.03,
+        "phase2": 19.83,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 99.95,
+        "stats": {
+          "pause_ticks": 30,
+          "raw": 4719.75,
+          "taken": 2095
+        },
+        "damage": {
+          "cannon": 72820.88,
+          "drone": 10487,
+          "survival": 3092.12
+        },
+        "modules": {}
+      },
+      {
+        "index": 4,
+        "boss": "shadow_weave",
+        "phase_hp": 45600,
+        "base": 437,
+        "outcome": "win",
+        "seconds": 36.3,
+        "phase2": 20.77,
+        "disabled": null,
+        "hp_in": 99.95,
+        "hp_out": 100.0,
+        "stats": {
+          "raw": 3915.0,
+          "taken": 1544
+        },
+        "damage": {
+          "drone": 10726,
+          "cannon": 77102.52,
+          "survival": 3371.48
+        },
+        "modules": {}
+      },
+      {
+        "index": 5,
+        "boss": "spire_walker",
+        "phase_hp": 48000,
+        "base": 460,
+        "outcome": "win",
+        "seconds": 45.67,
+        "phase2": 31.87,
+        "disabled": 15.0,
+        "hp_in": 100.0,
+        "hp_out": 100.0,
+        "stats": {
+          "raw": 2274.06,
+          "taken": 1793
+        },
+        "damage": {
+          "survival": 3840.37,
+          "drone": 10635,
+          "cannon": 81524.63
+        },
+        "modules": {
+          "drone": 1265,
+          "cannon": 8335.0
+        }
+      }
+    ]
+  },
+  {
+    "tier": 3,
+    "build": "AK",
+    "single": false,
+    "seed": 1901,
+    "aim": true,
+    "guard": true,
+    "siege": true,
+    "captain": "lunara",
+    "setup": "standard",
+    "hull": 12,
+    "hp": 368039,
+    "drones": [
+      "siege",
+      "siege",
+      "hunter",
+      "shield",
+      "tech",
+      "hunter"
+    ],
+    "cells_left": 3,
+    "commander": {
+      "champion_activations": 31,
+      "champion_cooldown_total": 506.89655172413796,
+      "marks": 11,
+      "marked_seconds": 27.63333333333388,
+      "manual_inputs": 18,
+      "chain_triggers": 11,
+      "chain_damage": 11628.35784957246,
+      "superiority_triggers": 5,
+      "superiority_damage": 11664.811795958512,
+      "paused_projectiles": 0,
+      "interruptions": 1,
+      "signal_damage": 1152.0094194755734,
+      "tactical_success": 1
+    },
+    "energy": {
+      "activated_shock": 1,
+      "prevented_shock": 0.0,
+      "activated_beam": 1
+    },
+    "fights": [
+      {
+        "index": 1,
+        "boss": "corrupted_gryphon",
+        "phase_hp": 462000,
+        "base": 3920,
+        "outcome": "win",
+        "seconds": 15.53,
+        "phase2": 9.1,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 98.71,
+        "stats": {
+          "lyra": 1,
+          "shock": 1,
+          "lunara": 1,
+          "nova": 1,
+          "kuroi": 1,
+          "raw": 16580.25,
+          "taken": 4892.2
+        },
+        "damage": {
+          "cannon": 905530.58,
+          "commander": 4066.42,
+          "drone": 6782.0,
+          "champion_v2": 7621
+        },
+        "modules": {}
+      },
+      {
+        "index": 2,
+        "boss": "colossal_armadillo",
+        "phase_hp": 495000,
+        "base": 4200,
+        "outcome": "win",
+        "seconds": 33.37,
+        "phase2": 16.17,
+        "disabled": null,
+        "hp_in": 98.71,
+        "hp_out": 98.11,
+        "stats": {
+          "lyra": 2,
+          "lunara": 2,
+          "nova": 2,
+          "kuroi": 1,
+          "raw": 30807.0,
+          "taken": 3057.6
+        },
+        "damage": {
+          "cannon": 950476.43,
+          "commander": 778.57,
+          "drone": 6777.0,
+          "champion_v2": 31968
+        },
+        "modules": {}
+      },
+      {
+        "index": 3,
+        "boss": "shadow_weave",
+        "phase_hp": 528000,
+        "base": 4480,
+        "outcome": "win",
+        "seconds": 20.03,
+        "phase2": 13.97,
+        "disabled": null,
+        "hp_in": 98.11,
+        "hp_out": 98.25,
+        "stats": {
+          "kuroi": 1,
+          "raw": 13385.25,
+          "lunara": 1
+        },
+        "damage": {
+          "cannon": 1009642.21,
+          "commander": 3927.79,
+          "drone": 6851.0,
+          "champion_v2": 35579
+        },
+        "modules": {}
+      },
+      {
+        "index": 4,
+        "boss": "obsidian_mantis",
+        "phase_hp": 561000,
+        "base": 4760,
+        "outcome": "win",
+        "seconds": 19.87,
+        "phase2": 12.23,
+        "disabled": null,
+        "hp_in": 98.25,
+        "hp_out": 94.63,
+        "stats": {
+          "lyra": 1,
+          "lunara": 1,
+          "nova": 1,
+          "raw": 29819.0,
+          "taken": 13837.6,
+          "kuroi": 1
+        },
+        "damage": {
+          "cannon": 1031880.36,
+          "commander": 5048.64,
+          "drone": 9659.0,
+          "champion_v2": 75412
+        },
+        "modules": {}
+      },
+      {
+        "index": 5,
+        "boss": "spire_walker",
+        "phase_hp": 594000,
+        "base": 5040,
+        "outcome": "win",
+        "seconds": 30.37,
+        "phase2": 20.9,
+        "disabled": 12.1,
+        "hp_in": 94.63,
+        "hp_out": 94.84,
+        "stats": {
+          "lunara": 2,
+          "lyra": 2,
+          "nova": 1,
+          "beam": 1,
+          "raw": 9202.88,
+          "kuroi": 1
+        },
+        "damage": {
+          "commander": 2502.02,
+          "cannon": 1153989.98,
+          "drone": 9749.0,
+          "champion_v2": 21759
+        },
+        "modules": {
+          "champion_v2": 31294.0,
+          "drone": 1884.0,
+          "commander": 720,
+          "cannon": 84902.0
+        }
+      },
+      {
+        "index": 6,
+        "boss": "dreadmaw_behemoth",
+        "phase_hp": 627000,
+        "base": 5320,
+        "outcome": "win",
+        "seconds": 23.17,
+        "phase2": 14.27,
+        "disabled": null,
+        "hp_in": 94.84,
+        "hp_out": 93.66,
+        "stats": {
+          "lunara": 1,
+          "nova": 1,
+          "raw": 24337.5,
+          "taken": 4918.4,
+          "kuroi": 1,
+          "lyra": 1
+        },
+        "damage": {
+          "drone": 10776.0,
+          "commander": 3566.36,
+          "cannon": 1186999.64,
+          "champion_v2": 52658
+        },
+        "modules": {}
+      },
+      {
+        "index": 7,
+        "boss": "astral_centaur",
+        "phase_hp": 660000,
+        "base": 5600,
+        "outcome": "win",
+        "seconds": 21.6,
+        "phase2": 13.77,
+        "disabled": null,
+        "hp_in": 93.66,
+        "hp_out": 92.15,
+        "stats": {
+          "lunara": 1,
+          "nova": 1,
+          "raw": 41063.82,
+          "taken": 6093.6,
+          "kuroi": 1,
+          "lyra": 1
+        },
+        "damage": {
+          "cannon": 1248740.63,
+          "drone": 9917.0,
+          "champion_v2": 57507,
+          "commander": 3835.37
+        },
+        "modules": {}
+      }
+    ]
+  },
+  {
+    "tier": 3,
+    "build": "DU",
+    "single": false,
+    "seed": 1901,
+    "aim": true,
+    "guard": true,
+    "siege": true,
+    "captain": "lunara",
+    "setup": "standard",
+    "hull": 12,
+    "hp": 368039,
+    "drones": [
+      "siege",
+      "siege",
+      "hunter",
+      "shield",
+      "tech",
+      "hunter"
+    ],
+    "cells_left": 3,
+    "commander": {},
+    "energy": {
+      "activated_shock": 1,
+      "prevented_shock": 0.0,
+      "activated_beam": 1,
+      "prevented_beam": 0.0
+    },
+    "fights": [
+      {
+        "index": 1,
+        "boss": "corrupted_gryphon",
+        "phase_hp": 462000,
+        "base": 3920,
+        "outcome": "win",
+        "seconds": 25.37,
+        "phase2": 12.87,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 100.0,
+        "stats": {
+          "lyra": 1,
+          "shock": 1,
+          "lunara": 2,
+          "nova": 1,
+          "kuroi": 1,
+          "raw": 37570.5,
+          "taken": 9216.2
+        },
+        "damage": {
+          "drone": 20866.0,
+          "cannon": 826729.48,
+          "champion_v2": 67957,
+          "survival": 8447.52
+        },
+        "modules": {}
+      },
+      {
+        "index": 2,
+        "boss": "colossal_armadillo",
+        "phase_hp": 495000,
+        "base": 4200,
+        "outcome": "win",
+        "seconds": 60.9,
+        "phase2": 25.83,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 100.0,
+        "stats": {
+          "lyra": 3,
+          "nova": 3,
+          "kuroi": 2,
+          "raw": 61614.0,
+          "taken": 12578.4,
+          "lunara": 3
+        },
+        "damage": {
+          "cannon": 876036.57,
+          "drone": 24851.0,
+          "survival": 14729.51,
+          "champion_v2": 73338.92,
+          "drone_strike": 1044
+        },
+        "modules": {}
+      },
+      {
+        "index": 3,
+        "boss": "shadow_weave",
+        "phase_hp": 528000,
+        "base": 4480,
+        "outcome": "win",
+        "seconds": 31.63,
+        "phase2": 21.17,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 100.0,
+        "stats": {
+          "kuroi": 1,
+          "raw": 36290.5,
+          "taken": 5448.2,
+          "lunara": 2,
+          "nova": 1,
+          "lyra": 1
+        },
+        "damage": {
+          "drone": 27370.0,
+          "cannon": 946938.12,
+          "champion_v2": 69735.73,
+          "survival": 11036.15,
+          "drone_strike": 920
+        },
+        "modules": {}
+      },
+      {
+        "index": 4,
+        "boss": "obsidian_mantis",
+        "phase_hp": 561000,
+        "base": 4760,
+        "outcome": "win",
+        "seconds": 37.07,
+        "phase2": 22.17,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 100.0,
+        "stats": {
+          "pause_ticks": 30,
+          "kuroi": 2,
+          "raw": 54283.0,
+          "taken": 13754.6,
+          "nova": 2,
+          "lunara": 2,
+          "lyra": 1
+        },
+        "damage": {
+          "survival": 17828.58,
+          "cannon": 952494.42,
+          "drone": 34729.0,
+          "champion_v2": 116071,
+          "drone_strike": 877
+        },
+        "modules": {}
+      },
+      {
+        "index": 5,
+        "boss": "spire_walker",
+        "phase_hp": 594000,
+        "base": 5040,
+        "outcome": "win",
+        "seconds": 44.5,
+        "phase2": 28.63,
+        "disabled": 14.13,
+        "hp_in": 100.0,
+        "hp_out": 100.0,
+        "stats": {
+          "lyra": 2,
+          "beam": 1,
+          "raw": 27194.25,
+          "taken": 4932.0,
+          "lunara": 2,
+          "nova": 2,
+          "kuroi": 1
+        },
+        "damage": {
+          "survival": 17667.28,
+          "cannon": 1074101.98,
+          "drone": 29263.0,
+          "drone_strike": 907,
+          "champion_v2": 66060.75
+        },
+        "modules": {
+          "drone": 3514.0,
+          "cannon": 115286.0
+        }
+      },
+      {
+        "index": 6,
+        "boss": "dreadmaw_behemoth",
+        "phase_hp": 627000,
+        "base": 5320,
+        "outcome": "win",
+        "seconds": 42.03,
+        "phase2": 27.7,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 100.0,
+        "stats": {
+          "pause_ticks": 45,
+          "lunara": 2,
+          "kuroi": 2,
+          "raw": 45644.06,
+          "taken": 12759.54,
+          "lyra": 2,
+          "nova": 1
+        },
+        "damage": {
+          "drone": 38595.0,
+          "cannon": 1040487.22,
+          "survival": 18700.75,
+          "champion_v2": 157476,
+          "drone_strike": 1646
+        },
+        "modules": {}
+      },
+      {
+        "index": 7,
+        "boss": "astral_centaur",
+        "phase_hp": 660000,
+        "base": 5600,
+        "outcome": "win",
+        "seconds": 35.57,
+        "phase2": 21.23,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 100.0,
+        "stats": {
+          "lunara": 2,
+          "nova": 2,
+          "raw": 69383.69,
+          "taken": 17794.2,
+          "kuroi": 1,
+          "lyra": 1
+        },
+        "damage": {
+          "survival": 17851.83,
+          "drone": 31788.0,
+          "cannon": 1153548.17,
+          "champion_v2": 115014,
+          "drone_strike": 1798
+        },
+        "modules": {}
+      }
+    ]
+  },
+  {
+    "tier": 3,
+    "build": "A",
+    "single": true,
+    "seed": 1901,
+    "aim": true,
+    "guard": true,
+    "siege": true,
+    "captain": "lunara",
+    "setup": "standard",
+    "hull": 12,
+    "hp": 368039,
+    "drones": [
+      "siege",
+      "siege",
+      "hunter",
+      "shield",
+      "tech",
+      "hunter"
+    ],
+    "cells_left": 3,
+    "commander": {},
+    "energy": {
+      "activated_beam": 1
+    },
+    "fights": [
+      {
+        "index": 5,
+        "boss": "spire_walker",
+        "phase_hp": 594000,
+        "base": 5040,
+        "outcome": "win",
+        "seconds": 30.47,
+        "phase2": 20.37,
+        "disabled": 11.67,
+        "hp_in": 100.0,
+        "hp_out": 100.0,
+        "stats": {
+          "lunara": 2,
+          "lyra": 2,
+          "nova": 2,
+          "kuroi": 2,
+          "beam": 1,
+          "raw": 9202.88
+        },
+        "damage": {
+          "cannon": 1139759.0,
+          "drone": 10097.0,
+          "champion_v2": 38144.0
+        },
+        "modules": {
+          "champion_v2": 59400.0,
+          "cannon": 57988.0,
+          "drone": 1412.0
+        }
+      }
+    ]
+  },
+  {
+    "tier": 3,
+    "build": "D",
+    "single": true,
+    "seed": 1901,
+    "aim": true,
+    "guard": true,
+    "siege": true,
+    "captain": "lunara",
+    "setup": "standard",
+    "hull": 12,
+    "hp": 368039,
+    "drones": [
+      "siege",
+      "siege",
+      "hunter",
+      "shield",
+      "tech",
+      "hunter"
+    ],
+    "cells_left": 3,
+    "commander": {},
+    "energy": {
+      "activated_beam": 1
+    },
+    "fights": [
+      {
+        "index": 5,
+        "boss": "spire_walker",
+        "phase_hp": 594000,
+        "base": 5040,
+        "outcome": "win",
+        "seconds": 43.0,
+        "phase2": 29.03,
+        "disabled": 12.23,
+        "hp_in": 100.0,
+        "hp_out": 98.86,
+        "stats": {
+          "lunara": 3,
+          "lyra": 2,
+          "nova": 2,
+          "kuroi": 2,
+          "beam": 1,
+          "raw": 23678.85,
+          "taken": 4932.0
+        },
+        "damage": {
+          "drone": 30390.0,
+          "cannon": 1067216.0,
+          "champion_v2": 90394
+        },
+        "modules": {
+          "champion_v2": 59400.0,
+          "cannon": 57454.0,
+          "drone": 1946.0
+        }
+      }
+    ]
+  },
+  {
+    "tier": 3,
+    "build": "B",
+    "single": true,
+    "seed": 1901,
+    "aim": true,
+    "guard": true,
+    "siege": true,
+    "captain": "lunara",
+    "setup": "standard",
+    "hull": 12,
+    "hp": 413044,
+    "drones": [
+      "siege",
+      "siege",
+      "hunter",
+      "shield",
+      "tech",
+      "hunter"
+    ],
+    "cells_left": 3,
+    "commander": {},
+    "energy": {
+      "activated_beam": 1
+    },
+    "fights": [
+      {
+        "index": 5,
+        "boss": "spire_walker",
+        "phase_hp": 594000,
+        "base": 5040,
+        "outcome": "win",
+        "seconds": 44.13,
+        "phase2": 29.77,
+        "disabled": 12.23,
+        "hp_in": 100.0,
+        "hp_out": 99.12,
+        "stats": {
+          "lunara": 3,
+          "lyra": 2,
+          "nova": 2,
+          "kuroi": 2,
+          "beam": 1,
+          "raw": 23678.85,
+          "taken": 4380.57
+        },
+        "damage": {
+          "cannon": 1071286.98,
+          "drone": 23607.0,
+          "champion_v2": 90394,
+          "bastion": 2712.02
+        },
+        "modules": {
+          "champion_v2": 59400.0,
+          "cannon": 57642.0,
+          "drone": 1758.0
+        }
+      }
+    ]
+  },
+  {
+    "tier": 3,
+    "build": "U",
+    "single": true,
+    "seed": 1901,
+    "aim": true,
+    "guard": true,
+    "siege": true,
+    "captain": "lunara",
+    "setup": "standard",
+    "hull": 12,
+    "hp": 368039,
+    "drones": [
+      "siege",
+      "siege",
+      "hunter",
+      "shield",
+      "tech",
+      "hunter"
+    ],
+    "cells_left": 3,
+    "commander": {},
+    "energy": {
+      "activated_beam": 1
+    },
+    "fights": [
+      {
+        "index": 5,
+        "boss": "spire_walker",
+        "phase_hp": 594000,
+        "base": 5040,
+        "outcome": "win",
+        "seconds": 42.47,
+        "phase2": 29.4,
+        "disabled": 12.23,
+        "hp_in": 100.0,
+        "hp_out": 100.0,
+        "stats": {
+          "lunara": 3,
+          "lyra": 2,
+          "nova": 2,
+          "kuroi": 2,
+          "beam": 1,
+          "raw": 17940.98,
+          "taken": 1856.8
+        },
+        "damage": {
+          "survival": 9209.19,
+          "cannon": 1068286.81,
+          "drone": 24268.0,
+          "champion_v2": 86236.0
+        },
+        "modules": {
+          "champion_v2": 59400.0,
+          "cannon": 57642.0,
+          "drone": 1758.0
+        }
+      }
+    ]
+  },
+  {
+    "tier": 3,
+    "build": "K",
+    "single": true,
+    "seed": 1901,
+    "aim": true,
+    "guard": true,
+    "siege": true,
+    "captain": "lunara",
+    "setup": "standard",
+    "hull": 12,
+    "hp": 368039,
+    "drones": [
+      "siege",
+      "siege",
+      "hunter",
+      "shield",
+      "tech",
+      "hunter"
+    ],
+    "cells_left": 3,
+    "commander": {
+      "champion_activations": 9,
+      "champion_cooldown_total": 144.82758620689657,
+      "marks": 3,
+      "marked_seconds": 8.333333333333314,
+      "chain_triggers": 3,
+      "chain_damage": 3330.018397413229
+    },
+    "energy": {
+      "activated_beam": 1
+    },
+    "fights": [
+      {
+        "index": 5,
+        "boss": "spire_walker",
+        "phase_hp": 594000,
+        "base": 5040,
+        "outcome": "win",
+        "seconds": 39.77,
+        "phase2": 28.67,
+        "disabled": 12.23,
+        "hp_in": 100.0,
+        "hp_out": 98.84,
+        "stats": {
+          "lunara": 3,
+          "lyra": 2,
+          "nova": 2,
+          "kuroi": 2,
+          "beam": 1,
+          "raw": 23678.85,
+          "taken": 4932.0
+        },
+        "damage": {
+          "cannon": 1081202.98,
+          "drone": 24761.0,
+          "champion_v2": 79786,
+          "commander": 2250.02
+        },
+        "modules": {
+          "champion_v2": 59400.0,
+          "cannon": 56406.0,
+          "commander": 1080,
+          "drone": 1914.0
+        }
+      }
+    ]
+  },
+  {
+    "tier": 3,
+    "build": "L",
+    "single": true,
+    "seed": 1901,
+    "aim": true,
+    "guard": true,
+    "siege": true,
+    "captain": "lunara",
+    "setup": "standard",
+    "hull": 12,
+    "hp": 368039,
+    "drones": [
+      "siege",
+      "siege",
+      "hunter",
+      "shield",
+      "tech",
+      "hunter"
+    ],
+    "cells_left": 3,
+    "commander": {},
+    "energy": {
+      "activated_beam": 1
+    },
+    "fights": [
+      {
+        "index": 5,
+        "boss": "spire_walker",
+        "phase_hp": 594000,
+        "base": 5040,
+        "outcome": "win",
+        "seconds": 44.07,
+        "phase2": 29.77,
+        "disabled": 12.23,
+        "hp_in": 100.0,
+        "hp_out": 99.71,
+        "stats": {
+          "lunara": 3,
+          "lyra": 2,
+          "nova": 2,
+          "kuroi": 2,
+          "beam": 1,
+          "raw": 17940.98,
+          "taken": 1856.8
+        },
+        "damage": {
+          "cannon": 1070467.97,
+          "drone": 23358.0,
+          "champion_v2": 90394,
+          "logistics": 3780.03
+        },
+        "modules": {
+          "champion_v2": 59400.0,
+          "cannon": 57642.0,
+          "drone": 1758.0
+        }
+      }
+    ]
+  },
+  {
+    "tier": 3,
+    "build": "D",
+    "single": true,
+    "seed": 1901,
+    "aim": true,
+    "guard": true,
+    "siege": false,
+    "captain": "lunara",
+    "setup": "standard",
+    "hull": 12,
+    "hp": 368039,
+    "drones": [
+      "hunter",
+      "hunter",
+      "hunter",
+      "shield",
+      "tech",
+      "hunter"
+    ],
+    "cells_left": 3,
+    "commander": {},
+    "energy": {
+      "activated_beam": 1
+    },
+    "fights": [
+      {
+        "index": 5,
+        "boss": "spire_walker",
+        "phase_hp": 594000,
+        "base": 5040,
+        "outcome": "win",
+        "seconds": 42.27,
+        "phase2": 29.03,
+        "disabled": 12.23,
+        "hp_in": 100.0,
+        "hp_out": 98.85,
+        "stats": {
+          "lunara": 3,
+          "lyra": 2,
+          "nova": 2,
+          "kuroi": 2,
+          "beam": 1,
+          "raw": 23678.85,
+          "taken": 4932.0
+        },
+        "damage": {
+          "drone": 26281.0,
+          "cannon": 1078578.0,
+          "champion_v2": 83141
+        },
+        "modules": {
+          "champion_v2": 59400.0,
+          "cannon": 57488.0,
+          "drone": 1912.0
+        }
+      }
+    ]
+  },
+  {
+    "tier": 3,
+    "build": "D",
+    "single": true,
+    "seed": 1901,
+    "aim": false,
+    "guard": true,
+    "siege": true,
+    "captain": "lunara",
+    "setup": "standard",
+    "hull": 12,
+    "hp": 368039,
+    "drones": [
+      "siege",
+      "siege",
+      "hunter",
+      "shield",
+      "tech",
+      "hunter"
+    ],
+    "cells_left": 3,
+    "commander": {},
+    "energy": {
+      "activated_beam": 1,
+      "activated_shock": 1,
+      "prevented_shock": 332.15
+    },
+    "fights": [
+      {
+        "index": 5,
+        "boss": "spire_walker",
+        "phase_hp": 594000,
+        "base": 5040,
+        "outcome": "win",
+        "seconds": 40.27,
+        "phase2": 26.17,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 98.13,
+        "stats": {
+          "lyra": 2,
+          "lunara": 2,
+          "nova": 2,
+          "kuroi": 2,
+          "beam": 1,
+          "raw": 34280.25,
+          "taken": 7482.48,
+          "shock": 1
+        },
+        "damage": {
+          "cannon": 1067457.0,
+          "drone": 12075.0,
+          "champion_v2": 108468.0
+        },
+        "modules": {
+          "drone": 18321.0
+        }
+      }
+    ]
+  },
+  {
+    "tier": 3,
+    "build": "D",
+    "single": true,
+    "seed": 1901,
+    "aim": true,
+    "guard": false,
+    "siege": true,
+    "captain": "lunara",
+    "setup": "standard",
+    "hull": 12,
+    "hp": 368039,
+    "drones": [
+      "siege",
+      "siege",
+      "hunter",
+      "shield",
+      "tech",
+      "hunter"
+    ],
+    "cells_left": 3,
+    "commander": {},
+    "energy": {},
+    "fights": [
+      {
+        "index": 5,
+        "boss": "spire_walker",
+        "phase_hp": 594000,
+        "base": 5040,
+        "outcome": "win",
+        "seconds": 43.0,
+        "phase2": 29.03,
+        "disabled": 12.23,
+        "hp_in": 100.0,
+        "hp_out": 98.86,
+        "stats": {
+          "lunara": 3,
+          "lyra": 2,
+          "nova": 2,
+          "kuroi": 2,
+          "raw": 23678.85,
+          "taken": 4932.0
+        },
+        "damage": {
+          "drone": 30390.0,
+          "cannon": 1067216.0,
+          "champion_v2": 90394
+        },
+        "modules": {
+          "champion_v2": 59400.0,
+          "cannon": 57454.0,
+          "drone": 1946.0
+        }
+      }
+    ]
+  },
+  {
+    "tier": 3,
+    "build": "D",
+    "single": true,
+    "seed": 1901,
+    "aim": true,
+    "guard": true,
+    "siege": true,
+    "captain": "solaris",
+    "setup": "standard",
+    "hull": 12,
+    "hp": 328606,
+    "drones": [
+      "siege",
+      "siege",
+      "hunter",
+      "shield",
+      "tech",
+      "hunter"
+    ],
+    "cells_left": 3,
+    "commander": {},
+    "energy": {
+      "activated_beam": 1
+    },
+    "fights": [
+      {
+        "index": 5,
+        "boss": "spire_walker",
+        "phase_hp": 594000,
+        "base": 5040,
+        "outcome": "win",
+        "seconds": 37.97,
+        "phase2": 28.67,
+        "disabled": 11.9,
+        "hp_in": 100.0,
+        "hp_out": 99.48,
+        "stats": {
+          "solaris": 2,
+          "lyra": 2,
+          "nova": 2,
+          "kuroi": 2,
+          "beam": 1,
+          "raw": 17940.98,
+          "taken": 2321.0
+        },
+        "damage": {
+          "drone": 25086.0,
+          "cannon": 1082188.0,
+          "champion_v2": 80726
+        },
+        "modules": {
+          "champion_v2": 59400.0,
+          "cannon": 57454.0,
+          "drone": 1946.0
+        }
+      }
+    ]
+  },
+  {
+    "tier": 3,
+    "build": "D",
+    "single": true,
+    "seed": 1901,
+    "aim": true,
+    "guard": true,
+    "siege": true,
+    "captain": "lunara",
+    "setup": "pressure",
+    "hull": 12,
+    "hp": 368039,
+    "drones": [
+      "siege",
+      "siege",
+      "hunter",
+      "shield",
+      "tech",
+      "hunter"
+    ],
+    "cells_left": 3,
+    "commander": {},
+    "energy": {
+      "activated_beam": 1
+    },
+    "fights": [
+      {
+        "index": 5,
+        "boss": "spire_walker",
+        "phase_hp": 594000,
+        "base": 5040,
+        "outcome": "win",
+        "seconds": 45.5,
+        "phase2": 30.13,
+        "disabled": 12.43,
+        "hp_in": 100.0,
+        "hp_out": 98.25,
+        "stats": {
+          "lunara": 3,
+          "lyra": 2,
+          "nova": 2,
+          "kuroi": 2,
+          "beam": 1,
+          "raw": 27143.85,
+          "taken": 7253.0
+        },
+        "damage": {
+          "drone": 31063.0,
+          "cannon": 1113419.0,
+          "champion_v2": 43518
+        },
+        "modules": {
+          "champion_v2": 59400.0,
+          "drone": 2138.0,
+          "cannon": 57262.0
+        }
+      }
+    ]
+  },
+  {
+    "tier": 3,
+    "build": "D",
+    "single": true,
+    "seed": 1901,
+    "aim": false,
+    "guard": true,
+    "siege": false,
+    "captain": "lunara",
+    "setup": "standard",
+    "hull": 12,
+    "hp": 368039,
+    "drones": [
+      "hunter",
+      "hunter",
+      "hunter",
+      "shield",
+      "tech",
+      "hunter"
+    ],
+    "cells_left": 3,
+    "commander": {},
+    "energy": {
+      "activated_beam": 1,
+      "activated_shock": 1,
+      "prevented_shock": 332.15
+    },
+    "fights": [
+      {
+        "index": 5,
+        "boss": "spire_walker",
+        "phase_hp": 594000,
+        "base": 5040,
+        "outcome": "win",
+        "seconds": 40.47,
+        "phase2": 28.33,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 100.0,
+        "stats": {
+          "lyra": 2,
+          "lunara": 2,
+          "nova": 2,
+          "kuroi": 2,
+          "beam": 1,
+          "raw": 32636.25,
+          "taken": 493.48,
+          "shock": 1
+        },
+        "damage": {
+          "cannon": 1030320.0,
+          "drone": 27340.0,
+          "champion_v2": 130340
+        },
+        "modules": {}
+      }
+    ]
+  },
+  {
+    "tier": 3,
+    "build": "D",
+    "single": true,
+    "seed": 1901,
+    "aim": false,
+    "guard": false,
+    "siege": true,
+    "captain": "lunara",
+    "setup": "standard",
+    "hull": 12,
+    "hp": 368039,
+    "drones": [
+      "siege",
+      "siege",
+      "hunter",
+      "shield",
+      "tech",
+      "hunter"
+    ],
+    "cells_left": 3,
+    "commander": {},
+    "energy": {},
+    "fights": [
+      {
+        "index": 5,
+        "boss": "spire_walker",
+        "phase_hp": 594000,
+        "base": 5040,
+        "outcome": "win",
+        "seconds": 40.27,
+        "phase2": 26.17,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 97.44,
+        "stats": {
+          "lyra": 2,
+          "lunara": 2,
+          "nova": 2,
+          "kuroi": 2,
+          "raw": 34280.25,
+          "taken": 10027.4
+        },
+        "damage": {
+          "cannon": 1067457.0,
+          "drone": 12075.0,
+          "champion_v2": 108468.0
+        },
+        "modules": {
+          "drone": 18321.0
+        }
+      }
+    ]
+  },
+  {
+    "tier": 3,
+    "build": "D",
+    "single": true,
+    "seed": 1901,
+    "aim": false,
+    "guard": "timed",
+    "siege": true,
+    "captain": "lunara",
+    "setup": "standard",
+    "hull": 12,
+    "hp": 368039,
+    "drones": [
+      "siege",
+      "siege",
+      "hunter",
+      "shield",
+      "tech",
+      "hunter"
+    ],
+    "cells_left": 3,
+    "commander": {},
+    "energy": {},
+    "fights": [
+      {
+        "index": 5,
+        "boss": "spire_walker",
+        "phase_hp": 594000,
+        "base": 5040,
+        "outcome": "win",
+        "seconds": 40.27,
+        "phase2": 26.17,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 97.44,
+        "stats": {
+          "lyra": 2,
+          "lunara": 2,
+          "nova": 2,
+          "kuroi": 2,
+          "timed_shield": 1,
+          "raw": 34280.25,
+          "taken": 10027.4
+        },
+        "damage": {
+          "cannon": 1067457.0,
+          "drone": 12075.0,
+          "champion_v2": 108468.0
+        },
+        "modules": {
+          "drone": 18321.0
+        }
+      }
+    ]
+  },
+  {
+    "tier": 1,
+    "build": "AK",
+    "single": false,
+    "seed": 1901,
+    "aim": true,
+    "guard": true,
+    "siege": true,
+    "captain": "lunara",
+    "setup": "standard",
+    "hull": 12,
+    "hp": 368039,
+    "drones": [
+      "siege",
+      "siege",
+      "hunter",
+      "shield",
+      "tech",
+      "hunter"
+    ],
+    "cells_left": 3,
+    "commander": {
+      "champion_activations": 8,
+      "champion_cooldown_total": 131.0344827586207,
+      "marks": 3,
+      "marked_seconds": 1.400000000000001,
+      "manual_inputs": 3,
+      "chain_triggers": 2,
+      "chain_damage": 1687.177974418517
+    },
+    "energy": {
+      "activated_shock": 1
+    },
+    "fights": [
+      {
+        "index": 1,
+        "boss": "corrupted_gryphon",
+        "phase_hp": 10800,
+        "base": 108,
+        "outcome": "win",
+        "seconds": 9.73,
+        "phase2": 7.4,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 100.0,
+        "stats": {
+          "lyra": 1,
+          "shock": 1,
+          "lunara": 1,
+          "nova": 1,
+          "kuroi": 1
+        },
+        "damage": {
+          "cannon": 21600.0
+        },
+        "modules": {}
+      },
+      {
+        "index": 2,
+        "boss": "dreadmaw_behemoth",
+        "phase_hp": 11400,
+        "base": 114,
+        "outcome": "win",
+        "seconds": 12.7,
+        "phase2": 10.23,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 100.0,
+        "stats": {},
+        "damage": {
+          "drone": 1582.0,
+          "commander": 816.72,
+          "cannon": 20401.28
+        },
+        "modules": {}
+      },
+      {
+        "index": 3,
+        "boss": "obsidian_mantis",
+        "phase_hp": 12000,
+        "base": 120,
+        "outcome": "win",
+        "seconds": 11.6,
+        "phase2": 8.87,
+        "disabled": null,
+        "hp_in": 100.0,
+        "hp_out": 100.0,
+        "stats": {
+          "lyra": 1,
+          "lunara": 1,
+          "nova": 1,
+          "kuroi": 1
+        },
+        "damage": {
+          "cannon": 21671.55,
+          "drone": 1458.0,
+          "commander": 870.45
+        },
+        "modules": {}
+      }
+    ]
+  }
+]

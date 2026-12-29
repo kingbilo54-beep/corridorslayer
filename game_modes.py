@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 
 import fortress_room_system as rooms
+import mode_series
 
 
 @dataclass(frozen=True)
@@ -22,19 +23,27 @@ MODES = (
 BY_KEY = {mode.key: mode for mode in MODES}
 
 
-def entry_available(key, hull, levels, highest_campaign=1, completed_stages=()):
+def entry_available(key, hull, levels, highest_campaign=1, completed_stages=(), completed_campaigns=(), ng_plus=0):
     """Use the room's existing access rules, including purchased legacy ranks."""
     mode = BY_KEY.get(key)
     if key == "endless":
         return highest_campaign >= 2 or (1,15) in completed_stages
+    if key in mode_series.MODES:
+        sector = mode_series.MODES[key].ROUTES[0][1]
+        return (ng_plus > 0 or highest_campaign > sector or (sector, 15) in completed_stages
+                or sector in completed_campaigns)
     return bool(mode and mode.entry_room and rooms.interior_accessible(mode.entry_room, hull, levels))
 
 
-def entry_hint(key, hull, levels, highest_campaign=1, completed_stages=()):
+def entry_hint(key, hull, levels, highest_campaign=1, completed_stages=(), completed_campaigns=(), ng_plus=0):
     mode = BY_KEY.get(key)
     if key == "endless":
         return ("ENDLESS ÖFFNEN" if entry_available(key,hull,levels,highest_campaign,completed_stages)
                 else "SEKTOR 1 ABSCHLIESSEN")
+    if key in mode_series.MODES:
+        if entry_available(key, hull, levels, highest_campaign, completed_stages, completed_campaigns, ng_plus):
+            return mode.name.upper() + " ÖFFNEN"
+        return f"SEKTOR {mode_series.MODES[key].ROUTES[0][1]} ABSCHLIESSEN"
     if not mode or not mode.entry_room:
         return "IN VORBEREITUNG"
     if not entry_available(key, hull, levels):
