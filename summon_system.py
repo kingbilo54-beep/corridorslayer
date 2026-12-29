@@ -27,6 +27,8 @@ from collections import OrderedDict
 import pygame
 
 import rpg_config as rcfg
+from champion_v2 import ChampionState
+from champion_v2_profile import ChampionV2Profile
 
 _BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 _SPRITE_DIR = os.path.join(_BASE_DIR, "summon", "units")
@@ -47,9 +49,10 @@ def _clean_count(value, maximum, minimum=0):
     return max(minimum, min(int(maximum), number))
 
 
-class SummonSystem:
+class SummonSystem(ChampionV2Profile):
 
     def __init__(self):
+        self.v2 = ChampionState()
         self.legacy_snapshot = None
         self.owned = {}          # unit_key -> Anzahl gezogen
         # AUFTRAG 8: drei ausruestbare Champion-Slots (Champion-Key oder None).
@@ -64,7 +67,7 @@ class SummonSystem:
         self.champion_xp = {}
 
     # ---------------- AUFTRAG 8: Champion-Ausruestung ----------------
-    def equip(self, slot, key):
+    def _legacy_equip(self, slot, key):
         """Champion `key` in Slot `slot` ausruesten (0-basiert).
         Nur besessene Helden; ein bereits ausgeruesteter Key wechselt
         automatisch den Slot (kein Doppelsitz). Wirft ValueError bei
@@ -83,12 +86,12 @@ class SummonSystem:
                 self.equipped[i] = None      # kein Doppelsitz
         self.equipped[int(slot)] = key
 
-    def unequip(self, slot):
+    def _legacy_unequip(self, slot):
         """Slot freigeben (kein Fehler, wenn er leer ist)."""
         if 0 <= int(slot) < len(self.equipped):
             self.equipped[int(slot)] = None
 
-    def equipped_heroes(self):
+    def _legacy_equipped_heroes(self):
         """Ausgeruestete Helden als (key, Unit-Dict)-Paare (Slot-Reihenfolge,
         ohne Luecken - d.h. nur gueltige, besessene Helden). Den Key braucht
         main.py fuer rpg_config.CHAMPION_SKILLS (AUFTRAG 8)."""
@@ -174,7 +177,7 @@ class SummonSystem:
         self.champion_xp[key] = xp
         return ups
 
-    def pull(self, cores, kind="single", rng=None):
+    def _legacy_pull(self, cores, kind="single", rng=None):
         """Beschwörung ausfuehren. `cores` = verfuegbare Data Cores.
         Liefert Ergebnis-Dict oder wirft ValueError (zu wenig Cores).
         Gutschreiben von Credits (Duplikate) und Abzug der Cores sind
@@ -221,7 +224,7 @@ class SummonSystem:
         return sum(self.owned.values())
 
     # ---------------- SCHRITT 2: Sammlungs-Passiv ----------------
-    def collection_mods(self):
+    def _legacy_collection_mods(self):
         """Passiv-Boni der SAMMLUNG als Modifikator-Dict.
         Jede EINMALIG besessene Einheit/Held addiert den Passiv-Bonus
         ihrer Seltenheit (rpg_config.PASSIV_DRONE_DMG_PCT). Duplikate
@@ -264,7 +267,7 @@ class SummonSystem:
         return " - ".join(teile) if teile else "keine Bonuswerte"
 
     # ---------------- Persistenz ----------------
-    def serialize(self):
+    def _legacy_serialize(self):
         result = {"champion_schema": 2, "owned": {k: int(v) for k, v in self.owned.items()},
                 "equipped": list(self.equipped),
                 "pity_epic": int(self.pity_epic),
@@ -275,7 +278,7 @@ class SummonSystem:
             result["legacy_snapshot"] = self.legacy_snapshot
         return result
 
-    def restore(self, data):
+    def _legacy_restore(self, data):
         if not isinstance(data, dict):
             return
         import copy

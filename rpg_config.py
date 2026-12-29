@@ -309,12 +309,12 @@ WEEKLY_BONUS = {"xp": 5000, "credits": 2500, "quantum": 40, "cores": 2}
 # PAKET 9.1: KAUFPREISE +25%: 3 -> 4 bzw. 27 -> 34 (Preise der Ziehungen;
 # Zieh-Raten und Duplikat-Credits bleiben unveraendert).
 SUMMON_COST_SINGLE = 4            # Data Cores pro Einzelbeschoerung
-SUMMON_COST_MULTI = 34            # 10x-Beschoerung (Rabatt ~15 %)
+SUMMON_COST_MULTI = 36            # 10x-Beschoerung (Rabatt ~15 %)
 SUMMON_MULTI_COUNT = 10
 SUMMON_EPIC_PITY = 20
-SUMMON_LEGENDARY_PITY = 60
+SUMMON_LEGENDARY_PITY = 70
 SUMMON_HERO_DUPLICATE_XP = 25
-CHAMPION_MAX_LEVEL = 20
+CHAMPION_MAX_LEVEL = 80
 CHAMPION_XP_BASE = 100
 CHAMPION_XP_STEP = 35
 CHAMPION_DAMAGE_PER_LEVEL = 0.012
@@ -323,11 +323,13 @@ CHAMPION_HP_PER_LEVEL = 6
 
 
 def champion_xp_for_level(level):
-    """Erforderliche Duplikat-EP fuer den naechsten Championrang."""
-    level = max(1, int(level))
-    if level >= CHAMPION_MAX_LEVEL:
-        return None
-    return CHAMPION_XP_BASE + CHAMPION_XP_STEP * (level - 1)
+    from champion_v2 import XP
+    return None if level >= 80 else XP[max(1, level)+1] - XP[max(1, level)]
+
+
+def legacy_champion_xp_for_level(level):
+    """Historical per-level cost used only to translate pre-V2 progress."""
+    return None if level >= 80 else CHAMPION_XP_BASE + CHAMPION_XP_STEP * (max(1, level)-1)
 
 # Offizielle Zieh-Wahrscheinlichkeiten (in der UI transparent angezeigt)
 SUMMON_RATES = {"C": 0.60, "R": 0.27, "E": 0.10, "L": 0.03}
@@ -451,8 +453,8 @@ HEROES, CHAMPION_SKILLS = load_champion_registry()
 #     Gefecht (pve_system.PvECombat.activate_champ_skill); im HUD
 #     erscheinen maximal drei Skill-Buttons; schmale Layouts blenden bei
 #     Platzmangel am Ende der Leiste weitere Buttons aus.
-CHAMPION_SLOTS = 3
-CHAMPION_HUD_BUTTONS = 3
+CHAMPION_SLOTS = 5
+CHAMPION_HUD_BUTTONS = 5
 # Effektfelder (mult/crit_pct/dur/heal_pct) liest pve_system.activate_champ_skill.
 # Champion-Faehigkeiten kommen aus champions/registry.json.
 

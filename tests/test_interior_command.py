@@ -307,13 +307,16 @@ class CommandPvE(unittest.TestCase):
         c.enemies = [e]
         c.configure_interior_command(1, ["focus"])
         self.assertEqual(c.activate_interior_command("focus", target=e), "")
-        c.champ_skills = [dict(CHAMPION_SKILLS["nova"], key="nova")]
+        from summon_system import SummonSystem
+        summoning = SummonSystem()
+        summoning.v2.stars["nova"] = 0
+        c.champ_skills = [summoning.skill("nova")]
         c.champ_cd = [0.]
         with patch.object(c, "_apply_enemy_damage", wraps=c._apply_enemy_damage) as damage:
             self.assertTrue(c.activate_champ_skill(0))
             self.assertIsNone(damage.call_args)
             c.advance_champion_actions(4.0625)
-        self.assertEqual(damage.call_args.args[2], "champion")
+        self.assertEqual(damage.call_args.args[2], "champion_v2")
         self.assertFalse(damage.call_args.kwargs.get("command_direct", False))
 
     @patch.object(pve.SFX, "play")

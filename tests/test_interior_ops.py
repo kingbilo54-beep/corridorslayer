@@ -254,20 +254,22 @@ class CrewRules(unittest.TestCase):
         m=FortressModules(persistence_enabled=False)
         m.fortress_rooms.update(crew_quarters=2,command=1)
         s=SummonSystem()
-        s.owned={"lyra":1}
-        s.equip(0,"lyra")
+        s.v2.stars["lyra"]=0
+        s.equip(1,"lyra")
         assignment=[{"role":"command","officer":"lyra"}]
         with patch.object(m,"save",return_value=False):
             with self.assertRaises(OSError):
                 m.configure_interior_crew(assignment,s)
-        self.assertEqual(s.equipped[0],"lyra")
+        self.assertEqual(s.equipped[1],"lyra")
         self.assertEqual(m.interior_crew,[])
         m.configure_interior_crew(assignment,s)
-        self.assertIsNone(s.equipped[0])
+        self.assertIsNone(s.equipped[1])
+        with self.assertRaises(ValueError):
+            s.equip(1,"lyra")
+        m.configure_interior_crew([],s)
         with self.assertRaises(ValueError):
             s.equip(0,"lyra")
-        m.configure_interior_crew([],s)
-        s.equip(0,"lyra")
+        s.equip(1,"lyra")
 
 
 class OpsPersistence(unittest.TestCase):
@@ -279,7 +281,7 @@ class OpsPersistence(unittest.TestCase):
             m.highest_campaign=5
             m.fortress_rooms.update(navigation_center=4,crew_quarters=2,command=1)
             m.credits=500000; m.data_cores=200
-            s=SummonSystem(); s.owned={"lyra":1}; s.equip(0,"lyra")
+            s=SummonSystem(); s.v2.stars["lyra"]=0; s.equip(1,"lyra")
             m.configure_interior_crew([{"role":"command","officer":"lyra"}],s)
             plan=m.expedition_begin(3,1)
             restored=FortressModules(save_path=path)

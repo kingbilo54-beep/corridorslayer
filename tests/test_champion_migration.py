@@ -29,10 +29,20 @@ class ChampionMigrationTests(unittest.TestCase):
                "champion_levels": {"unknown_hero": 7},
                "champion_xp": {"unknown_hero": 12}, "pity_epic": 4}
         system = SummonSystem()
+        import copy
+        original = copy.deepcopy(raw)
+        with self.assertRaises(ValueError):
+            system.restore(raw)
+        self.assertEqual(raw, original)
+        self.assertFalse(system.v2.stars)
+        raw["owned"].pop("unknown_hero")
+        raw["equipped"] = ["ingenieur", None]
+        raw["champion_levels"] = {"ingenieur": 7}
+        raw["champion_xp"] = {"ingenieur": 12}
         system.restore(raw)
         saved = system.serialize()
-        self.assertEqual(saved["legacy_snapshot"]["owned"]["unknown_hero"], 3)
-        self.assertEqual(saved["owned"]["ingenieur"], 2)
+        self.assertEqual(saved["legacy_snapshot"]["owned"]["ingenieur"], 2)
+        self.assertEqual(saved["owned"]["ingenieur"], 1)
         again = SummonSystem()
         again.restore(saved)
         self.assertEqual(again.serialize(), saved)

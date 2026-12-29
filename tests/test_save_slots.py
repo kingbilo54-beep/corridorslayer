@@ -142,7 +142,8 @@ class SlotGameTests(unittest.TestCase):
         game.modules.credits = 8765
         game.modules.data_cores = 17
         game.rpg.level = 8
-        game.summon.owned["ingenieur"] = 1
+        game.summon.v2.shards["ingenieur"] = 30
+        game.summon.progress_action("fuse", "ingenieur")
         game.modules.fortress_rooms["lab"] = 1
         from skilltree_v2 import live_profile
         game.skill_v2_profile = live_profile.service().record_level(game.skill_v2_profile, 8)

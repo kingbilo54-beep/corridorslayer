@@ -41,7 +41,7 @@ class ChampionSandboxTests(unittest.TestCase):
 
     def test_production_registry_remains_unchanged(self):
         from champion_catalog import production_ids
-        self.assertEqual(production_ids(), {"ingenieur", "lyra", "nova"})
+        self.assertEqual(production_ids(), {"ingenieur", "lyra", "nova", "kuroi", "lunara", "solaris"})
 
 
     def test_kuroi_buff_is_single_use_and_expires(self):

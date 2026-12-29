@@ -8,11 +8,11 @@ Diese Datei ist die zentrale, verbindliche Entwicklungsroadmap. Die bisherige [R
 
 Das [Endless-Konzept](reports/MOD_01_ENDLESS_KONZEPT.md) enthält die beschlossenen Anforderungen an unbegrenzte Schwierigkeit, Erstabschluss-Juwelen und sichere Belohnungen. Die früheren [PvE-Proben](reports/MOD_01_PROBEMESSUNG.csv) beziehen sich auf den begrenzten Vorentwurf. Die Umsetzung von **MOD-01** steht aus. Die sichtbaren Außenmodule nach **INT-03, INT-07 und INT-16** sowie die abschließende Gesamtbalance bleiben zurückgestellt. MOD-02/04/05 bleiben offen.
 
-Die Champion-Etappen haben sechs Bildpakete und die bisherigen Laufzeitpfade geliefert. Die [konsolidierte V2-Entscheidungsvorlage](reports/CHAMPION_V2_FINALE_ENTSCHEIDUNG.md) ersetzt frühere Konzeptrevisionen. Produktive V2-Umsetzung und manuelle Kontaktabnahme stehen aus.
+Champion V2 ist mit sechs Identitäten, fünf Mannschaftsplätzen und individuellen Fähigkeiten produktiv angebunden. Der [Implementierungsbericht](reports/CHAMPION_V2_IMPLEMENTIERUNG.md) dokumentiert die Änderungen und Prüfungen. Die manuelle Kontaktabnahme bleibt offen. Der nächste große Entwicklungsschritt ist **MOD-01 Endless**.
 
 **Versionsbereinigung.** Der [Nachweis zur einheitlichen Nexus-V2-Laufzeit und sicheren Migration](reports/SPIELSTAND_VERSIONSBEREINIGUNG.md) dokumentiert die isolierte Prüfung. Persönliche Slots bleiben bis zur Freigabe unverändert. Unbelegte Altpreise bleiben gesperrt.
 
-**Wirtschaft V3.** Die [finale C2-Korrektur](reports/ECON_V3_FINAL.md) ist produktiv umgesetzt. R8 wurde in neun Läufen an Tag 5–6 und R10 an Tag 11–13 erreicht. Die getrennte Champion-Modellrechnung bleibt eine Entscheidungsvorlage. Die Bossdiagnose und die offenen Grenzen stehen im Bericht.
+**Wirtschaft V3.** Die [finale C2-Korrektur](reports/ECON_V3_FINAL.md) ist produktiv umgesetzt. R8 wurde in neun Läufen an Tag 5–6 und R10 an Tag 11–13 erreicht. Die Champion-Progression nutzt diese unveränderte Wirtschaftsgrundlage. Die Bossdiagnose und die offenen Grenzen stehen im Bericht.
 
 ## Status und Zählung
 
@@ -21,11 +21,11 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 | Status | Anzahl |
 | --- | ---: |
 | Offen | 38 |
-| Analysiert | 5 |
-| Teilweise umgesetzt | 34 |
+| Analysiert | 4 |
+| Teilweise umgesetzt | 27 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 8 |
+| Umgesetzt | 16 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 1 |
@@ -185,18 +185,15 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 ### CHM – Champions und Summons
 
-- **CHM-01: Gesamtkonzept für Champions und Summons.** — Teilweise umgesetzt · [V2-Konzept](reports/CHAMPION_V2_FINALE_ENTSCHEIDUNG.md). Drei Plätze sind produktiv. Kapitän und vier Kampfplätze sind zur Freigabe ausgearbeitet.
-- **CHM-02: Individuelle Klassen und Fähigkeiten.** — Teilweise umgesetzt · [V2-Rollen](reports/CHAMPION_V2_FINALE_ENTSCHEIDUNG.md). Sechs individuelle Rollen sind konzipiert, drei Identitäten produktiv.
-  - [Produktionsstandard](reports/CHAMPION_ASSET_VORBEREITUNG.md#produktionsvorgaben) · Für jede Fähigkeit die passende Sequenz planen. Support zeigt Aktivierung, Übertragung und Wirkung am Spielerschiff. Offensive zeigt Vorbereitung, Aufstieg, Luftangriff, Projektil oder Direktwirkung, Einschlag und Rückkehr mit Landung.
+- **CHM-01: Gesamtkonzept für Champions und Summons.** — Umgesetzt · [V2-Implementierung](reports/CHAMPION_V2_IMPLEMENTIERUNG.md). Ein Kapitän und vier unterschiedliche Kampf-Champions.
+- **CHM-02: Individuelle Klassen und Fähigkeiten.** — Umgesetzt · [Kampfereignisse](champion_combat_v2.py) für sechs Identitäten mit sternabhängigen Fähigkeiten und Passiven.
+- **CHM-03: Erste vollständige Champion-Auswahl.** — Umgesetzt · [Katalog](champions/registry.json) und [Regeln](champion_v2.py). Sechs Identitäten sind spielbar. Die historischen Originale bleiben im Archiv.
+- **CHM-04: Champion-Sprites und Animationen.** — Umgesetzt · [Renderer](champion_combat_v2_visuals.py) und [Laufzeitaufnahmen](artifacts/CHM_V2/). Vorhandene Clips steuern Kontakte und Effekte. Eine manuelle Sichtabnahme bleibt sinnvoll.
+- **CHM-05: Aktive und passive Fähigkeiten.** — Umgesetzt · [Kampfregeln](champion_combat_v2.py). Je Champion eine vor dem Kampf gewählte aktive Fähigkeit, Passive ab Stern 1.
+- **CHM-06: Nexus-Synergien.** — Umgesetzt · [PvE-Anbindung](pve_system.py) und [Vergleichsmessung](reports/CHM_V2_PVE_PROBE.json). Schadensquellen, Schutz und Abklingzeiten bleiben getrennt.
+- **CHM-07: Summon- und Championprogression ausbalancieren.** — Umgesetzt · [Modell](reports/CHM_V2_IMPLEMENTATION_MODEL.json) und [Bericht](reports/CHAMPION_V2_IMPLEMENTIERUNG.md). 4/36 Cores, feste 70er-Garantie, einmalige Shard-Meilensteine und gemeinsame EXP.
+- **CHM-08: Champion- und Summon-Oberfläche überarbeiten.** — Umgesetzt · [Pygame-Aufnahmen](artifacts/CHM_V2/). Sammlung, Details, Mannschaft, Auswahl, Meilensteine und fünf Kampfaktionen sind angebunden. Mobile Sichtabnahme bleibt offen.
 
-- **CHM-03: Erste vollständige Champion-Auswahl.** — Teilweise umgesetzt · [Katalog](champions/catalog.json) und [V2-Konzept](reports/CHAMPION_V2_FINALE_ENTSCHEIDUNG.md). Sechs Identitäten sind definiert. V2-Werte und Pooländerung benötigen Freigabe. Alte Grafiken bleiben im [Archiv](asset_archive/legacy_champions/manifest.json).
-- **CHM-04: Champion-Sprites und Animationen.** — Teilweise umgesetzt · [Laufzeitatlanten](reports/CHM05_ASSET_INTEGRATION.md). Alle sechs Pakete sind verfügbar. Die [V2-Kontaktregeln](reports/CHAMPION_V2_FINALE_ENTSCHEIDUNG.md) und manuelle Sichtabnahme stehen aus.
-- **CHM-05: Aktive und passive Fähigkeiten.** — Teilweise umgesetzt · [V2-Fähigkeiten](reports/CHAMPION_V2_FINALE_ENTSCHEIDUNG.md) enthalten aktive und passive Regeln sowie Sterne. Die produktive Anbindung steht aus.
-- **CHM-06: Nexus-Synergien.** — Teilweise umgesetzt · [V2-Wechselwirkungen](reports/CHAMPION_V2_FINALE_ENTSCHEIDUNG.md) mit getrennten Schadensquellen, Kapitänsboni und Kontaktregeln sind überarbeitet. Gemeinsame PvE-Validierung steht aus.
-
-- **CHM-07: Summon- und Championprogression ausbalancieren.** — Analysiert · Die [konsolidierte Entscheidungsvorlage](reports/CHAMPION_V2_FINALE_ENTSCHEIDUNG.md) nutzt Wirtschaft V3 und prüft sechs Einzelidentitäten sowie ein gemeinsames Fünferteam. Umsetzung nach Freigabe.
-
-- **CHM-08: Champion- und Summon-Oberfläche überarbeiten.** — Teilweise umgesetzt · [Pygame-Aufnahmen](reports/CHM07_OBERFLAECHEN.md) belegen den bisherigen Stand. [V2-Oberflächen](reports/CHAMPION_V2_FINALE_ENTSCHEIDUNG.md) und mobile Bedienung sind konzipiert und noch umzusetzen.
 - **QST-01: Daily Quests überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](quest_system.py). Tagesrotation und Fortschritt sind implementiert. Die geforderte Überarbeitung ist nicht separat abgenommen.
 
 - **QST-02: Weekly Quests überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](quest_system.py). Wochenrotation und Fortschritt sind implementiert. Die geforderte Überarbeitung ist nicht separat abgenommen.

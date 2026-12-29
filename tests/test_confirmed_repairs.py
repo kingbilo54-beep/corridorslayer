@@ -21,9 +21,9 @@ import ui_kit
 
 class ConfirmedRepairTests(unittest.TestCase):
     def test_registry_preserves_current_champions_and_rejects_duplicate_ids(self):
-        self.assertEqual({h["key"] for h in cfg.HEROES}, {"ingenieur", "lyra", "nova"})
-        self.assertEqual(cfg.UNITS_BY_KEY["nova"]["stats"]["dmg_mult"], 1.70)
-        self.assertEqual(cfg.CHAMPION_SKILLS["lyra"]["crit_pct"], 0.25)
+        self.assertEqual({h["key"] for h in cfg.HEROES}, {"ingenieur", "lyra", "nova", "kuroi", "lunara", "solaris"})
+        self.assertEqual(cfg.UNITS_BY_KEY["nova"]["stats"]["dmg_mult"], 1.0)
+        self.assertEqual(cfg.CHAMPION_SKILLS["lyra"]["kind"], "crit")
         with tempfile.TemporaryDirectory() as td:
             path = Path(td) / "registry.json"
             item = json.loads((Path(cfg.__file__).parent / "champions" / "registry.json").read_text(encoding="utf-8"))["champions"][0]
@@ -37,13 +37,16 @@ class ConfirmedRepairTests(unittest.TestCase):
 
     def test_three_champions_equip_and_rank_save_load(self):
         s = summon_system.SummonSystem()
-        for slot, hero in enumerate(cfg.HEROES):
-            s.owned[hero["key"]] = 1
-            s.equip(slot, hero["key"])
-        s.champion_levels["nova"] = 4
+        from champion_v2 import XP
+        keys = ["lunara", "ingenieur", "lyra", "nova", "kuroi"]
+        for slot, key in enumerate(keys):
+            s.v2.stars[key] = 0
+            s.equip(slot, key)
+        s.v2.xp["nova"] = XP[4]
+        s._sync_champions()
         restored = summon_system.SummonSystem()
         restored.restore(s.serialize())
-        self.assertEqual([key for key, _ in restored.equipped_heroes()], ["ingenieur", "lyra", "nova"])
+        self.assertEqual([key for key, _ in restored.equipped_heroes()], keys)
         self.assertEqual(restored.champion_levels["nova"], 4)
 
     def test_missing_champion_sprite_falls_back_to_procedural_image(self):

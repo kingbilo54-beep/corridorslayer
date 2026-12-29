@@ -1,63 +1,174 @@
 {
-  "version": 2,
-  "sprite_convention": "Transparent champion master and portrait; animated clips use per-champion metadata.",
+  "version": 3,
   "champions": [
     {
       "id": "ingenieur",
       "name": "INGENIEUR",
       "rarity": "R",
-      "description": "Feldtechniker der Bunker-Infanterie. Haelt Systeme unter Feuer laufend und improvisiert Waffen aus Schrott.",
+      "description": "Reparatur und technischer Support",
       "sprite": "champions/ingenieur/master.png",
       "portrait": "champions/ingenieur/portrait.png",
       "stats": {
-        "dmg_mult": 1.15,
-        "rate_mult": 1.05,
-        "hp": 95
+        "dmg_mult": 1.0,
+        "rate_mult": 1.0,
+        "hp": 0.0
       },
       "ability": {
-        "name": "FELD-REPARATUR",
-        "cd": 25.0,
-        "heal_pct": 0.12,
-        "desc": "Heilt sofort 12% der max. Huelle"
+        "name": "Feldreparatur",
+        "cd": 28,
+        "duration": 2,
+        "kind": "heal",
+        "events": [
+          [
+            2,
+            "heal"
+          ]
+        ]
       }
     },
     {
       "id": "lyra",
       "name": "LYRA",
       "rarity": "E",
-      "description": "Taktikerin mit Gefechtsfeld-Overlay. Sieht Feindbewegungen, bevor sie auf den Scannern erscheinen.",
+      "description": "Zielerfassung und Hauptwaffen-Krit",
       "sprite": "champions/lyra/master.png",
       "portrait": "champions/lyra/portrait.png",
       "stats": {
-        "dmg_mult": 1.55,
-        "rate_mult": 1.15,
-        "hp": 105
+        "dmg_mult": 1.0,
+        "rate_mult": 1.0,
+        "hp": 0.0
       },
       "ability": {
-        "name": "ZIEL-OVERLAY",
-        "cd": 18.0,
-        "crit_pct": 0.25,
-        "dur": 6.0,
-        "desc": "6 s lang +25% Krit-Chance"
+        "name": "Ziel-Overlay",
+        "cd": 24,
+        "duration": 2,
+        "kind": "crit",
+        "events": [
+          [
+            2,
+            "crit"
+          ]
+        ]
       }
     },
     {
       "id": "nova",
       "name": "NOVA",
       "rarity": "E",
-      "description": "Sturmtruppin mit Plasmakanone. Entlaedt Energiestoesse, die Panzerungen aufschmelzen.",
+      "description": "Gezielter Plasmastoß",
       "sprite": "champions/nova/master.png",
       "portrait": "champions/nova/portrait.png",
       "stats": {
-        "dmg_mult": 1.7,
-        "rate_mult": 1.2,
-        "hp": 120
+        "dmg_mult": 1.0,
+        "rate_mult": 1.0,
+        "hp": 0.0
       },
       "ability": {
-        "name": "PLASMASTOSS",
-        "cd": 12.0,
-        "mult": 4.0,
-        "desc": "Energieschuss: 4x Kanonenschaden aufs vorderste Ziel"
+        "name": "Plasmastoß",
+        "cd": 18,
+        "duration": 5,
+        "kind": "plasma",
+        "events": [
+          [
+            2.5625,
+            "projectile"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "kuroi",
+      "name": "KUROI",
+      "rarity": "L",
+      "description": "Einzelziel-Klingenfolge",
+      "sprite": "champions/kuroi/master.png",
+      "portrait": "champions/kuroi/portrait.png",
+      "stats": {
+        "dmg_mult": 1.0,
+        "rate_mult": 1.0,
+        "hp": 0.0
+      },
+      "ability": {
+        "name": "Klingenfolge",
+        "cd": 18,
+        "duration": 8.333333333333334,
+        "kind": "blade",
+        "events": [
+          [
+            2.875,
+            "contact"
+          ],
+          [
+            3.5,
+            "contact"
+          ],
+          [
+            4.25,
+            "contact"
+          ],
+          [
+            5.5,
+            "finish"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "lunara",
+      "name": "LUNARA",
+      "rarity": "L",
+      "description": "Mondkontrolle und Schutz",
+      "sprite": "champions/luna/master.png",
+      "portrait": "champions/luna/portrait.png",
+      "stats": {
+        "dmg_mult": 1.0,
+        "rate_mult": 1.0,
+        "hp": 0.0
+      },
+      "ability": {
+        "name": "Mondsichel",
+        "cd": 16,
+        "duration": 2,
+        "kind": "crescent",
+        "events": [
+          [
+            0.75,
+            "projectile"
+          ],
+          [
+            1.125,
+            "projectile"
+          ],
+          [
+            1.5625,
+            "projectile"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "solaris",
+      "name": "SOLARIS",
+      "rarity": "L",
+      "description": "Flächenschaden und Angriffskommando",
+      "sprite": "champions/solaris/master.png",
+      "portrait": "champions/solaris/portrait.png",
+      "stats": {
+        "dmg_mult": 1.0,
+        "rate_mult": 1.0,
+        "hp": 0.0
+      },
+      "ability": {
+        "name": "Sonnenurteil",
+        "cd": 24,
+        "duration": 2,
+        "kind": "solar",
+        "events": [
+          [
+            1.5,
+            "projectile"
+          ]
+        ]
       }
     }
   ]

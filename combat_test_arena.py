@@ -456,17 +456,22 @@ class CombatTestArena:
                 if self.commander_champions == 'current' and self.arsenal_equipment != 'current':
                     combat.champ_skills, combat.champ_cd = [], []
                 if self.commander_champions != 'current':
-                    heroes = [h for h in rpg_config.HEROES if self.commander_champions == 'all'
-                              or h['key'] == self.commander_champions]
-                    combat.champ_skills = [dict(rpg_config.CHAMPION_SKILLS[h['key']], key=h['key'])
-                                           for h in heroes if h['key'] in rpg_config.CHAMPION_SKILLS]
+                    from champion_v2 import RARITY, CAPTAINS, SKILLS
+                    keys = ([k for k in RARITY if k != "ingenieur"] if self.commander_champions == 'all'
+                            else [self.commander_champions])
+                    captain = next((k for k in keys if k in CAPTAINS), None)
+                    combat.champ_skills = [dict(SKILLS[k][0], key=k, hero=k, variant=0,
+                                                level=80, stars=5, captain=k==captain)
+                                           for k in keys if k in SKILLS]
                     combat.champ_cd = [0.] * len(combat.champ_skills)
             combat.enable_arsenal(self.arsenal_ranks if self.arsenal_enabled else {},
                 loadout, drone_ranks=self.drone_ranks if self.drone_enabled else None,
                 bastion_ranks=self.bastion_ranks if self.bastion_enabled else None,
                 survival_ranks=self.survival_ranks if self.survival_enabled else None,
                 commander_ranks=self.commander_ranks if self.commander_enabled else None,
-                logistics_ranks=self.logistics_ranks if self.logistics_enabled else None)
+                logistics_ranks=self.logistics_ranks if self.logistics_enabled else None,
+                captain_hull_factor=1.12 if any(s.get("captain") and s.get("key")=="lunara"
+                                                for s in combat.champ_skills) else 1.)
             combat.economy_stats = (combat.logistics_runtime.stats if combat.logistics_runtime
                                    else LogisticsStats((0,) * 10, 0., 0))
             combat.economy_radar = loadout.radar

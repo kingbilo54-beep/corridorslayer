@@ -105,10 +105,13 @@ class InteriorV2Tests(unittest.TestCase):
         self.assertEqual(g.state, g.SUMMON)
         self.assertTrue(g._summon_from_interior)
         system = g.summon
-        with mock.patch.object(g, "_save_modules"):
+        import random
+        pull = system.pull
+        with mock.patch.object(g, "_save_modules", return_value=True), mock.patch.object(
+                system, "pull", side_effect=lambda cores, kind: pull(cores, kind, random.Random(1))):
             g._fire("sm_pull1")
         self.assertIs(g.summon, system)
-        self.assertEqual(sum(system.owned.values()), 1)
+        self.assertEqual(system.v2.draws, 1)
         self.assertEqual(g.modules.data_cores, 20 - SummonSystem.cost("single"))
         self.assertIsNotNone(g._ceremony)
         g._key(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_AC_BACK))

@@ -12,8 +12,8 @@ from tools.validate_champion_visuals import ROOT, validate_metadata, validate_pn
 
 class ChampionVisualAssetTests(unittest.TestCase):
     def setUp(self):
-        registry = json.loads((ROOT / "champions/registry.json").read_text(encoding="utf-8"))
-        self.ids = [entry["id"] for entry in registry["champions"]]
+        # These are the three historical production templates in the archive.
+        self.ids = ["ingenieur", "lyra", "nova"]
         self.manifests = {
             key: json.loads((ROOT / "asset_archive/legacy_champions/champions" / key / "new_asset/metadata.json")
                             .read_text(encoding="utf-8")) for key in self.ids
@@ -27,6 +27,15 @@ class ChampionVisualAssetTests(unittest.TestCase):
                 self.assertTrue((ROOT / "asset_archive/legacy_champions/champions" / key / "new_asset/effects").is_dir())
                 self.assertEqual(data["assets"]["idle"]["loop"], True)
                 self.assertEqual(data["assets"]["ability"]["loop"], False)
+
+    def test_all_live_champion_sheets_have_valid_geometry(self):
+        from champion_assets import validate_assets, CHAMPION_FOLDERS
+        inventory = validate_assets()
+        self.assertEqual(set(inventory), set(CHAMPION_FOLDERS))
+        for key, sheets in inventory.items():
+            with self.subTest(champion=key):
+                self.assertIn("idle", sheets)
+                self.assertIn("summon_effect", sheets)
 
     def test_rejects_bad_geometry_and_paths(self):
         key = self.ids[0]

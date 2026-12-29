@@ -48,4 +48,14 @@ def needs_backup(raw_modules):
         return False
     rpg = raw_modules.get("rpg")
     summon = rpg.get("summon") if isinstance(rpg, dict) else None
-    return isinstance(summon, dict) and summon.get("champion_schema") != 2
+    return isinstance(summon, dict) and summon.get("champion_schema") != 3
+
+
+def validate_champion_block(raw_modules):
+    """Preflight before loading a profile; never rewrite or silently drop a block."""
+    rpg = raw_modules.get("rpg") if isinstance(raw_modules, dict) else None
+    block = rpg.get("summon") if isinstance(rpg, dict) else None
+    if block is None:
+        return
+    from summon_system import SummonSystem
+    SummonSystem().restore(block)

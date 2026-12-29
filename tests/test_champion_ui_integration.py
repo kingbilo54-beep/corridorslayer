@@ -35,7 +35,7 @@ class ChampionUIIntegrationTests(unittest.TestCase):
 
     @patch("main.SFX.play")
     def test_skip_does_not_repeat_single_or_multi_payment(self, _sound):
-        for kind, cost, count in (("single", 4, 1), ("multi", 34, 10)):
+        for kind, cost, count in (("single", 4, 1), ("multi", 36, 10)):
             with self.subTest(kind=kind):
                 game = self.make_game()
                 game.modules.data_cores = 50
@@ -59,20 +59,22 @@ class ChampionUIIntegrationTests(unittest.TestCase):
     def test_select_then_equip_and_block_preview(self, _sound):
         game = self.make_game()
         game._summon_tab = "collection"
-        game.summon.owned = {"lyra": 1}
-        game.summon.equipped = [None, None, None]
-        with patch.object(game, "_save_modules"), patch.object(game, "_sync_modules_to_combat"):
+        game.summon.v2.stars["lyra"] = 0
+        game.summon._sync_champions()
+        with patch.object(game, "_save_modules", return_value=True), patch.object(game, "_sync_modules_to_combat"):
             game.draw_summon()
             cards = {entry["key"]: rect for entry, rect in game._collection_card_rects()}
             game._press(cards["lyra"].center)
             game._release(cards["lyra"].center)
             self.assertEqual(game._champion_selected, "lyra")
-            self.assertEqual(game.summon.equipped, [None, None, None])
             game._fire("sm_equip")
-            self.assertEqual(game.summon.equipped.count("lyra"), 1)
-            game._champion_selected = "kuroi"
-            game._fire("sm_equip")
-            self.assertNotIn("kuroi", game.summon.equipped)
+            self.assertTrue(game._champion_detail_open)
+            game._fire("sm_slot0")
+            self.assertIsNone(game.summon.equipped[0])
+            game._fire("sm_slot1")
+            self.assertEqual(game.summon.equipped[1], "lyra")
+            game._fire("sm_detail_back")
+            self.assertFalse(game._champion_detail_open)
 
     @patch("main.SFX.play")
     def test_champion_backup_survives_slot_switch_and_reload(self, _sound):
@@ -84,12 +86,11 @@ class ChampionUIIntegrationTests(unittest.TestCase):
         game._fire("slot_choose_1")
         self.assertEqual(game.active_slot, 1, game._slot_error)
         game.modules.credits = 1234
-        game.summon.owned["ingenieur"] = 2
         self.assertTrue(game._return_to_title())
         path = game.save_slots.paths(1)[0]
         raw = read_json(path)
-        raw["rpg"]["summon"].pop("champion_schema", None)
-        raw["rpg"]["summon"]["owned"]["unknown_old_hero"] = 3
+        raw["rpg"]["summon"] = {"owned":{"ingenieur":2}, "equipped":["ingenieur",None,None],
+             "champion_levels":{"ingenieur":4}, "champion_xp":{"ingenieur":0}, "pity_legendary":2}
         write_json(path, raw)
         original = path.read_bytes()
         game._fire("slot_new")
@@ -100,7 +101,7 @@ class ChampionUIIntegrationTests(unittest.TestCase):
         game._fire("slot_choose_1")
         self.assertEqual(game.active_slot, 1, game._slot_error)
         self.assertEqual(game.modules.credits, 1234)
-        self.assertEqual(game.summon.legacy_snapshot["owned"]["unknown_old_hero"], 3)
+        self.assertEqual(game.summon.legacy_snapshot["owned"]["ingenieur"], 2)
         backups = list((game.save_slots.root / ".champion_backups" / "slot_1").glob("*/slot/" + path.name))
         self.assertEqual(len(backups), 1)
         self.assertEqual(backups[0].read_bytes(), original)
@@ -109,4 +110,4 @@ class ChampionUIIntegrationTests(unittest.TestCase):
         game._fire("slot_choose_1")
         self.assertEqual(game.active_slot, 1, game._slot_error)
         self.assertEqual(game.modules.credits, 1234)
-        self.assertTrue(game._return_to_title())
+        self.assertEqual(len(list((game.save_slots.root / ".champion_backups" / "slot_1").glob("*/slot/" + path.name))), 1)

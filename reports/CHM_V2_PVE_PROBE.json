@@ -1,0 +1,261 @@
+{
+  "note": "Headless PvE updates, enemy actions and main fire disabled to isolate champions; Python allocation peak excludes native surfaces.",
+  "python_peak_bytes": 1885753,
+  "runs": [
+    {
+      "keys": [
+        "ingenieur"
+      ],
+      "fps": 30,
+      "variant": 0,
+      "module": false,
+      "seconds": 10,
+      "wall_seconds": 0.2523,
+      "metrics": {
+        "activations": 1,
+        "contacts": 0,
+        "damage": 0.0,
+        "healing": 496.9499999999994
+      },
+      "boss_hp_lost": 0,
+      "module_hp_lost": 0
+    },
+    {
+      "keys": [
+        "lyra"
+      ],
+      "fps": 30,
+      "variant": 0,
+      "module": false,
+      "seconds": 10,
+      "wall_seconds": 0.2491,
+      "metrics": {
+        "activations": 1,
+        "contacts": 0,
+        "damage": 0.0,
+        "healing": 0.0
+      },
+      "boss_hp_lost": 0,
+      "module_hp_lost": 0
+    },
+    {
+      "keys": [
+        "nova"
+      ],
+      "fps": 30,
+      "variant": 0,
+      "module": false,
+      "seconds": 10,
+      "wall_seconds": 0.2657,
+      "metrics": {
+        "activations": 1,
+        "contacts": 1,
+        "damage": 148.0,
+        "healing": 0.0
+      },
+      "boss_hp_lost": 148,
+      "module_hp_lost": 0
+    },
+    {
+      "keys": [
+        "kuroi"
+      ],
+      "fps": 30,
+      "variant": 0,
+      "module": false,
+      "seconds": 10,
+      "wall_seconds": 0.2533,
+      "metrics": {
+        "activations": 1,
+        "contacts": 4,
+        "damage": 191.0,
+        "healing": 0.0
+      },
+      "boss_hp_lost": 191,
+      "module_hp_lost": 0
+    },
+    {
+      "keys": [
+        "lunara"
+      ],
+      "fps": 30,
+      "variant": 0,
+      "module": false,
+      "seconds": 10,
+      "wall_seconds": 0.2761,
+      "metrics": {
+        "activations": 1,
+        "contacts": 3,
+        "damage": 87.0,
+        "healing": 0.0
+      },
+      "boss_hp_lost": 87,
+      "module_hp_lost": 0
+    },
+    {
+      "keys": [
+        "lunara"
+      ],
+      "fps": 30,
+      "variant": 1,
+      "module": false,
+      "seconds": 10,
+      "wall_seconds": 0.2592,
+      "metrics": {
+        "activations": 1,
+        "contacts": 1,
+        "damage": 69.0,
+        "healing": 0.0
+      },
+      "boss_hp_lost": 69,
+      "module_hp_lost": 0
+    },
+    {
+      "keys": [
+        "lunara"
+      ],
+      "fps": 30,
+      "variant": 2,
+      "module": false,
+      "seconds": 10,
+      "wall_seconds": 0.2902,
+      "metrics": {
+        "activations": 1,
+        "contacts": 2,
+        "damage": 112.0,
+        "healing": 0.0
+      },
+      "boss_hp_lost": 112,
+      "module_hp_lost": 0
+    },
+    {
+      "keys": [
+        "solaris"
+      ],
+      "fps": 30,
+      "variant": 0,
+      "module": false,
+      "seconds": 10,
+      "wall_seconds": 0.259,
+      "metrics": {
+        "activations": 1,
+        "contacts": 1,
+        "damage": 138.0,
+        "healing": 0.0
+      },
+      "boss_hp_lost": 138,
+      "module_hp_lost": 0
+    },
+    {
+      "keys": [
+        "solaris"
+      ],
+      "fps": 30,
+      "variant": 1,
+      "module": false,
+      "seconds": 10,
+      "wall_seconds": 0.2595,
+      "metrics": {
+        "activations": 1,
+        "contacts": 3,
+        "damage": 147.0,
+        "healing": 0.0
+      },
+      "boss_hp_lost": 147,
+      "module_hp_lost": 0
+    },
+    {
+      "keys": [
+        "solaris"
+      ],
+      "fps": 30,
+      "variant": 2,
+      "module": false,
+      "seconds": 10,
+      "wall_seconds": 0.2437,
+      "metrics": {
+        "activations": 1,
+        "contacts": 2,
+        "damage": 98.0,
+        "healing": 0.0
+      },
+      "boss_hp_lost": 98,
+      "module_hp_lost": 0
+    },
+    {
+      "keys": [
+        "lunara",
+        "ingenieur",
+        "lyra",
+        "nova",
+        "kuroi"
+      ],
+      "fps": 30,
+      "variant": 0,
+      "module": true,
+      "seconds": 10,
+      "wall_seconds": 0.2581,
+      "metrics": {
+        "activations": 5,
+        "contacts": 8,
+        "damage": 350.0,
+        "healing": 496.9499999999994
+      },
+      "boss_hp_lost": 0,
+      "module_hp_lost": 350,
+      "transition_started": true,
+      "actions_cleared": true,
+      "phase2": true
+    },
+    {
+      "keys": [
+        "lunara",
+        "ingenieur",
+        "lyra",
+        "nova",
+        "kuroi"
+      ],
+      "fps": 60,
+      "variant": 0,
+      "module": true,
+      "seconds": 10,
+      "wall_seconds": 0.6327,
+      "metrics": {
+        "activations": 5,
+        "contacts": 8,
+        "damage": 350.0,
+        "healing": 496.9500000000028
+      },
+      "boss_hp_lost": 0,
+      "module_hp_lost": 350,
+      "transition_started": true,
+      "actions_cleared": true,
+      "phase2": true
+    },
+    {
+      "keys": [
+        "lunara",
+        "ingenieur",
+        "lyra",
+        "nova",
+        "kuroi"
+      ],
+      "fps": 144,
+      "variant": 0,
+      "module": true,
+      "seconds": 10,
+      "wall_seconds": 1.1915,
+      "metrics": {
+        "activations": 5,
+        "contacts": 8,
+        "damage": 350.0,
+        "healing": 496.94791666666146
+      },
+      "boss_hp_lost": 0,
+      "module_hp_lost": 350,
+      "transition_started": true,
+      "actions_cleared": true,
+      "phase2": true
+    }
+  ]
+}

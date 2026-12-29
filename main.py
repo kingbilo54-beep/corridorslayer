@@ -3929,7 +3929,8 @@ class Game(EnergyUI, InteriorOpsUI):
                 self.state = self.CONFIRM
                 return True
             profile = live_profile.load_state(raw["skilltree_state"])
-            from champion_migration import needs_backup, backup_slot
+            from champion_migration import needs_backup, backup_slot, validate_champion_block
+            validate_champion_block(raw)
             if needs_backup(raw):
                 backup_slot(module_path.parent, self.save_slots.root / ".champion_backups")
         except (OSError, ValueError) as exc:
@@ -3968,6 +3969,7 @@ class Game(EnergyUI, InteriorOpsUI):
         self._summon_result = self._ceremony = None
         self._summon_tab = "summon"
         self._champion_selected = None
+        self._champion_detail_open = False
         self._kill_seen = {"active": {"normal": 0, "elite": 0, "boss": 0},
                            "idle": {"normal": 0, "elite": 0, "boss": 0}}
         self._fortress_nav_stack = ["ship"]
@@ -4367,6 +4369,9 @@ class Game(EnergyUI, InteriorOpsUI):
         return True
 
     def _exit_summoning(self):
+        if getattr(self, "_champion_detail_open", False):
+            self._champion_detail_open = False
+            return
         self._ceremony = None
         if self._summon_from_interior:
             self._summon_from_interior = False
@@ -4454,11 +4459,9 @@ class Game(EnergyUI, InteriorOpsUI):
             if _rm > 0.5:
                 champ_rate *= 1.0 / _rm
             champ_hp += float(st.get("hp", 0.0))
-            _sd = rpg_config.CHAMPION_SKILLS.get(_hk)
-            if _sd and len(sk_defs) < rpg_config.CHAMPION_HUD_BUTTONS:
-                _d = dict(_sd)
-                _d["key"] = _hk
-                _d["hero"] = _hero.get("name", _hk)
+            if len(sk_defs) < rpg_config.CHAMPION_HUD_BUTTONS:
+                _d = self.summon.skill(_hk)
+                _d["captain"] = self.summon.equipped[0] == _hk
                 sk_defs.append(_d)
         if champ_rate != 1.0:
             gear["rate_mult"] = gear.get("rate_mult", 1.0) * champ_rate
@@ -4469,6 +4472,8 @@ class Game(EnergyUI, InteriorOpsUI):
         for combat in (self.idle_combat, self.pve):
             if new_round and combat is self.pve:
                 combat.champion_actions.clear()
+                if getattr(combat, "champion_v2_runtime", None):
+                    combat.champion_v2_runtime.clear()
             combat.dmg_level = kan_l
             combat.speed_level = self.modules.get("antrieb").level
             combat.tactical_abilities_enabled = bool(
@@ -4484,7 +4489,8 @@ class Game(EnergyUI, InteriorOpsUI):
                 combat.enable_arsenal(groups["A"], loadout, drone_ranks=groups["D"],
                     bastion_ranks=groups["B"] or None, survival_ranks=groups["U"] or None,
                     commander_ranks=groups["K"] or None, logistics_ranks=groups["L"] or None,
-                    preserve_runtime=not (new_round and combat is self.pve))
+                    preserve_runtime=not (new_round and combat is self.pve),
+                    captain_hull_factor=1.12 if self.summon.equipped[0] == "lunara" else 1.)
                 combat.v2_radar_level = loadout.radar
                 if combat.logistics_runtime and self._v2_core_budget is not None:
                     combat.logistics_runtime.budget = self._v2_core_budget
@@ -4497,6 +4503,11 @@ class Game(EnergyUI, InteriorOpsUI):
                        if i < len(combat.champ_cd)}
             combat.champ_cd = [old_cds.get(sk.get("key"), 0.0) for sk in sk_defs]
             combat.champ_skills = sk_defs
+            if sk_defs:
+                combat._champion_v2()
+            elif combat.champion_v2_runtime:
+                combat.champion_v2_runtime.clear()
+                combat.champion_v2_runtime = None
         # V2 owns all skill effects, including price transformations.
         self.modules.cost_discount = 0.0
         self.modules.module_price_transform = (
@@ -5459,6 +5470,9 @@ class Game(EnergyUI, InteriorOpsUI):
                     self.last_xp_gain = rpg_config.campaign_xp(
                         self.pve.stage_id, bool(getattr(self.pve, "is_repeat", False)))
                     self.last_levelups, _ = self.rpg.add_xp(self.last_xp_gain)
+                    if not ship_mission:
+                        self.summon.v2.add_mission_xp(self.last_xp_gain)
+                        self.summon._sync_champions()
                     if self.skill_v2_profile is not None:
                         if ship_mission:
                             self.skill_v2_profile = live_profile.service().record_level(
@@ -5654,6 +5668,11 @@ class Game(EnergyUI, InteriorOpsUI):
 
         # ---------------- PAKET 8: BESCHWOERUNG ----------------
         if st == self.SUMMON:
+            from champion_ui_v2 import handle
+            if bid == "sm_equip":
+                bid = "sm_detail"
+            if handle(self, bid):
+                return
             if bid == "sm_back":
                 self._exit_summoning()
             elif bid == "sm_tab_sum":
@@ -6855,21 +6874,17 @@ class Game(EnergyUI, InteriorOpsUI):
                 ui["hud_tech"] = Btn("hud_tech", pygame.Rect(x, bar.y + (bar.h-isz)//2, u(52), isz),
                     "TECH", f"{h.charges}/2", GREEN, enabled=h.clock >= h.tech_ready and h.charges > 0)
                 x += u(58)
-            _kurz = {"nova": "NOVA", "lyra": "LYRA", "ingenieur": "ING."}
-            for ci, sk in enumerate(getattr(self.pve, "champ_skills", [])
-                                    [:rpg_config.CHAMPION_HUD_BUTTONS]):
-                bw_c = min(u(64), int(W * 0.17))
-                if x + bw_c + u(6) > grenze:
-                    break                    # kein Platz mehr - weniger Buttons
-                cds = getattr(self.pve, "champ_cd", [])
-                cd0 = float(cds[ci]) if ci < len(cds) else 0.0
-                ui[f"hud_champ{ci}"] = Btn(
-                    f"hud_champ{ci}",
-                    pygame.Rect(x, bar.y + (bar.h - isz) // 2, bw_c, isz),
-                    _kurz.get(sk.get("key"), sk.get("hero", "?")[:5]),
-                    (f"CD {cd0:.1f}s" if cd0 > 0 else sk.get("name", "BEREIT")),
-                    AMBER, enabled=(cd0 <= 0))
-                x += bw_c + u(6)
+            skills = getattr(self.pve, "champ_skills", [])[:rpg_config.CHAMPION_HUD_BUTTONS]
+            if skills:
+                gap = u(5)
+                bw = min(u(96), (W-2*u(8)-(len(skills)-1)*gap)//len(skills))
+                start = (W-(bw*len(skills)+gap*(len(skills)-1)))//2
+                for ci, sk in enumerate(skills):
+                    cd0 = float(self.pve.champ_cd[ci]) if ci < len(self.pve.champ_cd) else 0.
+                    ui[f"hud_champ{ci}"] = Btn(f"hud_champ{ci}",
+                        pygame.Rect(start+ci*(bw+gap), max(0,bar.y-isz-u(8)), bw, isz),
+                        sk.get("key","?").upper(), f"CD {cd0:.1f}s" if cd0>0 else "BEREIT",
+                        AMBER, enabled=cd0<=0)
         if getattr(self, "_hangar_tech_open", False) and not self.idle_mode:
             for i, (mode, label) in enumerate((("shield", "SCHILDWARTUNG"),
                     ("dodge", "FLUGSTEUERUNG"), ("repair", "NOTINSTANDSETZUNG"))):
@@ -9968,8 +9983,11 @@ class Game(EnergyUI, InteriorOpsUI):
 
         if not self.idle_mode:
             from champion_combat_visuals import draw_actions
-            draw_actions(SCREEN, getattr(combat, "champion_actions", ()),
-                         (ship_x, ship_y), T, s)
+            actions = getattr(combat, "champion_actions", ())
+            draw_actions(SCREEN, actions, (ship_x, ship_y), T, s)
+            if getattr(combat, "champion_v2_runtime", None):
+                from champion_combat_v2_visuals import draw_v2
+                draw_v2(SCREEN, actions, combat.champion_v2_runtime, (ship_x, ship_y), T, s)
         for dn in getattr(combat, "damage_numbers", []):
             alpha = max(0, min(255, int(255 * dn.life / max(0.001, dn.max_life))))
             dx, dy = T(dn.x, dn.y)
@@ -10603,6 +10621,9 @@ class Game(EnergyUI, InteriorOpsUI):
 
     # ---------------- PAKET 8: BESCHWOERUNG ----------------
     def _layout_summon(self):
+        if getattr(self, "_champion_detail_open", False):
+            from champion_ui_v2 import layout
+            return layout(self, globals())
         W, H = ui_kit.W, ui_kit.H
         m = margin()
         ui = {}
@@ -10635,37 +10656,31 @@ class Game(EnergyUI, InteriorOpsUI):
         return ui
 
     def _do_summon(self, kind):
-        """Beschwörung ausfuehren: Cores abziehen, Ergebnis vorbereiten,
-        Duplikat-Credits gutschreiben. Kosten/Kanzahlen kommen aus rpg_config."""
+        """Draw, debit and persist the guarantee counter in the same save."""
+        before = self.summon.serialize()
+        cores = self.modules.data_cores
+        milestones = self.milestones.serialize()
         try:
-            res = self.summon.pull(self.modules.data_cores, kind)
-        except ValueError as e:
-            self.show_message(str(e))
+            res = self.summon.pull(cores, kind)
+            self.modules.data_cores -= res["spent"]
+            self.milestones.record("summons", len(res["results"]))
+            if not self._save_modules():
+                raise OSError("Beschwörung konnte nicht gespeichert werden.")
+        except (ValueError, OSError) as exc:
+            self.summon.restore(before)
+            self.modules.data_cores = cores
+            self.milestones.restore(milestones)
+            self.show_message(str(exc))
             return
-        self.modules.data_cores -= res["spent"]
-        if res["credits_back"]:
-            self.modules.credits += res["credits_back"]
-        self.milestones.record("summons", len(res["results"]))
-        self.milestones.record("champion_ranks", sum(
-            item.get("champion_levelups", 0) for item in res["results"]))
-        self._save_modules()
         self._summon_result = res
         self._summon_tab = "summon"
-        # PAKET 8.5/8.6: Zeremonie-Tier nach bester Seltenheit der Ziehung;
-        # fuer die Offenbarung wird die beste Einheit gross inszeniert.
-        order = rpg_config.RARITY_ORDER
-        best_item = max(res["results"],
-                        key=lambda i: order.index(
-                            rpg_config.UNITS_BY_KEY[i["key"]]["rarity"]))
-        best_r = rpg_config.UNITS_BY_KEY[best_item["key"]]["rarity"]
-        self._ceremony = {"t0": pygame.time.get_ticks(),
-                          "tier": "epic" if order.index(best_r) >= 2
-                          else "normal",
-                          "best_key": best_item["key"],
-                          "count": len(res["results"]),
-                          "new": bool(best_item["new"]),
-                          "sc": {}}   # Scale-Cache (Smoothscale ist teuer)
-        self._ceremony["results"] = list(res["results"])
+        champions = [r for r in res["results"] if r["key"] in rpg_config.CHAMPION_SKILLS]
+        if champions:
+            best = max(champions, key=lambda r: (r["rarity"] == "L", r["rarity"] == "E"))
+            self._ceremony = {"t0": pygame.time.get_ticks(),
+                "tier": "epic" if best["rarity"] in ("E", "L") else "normal",
+                "best_key": best["key"], "count": len(res["results"]), "new": best["new"],
+                "sc": {}, "results": champions}
         SFX.play("upgrade")
 
     # ---------------- PAKET 8.6: BESCHWOERUNGS-ZEREMONIE ----------------
@@ -10710,9 +10725,9 @@ class Game(EnergyUI, InteriorOpsUI):
     # ---------------- AUFTRAG 8: CHAMPION-AUSRUESTUNG (SAMMLUNG) --------
     def _collection_viewport(self):
         W, H = ui_kit.W, ui_kit.H
-        left = int(W * 0.33) if W > H else margin()
-        return pygame.Rect(left, u(202), max(1, W - left - margin()),
-                           max(1, H - u(218)))
+        left = margin()
+        return pygame.Rect(left, u(202), max(1, W - 2*left),
+                           max(1, H - u(264)))
 
     def _collection_max_scroll(self, area=None):
         area = area or self._collection_viewport()
@@ -10782,7 +10797,7 @@ class Game(EnergyUI, InteriorOpsUI):
             name = unit.get("name", hero_key)
             text(SCREEN, name, fit_font(name, 9, max_label_w), WHITE,
                  (label_x, y + u(3)))
-            skill = rpg_config.CHAMPION_SKILLS.get(hero_key, {}).get("name", "AUSGERÜSTET")
+            skill = ("KAPITÄN · " if i == 0 else "") + self.summon.skill(hero_key)["name"]
             text(SCREEN, skill, fit_font(skill, 7, max_label_w),
                  rarity.get("color", CYAN), (label_x, y + u(19)))
 
@@ -10870,139 +10885,10 @@ class Game(EnergyUI, InteriorOpsUI):
         SFX.play("click", 0.5)
 
     def draw_summon(self):
-        W, H = ui_kit.W, ui_kit.H
         if self._draw_summon_ceremony():
             return
-        self._ui = self._layout_summon()
-        # Lesbarkeits-Band hinter der Kopfzeile (Backdrop-Logo abdunkeln)
-        band = pygame.Surface((W, u(100)), pygame.SRCALPHA)
-        band.fill((4, 9, 18, 205))
-        SCREEN.blit(band, (0, 0))
-        self._draw_rpg_chips(u(64))
-        # Der bestehende Beschwörungsbildschirm ist auch aus der Kammer erreichbar.
-        title = "BESCHWÖRUNGSKAMMER" if self._summon_from_interior else "BESCHWOERUNG"
-        ui_kit.heading_text(SCREEN, title, 14, MAGENTA,
-                            (margin() + icon_touch() + u(12), margin() + icon_touch() // 2),
-                            "midleft", int(W * .32))
-        for bid in ("sm_tab_sum", "sm_tab_col"):
-            b = self._ui[bid]
-            b.active = (bid == ("sm_tab_sum" if self._summon_tab == "summon"
-                                else "sm_tab_col"))
-            ui_kit.draw_mini_btn(SCREEN, b, pressed=self._pressed(bid))
-        m = margin()
-        if self._summon_tab == "summon":
-            # Kosten + transparente Chancen (aus rpg_config)
-            text(SCREEN, f"KOSTEN: {summon_system.SummonSystem.cost('single')} DATA CORES JE ZIEHUNG"
-                         f"  ·  10x FUER {summon_system.SummonSystem.cost('multi')} CORES",
-                 F(10), WHITE, (W // 2, u(96)), "center")
-            rates = "  ·  ".join(f"{rpg_config.RARITY_INFO[r]['label']} {int(k * 100)}%"
-                                 for r, k in summon_system.SummonSystem.rates())
-            text(SCREEN, "CHANCEN: " + rates, F(9), MUTED, (W // 2, u(112)), "center")
-            text(SCREEN,
-                 f"GARANTIE: EPISCH+ {self.summon.pity_epic}/{rpg_config.SUMMON_EPIC_PITY}"
-                 f"  ·  LEGENDÄR {self.summon.pity_legendary}/"
-                 f"{rpg_config.SUMMON_LEGENDARY_PITY}",
-                 F(8), AMBER, (W // 2, u(126)), "center")
-            # Ergebnisbereich
-            area = pygame.Rect(m, u(138), W - 2 * m, H - u(138) - u(78))
-            res = self._summon_result
-            if res:
-                n = len(res["results"])
-                cols = max(1, min(n, area.w // u(96)))
-                cw = area.w // cols - u(6)
-                ch = u(96)
-                for i, item in enumerate(res["results"]):
-                    cx = area.x + (i % cols) * (cw + u(6))
-                    cy = area.y + (i // cols) * (ch + u(6))
-                    card = pygame.Rect(cx, cy, cw, ch)
-                    unit = rpg_config.UNITS_BY_KEY[item["key"]]
-                    rar = rpg_config.RARITY_INFO[unit["rarity"]]
-                    glass_panel(SCREEN, card, accent=rar["color"], radius=u(6),
-                                alpha=170 if item["new"] else 120, width=1)
-                    # PAKET 8.5: Helden bekommen ihr Kopfbild, Drohnen den Sprite
-                    port = summon_system.SummonSystem.portrait(item["key"], u(52))
-                    if port is not None:
-                        img = port
-                        if img.get_width() > card.w - u(8):
-                            img = pygame.transform.smoothscale(
-                                img, (card.w - u(8), u(52)))
-                        SCREEN.blit(img, img.get_rect(
-                            center=(card.centerx, card.y + u(30))))
-                    else:
-                        spr = self.summon.sprite(item["key"], u(46))
-                        if spr:
-                            SCREEN.blit(spr, spr.get_rect(
-                                center=(card.centerx, card.y + u(30))))
-                    nf = fit_font(unit["name"], 9, card.w - u(8))
-                    text(SCREEN, unit["name"], nf, rar["color"],
-                         (card.centerx, card.y + u(56)), "center")
-                    # SCHRITT 2: Passiv-Bonus der Einheit auf der Karte
-                    _pull_line = (f"RANG L{item['champion_level']}"
-                                  if unit.get("hero") else
-                                  summon_system.SummonSystem.passiv_label(unit["rarity"]))
-                    pf = fit_font(_pull_line,
-                                  8, card.w - u(6))
-                    text(SCREEN, _pull_line,
-                         pf, GREEN, (card.centerx, card.y + u(68)), "center")
-                    if item["new"]:
-                        text(SCREEN, "NEU!", F(9), GREEN, (card.centerx, card.bottom - u(9)), "center")
-                    elif item["dup_credits"]:
-                        df = fit_font(f"DUPLIKAT +{item['dup_credits']:,} Cr",
-                                      8, card.w - u(6))
-                        text(SCREEN, f"DUPLIKAT +{item['dup_credits']:,} Cr", df, MUTED,
-                             (card.centerx, card.bottom - u(9)), "center")
-                if res["credits_back"]:
-                    text(SCREEN, f"DUPLIKAT-ENTSCHAEDIGUNG: +{res['credits_back']:,} CREDITS",
-                         F(9), GREEN, (W // 2, area.bottom + u(4)), "center")
-            else:
-                text(SCREEN, "ZIEHE EINHEITEN, UM DEINE SAMMLUNG ZU ERWEITERN.",
-                     F(10), MUTED, (area.centerx, area.centery - u(20)), "center")
-                text(SCREEN, "DUPLIKATE WERDEN ALS CREDITS ERSATZ AUSGEZAHLT.",
-                     F(9), DIM, (area.centerx, area.centery + u(2)), "center")
-            # Zieh-Buttons
-            for bid in ("sm_pull1", "sm_pull10"):
-                b = self._ui.get(bid)
-                if b is not None:
-                    b.enabled = self.modules.data_cores >= summon_system.SummonSystem.cost(
-                        "single" if bid == "sm_pull1" else "multi")
-                    ui_kit.draw_mini_btn(SCREEN, b, pressed=self._pressed(bid))
-        else:
-            from champion_presentation import frame
-            from champion_catalog import collection_rows
-            rows = collection_rows(self.summon)
-            text(SCREEN, f"CHAMPIONS  ·  {sum(r['owned'] for r in rows)}/{len(rows)}",
-                 F(10), WHITE, (W//2, u(96)), "center")
-            self._draw_champion_team_strip()
-            self._draw_champion_spotlight()
-            area = self._collection_viewport()
-            old_clip = SCREEN.get_clip()
-            SCREEN.set_clip(area)
-            for entry, card in self._collection_card_rects():
-                if not card.colliderect(area):
-                    continue
-                selected = entry["key"] == getattr(self, "_champion_selected", None)
-                color = AMBER if selected else (CYAN if entry["owned"] else MUTED)
-                glass_panel(SCREEN, card, accent=color, radius=u(8),
-                            alpha=175 if selected else 110, width=2 if selected else 1)
-                portrait = frame(entry["key"], "portrait", 0, u(48))
-                if portrait:
-                    SCREEN.blit(portrait, portrait.get_rect(center=(card.centerx, card.y+u(28))))
-                name = entry["name"].upper()
-                text(SCREEN, name, fit_font(name, 10, card.w-u(8)), color,
-                     (card.centerx, card.y+u(58)), "center")
-                status = ("AKTIV" if entry["key"] in self.summon.equipped else
-                          "BESITZT" if entry["owned"] else
-                          "NICHT BESITZT" if entry["playable"] else "VORSCHAU")
-                text(SCREEN, status, fit_font(status, 8, card.w-u(8)), color,
-                     (card.centerx, card.y+u(78)), "center")
-            SCREEN.set_clip(old_clip)
-            button = self._ui.get("sm_equip")
-            if button:
-                key = getattr(self, "_champion_selected", None)
-                button.enabled = key in rpg_config.CHAMPION_SKILLS and key in self.summon.owned
-                button.sub = "Ablegen" if key in self.summon.equipped else "Ausrüsten"
-                ui_kit.draw_mini_btn(SCREEN, button, pressed=self._pressed("sm_equip"))
-
+        from champion_ui_v2 import draw
+        draw(self, globals())
 
     def draw_intro(self):
         W, H = ui_kit.W, ui_kit.H

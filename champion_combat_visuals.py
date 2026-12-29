@@ -46,6 +46,8 @@ def draw_actions(screen, actions, ship, transform, scale):
                             int(y - image.get_height() * spec.anchor[1])))
     sx, sy = ship
     for action in actions:
+        if not isinstance(action, ChampionAction):
+            continue
         key, t = action.key, action.age
         if key not in ("ingenieur", "lyra", "nova"):
             continue

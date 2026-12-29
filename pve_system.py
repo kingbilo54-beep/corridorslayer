@@ -1537,6 +1537,8 @@ class PvECombat:
         self.champ_skills: list = []
         self.champ_cd: list = []
         self.champion_actions = []
+        self.champion_v2_runtime = None
+        self._captain_hull_factor = 1.
         self.crit_buff_t = 0.0        # LYRA ZIEL-OVERLAY: Restzeit
         self.crit_buff_pct = 0.0      # LYRA ZIEL-OVERLAY: Krit-Bonus
         self.idle_kill_counter = 0    # NEU PAKET 4: Idle liefert Data Cores
@@ -1581,7 +1583,7 @@ class PvECombat:
         self.spawn_stage()
 
     def enable_arsenal(self, ranks, loadout, *, drone_ranks=None, bastion_ranks=None, survival_ranks=None,
-                       commander_ranks=None, logistics_ranks=None, preserve_runtime=False):
+                       commander_ranks=None, logistics_ranks=None, preserve_runtime=False, captain_hull_factor=1.):
         """Opt in with clean equipment values, without legacy skill modifiers."""
         stats = arsenal.resolve(ranks, loadout,
             base_damage=float(PLAYER_DATA.get("base_cannon_damage", 12.0)),
@@ -1603,13 +1605,18 @@ class PvECombat:
             champion_hp *= stats.commander.champion_factor
         hp = maximum_hp(loadout.hull, loadout.hull_module,
                         player_level_bonuses(loadout.player)["hp_pct"] + .06 * hull_rank,
-                        champion_hp=champion_hp)
+                        champion_hp=champion_hp) * captain_hull_factor
         from skilltree_v2.commander import CommanderRuntime
         from skilltree_v2.logistics import LogisticsRuntime
         from skilltree_v2.survival import SurvivalRuntime
         if preserve_runtime and self.arsenal_runtime is not None:
+            ratio = self.player_hp / self.max_player_hp if self.max_player_hp > 0 else 0.
             self.max_player_hp = hp
-            self.player_hp = min(self.player_hp, hp)
+            if captain_hull_factor != self._captain_hull_factor:
+                self.player_hp = max(0., min(hp, hp*ratio))
+            else:
+                self.player_hp = min(self.player_hp, hp)
+            self._captain_hull_factor = captain_hull_factor
             self.arsenal_runtime.stats = stats
             for name, value, factory in (
                     ("commander_runtime", stats.commander, CommanderRuntime),
@@ -1626,6 +1633,7 @@ class PvECombat:
                     current.stats = value
             return
         self.max_player_hp = self.player_hp = hp
+        self._captain_hull_factor = captain_hull_factor
         self.cannon_mode_override = None
         self.arsenal_runtime = arsenal.ArsenalRuntime(stats)
         self.commander_runtime = CommanderRuntime(stats.commander) if stats.commander else None
@@ -2062,6 +2070,9 @@ class PvECombat:
     def _resolve_boss_depletion(self, enemy):
         state = begin_depletion(enemy)
         if state:
+            if self.champion_v2_runtime:
+                self.champion_actions.clear()
+                self.champion_v2_runtime.clear_transients()
             self._hangar_cancel_jam(enemy)
             if enemy.enemy_type == "obsidian_mantis" and enemy.mantis_state:
                 enemy.mantis_state.reset()
@@ -2143,9 +2154,12 @@ class PvECombat:
         ammo = self.research.fire_ammo()
         self.research.shot_effect((kx, ky), ammo)
         salvo = runtime.new_salvo(random.random(),
-            self.crit_buff_pct if self.crit_buff_t > 0 else 0.0, special=bool(ammo))
+            (self._champion_v2().crit_bonus(self, primary) if any(s.get("kind") for s in self.champ_skills)
+             else self.crit_buff_pct if self.crit_buff_t > 0 else 0.0), special=bool(ammo))
         energy_factor = self._energy_factor(0)
         salvo.main_value *= energy_factor
+        salvo.champion_bonus = (self._champion_v2().main_salvo_bonus(self, salvo.id)
+                                if any(s.get("kind") for s in self.champ_skills) else 0.)
         for lane in range(1 + runtime.stats.side_count):
             target = primary if lane == 0 or lane > len(others) else others[lane - 1]
             module = selected_module if target is primary else None
@@ -2220,10 +2234,15 @@ class PvECombat:
             mark_bonus = c.bonus(enemy, module) if c else 0.
             bonus = self._command_bonus(enemy, module, position=(x, y))
             raw = (p.damage * salvo.crit_factor *
-                   (runtime.primary_bonus(salvo, enemy.is_boss, mark_bonus) + bonus) *
+                   (runtime.primary_bonus(salvo, enemy.is_boss, mark_bonus) + bonus
+                    + getattr(salvo, "champion_bonus", 0.)) *
                    self.research.direct_factor(p.research_ammo))
+            if self.champion_v2_runtime and self.champion_v2_runtime.captain(self, "solaris"):
+                raw *= 1.12
             before = module.hp if module is not None else enemy.hp
             applied = self._apply_enemy_damage(enemy, raw, "cannon", module=module, command_direct=True)
+            if applied > 0 and self.champion_v2_runtime:
+                self.champion_v2_runtime.direct_hit(self, enemy, salvo.id)
             if applied > 0 and p.arsenal_lane == 0:
                 self.interior_hangar.direct_hit(enemy, module, self._hangar_count())
             if applied <= 0:
@@ -2325,7 +2344,7 @@ class PvECombat:
             multiplier = 1.0
             if enemy.is_boss:
                 multiplier *= 1.0 - enemy.dr
-                if not source.startswith("research_") or source == "research_beam":
+                if source != "champion_v2" and (not source.startswith("research_") or source == "research_beam"):
                     multiplier *= 1.0 + self.mod("boss_dmg_pct", 0.0)
             if state:
                 if state.armor_state == "closed":
@@ -2350,7 +2369,7 @@ class PvECombat:
                 if spire_generator_count(enemy) <= 0:
                     multiplier *= SPIRE_WALKER_COMBAT[
                         "depowered_body_damage_multiplier"]
-            if (not source.startswith("research_") or source == "research_beam") and self.mod("bully", 0.0) > 0 and enemy.hp < enemy.max_hp * .5:
+            if source != "champion_v2" and (not source.startswith("research_") or source == "research_beam") and self.mod("bully", 0.0) > 0 and enemy.hp < enemy.max_hp * .5:
                 multiplier *= 1.0 + self.mod("bully", 0.0)
             applied = (max(0., raw * multiplier) if source.startswith("research_") or source in ("bastion", "survival", "commander", "logistics")
                        else max(1, int(raw * multiplier)))
@@ -2386,6 +2405,8 @@ class PvECombat:
             return False
         sk = self.champ_skills[i]
         key = sk.get("key")
+        if sk.get("kind") and "stars" in sk and "level" in sk:
+            return self._champion_v2().start(self, i)
         if key == "nova":
             target = self.manual_target if (
                 self.manual_target in self.enemies and self.manual_target.is_boss
@@ -2415,12 +2436,24 @@ class PvECombat:
             self.champion_actions.append(ChampionAction(key, target, resolved=True))
         return True
 
+    def _champion_v2(self):
+        if self.champion_v2_runtime is None:
+            from champion_combat_v2 import ChampionRuntime
+            self.champion_v2_runtime = ChampionRuntime()
+        return self.champion_v2_runtime
+
     def advance_champion_actions(self, dt):
         if self.is_defeated or self.stage_cleared:
             self.champion_actions.clear()
+            if self.champion_v2_runtime:
+                self.champion_v2_runtime.clear()
             return
-        from champion_combat_visuals import NOVA_CONTACT
+        if self.champion_v2_runtime:
+            self.champion_v2_runtime.advance(self, dt)
+        from champion_combat_visuals import ChampionAction, NOVA_CONTACT
         for action in self.champion_actions:
+            if not isinstance(action, ChampionAction):
+                continue
             action.age += max(0.0, float(dt))
             if action.key == "nova" and not action.resolved and action.age >= NOVA_CONTACT:
                 action.resolved = True
@@ -4461,6 +4494,8 @@ class PvECombat:
                 loss = self.research.field_absorb(loss, projectile_direction)
                 if self.command_room:
                     loss = self.command_room.defer(loss, self.max_player_hp)
+            if self.champion_v2_runtime and hostile and not self.is_idle:
+                loss = self.champion_v2_runtime.guard(self, loss, source, continuous)
             self.player_hp = max(1. if self.is_idle else 0., before - loss)
             after_damage = self.player_hp
             rescued = self._survival_rescue(hostile) if before > 0 and hit.hp_loss > 0 else False
@@ -4512,6 +4547,8 @@ class PvECombat:
             applied = self.research.field_absorb(applied, projectile_direction)
             if self.command_room:
                 applied = self.command_room.defer(applied, self.max_player_hp)
+        if self.champion_v2_runtime and hostile and not self.is_idle:
+            applied = self.champion_v2_runtime.guard(self, applied, source, continuous)
         if self.is_idle:
             self.player_hp = max(1.0, self.player_hp - applied)
         else:
@@ -5295,6 +5332,8 @@ class PvECombat:
                 if desired_speed > 0.0:
                     step_x = ((previous_move_velocity + e.move_velocity) * 0.5
                               + dash_boost) * dt
+                    if self.champion_v2_runtime:
+                        step_x *= self.champion_v2_runtime.speed_factor(e)
                     if e.pattern != "kamikaze" and step_x >= max(0.0, e.x - 400.0):
                         e.x = 400.0
                         e.move_velocity = 0.0
@@ -5781,6 +5820,8 @@ class PvECombat:
                     dmg = self._apply_enemy_damage(e, dmg,
                         "drone_strike" if p.fleet_packet else "drone" if p.is_drone else "cannon",
                         module=module, command_direct=direct)
+                    if dmg > 0 and self.champion_v2_runtime and direct:
+                        self.champion_v2_runtime.direct_hit(self, e, None, drone=p.is_drone)
                     if dmg > 0 and p.research_ammo:
                         self._research_contact(p.research_ammo, e, module,
                             p.damage * (self.mod("crit_mult", 2.0) if crit else 1.),

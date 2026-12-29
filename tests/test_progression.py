@@ -27,30 +27,26 @@ class ProgressionTests(unittest.TestCase):
 
     def test_summon_pity_guarantees_rarity_and_is_persisted(self):
         s = summon_system.SummonSystem()
-        s.pity_legendary = cfg.SUMMON_LEGENDARY_PITY - 1
-        unit = s._roll(mock.Mock(random=lambda: 0.99, randrange=lambda n: 0))
-        self.assertEqual(unit["rarity"], "L")
-        self.assertEqual((s.pity_epic, s.pity_legendary), (0, 0))
-        s.pity_epic = 7
-        s.pity_legendary = 13
+        s.v2.draws = cfg.SUMMON_LEGENDARY_PITY - 1
+        result = s.pull(4, "single")["results"][0]
+        self.assertEqual(result["rarity"], "L")
+        self.assertTrue(result["kind"].startswith("guarantee"))
         restored = summon_system.SummonSystem()
         restored.restore(s.serialize())
-        self.assertEqual((restored.pity_epic, restored.pity_legendary), (7, 13))
+        self.assertEqual(restored.v2.draws, cfg.SUMMON_LEGENDARY_PITY)
+        self.assertEqual(restored.v2.serialize(), s.v2.serialize())
 
-    def test_champion_duplicate_xp_levels_and_changes_equipped_stats(self):
+    def test_champion_xp_is_banked_at_star_limit(self):
+        from champion_v2 import XP, CAPS
         s = summon_system.SummonSystem()
-        hero = next(unit for unit in cfg.ALL_PULLABLE if unit.get("hero"))
-        key = hero["key"]
-        s.owned[key] = 1
-        s.equipped[0] = key
-        baseline = s.equipped_heroes()[0][1]["stats"]
-        s.champion_levels[key] = 1
-        s.champion_xp[key] = cfg.champion_xp_for_level(1) - cfg.SUMMON_HERO_DUPLICATE_XP
-        rankups = s._grant_champion_duplicate_xp(key)
-        upgraded = s.equipped_heroes()[0][1]
-        self.assertEqual(rankups, 1)
-        self.assertEqual(upgraded["champion_level"], 2)
-        self.assertGreater(upgraded["stats"]["dmg_mult"], baseline["dmg_mult"])
+        key = "ingenieur"
+        s.v2.shards[key] = 60
+        s.v2.fuse(key)
+        s.v2.xp[key] = XP[55]
+        self.assertEqual(s.v2.level(key), CAPS[0])
+        s.v2.upgrade(key)
+        self.assertEqual(s.v2.level(key), CAPS[1])
+        self.assertEqual(s.v2.xp[key], XP[55])
 
     def test_milestones_claim_once_and_restore_claim_state(self):
         milestones = milestone_system.MilestoneSystem()
@@ -220,7 +216,7 @@ class ProgressionTests(unittest.TestCase):
                                                "unknown": 4},
                                    "equipped": [[], 7, "nova"]}})
         self.assertEqual(p.level, 9)
-        self.assertEqual(s.owned, {"skimmer": 2})
+        self.assertEqual(s.owned, {})
         self.assertEqual(s.equipped, [None] * cfg.CHAMPION_SLOTS)
 
     def test_old_save_without_rpg_subblocks_keeps_safe_defaults(self):
