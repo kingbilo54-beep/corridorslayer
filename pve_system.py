@@ -4544,7 +4544,7 @@ class PvECombat:
                 bastion.effect('barrier', (x, y), value=bastion.barrier_hp, duration=.6)
             bastion.metrics['hp_lost'] += max(0., before - after_damage)
             if director:
-                director.incoming(loss, source, debt, self.command_room)
+                director.incoming(loss, source, debt, self.command_room, attack_kind, shield_active)
             recorder = getattr(self, "record_player_damage_taken", None)
             if callable(recorder): recorder(raw_amount, loss)
             self._record_collision_debug("player_damage", x=float(x), y=float(y), damage=float(loss))
@@ -4594,7 +4594,7 @@ class PvECombat:
                 self._spawn_damage(x, y - 80, "LETZTER WILLE!", (77, 255, 181), big=True)
                 SFX.play("upgrade", 0.6)
         if director:
-            director.incoming(applied, source, debt, self.command_room)
+            director.incoming(applied, source, debt, self.command_room, attack_kind, self.shield_guard_timer > 0)
         recorder = getattr(self, "record_player_damage_taken", None)
         if callable(recorder):
             recorder(raw_amount, applied)
@@ -6100,14 +6100,14 @@ class PvECombat:
                 if enemy.is_boss and enemy.enemy_type == "spire_walker":
                     self._update_spire_walker(enemy, cx, cy, dt)
 
-        if getattr(self, "series_director", None):
-            self.series_director.observe(self)
         # NEU: Stufe abgeschlossen, aber NICHT automatisch die nächste starten!
         if (not self.is_idle and not self.enemies and self.spawn_queue == 0
                 and not self.normal_deaths):
             if self.command_room and (not director or director.rules["boss"]):
                 self.command_room.settle(self._command_pay)
             self.stage_cleared = not self.is_defeated
+        if getattr(self, "series_director", None):
+            self.series_director.observe(self)
 
     # ---------------- SCHRITT 1a: Kill-Belohnung gebuendelt ------------
     def _grant_kill_rewards(self, enemy):
@@ -6186,4 +6186,6 @@ class PvECombat:
 
     @property
     def is_defeated(self):
-        return self.player_hp <= 0 and not self.is_idle
+        director = getattr(self, "series_director", None)
+        return not self.is_idle and (self.player_hp <= 0 or
+            (director is not None and getattr(director, "integrity", 1) <= 0))

@@ -136,6 +136,40 @@ class Interface(unittest.TestCase):
         self.assertEqual(g.modules.data_cores,1)
         self.assertEqual(g.modules.endless["highest_wave"],0)
 
+    def test_fortress_defense_protection_and_breach(self):
+        g = self.game
+        g.state = g.PAUSED
+        g._fire("pau_giveup")
+        g._fire("series_discard")
+        g._fire("series_confirm")
+        g.state = g.MODES
+        g._fire("mode_fortress_defense")
+        g._fire("series_start")
+        g.update(1/30)
+        c = g.pve
+        director = g._series_director
+        self.assertEqual(len(c.enemies),1)
+        enemy = c.enemies[0]
+        c.activate_shield_guard()
+        c._apply_player_damage(10,100,270,source=enemy,attack_kind="projectile")
+        self.assertEqual(director.integrity,100)
+        c.shield_guard_timer = 0
+        c._apply_player_damage(10,100,270,source=enemy,attack_kind="projectile")
+        self.assertEqual(director.integrity,88)
+        c._apply_player_damage(10,100,270,source=enemy,attack_kind="contact")
+        self.assertEqual(director.integrity,80)
+        c.stage_cleared = True
+        g._series_advance()
+        g._fire("series_continue")
+        self.assertEqual(g._series_director.integrity,80)
+        g.update(1/30)
+        for i in range(10):
+            g.pve._apply_player_damage(10,100,270,source=g.pve.enemies[0],attack_kind="contact")
+        self.assertTrue(g.pve.is_defeated)
+        g._series_advance()
+        self.assertEqual(g._series_result["outcome"],"loss")
+        self.assertFalse(g.modules.series["clears"])
+
     def test_loss_and_changed_loadout(self):
         g = self.game
         g.state = g.PAUSED

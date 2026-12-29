@@ -123,6 +123,8 @@ class SeriesUI:
             row = director.result_row(c, won)
             run["elapsed"] += director.elapsed
             run["fights"].append(row)
+            if row["integrity"] is not None:
+                run["integrity"] = row["integrity"]
             run["spent"] = 0
             run["started"] = False
             if not won:
@@ -134,8 +136,8 @@ class SeriesUI:
             if len(run["fights"]) == len(self._series_mode.ROUTES[run["route"]][4]):
                 run["kept"] += int(row["seal"])
                 return self._series_bank(run, True)
-            if not row["seal"]:
-                self._series_choose(run, "none")
+            if self._series_mode is not series.rush or not row["seal"]:
+                self._series_choose(run, "keep" if row["seal"] else "none")
         try:
             result = self._series_save(settle)
         except (ValueError, OSError, TypeError, KeyError) as exc:
@@ -242,6 +244,9 @@ class SeriesUI:
             route, grade = run["route"], run["grade"]
         name, _, _, _, refs = mode.ROUTES[route]
         title = f"{mode.TITLE} · {name} · {mode.GRADES[grade].name}"
+        seal_name = getattr(mode, "SEAL_NAME", "Siegel")
+        names = self._series_names(refs) if mode is series.rush else " → ".join(refs)
+        record_key = series.record_key(mode, route, grade)
         lines, buttons = [], []
         def add(key, label, subtitle="", enabled=True):
             buttons.append(("series_"+key, label, subtitle, enabled))
@@ -249,10 +254,12 @@ class SeriesUI:
             result = self._series_result
             lines.append(f"{result.get('medal', {'loss':'Niederlage','exit':'Ausfahrt','abandoned':'Aufgabe'}.get(result['outcome'],'Sieg'))} · {result['wins']} Siege · {result['seals']} Siegel · {result['seconds']:.1f} s")
             lines.append(f"+{result['credits']} Credits · +{result['cores']} DC · +{result['jewels']} Juwelen")
+            if mode is series.defense:
+                lines.append(f"Kern · {result['fights'][-1]['integrity']:.0f}/100" if result["fights"] else "Kern · 100/100")
             for fight in result["fights"]:
                 lines.append(f"{fight['position']} · {fight['seconds']:.1f} s · {fight['damage']:.0f} Schaden · {'Siegel' if fight['seal'] else '–'}")
         elif self._series_page == "records":
-            records = ledger["records"].get(f"{route}/{grade}/v{mode.VERSION}", {})
+            records = ledger["records"].get(f"{record_key}/v{mode.VERSION}", {})
             for key, label in (("time", "Tempo"), ("precision", "Präzision"), ("hull", "Hüllenschutz"), ("progress", "Fortschritt")):
                 row = records.get(key)
                 if row:
@@ -265,9 +272,15 @@ class SeriesUI:
             add("confirm", "LAUF AUFGEBEN", "Ungesicherte Erträge verfallen")
         elif self._series_page == "checkpoint":
             lines.append(f"Hülle {100*self.pve.player_hp/self.pve.max_player_hp:.1f} % · {run['seals']} Siegel · {run['credits']} Credits gesichert")
-            lines.append("Nächster Gegner · "+self._series_names(refs[run["position"]-1:run["position"]]))
+            if mode is series.rush:
+                lines.append("Nächster Gegner · "+self._series_names(refs[run["position"]-1:run["position"]]))
+            else:
+                lines.append(f"Nächste Gruppe · {refs[run['position']-1]} · Kern {run.get('integrity',100):.0f}/100")
             pending = mode.credits(route, grade, len(run["fights"]), run["kept"],run["bonus"]) - run["banked"]
-            lines.append(f"Ungesichert · {pending} Credits · Zellen {self.modules.repair_cells} · Versorgung {route+1-run['supplies']}")
+            info = f"Ungesichert · {pending} Credits · Zellen {self.modules.repair_cells}"
+            if mode is series.rush:
+                info += f" · Versorgung {route+1-run['supplies']}"
+            lines.append(info)
             if self.pve.energy_room:
                 lines.append("Ladungen · " + " / ".join(f"{key} {n}" for key,n in self.pve.energy_room.charges.items()))
             if run["state"] == "choice":
@@ -289,17 +302,19 @@ class SeriesUI:
             error = mode.unlock(ledger, route, grade, series.sectors(self.modules))
             add("route", "ROUTE · "+name, "Wechseln")
             add("grade", "GRAD · "+mode.GRADES[grade].name, "Wechseln")
-            lines.append(self._series_names(refs))
+            lines.append(names)
+            if mode is not series.rush:
+                lines.append(mode.GOAL)
             free = series.remaining(ledger, mode, time.time())
             lines.append(f"24 h verfügbar · {free[0]} Credits · {free[1]} DC")
-            count = ledger["clears"].get(f"{route}/{grade}", 0)
+            count = ledger["clears"].get(record_key, 0)
             first = mode.FIRST[route][grade]
             if not count:
                 lines.append(f"Erstabschluss · {first[0]} Credits · {first[1]} DC · {first[2]} Juwelen")
             add("start", "START", error or f"{mode.credits(route,grade,len(refs),0,0)}–{mode.credits(route,grade,len(refs),len(refs),0)} Credits · {mode.cores(route,grade,count+1)} DC", not error)
             add("records", "REKORDE")
         add("back", "ZURÜCK")
-        return title, lines, buttons
+        return title, [line.replace("Siegel", seal_name) for line in lines], buttons
 
     @staticmethod
     def _series_names(refs):
@@ -330,6 +345,8 @@ class SeriesUI:
             return
         objective = director.precision
         label = f"{director.mode.ROUTES[director.route][0]} · {director.mode.GRADES[director.grade].name} · {director.position}/{len(director.mode.ROUTES[director.route][4])}"
+        if director.mode is not series.rush:
+            label += " · " + director.mode.label(director)
         if objective:
             label += " · " + objective.label
             if objective.passed and objective.drain <= .01*objective.maximum:

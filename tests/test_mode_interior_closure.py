@@ -69,7 +69,7 @@ class ModeInteriorTests(unittest.TestCase):
         g._fire("sm_back")
         self.assertEqual(g._fortress_nav_stack, ["ship", "junction"])
 
-    def test_selector_uses_room_access_and_keeps_future_modes_inert(self):
+    def test_selector_uses_room_access_and_locks_unearned_modes(self):
         g = self.game
         g._fire("btn_modes")
         self.assertEqual(g.state, g.MODES)

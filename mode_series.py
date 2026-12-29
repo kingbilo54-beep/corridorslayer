@@ -4,10 +4,11 @@ from copy import deepcopy
 import random
 
 import boss_rush as rush
+import fortress_defense as defense
 import endless_combat as combat
 from endless_system import seed_for
 
-MODES = {rush.KEY: rush}
+MODES = {rush.KEY: rush, defense.KEY: defense}
 WINDOW = 86400
 
 
@@ -25,7 +26,8 @@ def clean(raw):
         if type(data.get(key)) is not int or data[key] < 0:
             raise ValueError("Ungültiger Laufzähler.")
     if not isinstance(data.get("awards"), list) or any(
-            not isinstance(a, list) or len(a) != 3 or any(type(n) is not int or n < 0 for n in a)
+            not isinstance(a, list) or len(a) not in (3, 4) or any(type(n) is not int or n < 0 for n in a[:3])
+            or (len(a) == 4 and a[3] not in MODES)
             for a in data["awards"]):
         raise ValueError("Ungültige Modusabrechnung.")
     if not isinstance(data.get("records"), dict) or not isinstance(data.get("clears"), dict):
@@ -76,13 +78,19 @@ def begin(ledger, mode, route, grade, completed, signature, snapshot, bonus):
     return run
 
 
+def record_key(mode, route, grade):
+    prefix = "" if mode is rush else mode.KEY + "/"
+    return f"{prefix}{route}/{grade}"
+
+
 def key(run):
-    return f"{run['route']}/{run['grade']}"
+    return record_key(MODES[run["mode"]], run["route"], run["grade"])
 
 
 def remaining(ledger, mode, now):
     cutoff = max(ledger["clock"], int(now)) - WINDOW
-    used = [a for a in ledger["awards"] if a[0] > cutoff]
+    used = [a for a in ledger["awards"] if a[0] > cutoff and
+            (a[3] if len(a) == 4 else rush.KEY) == mode.KEY]
     return tuple(max(0, limit - sum(a[i] for a in used)) for i, limit in enumerate(mode.LIMITS, 1))
 
 
@@ -109,7 +117,10 @@ def bank(ledger, run, now, final):
     credit_left, core_left = remaining(ledger, mode, now)
     paid = min(credits, credit_left), min(cores, core_left)
     if any(paid):
-        ledger["awards"].append([ledger["clock"], *paid])
+        award = [ledger["clock"], *paid]
+        if mode is not rush:
+            award.append(mode.KEY)
+        ledger["awards"].append(award)
     run["banked"] = gross
     run["payments"].append([wins, *paid])
     run["state"] = "finished" if final else "stop"
@@ -169,6 +180,8 @@ class Director(combat.Director):
         self.loss = 0.
         self.started_at = 0.
         self.interruptions = 0
+        if self.mode is not rush:
+            self.mode.encounter(self)
 
     def start(self, c):
         super().start(c)
@@ -184,7 +197,19 @@ class Director(combat.Director):
         if getattr(c, "series_director", None) is self:
             del c.series_director
 
+    def can_spawn(self, c):
+        return self.index < len(self.roster) and len(c.enemies) < self.rules["active"]
+
     def spawn(self, c):
+        if self.mode is not rush:
+            c.campaign_id, c.stage_id = self.run["sector"], 3
+            c._spawn_single_enemy(forced_type=self.roster[self.index][1])
+            enemy = c.enemies[-1]
+            enemy._endless_spawn_index = self.index
+            self.index += 1
+            self.mode.configure(self, enemy)
+            c.spawn_timer = self.rules["interval"]
+            return
         sector, stage = self.roster[0][1]
         c.campaign_id, c.stage_id = sector, stage
         c._spawn_single_enemy()
@@ -210,9 +235,11 @@ class Director(combat.Director):
         if self.precision and enemy is self.precision.boss:
             self.precision.strike(applied, now - self.started_at)
 
-    def incoming(self, loss, source, debt, command):
+    def incoming(self, loss, source, debt, command, kind, guarded):
         total = loss + (max(0., command.debt-debt) if command else 0.)
         self.loss += total
+        if self.mode is not rush:
+            self.mode.hit(self, total, source, kind, guarded)
         if self.precision and source is self.precision.boss:
             self.precision.incoming(total)
 
@@ -222,14 +249,17 @@ class Director(combat.Director):
         self.elapsed = c.combat_time - self.started_at
         if self.precision:
             self.precision.observe(self.elapsed)
+        if self.mode is defense and self.integrity <= 0:
+            c.stage_cleared = False
 
     def result_row(self, c, won):
         objective = self.precision
-        seal = bool(won and objective and objective.result())
+        seal = bool(won and (objective.result() if objective else self.mode.objective(self)))
         return dict(position=self.position, seconds=self.elapsed, hp=c.player_hp, loss=self.loss/c.max_player_hp,
+                    integrity=getattr(self, "integrity", None),
                     damage=self.loss, sources=dict(self.sources), modules=dict(self.modules),
                     abilities=dict(self.abilities), healing=self.metrics["healing"],
                     resources=max(0, self.resources_before-self.start_resources(c)), seal=seal,
-                    fallback=bool(seal and objective.fallback), phase2=objective.phase_time if objective else None,
+                    fallback=bool(seal and objective and objective.fallback), phase2=objective.phase_time if objective else None,
                     disabled=objective.module_time if objective else None, energy=objective.energy if objective else 0,
                     interruptions=self.interruptions, won=won)

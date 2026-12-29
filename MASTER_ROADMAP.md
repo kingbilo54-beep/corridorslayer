@@ -8,7 +8,7 @@ Diese Datei ist die zentrale, verbindliche Entwicklungsroadmap. Die bisherige [R
 
 **MOD-01** ist im produktiven Umfang technisch abgeschlossen. Das [Endless-Konzept](reports/MOD_01_ENDLESS_KONZEPT.md), der [Implementierungsbericht](reports/MOD_01_IMPLEMENTIERUNG.md) und die [Wirtschaftskorrektur](reports/MOD_01_WIRTSCHAFT.md) ergänzen die früheren [PvE-Proben](reports/MOD_01_PROBEMESSUNG.csv). Der GitHub-Stand des technischen Abschlusses wurde auf `codex/combat-campaign-revamp` bei `745e3db` bestätigt. Die verbleibende Abnahme steht unter MOD-01, MOD-06, MOD-08, TEC-05 und TEC-09.
 
-**Nächster Schritt** – MOD-04 Fortress Defense. Die sichtbaren Außenmodule nach **INT-03, INT-07 und INT-16** sowie die abschließende Gesamtbalance bleiben zurückgestellt.
+**Nächster Schritt** – MOD-05 Anomalien. Die sichtbaren Außenmodule nach **INT-03, INT-07 und INT-16** sowie die abschließende Gesamtbalance bleiben zurückgestellt.
 
 Champion V2 ist technisch umgesetzt und mit sechs Identitäten, fünf Mannschaftsplätzen und individuellen Fähigkeiten produktiv angebunden. Der [Implementierungsbericht](reports/CHAMPION_V2_IMPLEMENTIERUNG.md) dokumentiert 947 bestandene Regressionstests und die Laufzeitproben. Die manuelle Sichtabnahme bewegter Kontakte und der mobilen Bedienung bleibt offen. Die manuelle Sichtabnahme von Endless und Champion-Kontakten bleibt offen. Die [numerische Vorlage](reports/MOD_01_ENDLESS_KONZEPT.md) bildet die Grundlage der produktiven V4-Regeln.
 
@@ -22,12 +22,12 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 
 | Status | Anzahl |
 | --- | ---: |
-| Offen | 34 |
+| Offen | 33 |
 | Analysiert | 3 |
 | Teilweise umgesetzt | 29 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 18 |
+| Umgesetzt | 19 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -175,7 +175,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **MOD-03: Expeditionen.** — Umgesetzt · [Gemeinsamer Expeditionskern](expedition_system.py) · [Moduswahl und Abschlussprüfung](reports/MOD03_INTERIOR_ABSCHLUSS.md). Die zentrale Moduswahl und die Schiffsmap öffnen dieselbe Navigation mit Routen, Zielen, Prüfständen und Abrechnung. Weitere Modi bleiben in Vorbereitung.
 
-- **MOD-04: Fortress Defense.** — Offen · [Nachweis oder Bezug](fortress_interior.py). Verteidigungsraum ist vorhanden. Ein eigener Fortress-Defense-Modus fehlt.
+- **MOD-04: Fortress Defense.** — Umgesetzt · [Fortress Defense](fortress_defense.py) · [Prüfung](tests/test_boss_rush.py). Zwei Standorte ab S3 und S9, je drei Wellen und zwei Grade. Kernintegrität 100, ungeschützte Treffer kosten 8 oder 12. R4 mit Schild 40 Restintegrität in 96,8 s, ohne Schild Durchbruch in Welle 2. R6 100 in 78,3 s. 51 gezielte Tests bestanden.
 
 - **MOD-05: Anomalien mit wechselnden Kampfregeln.** — Offen · [Nachweis oder Bezug](combat_test_arena.py). Kein Anomaliemodus mit wechselnden Regeln nachgewiesen.
 
