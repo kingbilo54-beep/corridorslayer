@@ -246,6 +246,8 @@ class FortressModules:
         self.interior_research = interior_research.empty()
         import expedition_system
         self.interior_expeditions = expedition_system.empty()
+        import endless_system
+        self.endless = endless_system.empty()
         self.interior_crew = []
         if not self.modules:
             self.modules = {
@@ -680,6 +682,8 @@ class FortressModules:
             import expedition_system
             import interior_crew
             expeditions = expedition_system.clean(data.get("interior_expeditions"))
+            import endless_system
+            endless = endless_system.clean(data.get("endless"))
             crew = interior_crew.clean(data.get("interior_crew"), room_levels.get("crew_quarters", 0))
             raw_levels = data.get("levels", {})
             if not isinstance(raw_levels, dict):
@@ -758,6 +762,7 @@ class FortressModules:
         self.repair_cells = repair_cells
         self.interior_research = research_state
         self.interior_expeditions = expeditions
+        self.endless = endless
         self.interior_crew = crew
         for key, level in module_levels.items():
             self.modules[key].level = level
@@ -803,6 +808,7 @@ class FortressModules:
                 "repair_cells": int(self.repair_cells),
                 "interior_research": self.interior_research,
                 "interior_expeditions": self.interior_expeditions,
+                "endless": self.endless,
                 "interior_crew": self.interior_crew,
                 "saved_at": time.time(),
                 "play_time_s": float(self.play_time_s),

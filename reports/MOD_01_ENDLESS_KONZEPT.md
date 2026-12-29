@@ -1,6 +1,6 @@
 # MOD-01 – Endless-Konzept
 
-**Stand** · Numerische Entscheidungsvorlage zur Freigabe. Die beschlossenen Grundregeln bleiben bestehen. Die folgenden Zahlen sind ein getesteter Vorschlag für den Messadapter. Eine produktive Umsetzung, Auszahlung oder Änderung von Spielständen ist noch nicht erfolgt.
+**Stand** · Die V4-Grundlage ist produktiv integriert. Der [Implementierungsbericht](MOD_01_IMPLEMENTIERUNG.md) beschreibt den Laufzeitstand, Grenzen und Messungen. Frühere Proben und Vorschläge bleiben als historische Entscheidungsgrundlage erhalten.
 
 ## Ablauf und Freischaltung
 

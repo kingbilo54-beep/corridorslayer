@@ -50,6 +50,24 @@ MILESTONES = (
      "rewards": {"credits": 5000, "cores": 8, "quantum": 3}},
 )
 
+CATEGORIES = ("Kampagne", "Endless", "Schiffsausbau", "Champions", "Spielmodi", "Langzeitziele")
+MILESTONES += tuple({"id":f"endless_{w}", "metric":"endless_wave", "goal":w,
+    "name":f"ENDLESS {w}", "desc":f"Welle {w} abschließen",
+    "rewards":{"credits":b*40,"cores":c,"quantum":q}}
+    for w,b,c,q in ((25,2,1,2),(50,4,2,3),(100,8,3,5),(200,12,5,8),(500,20,8,12),(1000,40,12,20)))
+MILESTONES += tuple({"id":f"campaign_unique_{n}", "metric":"campaign_unique", "goal":n,
+    "name":f"KAMPAGNE {n}", "desc":f"{n} verschiedene Missionen abschließen",
+    "rewards":{"quantum":q}} for n,q in ((15,1),(45,2),(75,3),(120,4),(180,5)))
+
+def category(item):
+    metric = item["metric"]
+    if metric == "endless_wave": return "Endless"
+    if metric in ("stage_clears","campaign_unique"): return "Kampagne"
+    if metric == "upgrades": return "Schiffsausbau"
+    if metric in ("summons","champion_ranks"): return "Champions"
+    if metric in ("boss_kills","kills"): return "Spielmodi"
+    return "Langzeitziele"
+
 _BY_ID = {item["id"]: item for item in MILESTONES}
 _METRICS = {item["metric"] for item in MILESTONES}
 

@@ -535,18 +535,28 @@ class VisualIntegrationTests(unittest.TestCase):
             self.assertIsNotNone(view._scene_img(oid))
         self.assertLessEqual(len(view._scene_imgs), 3)
 
-    def test_milestone_constellation_shows_all_landscape_nodes_and_bounds_scroll(self):
+    def test_milestone_categories_cover_all_nodes_and_bound_scroll(self):
         game = self.game
-        ui_kit.set_screen(960, 540)
+        for size in ((960, 540), (1280, 720)):
+            ui_kit.set_screen(*size)
+            seen = set()
+            for category in range(len(milestone_system.CATEGORIES)):
+                game._milestone_category = category
+                game._milestone_scroll = 0
+                ui = game._layout_milestones()
+                viewport = game._milestone_viewport()
+                items = game._milestone_items
+                seen.update(item["id"] for item in items)
+                expected = {"ms_claim_" + item["id"] for item, rect in
+                            zip(items, game._milestone_nodes) if rect.colliderect(viewport)}
+                self.assertEqual({key for key in ui if key.startswith("ms_claim_")}, expected)
+                game._milestone_scroll = 10 ** 6
+                game._layout_milestones()
+                self.assertEqual(game._milestone_scroll,
+                                 max(0, game._milestone_content_h - viewport.h))
+            self.assertEqual(seen, {item["id"] for item in milestone_system.MILESTONES})
+        game._milestone_category = 0
         game._milestone_scroll = 0
-        ui = game._layout_milestones()
-        viewport = game._milestone_viewport()
-        visible_nodes = [key for key in ui if key.startswith("ms_claim_")]
-        self.assertEqual(len(visible_nodes), len(milestone_system.MILESTONES))
-        game._milestone_scroll = 10 ** 6
-        game._layout_milestones()
-        self.assertEqual(game._milestone_scroll,
-                         max(0, game._milestone_content_h - viewport.h))
 
     def test_shipyard_hull_stays_inside_multiple_viewports_at_all_levels(self):
         game = self.game

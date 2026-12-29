@@ -191,6 +191,7 @@ import interior_command as command_room
 import interior_energy as energy_room
 from interior_energy_ui import EnergyUI
 from interior_ops_ui import InteriorOpsUI, OPS_ROOMS
+from endless_ui import EndlessUI
 import interior_crew as crew_room
 import ship_hardpoints
 import shipyard_preview
@@ -3611,7 +3612,7 @@ def _draw_shield_guard_fx(surface, center, scale, active_timer,
              (cx, cy + int(76 * scale)), anchor="midtop")
 
 
-class Game(EnergyUI, InteriorOpsUI):
+class Game(EnergyUI, InteriorOpsUI, EndlessUI):
     STAGE_CLEAR = "stage_clear"
     VICTORY = "victory"          # AUFTRAG 6: Endscreen nach Kampagne 5 (+ NG+)
     INTRO = "intro"
@@ -4017,6 +4018,8 @@ class Game(EnergyUI, InteriorOpsUI):
             if not self._collect_idle_loot() or not self._save_modules():
                 self.show_message("Spielstand konnte nicht gespeichert werden.", 5.0)
                 return False
+        self._endless_active = False
+        self._endless_director = None
         self.active_slot = None
         if self._slot_lock:
             self._slot_lock.close()
@@ -4320,6 +4323,8 @@ class Game(EnergyUI, InteriorOpsUI):
 
     def _open_mode(self, key):
         """Enter the existing room through the same access checks as the ship map."""
+        if key == "endless":
+            return self._endless_open()
         if not game_modes.entry_available(key, self.modules.ship_hull_level,
                                           self.modules.fortress_rooms):
             return False
@@ -4715,6 +4720,24 @@ class Game(EnergyUI, InteriorOpsUI):
         SFX.play("upgrade", 0.35)
 
     def _use_repair_cell(self, fraction=None):
+        if getattr(self,"_endless_active",False) and self.state == self.PLAYING:
+            d = self._endless_director
+            run = self.modules.endless["pending"]
+            loans = run.get("loan_cells",0)-d.loans_used
+            stock = self.modules.repair_cells-d.cells_spent
+            if not d or self.pve.repair_uses_left <= 0 or loans+stock <= 0:
+                return False
+            missing = self.pve.max_player_hp-self.pve.player_hp
+            if missing <= .5: return False
+            fraction = fortress_room_system.REPAIR_CELL_HULL_FRACTION if fraction is None else max(0.,min(1.,float(fraction)))
+            restored = min(missing,self.pve.max_player_hp*fraction)
+            if loans > 0: d.loans_used += 1
+            else: d.cells_spent += 1
+            self.pve.player_hp += restored
+            self.pve.repair_uses_left -= 1
+            d.metrics["healing"] += restored
+            self.show_message(f"REPARATURZELLE · +{int(restored)} HÜLLE",2.)
+            return True
         if self.idle_mode or self.modules.repair_cells <= 0 \
                 or self.pve.repair_uses_left <= 0:
             return
@@ -4869,6 +4892,13 @@ class Game(EnergyUI, InteriorOpsUI):
 
     def _quit(self):
         if self.active_slot is None:
+            if self._slot_lock:
+                self._slot_lock.close()
+                self._slot_lock = None
+            self.running = False
+            return
+        if getattr(self,"_endless_active",False):
+            # The last committed wave boundary is the recovery point.
             if self._slot_lock:
                 self._slot_lock.close()
                 self._slot_lock = None
@@ -5175,6 +5205,11 @@ class Game(EnergyUI, InteriorOpsUI):
             self._command_hud_key = None
             self._command_aiming = False
             return
+        if self.state in (self.ENDLESS_SETUP,self.ENDLESS_CHECKPOINT,self.ENDLESS_RESULT,self.ENDLESS_RECORDS):
+            self._endless_active = False
+            self._endless_director = None
+            self.state = self.MODES
+            return
         if self.state == self.PLAYING:
             self.state = self.PAUSED
         elif self.state == self.CONFIRM:
@@ -5386,7 +5421,12 @@ class Game(EnergyUI, InteriorOpsUI):
                 self.idle_combat.update(dt, center, mounted_cannons)
             else:
                 run = getattr(self, "_expedition", None)
-                if run and run.current:
+                if getattr(self,"_endless_active",False):
+                    director = self._endless_director
+                    if director and not self.pve.stage_cleared and not self.pve.is_defeated:
+                        with director.random_scope():
+                            self.pve.update(dt,center,mounted_cannons)
+                elif run and run.current:
                     if not self.pve.stage_cleared:
                         run.random_call(self.pve.update, dt, center, mounted_cannons)
                 else:
@@ -5409,6 +5449,9 @@ class Game(EnergyUI, InteriorOpsUI):
                 dt,
                 combat.player_hp / max(1.0, combat.max_player_hp),
                 (ship_wx, ship_wy))
+            if getattr(self,"_endless_active",False):
+                self._endless_advance(dt)
+                return
             if getattr(self, "_expedition", None):
                 self._ops_advance(dt)
                 return
@@ -5537,6 +5580,9 @@ class Game(EnergyUI, InteriorOpsUI):
             return
         st = self.state
 
+        if st in (self.ENDLESS_SETUP,self.ENDLESS_CHECKPOINT,self.ENDLESS_RESULT,self.ENDLESS_RECORDS):
+            self._endless_action(bid)
+            return
         if st in (self.TITLE, self.SLOTS, self.CONFIRM):
             self._slot_action(bid)
             return
@@ -5596,6 +5642,9 @@ class Game(EnergyUI, InteriorOpsUI):
                 self.quests.refresh()
                 self.state = self.QUESTS_WEEKLY
             elif bid == "btn_milestones":
+                self._endless_sync_milestones()
+                self._milestone_category = 0
+                self._milestone_scroll = 0
                 self.state = self.MILESTONES
             elif bid == "btn_summon" and not self._summoning_in_interior():
                 self._summon_from_interior = False
@@ -5625,8 +5674,24 @@ class Game(EnergyUI, InteriorOpsUI):
                 self.state = self.MENU
             elif bid == "snd_ms":
                 self._toggle_sound()
+            elif bid.startswith("ms_tab_"):
+                self._milestone_category = int(bid.rsplit("_",1)[1])
+                self._milestone_scroll = 0
             elif bid.startswith("ms_claim_"):
                 milestone_id = bid[len("ms_claim_"):]
+                if milestone_id.startswith(("endless_","campaign_unique_")):
+                    try:
+                        def claim():
+                            reward = self.milestones.claim(milestone_id)
+                            if not reward: raise ValueError("Meilenstein nicht verfügbar.")
+                            self.modules.credits += reward.get("credits",0)
+                            self.modules.data_cores += reward.get("cores",0)
+                            self.rpg.add_quantum(reward.get("quantum",0))
+                        self._endless_transaction(claim)
+                        self.show_message("MEILENSTEIN ABGEHOLT")
+                    except (ValueError,OSError) as exc:
+                        self.show_message(str(exc))
+                    return
                 rewards = self.milestones.claim(milestone_id)
                 if rewards:
                     self._apply_rewards(rewards, "MEILENSTEIN")
@@ -5979,6 +6044,11 @@ class Game(EnergyUI, InteriorOpsUI):
             elif bid == "pau_sound":
                 self._toggle_sound()
             elif bid == "pau_giveup":
+                if getattr(self,"_endless_active",False):
+                    self._endless_detach_director()
+                    self._endless_active = False
+                    self.state = self.ENDLESS_SETUP
+                    return
                 if getattr(self, "_expedition", None) and not self.idle_mode:
                     if self.pve.command_room:
                         self.pve.command_room.settle(self.pve._command_pay)
@@ -6620,10 +6690,11 @@ class Game(EnergyUI, InteriorOpsUI):
         for i, mode in enumerate(game_modes.MODES):
             bid = "mode_" + mode.key
             available = game_modes.entry_available(mode.key, self.modules.ship_hull_level,
-                                                   self.modules.fortress_rooms)
+                                                   self.modules.fortress_rooms,
+                                                   self.modules.highest_campaign,self.modules.completed_stages)
             buttons[bid] = Btn(bid, pygame.Rect(x, u(66) + i * (height + gap), width, height),
                 mode.name.upper(), game_modes.entry_hint(mode.key, self.modules.ship_hull_level,
-                                                        self.modules.fortress_rooms),
+                    self.modules.fortress_rooms,self.modules.highest_campaign,self.modules.completed_stages),
                 CYAN if available else VIOLET, enabled=available)
         buttons["modes_back"] = Btn("modes_back", pygame.Rect(x, H - u(56), width, u(42)),
                                     "ZURÜCK", "HAUPTMENÜ", CYAN)
@@ -6809,8 +6880,7 @@ class Game(EnergyUI, InteriorOpsUI):
                     "", "", VIOLET,
                     enabled=self.pve.room_scan_charges > 0, icon="target")
                 x += isz + u(6)
-            if (self.modules.repair_cells > 0 and
-                    self.pve.repair_uses_left > 0):
+            if ((self._endless_cells_available() if getattr(self, "_endless_active", False) else self.modules.repair_cells) > 0 and self.pve.repair_uses_left > 0):
                 ui["hud_repair"] = Btn("hud_repair",
                     pygame.Rect(x, bar.y + (bar.h - isz) // 2, isz, isz),
                     "", "", GREEN,
@@ -9147,7 +9217,7 @@ class Game(EnergyUI, InteriorOpsUI):
                                  (lr.x + int(lr.w * prog), lr.bottom - u(3)), max(2, u(2)))
         for bid, count, color in (
                 ("hud_scan", getattr(self.pve, "room_scan_charges", 0), VIOLET),
-                ("hud_repair", getattr(self.modules, "repair_cells", 0), GREEN)):
+                ("hud_repair", self._endless_cells_available(), GREEN)):
             action = self._ui.get(bid)
             if action is not None:
                 text(SCREEN, f"×{count}", F(8), color,
@@ -10395,6 +10465,17 @@ class Game(EnergyUI, InteriorOpsUI):
             "snd_ms": Btn("snd_ms", pygame.Rect(W - m - isz, m, isz, isz),
                           icon=("sound_off" if SFX.muted else "sound_on"), accent=MUTED),
         }
+        tabs = len(milestone_system.CATEGORIES)
+        tabcols = tabs if W > H else 3
+        tabw = (W-2*m)//tabcols
+        for i,name in enumerate(milestone_system.CATEGORIES):
+            bid = f"ms_tab_{i}"
+            ui[bid] = Btn(bid,pygame.Rect(m+(i%tabcols)*tabw,u(102)+(i//tabcols)*u(32),
+                                          tabw-u(3),u(30)),
+                          name,accent=CYAN,active=i==getattr(self,"_milestone_category",0))
+        items = [item for item in milestone_system.MILESTONES
+                 if milestone_system.category(item)==milestone_system.CATEGORIES[getattr(self,"_milestone_category",0)]]
+        self._milestone_items = items
         viewport = self._milestone_viewport()
         cols = 4 if W > H else 2
         gap_x, gap_y = u(10), u(15)
@@ -10402,12 +10483,12 @@ class Game(EnergyUI, InteriorOpsUI):
         # reward and progress bar never collide at compact resolutions.
         card_h = max(u(80), min(u(88), int(viewport.h * 0.20)))
         cw = max(u(105), (viewport.w - gap_x * (cols - 1)) // cols)
-        rows = (len(milestone_system.MILESTONES) + cols - 1) // cols
+        rows = (len(items) + cols - 1) // cols
         content_h = rows * card_h + max(0, rows - 1) * gap_y
         self._milestone_content_h = max(0, content_h)
         self._milestone_scroll = self._clamp_milestone_scroll(self._milestone_scroll)
         self._milestone_nodes = []
-        for i, item in enumerate(milestone_system.MILESTONES):
+        for i, item in enumerate(items):
             row, col = divmod(i, cols)
             if row % 2:
                 col = cols - 1 - col
@@ -10421,8 +10502,8 @@ class Game(EnergyUI, InteriorOpsUI):
         return ui
 
     def _milestone_viewport(self):
-        return pygame.Rect(margin(), u(106),
-                           ui_kit.W - 2 * margin(), max(1, ui_kit.H - u(118)))
+        top = u(140) if ui_kit.W > ui_kit.H else u(174)
+        return pygame.Rect(margin(), top, ui_kit.W-2*margin(),max(1,ui_kit.H-top-u(12)))
 
     def _clamp_milestone_scroll(self, value):
         viewport = self._milestone_viewport()
@@ -10456,7 +10537,7 @@ class Game(EnergyUI, InteriorOpsUI):
             pygame.draw.line(SCREEN, (63, 101, 133), start, end, max(1, u(2)))
             pygame.draw.circle(SCREEN, (116, 161, 197), start, u(3))
             pygame.draw.circle(SCREEN, (116, 161, 197), end, u(3))
-        for item in milestone_system.MILESTONES:
+        for item in self._milestone_items:
             btn = self._ui.get("ms_claim_" + item["id"])
             if btn is None:
                 continue
@@ -10504,6 +10585,9 @@ class Game(EnergyUI, InteriorOpsUI):
             pygame.draw.rect(SCREEN, AMBER,
                              pygame.Rect(track.x, thumb_y, track.w, thumb_h),
                              border_radius=u(1))
+        for i in range(len(milestone_system.CATEGORIES)):
+            bid = f"ms_tab_{i}"
+            draw_compact_btn(SCREEN,self._ui[bid],pressed=self._pressed(bid))
         for bid in ("ms_back", "snd_ms"):
             draw_compact_icon_btn(SCREEN, self._ui[bid], pressed=self._pressed(bid))
 
@@ -10972,6 +11056,8 @@ class Game(EnergyUI, InteriorOpsUI):
                 self.draw_menu()
             elif st == self.MODES:
                 self.draw_modes()
+            elif st in (self.ENDLESS_SETUP,self.ENDLESS_CHECKPOINT,self.ENDLESS_RESULT,self.ENDLESS_RECORDS):
+                self.draw_endless(SCREEN)
             elif st == self.RESEARCH:
                 self.draw_research()
             elif st == self.SETTINGS:
@@ -10989,6 +11075,8 @@ class Game(EnergyUI, InteriorOpsUI):
             elif st in (self.PLAYING, self.PAUSED) \
                     or (st in (self.STAGE_CLEAR, self.VICTORY) and not self.victory_frames):
                 self.draw_playing()
+                if st == self.PLAYING:
+                    self.draw_endless_hud(SCREEN)
             if st == self.PAUSED:
                 self.draw_pause_menu()
             if st == self.STAGE_CLEAR:

@@ -6,9 +6,9 @@ Diese Datei ist die zentrale, verbindliche Entwicklungsroadmap. Die bisherige [R
 
 **MOD-03 und Interior** sind über die gemeinsame Moduswahl und die vorhandenen Räume integriert. Die [Abschlussprüfung](reports/MOD03_INTERIOR_ABSCHLUSS.md) dokumentiert die acht funktionalen Räume und ihre verbleibenden Aufgaben. Die [zweite Roadmap](ROADMAP_2_BACKLOG.md) sammelt zurückgestellte Darstellungs- und Bedienungswünsche.
 
-Das [Endless-Konzept](reports/MOD_01_ENDLESS_KONZEPT.md) enthält die beschlossenen Anforderungen an unbegrenzte Schwierigkeit, Erstabschluss-Juwelen und sichere Belohnungen. Die früheren [PvE-Proben](reports/MOD_01_PROBEMESSUNG.csv) beziehen sich auf den begrenzten Vorentwurf. Die Umsetzung von **MOD-01** steht aus. Die sichtbaren Außenmodule nach **INT-03, INT-07 und INT-16** sowie die abschließende Gesamtbalance bleiben zurückgestellt. MOD-02/04/05 bleiben offen.
+Das [Endless-Konzept](reports/MOD_01_ENDLESS_KONZEPT.md) enthält die beschlossenen Anforderungen an unbegrenzte Schwierigkeit, Erstabschluss-Juwelen und sichere Belohnungen. Die früheren [PvE-Proben](reports/MOD_01_PROBEMESSUNG.csv) beziehen sich auf den begrenzten Vorentwurf. **MOD-01** ist produktiv integriert. Der [Implementierungsbericht](reports/MOD_01_IMPLEMENTIERUNG.md) dokumentiert Tests und offene Balancefragen. Die sichtbaren Außenmodule nach **INT-03, INT-07 und INT-16** sowie die abschließende Gesamtbalance bleiben zurückgestellt. MOD-02/04/05 bleiben offen.
 
-Champion V2 ist technisch umgesetzt und mit sechs Identitäten, fünf Mannschaftsplätzen und individuellen Fähigkeiten produktiv angebunden. Der [Implementierungsbericht](reports/CHAMPION_V2_IMPLEMENTIERUNG.md) dokumentiert 947 bestandene Regressionstests und die Laufzeitproben. Die manuelle Sichtabnahme bewegter Kontakte und der mobilen Bedienung bleibt offen. Der nächste große Entwicklungsschritt ist **MOD-01 Endless**. Die [numerische Vorlage](reports/MOD_01_ENDLESS_KONZEPT.md) wartet auf Freigabe der Skalierung und Belohnungen.
+Champion V2 ist technisch umgesetzt und mit sechs Identitäten, fünf Mannschaftsplätzen und individuellen Fähigkeiten produktiv angebunden. Der [Implementierungsbericht](reports/CHAMPION_V2_IMPLEMENTIERUNG.md) dokumentiert 947 bestandene Regressionstests und die Laufzeitproben. Die manuelle Sichtabnahme bewegter Kontakte und der mobilen Bedienung bleibt offen. Die manuelle Sichtabnahme von Endless und Champion-Kontakten bleibt offen. Die [numerische Vorlage](reports/MOD_01_ENDLESS_KONZEPT.md) bildet die Grundlage der produktiven V4-Regeln.
 
 **Versionsbereinigung.** Der [Nachweis zur einheitlichen Nexus-V2-Laufzeit und sicheren Migration](reports/SPIELSTAND_VERSIONSBEREINIGUNG.md) dokumentiert die isolierte Prüfung. Persönliche Slots bleiben bis zur Freigabe unverändert. Unbelegte Altpreise bleiben gesperrt.
 
@@ -20,12 +20,12 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 
 | Status | Anzahl |
 | --- | ---: |
-| Offen | 38 |
-| Analysiert | 4 |
-| Teilweise umgesetzt | 27 |
+| Offen | 35 |
+| Analysiert | 3 |
+| Teilweise umgesetzt | 29 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 16 |
+| Umgesetzt | 18 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 1 |
@@ -167,7 +167,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 ### MOD – Neue Spielmodi
 
-- **MOD-01: Endless-Modus.** — Analysiert · [Konzept](reports/MOD_01_ENDLESS_KONZEPT.md). Numerische Skalierung, sechs Herausforderungen, Prüfpunktversorgung, Belohnungen und Rekorde sind als Entscheidungsvorlage ausgearbeitet. Die [Build-Proben](reports/MOD_01_BUILD_AUSWERTUNG.md) vergleichen sechs Einzelbäume und 15 Paare mit gleichem SP-Budget. Freigabe der Zahlen und produktive Umsetzung stehen aus.
+- **MOD-01: Endless-Modus.** — Umgesetzt · [Implementierung und Messungen](reports/MOD_01_IMPLEMENTIERUNG.md). V4, deterministische Begegnungen, Prüfpunktversorgung, Wiederaufnahme und profilbezogene Abrechnung sind integriert. Die Wirtschaft einfacher Wellen und die manuelle Langzeitabnahme bleiben Prüfpunkte.
 
 - **MOD-02: Boss Rush.** — Offen · [Nachweis oder Bezug](combat_test_arena.py). Die Testarena bietet Bossprüfungen. Ein regulärer Boss-Rush-Modus ist nicht nachgewiesen.
 
@@ -177,11 +177,11 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **MOD-05: Anomalien mit wechselnden Kampfregeln.** — Offen · [Nachweis oder Bezug](combat_test_arena.py). Kein Anomaliemodus mit wechselnden Regeln nachgewiesen.
 
-- **MOD-06: Individuelle Belohnungen je Spielmodus.** — Offen · [Endless-Konzept](reports/MOD_01_ENDLESS_KONZEPT.md). Erstabschlüsse, wiederholbare Credits, Etappen- und Bossbelohnungen sowie besondere Meilensteine getrennt abrechnen. Gemeinsame persistente Belege verhindern Mehrfachauszahlungen über Varianten und Neustarts. Mengen und Wahrscheinlichkeiten bleiben offen.
+- **MOD-06: Individuelle Belohnungen je Spielmodus.** — Teilweise umgesetzt · [Endless-Abrechnung](reports/MOD_01_IMPLEMENTIERUNG.md). Endless verbucht einmalige Juwelen und Meilensteine sowie begrenzte Abschnittserträge. Weitere Spielmodi benötigen eigene Regeln.
 
-- **MOD-07: Fortschrittsabhängige Freischaltung der Spielmodi.** — Offen · [Nachweis oder Bezug](upgrade_unlocks.py). Kampagnen- und Werftfreischaltungen bestehen. Die geplanten Spielmodi haben keine eigenen Freischaltungen.
+- **MOD-07: Fortschrittsabhängige Freischaltung der Spielmodi.** — Teilweise umgesetzt · [Moduswahl](game_modes.py). Endless und Expeditionen verwenden Fortschrittsbedingungen. Weitere Modi bleiben gesperrt und benötigen eine eigene Integration.
 
-- **MOD-08: Unterschiedliche Nexus-Builds in den Spielmodi sinnvoll einsetzen.** — Offen · Verbindliches Prinzip ist der natürliche Nutzen aus Gegnerzusammensetzung, Angriffstakten, Zielzahl, Ressourcen und Versorgung. Keine adaptiven Konter oder klassenspezifischen Schadensboni. Endless vergleicht sechs Bäume und 15 Paare im [Build-Nachweis](reports/MOD_01_BUILD_AUSWERTUNG.md). Boss Rush, Fortress Defense und Anomalien benötigen jeweils eigene, ebenfalls feste Begegnungsanforderungen und eine separate Validierung.
+- **MOD-08: Unterschiedliche Nexus-Builds in den Spielmodi sinnvoll einsetzen.** — Teilweise umgesetzt · [Build-Nachweis](reports/MOD_01_BUILD_AUSWERTUNG.md) und [Endless-Validierung](reports/MOD_01_IMPLEMENTIERUNG.md). Feste Begegnungsrezepte berücksichtigen Zielzahl, Druck und Ressourcen. Dominanz bleibt zu prüfen; Boss Rush, Fortress Defense und Anomalien benötigen eigene Validierung.
 
 ### CHM – Champions und Summons
 
@@ -200,7 +200,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **QST-02: Weekly Quests überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](quest_system.py). Wochenrotation und Fortschritt sind implementiert. Die geforderte Überarbeitung ist nicht separat abgenommen.
 
-- **QST-03: Meilensteine ausbauen.** — Teilweise umgesetzt · [Bestehende Meilensteine](milestone_system.py) · [Endless-Konzept](reports/MOD_01_ENDLESS_KONZEPT.md). Einmalige Belohnungen bestehen. Geplant sind Kategorien für Kampagne, Endless, Schiffsausbau, Champions, Spielmodi und Langzeitziele sowie scrollbare Einträge mit Fortschritt, Belohnungen und Abholung. Die eigenständige Oberfläche erhält keinen gewöhnlichen Hauptmenühintergrund. Juwelen sind auch als reguläre Meilensteinbelohnung vorgesehen.
+- **QST-03: Meilensteine ausbauen.** — Umgesetzt · [Meilensteine](milestone_system.py) und [Endless-Bericht](reports/MOD_01_IMPLEMENTIERUNG.md). Eigenständige Oberfläche mit sechs Kategorien, Fortschritt, Belohnungen und profilbezogener Abholung.
 
 - **QST-04: Masteries und Herausforderungen.** — Offen · [Nachweis oder Bezug](milestone_system.py). Meilensteine sind vorhanden. Ein separates Mastery- und Herausforderungssystem ist nicht nachgewiesen.
 

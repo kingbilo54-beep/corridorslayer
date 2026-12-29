@@ -22,14 +22,19 @@ MODES = (
 BY_KEY = {mode.key: mode for mode in MODES}
 
 
-def entry_available(key, hull, levels):
+def entry_available(key, hull, levels, highest_campaign=1, completed_stages=()):
     """Use the room's existing access rules, including purchased legacy ranks."""
     mode = BY_KEY.get(key)
+    if key == "endless":
+        return highest_campaign >= 2 or (1,15) in completed_stages
     return bool(mode and mode.entry_room and rooms.interior_accessible(mode.entry_room, hull, levels))
 
 
-def entry_hint(key, hull, levels):
+def entry_hint(key, hull, levels, highest_campaign=1, completed_stages=()):
     mode = BY_KEY.get(key)
+    if key == "endless":
+        return ("ENDLESS ÖFFNEN" if entry_available(key,hull,levels,highest_campaign,completed_stages)
+                else "SEKTOR 1 ABSCHLIESSEN")
     if not mode or not mode.entry_room:
         return "IN VORBEREITUNG"
     if not entry_available(key, hull, levels):

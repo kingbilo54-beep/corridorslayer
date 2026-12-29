@@ -3157,7 +3157,7 @@ class PvECombat:
             return e.x <= hold_x + 0.5
         return e.x < 450.0
 
-    def _spawn_single_enemy(self):
+    def _spawn_single_enemy(self, forced_type=None):
         # PAKET 8.8: Boss-Logik ueber BOSS_DATA (Stufe 5/10/15)
         # AUFTRAG 19: Boss-Belegung ueber die EINE Zuordnung (Sektor 1-5
         # historische Tabelle, 6-8 eigene Tabellen - siehe boss_cfg_for).
@@ -3165,6 +3165,8 @@ class PvECombat:
             if not self.is_idle else None
         elite_type = (campaign_system.elite_type_for(self.campaign_id, self.stage_id)
                       if not self.is_idle else None)
+        if forced_type is not None:
+            boss_cfg = elite_type = None
         if boss_cfg or elite_type:
             if elite_type:
                 e_type = elite_type
@@ -3185,9 +3187,12 @@ class PvECombat:
             reward = b_reward
             lane_y = 270
         else:
-            available_enemies, weights = zip(*normal_spawn_pool(
-                self.campaign_id, self.stage_id, self.ship_level))
-            e_type = random.choices(available_enemies, weights=weights, k=1)[0]
+            if forced_type is None:
+                available_enemies, weights = zip(*normal_spawn_pool(
+                    self.campaign_id, self.stage_id, self.ship_level))
+                e_type = random.choices(available_enemies, weights=weights, k=1)[0]
+            else:
+                e_type = forced_type
             data = ENEMY_DATA.get(e_type, {"Base_HP": 20, "Base_Speed": 50, "Base_Damage": 5, "Base_Reward": 10})
             
             lane_y = random.choice([200, 270, 340]) + random.uniform(-30, 30)
@@ -5176,16 +5181,21 @@ class PvECombat:
                     self.projectiles.append(retaliation)
                     self._record_arena_projectile("player", True)
             
+        director = getattr(self, "endless_director", None)
         if self.spawn_queue > 0:
             self.spawn_timer -= dt
-            if self.spawn_timer <= 0:
-                self._spawn_single_enemy()
+            if self.spawn_timer <= 0 and (not director or director.can_spawn(self)):
+                if director:
+                    director.spawn(self)
+                else:
+                    self._spawn_single_enemy()
                 self.spawn_queue -= 1
                 # AUFTRAG 16b: Spawn-Rate skaliert mit der Kampagne
                 # (Sektor 2-5 lassen Gegner schneller nachruecken).
                 _spd = 1.0 if self.is_idle else campaign_spawn_mult(self.campaign_id)
-                self.spawn_timer = random.uniform(2.5, 5.0) * _spd if self.is_idle \
-                    else random.uniform(1.0, 2.5) * _spd
+                if not director:
+                    self.spawn_timer = random.uniform(2.5, 5.0) * _spd if self.is_idle \
+                        else random.uniform(1.0, 2.5) * _spd
 
         removed_enemy_ids = None
         enemy_motion_segments = {}
@@ -5197,10 +5207,15 @@ class PvECombat:
             # AUFTRAG DRACHEN-HURT: Verletz-Animation runterzaehlen
             e.hurt_t = max(0.0, e.hurt_t - dt)
             if not e.is_boss and e.enemy_type in normal_enemies.PROFILES:
+                was_approaching = not e.normal_action or e.normal_action.stage == "approach"
                 normal_enemies.advance(
                     self, e, cx, cy, dt, (cx, cy) if dodge_y else previous_player_center,
-                    attacks_enabled=getattr(self, "enemy_attacks_enabled", True),
+                    attacks_enabled=(getattr(self, "enemy_attacks_enabled", True)
+                                     and (not director or director.attack_enabled(self)
+                                          or not was_approaching)),
                     movement_enabled=getattr(self, "enemy_movement_enabled", True))
+                if director and was_approaching and e.normal_action and e.normal_action.stage == "attack":
+                    director.attack_started(self)
                 if dt > 0.:
                     e.vx, e.vy = (e.x - previous_x) / dt, (e.y - previous_y) / dt
                 enemy_motion_segments[id(e)] = ((previous_x, previous_y), (e.x, e.y))
@@ -6065,7 +6080,7 @@ class PvECombat:
         # NEU: Stufe abgeschlossen, aber NICHT automatisch die nächste starten!
         if (not self.is_idle and not self.enemies and self.spawn_queue == 0
                 and not self.normal_deaths):
-            if self.command_room:
+            if self.command_room and (not director or director.rules["boss"]):
                 self.command_room.settle(self._command_pay)
             self.stage_cleared = not self.is_defeated
 
@@ -6077,6 +6092,15 @@ class PvECombat:
         SPRENGSPITZE-Kettenkill benutzt, damit beide identisch entlohnt
         werden (SCHRITT 1a). Quest-Buchung bleibt beim Aufrufer."""
         # Idle income is accounted for by the shared persistent time ledger.
+        if getattr(self,"endless_director",None):
+            logistics = self.logistics_runtime
+            if logistics:
+                director = self.endless_director
+                logistics.kill((director.run["id"],director.run["next_wave"],
+                                getattr(enemy,"_endless_spawn_index",id(enemy))),
+                               boss=enemy.is_boss, eligible=enemy.reward > 0,
+                               recursive=getattr(enemy,"_logistics_recursive",False))
+            return
         if self.is_idle or self.expedition_mode:
             return
         logistics = self.logistics_runtime
