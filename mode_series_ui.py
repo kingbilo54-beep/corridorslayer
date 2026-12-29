@@ -275,7 +275,10 @@ class SeriesUI:
             if mode is series.rush:
                 lines.append("Nächster Gegner · "+self._series_names(refs[run["position"]-1:run["position"]]))
             else:
-                lines.append(f"Nächste Gruppe · {refs[run['position']-1]} · Kern {run.get('integrity',100):.0f}/100")
+                next_group = f"Nächste Gruppe · {refs[run['position']-1]}"
+                if mode is series.defense:
+                    next_group += f" · Kern {run.get('integrity',100):.0f}/100"
+                lines.append(next_group)
             pending = mode.credits(route, grade, len(run["fights"]), run["kept"],run["bonus"]) - run["banked"]
             info = f"Ungesichert · {pending} Credits · Zellen {self.modules.repair_cells}"
             if mode is series.rush:
@@ -305,6 +308,8 @@ class SeriesUI:
             lines.append(names)
             if mode is not series.rush:
                 lines.append(mode.GOAL)
+            if mode is series.anomalies:
+                lines.append(f"Wechsel alle {mode.GRADES[grade].seconds} s · Kanone → Drohnen → Schutz → Überladung")
             free = series.remaining(ledger, mode, time.time())
             lines.append(f"24 h verfügbar · {free[0]} Credits · {free[1]} DC")
             count = ledger["clears"].get(record_key, 0)

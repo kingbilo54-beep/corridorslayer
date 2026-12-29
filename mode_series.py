@@ -5,10 +5,11 @@ import random
 
 import boss_rush as rush
 import fortress_defense as defense
+import anomalies
 import endless_combat as combat
 from endless_system import seed_for
 
-MODES = {rush.KEY: rush, defense.KEY: defense}
+MODES = {rush.KEY: rush, defense.KEY: defense, anomalies.KEY: anomalies}
 WINDOW = 86400
 
 
@@ -231,7 +232,9 @@ class Director(combat.Director):
     def module_hit(self, enemy, source, applied):
         self.modules[source] += applied
 
-    def body_hit(self, enemy, applied, now):
+    def body_hit(self, enemy, applied, now, source):
+        if self.mode is anomalies:
+            anomalies.strike(self, source, applied, now)
         if self.precision and enemy is self.precision.boss:
             self.precision.strike(applied, now - self.started_at)
 
@@ -256,7 +259,7 @@ class Director(combat.Director):
         objective = self.precision
         seal = bool(won and (objective.result() if objective else self.mode.objective(self)))
         return dict(position=self.position, seconds=self.elapsed, hp=c.player_hp, loss=self.loss/c.max_player_hp,
-                    integrity=getattr(self, "integrity", None),
+                    integrity=getattr(self, "integrity", None), fields=sorted(getattr(self,"used", set())),
                     damage=self.loss, sources=dict(self.sources), modules=dict(self.modules),
                     abilities=dict(self.abilities), healing=self.metrics["healing"],
                     resources=max(0, self.resources_before-self.start_resources(c)), seal=seal,

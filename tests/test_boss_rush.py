@@ -170,6 +170,35 @@ class Interface(unittest.TestCase):
         self.assertEqual(g._series_result["outcome"],"loss")
         self.assertFalse(g.modules.series["clears"])
 
+    def test_anomaly_switches_on_combat_clock(self):
+        import anomalies
+        g = self.game
+        g.state = g.PAUSED
+        g._fire("pau_giveup")
+        g._fire("series_discard")
+        g._fire("series_confirm")
+        g.state = g.MODES
+        g._fire("mode_anomalies")
+        g._fire("series_start")
+        g.update(1/30)
+        c = g.pve
+        director = g._series_director
+        enemy = c.enemies[0]
+        enemy.hp = enemy.max_hp = 10000
+        self.assertEqual(c._apply_enemy_damage(enemy,100,"cannon"),150)
+        c.combat_time = 8
+        self.assertEqual(c._apply_enemy_damage(enemy,100,"cannon"),50)
+        self.assertEqual(c._apply_enemy_damage(enemy,100,"drone"),150)
+        self.assertTrue(anomalies.objective(director))
+        c.combat_time = 16
+        self.assertEqual(c._apply_player_damage(100,100,270,source=enemy),50)
+        c.combat_time = 24
+        self.assertEqual(c._apply_player_damage(100,100,270,source=enemy),150)
+        c.combat_time = 32
+        self.assertEqual(c._apply_enemy_damage(enemy,100,"champion_v2"),100)
+        self.assertEqual(anomalies.field(director,32),0)
+        self.assertFalse(g.modules.series["clears"])
+
     def test_loss_and_changed_loadout(self):
         g = self.game
         g.state = g.PAUSED

@@ -2294,6 +2294,9 @@ class PvECombat:
 
     def _apply_enemy_damage(self, enemy, raw, source="cannon", module=None, *, command_direct=False):
         raw = max(0.0, float(raw))
+        director = getattr(self, "series_director", None)
+        if director and director.mode.KEY == "anomalies":
+            raw *= director.mode.outgoing(director, source, self.combat_time)
         if not enemy.is_boss and enemy.enemy_type in normal_enemies.PROFILES and enemy.hp <= 0:
             return 0
         if phase_locked(enemy):
@@ -2380,7 +2383,7 @@ class PvECombat:
                 applied += min(max(0., enemy.hp - applied), self.crew_room.drone_bonus(enemy, applied))
             director = getattr(self, "series_director", None)
             if director:
-                director.body_hit(enemy, min(enemy.hp, applied), self.combat_time)
+                director.body_hit(enemy, min(enemy.hp, applied), self.combat_time, source)
             enemy.hp = max(0.0, enemy.hp - applied)
             if self.logistics_runtime and enemy.hp <= 0 and applied > 0:
                 enemy._logistics_recursive = source == "logistics"
@@ -4482,9 +4485,12 @@ class PvECombat:
                     hostile=hostile, _shield_at=(a+b)*.5,
                     _interval=(bastion.clock - (end-a), bastion.clock - (end-b)))
             return applied
+        director = getattr(self, "series_director", None)
+        if director and director.mode.KEY == "anomalies" and hostile:
+            director.current = director.mode.field(director, self.combat_time)
+            raw_amount *= director.mode.incoming(director, self.combat_time)
         if u and not bastion and not u.claim(("damage", event_id) if event_id is not None else None):
             return 0.
-        director = getattr(self, "series_director", None)
         debt = self.command_room.debt if director and self.command_room else 0.
         if bastion:
             if attack_id is None and source is not None:
