@@ -46,9 +46,9 @@ def pick_pool(pool, count, period):
 
 def weekly_extra():
     return (
-                    dict(id="weekly_patrol", name="PATROUILLE", metric="stages", goal=10,
+        dict(id="weekly_patrol", name="PATROUILLE", metric="stages", goal=10,
                          desc="10 Kampagnenmissionen abschließen", rewards={"xp":1200,"credits":600}),
-                    dict(id="weekly_fleet", name="FLOTTENDIENST", metric="kills", goal=80,
+        dict(id="weekly_fleet", name="FLOTTENDIENST", metric="kills", goal=80,
                          desc="80 normale Gegner aktiv besiegen", rewards={"xp":1300,"credits":650,"quantum":4}),
     )
 
@@ -94,7 +94,9 @@ class QuestSystem:
         by_id = {q["id"]: q for q in pool}
         if scope_key == "weekly":
             by_id.update({q["id"]: q for q in weekly_extra()})
-        return [by_id[qid] for qid in scope["rotation"]]
+        rows = [by_id[qid] for qid in scope["rotation"]]
+        return [dict(q, desc=f"{q['goal']} Missionen oder Modusabschlüsse") if q["metric"] == "stages" else q
+                for q in rows]
 
     def progress_of(self, scope_key, qid):
         scope = self.daily if scope_key == "daily" else self.weekly
@@ -117,6 +119,12 @@ class QuestSystem:
                     continue
                 cur = int(scope["prog"].get(q["id"], 0))
                 scope["prog"][q["id"]] = min(q["goal"], cur + amount)
+
+    def record_mode(self, mode):
+        """One successful mode checkpoint replaces one active campaign clear."""
+        if mode not in ("endless", "expeditions", "boss_rush", "fortress_defense", "anomalies"):
+            raise ValueError("Unbekannter Modus")
+        self.record("stages")
 
     def record_mission_clear(self):
         """Abschluss einer aktiven Kampagnenmission. Zaehlt als 'stages'

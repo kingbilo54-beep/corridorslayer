@@ -25,7 +25,7 @@ class Quests(unittest.TestCase):
         q = quests.QuestSystem()
         old = quests.pick_pool(quests.rcfg.DAILY_POOL, 4, q.daily["period"])
         q.restore({"daily":dict(period=q.daily["period"], claimed=[old[0]["id"]])})
-        self.assertEqual(q.active_defs("daily"), old)
+        self.assertEqual([x["id"] for x in q.active_defs("daily")], [x["id"] for x in old])
         self.assertIsNone(q.claim("daily", old[0]["id"]))
 
     def test_weekly_boundaries(self):
@@ -114,3 +114,15 @@ class Quests(unittest.TestCase):
         g._save_modules = lambda: True
         main.Game._claim_goal(g,claim,"TEST")
         self.assertIsNone(claim())
+
+    def test_mode_credit_and_bounds(self):
+        q = quests.QuestSystem()
+        for mode in ("endless","expeditions","boss_rush","fortress_defense","anomalies"):
+            q.record_mode(mode)
+        for key in ("daily","weekly"):
+            for item in q.active_defs(key):
+                self.assertEqual(q.progress_of(key,item["id"]), min(item["goal"],5) if item["metric"]=="stages" else 0)
+        self.assertRaises(ValueError,q.record_mode,"idle")
+        for key,bonus in (("daily",quests.rcfg.DAILY_BONUS),("weekly",quests.rcfg.WEEKLY_BONUS)):
+            rows = q.active_defs(key)
+            self.assertLessEqual(sum(r["rewards"].get("credits",0) for r in rows)+bonus["credits"], 1000 if key=="daily" else 9000)

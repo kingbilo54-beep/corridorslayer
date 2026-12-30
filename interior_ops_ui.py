@@ -343,8 +343,12 @@ class InteriorOpsUI:
     def _ops_close(self,success):
         run=getattr(self,"_expedition",None)
         try:
+            before = self.quests.serialize()
+            if success and run and run.id not in self.modules.interior_expeditions["paid"]:
+                self.quests.record_mode("expeditions")
             result=self.modules.expedition_finish(run if success else None)
         except (ValueError,OSError) as exc:
+            self.quests.restore(before)
             self.show_message(str(exc))
             return
         self._expedition=None

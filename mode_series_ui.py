@@ -25,6 +25,7 @@ class SeriesUI:
 
     def _series_save(self, action):
         ledger = deepcopy(self.modules.series)
+        quests = self.quests.serialize()
         wallet = self.modules.credits, self.modules.data_cores, self.rpg.quantum, self.modules.repair_cells
         try:
             result = action()
@@ -33,6 +34,7 @@ class SeriesUI:
             return result
         except (ValueError, KeyError, TypeError, OSError):
             self.modules.series = ledger
+            self.quests.restore(quests)
             self.modules.credits, self.modules.data_cores, self.rpg.quantum, self.modules.repair_cells = wallet
             raise
 
@@ -109,6 +111,8 @@ class SeriesUI:
 
     def _series_bank(self, run, final):
         credits, cores, jewels = series.bank(self.modules.series, run, time.time(), final)
+        if final:
+            self.quests.record_mode(run["mode"])
         self.modules.credits += credits
         self.modules.data_cores += cores
         self.rpg.add_quantum(jewels)

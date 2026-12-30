@@ -68,6 +68,7 @@ class EndlessUI:
         ledger = deepcopy(self.modules.endless)
         wallet = (self.modules.credits,self.modules.data_cores,self.rpg.quantum,self.modules.repair_cells)
         milestones = self.milestones.serialize()
+        quests = self.quests.serialize()
         try:
             result = action()
             self._endless_sync_milestones()
@@ -77,6 +78,7 @@ class EndlessUI:
             self.modules.endless = ledger
             self.modules.credits,self.modules.data_cores,self.rpg.quantum,self.modules.repair_cells = wallet
             self.milestones.restore(milestones)
+            self.quests.restore(quests)
             raise
 
     def _endless_sync_milestones(self):
@@ -166,6 +168,7 @@ class EndlessUI:
             first,boss = es.complete_wave(self.modules.endless,run,director.elapsed,metrics)
             if first: self.rpg.add_quantum(1)
             if boss:
+                self.quests.record_mode("endless")
                 credits,cores = es.bank(self.modules.endless,run,time.time(),self._endless_log_bonus(run))
                 self.modules.credits += credits
                 self.modules.data_cores += cores

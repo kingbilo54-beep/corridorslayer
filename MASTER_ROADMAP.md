@@ -23,11 +23,11 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 | Status | Anzahl |
 | --- | ---: |
 | Offen | 30 |
-| Analysiert | 3 |
+| Analysiert | 2 |
 | Teilweise umgesetzt | 23 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 28 |
+| Umgesetzt | 29 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -210,7 +210,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **QST-06: Visuelle Fortschrittsdarstellung.** — Umgesetzt · [Prüfung](tests/test_qst.py). Gemeinsame Abholung mit Rücknahme bei Speicherfehlern und Kartenstatus
 
-- **QST-07: Belohnungen und Ressourcenwirtschaft abstimmen.** — Analysiert · [Nachweis oder Bezug](reports/BAL_06_08_UMSETZUNG.md). Quests und Meilensteine wurden in der Wirtschaftssimulation berücksichtigt. Weitere Belohnungsabstimmung bleibt offen.
+- **QST-07: Belohnungen und Ressourcenwirtschaft abstimmen.** — Umgesetzt · [Prüfung](tests/test_qst.py). Modusabschlüsse und begrenzte Questprämien für alle fünf Spielmodi
 
 ### END – Endgame
 
