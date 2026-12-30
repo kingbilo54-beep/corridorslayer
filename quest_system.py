@@ -44,6 +44,11 @@ def pick_pool(pool, count, period):
     return items[:max(0, min(count, len(items)))]
 
 
+def daily_boss():
+    return dict(id="daily_boss", name="BOSSJAGD", metric="boss_kills", goal=1,
+                desc="Einen Kampagnenboss besiegen", rewards={"xp":220,"credits":120})
+
+
 def weekly_extra():
     return (
         dict(id="weekly_patrol", name="PATROUILLE", metric="stages", goal=10,
@@ -64,6 +69,7 @@ class QuestSystem:
         # Temporaerer Missionszustand (bewusst NICHT Teil des Spielstands):
         # True, solange die laufende Mission ohne Niederlage verlaeuft.
         self.mission_clean = True
+        self.boss_available = False
         self.refresh()
 
     # ---------------- Reset-Logik ----------------
@@ -81,6 +87,10 @@ class QuestSystem:
                            "bonus_claimed": False}
 
     # ---------------- Aktive Aufgaben ----------------
+    def bind_progress(self, modules):
+        self.boss_available = (modules.highest_campaign > 1 or modules.ng_plus > 0
+                               or (1, 15) in modules.completed_stages)
+
     def active_defs(self, scope_key):
         """Aktive Quest-Definitionen des Bereichs ('daily'/'weekly')."""
         scope = self.daily if scope_key == "daily" else self.weekly
@@ -90,8 +100,14 @@ class QuestSystem:
             eligible = [q for q in pool if q["metric"] in ("stages", "kills", "mission_clean")]
             if scope_key == "weekly":
                 eligible.extend(weekly_extra())
+                if self.boss_available:
+                    eligible.extend(q for q in pool if q["metric"] == "boss_kills")
+            elif self.boss_available:
+                eligible.append(daily_boss())
             scope["rotation"] = [q["id"] for q in pick_pool(eligible, count, scope["period"])]
         by_id = {q["id"]: q for q in pool}
+        if scope_key == "daily":
+            by_id["daily_boss"] = daily_boss()
         if scope_key == "weekly":
             by_id.update({q["id"]: q for q in weekly_extra()})
         rows = [by_id[qid] for qid in scope["rotation"]]
@@ -198,6 +214,8 @@ class QuestSystem:
 
     # ---------------- Persistenz ----------------
     def serialize(self):
+        self.active_defs("daily")
+        self.active_defs("weekly")
         return {"daily": {k: (list(v) if isinstance(v, list) else dict(v) if isinstance(v, dict) else v)
                           for k, v in self.daily.items()},
                 "weekly": {k: (list(v) if isinstance(v, list) else dict(v) if isinstance(v, dict) else v)
@@ -218,6 +236,8 @@ class QuestSystem:
             ids = {q["id"] for q in pool}
             if key == "weekly":
                 ids.update(q["id"] for q in weekly_extra())
+            else:
+                ids.add("daily_boss")
             rotation = raw.get("rotation")
             if isinstance(rotation, list) and len(rotation) == count and all(isinstance(q, str) and q in ids for q in rotation) and len(set(rotation)) == count:
                 scope["rotation"] = list(rotation)

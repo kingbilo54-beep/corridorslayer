@@ -3857,6 +3857,7 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         self._rpg_bundle = rpg_progression.RPGBundle(self.rpg, self.quests,
                                                      self.summon, self.milestones)
         self.modules.rpg_ref = self._rpg_bundle
+        self.quests.bind_progress(self.modules)
         self._rpg_bundle.restore(self.modules.rpg_raw)
         # A damaged or externally edited profile must not grant an unowned officer.
         self.modules.interior_crew = [
@@ -5304,6 +5305,7 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             self._apply_weapon_shot_feedback(combat, poses, before_items)
             return
         self._display_save_errors()
+        self.quests.bind_progress(self.modules)
         self.quests.refresh()   # PAKET 8: Tages-/Wochen-Reset pruefen (billig)
         # Credits-Zahllauf (Anzeige naehert sich dem echten Stand an)
         target = self.modules.credits
@@ -10355,7 +10357,11 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         if not reward:
             self.show_message("Belohnung nicht verfügbar")
             return
-        if not self._apply_rewards(reward, source):
+        try:
+            saved = self._apply_rewards(reward, source)
+        except (OSError, ValueError, TypeError):
+            saved = False
+        if not saved:
             self.quests.restore(quests)
             self.milestones.restore(milestones)
             self.rpg.restore(player)

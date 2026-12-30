@@ -153,6 +153,8 @@ class MilestoneSystem:
         evidence.update(rush_wins=sum("/" in key and key.count("/") == 1 for key in clears),
                         defense_wins=sum(key.startswith("fortress_defense/") for key in clears),
                         anomaly_wins=sum(key.startswith("anomalies/") for key in clears))
+        evidence["upgrades"] = sum(max(0,m.level-1) for m in modules.modules.values()) + max(0,modules.ship_hull_level-1)
+        evidence["summons"] = summon.v2.draws
         wins = set(modules.completed_stages)
         for sector, targets in enumerate(SECTOR_TARGETS, 1):
             evidence[f"sector_{sector}"] = sum((sector, stage) in wins for stage in targets)
@@ -163,6 +165,10 @@ class MilestoneSystem:
                 self.claimed.add(row["id"])
 
     def visible(self, item):
+        if item["metric"] in ("nexus", "research", "rooms", "expeditions", "champion_ranks", "endless_wave", "boss_kills"):
+            return self.progress[item["metric"]] > 0 or self.is_claimed(item["id"])
+        if item.get("series_key"):
+            return self.is_claimed(item["id"])
         if item["id"].startswith("sector_"):
             return self.progress[item["metric"]] > 0
         if item["id"].startswith("mastery_"):

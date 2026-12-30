@@ -126,3 +126,21 @@ class Quests(unittest.TestCase):
         for key,bonus in (("daily",quests.rcfg.DAILY_BONUS),("weekly",quests.rcfg.WEEKLY_BONUS)):
             rows = q.active_defs(key)
             self.assertLessEqual(sum(r["rewards"].get("credits",0) for r in rows)+bonus["credits"], 1000 if key=="daily" else 9000)
+
+    def test_boss_rotation_requires_progress(self):
+        from module_system import FortressModules
+        modules = FortressModules(persistence_enabled=False)
+        q = quests.QuestSystem()
+        q.bind_progress(modules)
+        self.assertFalse(any(row["metric"]=="boss_kills" for row in q.active_defs("daily")))
+        modules.completed_stages = [(1,15)]
+        q.bind_progress(modules)
+        for day in range(1,30):
+            q.refresh(datetime.datetime(2099, 3, day))
+            if any(row["metric"]=="boss_kills" for row in q.active_defs("daily")):
+                break
+        else:
+            self.fail("Bossrotation fehlt")
+        clone = quests.QuestSystem()
+        clone.restore(q.serialize())
+        self.assertEqual(clone.active_defs("daily"),q.active_defs("daily"))
