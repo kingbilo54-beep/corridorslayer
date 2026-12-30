@@ -144,3 +144,13 @@ class Quests(unittest.TestCase):
         clone = quests.QuestSystem()
         clone.restore(q.serialize())
         self.assertEqual(clone.active_defs("daily"),q.active_defs("daily"))
+
+    def test_nexus_sp_from_real_profile(self):
+        from skilltree_v2 import live_profile
+        from module_system import FortressModules
+        from summon_system import SummonSystem
+        from milestone_system import MilestoneSystem
+        profile = live_profile.load_state(live_profile.new_state("test"))
+        milestones = MilestoneSystem()
+        milestones.sync_profile(FortressModules(persistence_enabled=False),SummonSystem(),profile)
+        self.assertEqual(milestones.progress["nexus"],0)

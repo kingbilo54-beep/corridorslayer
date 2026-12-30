@@ -3553,14 +3553,14 @@ def _quest_card_layout(rect, name, description, status, reward):
     status_font = fit_font_box(status, 9, max(u(40), width // 3),
                                max(1, rect.h // 4))
     reward_font = fit_font_box(reward, 10, width, max(1, rect.h // 4))
-    bar_y = rect.y + int(rect.h * .57)
+    bar_y = rect.y + max(u(3)+title_font.get_height()+desc_font.get_height(), int(rect.h * .57))
     bar_h = u(5)
     progress_row_h = max(bar_h, status_font.get_height())
     bar_width = max(1, width - status_font.size(status)[0] - u(8))
     bar = pygame.Rect(x, bar_y, bar_width, bar_h)
     progress_y = bar_y + progress_row_h // 2
     title_pos = (x, rect.y + u(3))
-    desc_pos = (x, rect.y + int(rect.h * .30))
+    desc_pos = (x, rect.y + max(u(3)+title_font.get_height(), int(rect.h * .30)))
     reward_pos = (x, rect.bottom - u(8))
     return {
         "content_width": width, "title_font": title_font,
@@ -10507,7 +10507,7 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                                           tabw-u(3),u(30)),
                           name,accent=CYAN,active=i==getattr(self,"_milestone_category",0))
         items = [item for item in milestone_system.MILESTONES
-                 if self.milestones.visible(item) and milestone_system.category(item)==milestone_system.CATEGORIES[getattr(self,"_milestone_category",0)]]
+                 if milestone_system.category(item)==milestone_system.CATEGORIES[getattr(self,"_milestone_category",0)]]
         self._milestone_items = items
         viewport = self._milestone_viewport()
         cols = 4 if W > H else 2
@@ -10573,6 +10573,11 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         for item in self._milestone_items:
             btn = self._ui.get("ms_claim_" + item["id"])
             if btn is None:
+                continue
+            if not self.milestones.visible(item):
+                btn.enabled = False
+                glass_panel(SCREEN, btn.rect, accent=DIM, radius=u(14), alpha=140, width=1)
+                text(SCREEN, "NOCH GESPERRT", F(8), MUTED, btn.rect.center, "center")
                 continue
             claimed = self.milestones.is_claimed(item["id"])
             progress = self.milestones.progress_of(item)

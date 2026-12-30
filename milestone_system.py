@@ -139,6 +139,7 @@ class MilestoneSystem:
         self.claimed = set()
 
     def sync_profile(self, modules, summon, profile):
+        from skilltree_v2 import live_profile
         evidence = {
             "campaign_unique": len(set(modules.completed_stages)),
             "endless_wave": modules.endless["highest_wave"],
@@ -147,7 +148,7 @@ class MilestoneSystem:
             "research": len(modules.interior_research["researched"]),
             "expeditions": len(modules.interior_expeditions["paid"]),
             "champion_ranks": sum(summon.v2.stars.values()),
-            "nexus": sum(profile.ranks.values()) if profile else 0,
+            "nexus": live_profile.service().validate(profile)[1] if profile else 0,
         }
         clears = modules.series["clears"]
         evidence.update(rush_wins=sum("/" in key and key.count("/") == 1 for key in clears),
