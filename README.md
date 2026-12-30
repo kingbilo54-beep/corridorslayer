@@ -11,6 +11,9 @@ are listed in `requirements.txt`.
 - `bg/` contains campaign backgrounds, `enemys/` and `new_normal_enemy_assets/` contain enemy art, and `boss_battle_spritesheets/` contains boss sheets.
 - `ship_interiors_10_pngs/` contains room artwork. Sprite sheets remain separated by animation.
 - `tools/` contains maintenance and simulation scripts, `tests/` contains automated tests, `reports/` contains audits and stage reports, and `artifacts/` contains rendered reviews.
+- `audio/` documents approved audio imports. CORRIDOR FM uses the original scores in `corridor_score.py`.
+- `bg/compiled/v1/` contains the 45 runtime background packs. Check out Git LFS objects before starting.
+- [Technical checks and benchmarks](reports/TEC_01_08.md)
 - [Master Roadmap](MASTER_ROADMAP.md) is the authoritative development roadmap.
 - [Historical roadmap](ROADMAP.md) retains the previous project status and report links.
 
@@ -29,12 +32,16 @@ python main.py
 To run the automated checks:
 
 ```powershell
+git lfs pull
+python tools/check_runtime_files.py
 python -m unittest discover -s tests -v
 python tools/check_bugs.py
 python tools/check_campaign.py
 python tools/check_economy.py
 python tools/check_orientation.py
 ```
+
+For a desktop-only comparison, run `python tools/benchmark_tec.py`.
 
 The test and check scripts use temporary files for their own data. They do
 not alter the player's save files. `tools/simulate_boss.py` and

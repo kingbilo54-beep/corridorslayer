@@ -39,3 +39,19 @@ class TechnicalChecks(unittest.TestCase):
         self.assertEqual(len([x for x in paths if x.suffix == ".bgpack"]), 45)
         for path in paths:
             self.assertTrue(path.is_file(), str(path))
+
+    def test_docs(self):
+        from collections import Counter
+        import re
+        root = Path(__file__).resolve().parents[1]
+        for doc in ("MASTER_ROADMAP.md", "README.md", "ROADMAP_2_BACKLOG.md", "reports/TEC_01_08.md"):
+            path = root / doc
+            text = path.read_text(encoding="utf-8")
+            for link in re.findall(r"\]\(([^)#]+)", text):
+                if not link.startswith(("https://", "http://")):
+                    self.assertTrue((path.parent / link).exists(), link)
+        text = (root / "MASTER_ROADMAP.md").read_text(encoding="utf-8")
+        rows = re.findall(r"^- \*\*([A-Z]+-\d+):.*? — (.*?) ·", text, re.M)
+        self.assertEqual(len(set(identifier for identifier, _ in rows)), len(rows))
+        for status, n in Counter(value for _, value in rows).items():
+            self.assertIn(f"| {status} | {n} |", text)
