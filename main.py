@@ -6113,7 +6113,6 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             elif bid == "def_restart":
                 self._restart_stage()
             elif bid == "def_home":
-                SFX.stop_music()
                 self._map_deselect()
                 self.selected_sector = 0
                 self.state = self.MENU
@@ -6130,14 +6129,12 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 if nxt is None:
                     self.show_message("Kein Folgeeinsatz verfuegbar")
                     return
-                SFX.stop_music()
                 self.victory_timer = 0.0
                 campaign, stage, _label = nxt
                 self._map_deselect()
                 self.selected_sector = campaign
                 self._try_enter_stage(stage)
             elif bid == "vic_continue":
-                SFX.stop_music()
                 campaign = self.selected_sector if self.selected_sector > 0 else self.pve.campaign_id
                 self.state = self.STAGES
                 self._map_deselect()

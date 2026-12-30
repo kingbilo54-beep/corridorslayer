@@ -28,12 +28,12 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 
 | Status | Anzahl |
 | --- | ---: |
-| Offen | 23 |
+| Offen | 22 |
 | Analysiert | 2 |
 | Teilweise umgesetzt | 13 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 46 |
+| Umgesetzt | 47 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -260,7 +260,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **VIS-10: Musiklizenzen klären.** — Umgesetzt · [Audio](reports/VIS_10_18.md). Herkunft dokumentiert und unbelegte Siegdatei aus dem Wiedergabepfad entfernt
 
-- **VIS-11: Cyberpunk-Soundtrack.** — Offen · [Nachweis oder Bezug](sound_system.py). Ein zusammenhängender Cyberpunk-Soundtrack ist nicht nachgewiesen.
+- **VIS-11: Cyberpunk-Soundtrack.** — Umgesetzt · [Audio](reports/VIS_10_18.md). Eigene Cyberpunk-Kompositionen und kontrollierter Streaming-Import
 
 - **VIS-12: CORRIDOR FM implementieren.** — Offen · [Nachweis oder Bezug](sound_system.py). CORRIDOR FM ist nicht implementiert.
 

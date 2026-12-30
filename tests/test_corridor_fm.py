@@ -10,3 +10,14 @@ class RadioTests(unittest.TestCase):
         with patch.object(sound, "play") as play:
             sound.play_victory_audio()
             play.assert_called_once_with("victory", .8)
+
+    def test_scores(self):
+        import corridor_score as score
+        import numpy as np
+        for track in score.SCORES.values():
+            first = score.render(track, 0, 44100)
+            self.assertEqual(len(first), track.frames(44100))
+            self.assertTrue(np.isfinite(first).all())
+            self.assertGreater(np.max(abs(first)), .1)
+            self.assertFalse(np.array_equal(first, score.render(track, 64, 44100)))
+        self.assertEqual(score.imported(), {})
