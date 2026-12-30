@@ -3995,7 +3995,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         self._map_deselect()
         self._disp_credits = None
         self._nav_active = None
-        self._menu_scroll = 0.0
+        self._tutorial_page = None
         self._sync_modules_to_combat()
         report = self._compute_idle_report()
         if report:
@@ -4038,6 +4038,10 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         self._refresh_slot_list()
         self.state = self.TITLE
         return True
+
+    def _activate_new_slot(self, slot):
+        if self._activate_slot(slot):
+            self._tutorial_page = 0
 
     def _slot_action(self, bid):
         if self.state == self.TITLE:
@@ -4101,7 +4105,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                     else:
                         self.save_slots.create(slot, self._initialize_slot, confirmed=True)
                         self._refresh_slot_list()
-                        self._activate_slot(slot)
+                        self._activate_new_slot(slot)
                 except (OSError, ValueError) as exc:
                     self._slot_error = str(exc)
             return
@@ -4133,7 +4137,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 try:
                     self.save_slots.create(slot, self._initialize_slot)
                     self._refresh_slot_list()
-                    self._activate_slot(slot)
+                    self._activate_new_slot(slot)
                 except (OSError, ValueError) as exc:
                     self._slot_error = str(exc)
 
@@ -5231,6 +5235,9 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             self._command_hud_key = None
             self._command_aiming = False
             return
+        if self.state == self.MENU and getattr(self, "_tutorial_page", None) is not None:
+            self._tutorial_page = None
+            return
         if self.state == self.ENDGAME:
             self._end_action("end_back")
             return
@@ -5643,6 +5650,13 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 if bid == "idle_collect":
                     self._collect_idle_report()
                 return
+            if bid == "menu_help":
+                self._tutorial_page = 0
+                return
+            if bid.startswith("tutorial_"):
+                self._tutorial_action(bid)
+                return
+            self._tutorial_page = None
             # PAKET 8.1: aktiven Menuepunkt merken (deutlicher Cyan-Akzent)
             if bid in ("btn_idle", "btn_research", "btn_skills", "btn_stages", "btn_modes",
                        "btn_daily", "btn_weekly", "btn_summon", "btn_milestones",
@@ -6747,6 +6761,8 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                              icon=("sound_off" if SFX.muted else "sound_on"), accent=MUTED)
         ui["btn_saves"] = Btn("btn_saves", pygame.Rect(W - isz - u(138), u(8), u(124), isz),
                               "Spielstände", accent=CYAN)
+        ui["menu_help"] = Btn("menu_help", pygame.Rect(W-isz-u(138)-max(44,u(66)), u(8),
+                                                     max(40,u(58)), isz), "Hilfe", accent=VIOLET)
         ui["menu_campaign"] = Btn(
             "menu_campaign", pygame.Rect(W // 2 - u(130), H - u(112), u(260), u(40)),
             "KAMPAGNE FORTSETZEN", "", GREEN, icon="map")
@@ -8674,6 +8690,9 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             self._draw_idle_report()
             return
         self._draw_menu_backdrop(overlay_alpha=42)
+        if getattr(self, "_tutorial_page", None) is not None:
+            self._draw_tutorial()
+            return
         self._ui = self._layout_menu()
         bar = self._menu_bar_rect
         action = self._ui["menu_campaign"]
@@ -8701,6 +8720,58 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         draw_compact_icon_btn(SCREEN, self._ui["snd_menu"],
                               pressed=self._pressed("snd_menu"))
         draw_compact_btn(SCREEN, self._ui["btn_saves"], pressed=self._pressed("btn_saves"))
+        draw_compact_btn(SCREEN, self._ui["menu_help"], pressed=self._pressed("menu_help"))
+
+    TUTORIAL = (
+        ("Erster Einsatz", "Öffne die Galaxie und tippe auf die Erde. Tippe erneut für die Missionsliste. Mit Mission 01 beginnt dein erster Kampf."),
+        ("Zielen und feuern", "Die Kanone feuert automatisch. Tippe auf einen Gegner, um ihn zu priorisieren. Mit FEUER pausierst du die Hauptkanone. Drohnen bleiben aktiv."),
+        ("Schutz im Kampf", "Beobachte die Warnung vor einem Angriff. Tippe kurz vor dem Treffer auf das Schild. Die Anzeige zeigt, wann der nächste Impuls bereit ist."),
+        ("Dein Schiff ausbauen", "Siege bringen Credits. In der Werft siehst du Kosten und Voraussetzungen. Im Nexus verteilst du Skillpunkte. Unter Ziele holst du verdiente Prämien ab."),
+    )
+
+    def _tutorial_action(self, bid):
+        page = getattr(self, "_tutorial_page", None)
+        if page is None:
+            return
+        if bid == "tutorial_next" and page+1 < len(self.TUTORIAL):
+            self._tutorial_page += 1
+        elif bid == "tutorial_previous":
+            self._tutorial_page = max(0, page-1)
+        elif bid in ("tutorial_close", "tutorial_start"):
+            self._tutorial_page = None
+            if bid == "tutorial_start":
+                self._fire("menu_campaign")
+                if not self.modules.completed_stages:
+                    self.selected_sector = 1
+                    self._try_enter_stage(1)
+
+    def _draw_tutorial(self):
+        w, h = ui_kit.W, ui_kit.H
+        page = self._tutorial_page
+        title, body = self.TUTORIAL[page]
+        rect = pygame.Rect(0, 0, min(w-2*margin(), u(560)), min(h-2*margin(), u(310)))
+        rect.center = (w//2, h//2)
+        glass_panel(SCREEN, rect, accent=CYAN, radius=u(14), alpha=245)
+        ui_kit.heading_text(SCREEN, f"{page+1}/{len(self.TUTORIAL)} · {title}", 20, CYAN,
+                            (rect.centerx, rect.y+u(20)), "midtop", rect.w-u(24))
+        font = F(15, False)
+        lines = wrap_text(body, font, rect.w-u(36))
+        for i, line in enumerate(lines):
+            text(SCREEN, line, font, ICE, (rect.centerx, rect.y+u(72)+i*font.get_linesize()), "midtop")
+        actions = [("tutorial_close", "Schließen")]
+        if page:
+            actions.append(("tutorial_previous", "Zurück"))
+        if page == len(self.TUTORIAL)-1:
+            actions.append(("tutorial_start", "Galaxie" if self.modules.completed_stages else "Mission 01"))
+        else:
+            actions.append(("tutorial_next", "Weiter"))
+        self._ui = {}
+        width = (rect.w-u(12))//len(actions)
+        height = max(42, u(44))
+        for i, (bid, label) in enumerate(actions):
+            box = pygame.Rect(rect.x+u(9)+i*width, rect.bottom-height-u(12), width-u(6), height)
+            self._ui[bid] = Btn(bid, box, label, "", CYAN)
+            draw_compact_btn(SCREEN, self._ui[bid], pressed=self._pressed(bid))
 
     def _draw_module_card(self, rect, key, pressed=False, big=False):
         """PAKET 7A: kompaktere Karten (duenne Kontur, engere Typo).

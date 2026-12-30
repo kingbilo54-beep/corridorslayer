@@ -28,10 +28,10 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 | --- | ---: |
 | Offen | 24 |
 | Analysiert | 2 |
-| Teilweise umgesetzt | 15 |
+| Teilweise umgesetzt | 14 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 43 |
+| Umgesetzt | 44 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -252,7 +252,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **VIS-07: Animationen und Menüübergänge.** — Umgesetzt · [VIS](reports/VIS_01_09.md). Kurze Menüübergänge ohne Kampfverdunkelung und reduzierte Menüanimationen
 
-- **VIS-08: Tutorial und Spielereinführung.** — Teilweise umgesetzt · [Nachweis oder Bezug](main.py). Einleitung und UI-Hinweise bestehen. Ein vollständiges Tutorial ist nicht nachgewiesen.
+- **VIS-08: Tutorial und Spielereinführung.** — Umgesetzt · [VIS](reports/VIS_01_09.md). Überspringbare Einführung für neue Profile mit wiederaufrufbarer Hilfe und Missionsstart
 
 - **VIS-09: Story und Lore.** — Teilweise umgesetzt · [Nachweis oder Bezug](campaign_system.py). Sektor-Geschichten sind im Katalog enthalten. Eine vollständige Story- und Lore-Abnahme fehlt.
 

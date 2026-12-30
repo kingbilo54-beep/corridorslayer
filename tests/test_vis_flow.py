@@ -105,3 +105,14 @@ class VisualFlow(unittest.TestCase):
         self.assertEqual(g._menu_transition(g.PAUSED), 0)
         g.prefs["reduce_motion"] = True
         self.assertEqual(g._menu_transition(g.STAGES), 0)
+
+    def test_tutorial(self):
+        g = self.game
+        g._tutorial_page = 0
+        for _ in range(6):
+            g._tutorial_action("tutorial_next")
+        self.assertEqual(g._tutorial_page, 3)
+        g._tutorial_action("tutorial_previous")
+        self.assertEqual(g._tutorial_page, 2)
+        g._tutorial_action("tutorial_close")
+        self.assertIsNone(g._tutorial_page)
