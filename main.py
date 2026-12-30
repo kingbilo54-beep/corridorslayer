@@ -8278,14 +8278,14 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             landscape = W > H
             if landscape:
                 sw = min(W - u(24), u(980))
-                sw = min(int(W * 0.48), u(620))
+                sw = min(int(W * (.74 if H < 480 else .48)), u(780 if H < 480 else 620))
                 sh = min(int(H * 0.88), u(640))
                 rect = pygame.Rect(W - margin() - sw, (H - sh) // 2, sw, sh)
-                cols, rows = 3, 5
+                cols, rows = (5, 3) if H < 480 else (3, 5)
             else:
                 rect = pygame.Rect(u(8), int(H * 0.12), W - u(16), int(H * 0.84))
                 cols, rows = 3, 5
-            head = u(82)
+            head = max(66, u(82))
             footer = u(34)
             ui["stg_close"] = Btn("stg_close",
                                   pygame.Rect(rect.right - u(40) - u(10), rect.y + u(8),
@@ -8967,11 +8967,11 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                       self._campaign_font("bahnschrift", 9), CYAN_SOFT,
                       (rect.x + u(18), rect.y + u(8)), "topleft", 1)
             ui_kit.heading_text(SCREEN, planet_name, 16, WHITE,
-                                (rect.x + u(18), rect.y + u(24)), "topleft", rect.w - u(36))
+                                (rect.x + u(18), rect.y + u(24)), "topleft", rect.w - u(78))
             unlocked_count = (15 if self.selected_sector < self.modules.highest_campaign
                               else min(15, self.modules.highest_stage)
                               if self.selected_sector == self.modules.highest_campaign else 0)
-            text(SCREEN, f"OPS {unlocked_count:02d}/15  ·  ELITE 05/10  ·  COMMAND 15",
+            text(SCREEN, f"{unlocked_count:02d}/15 FREI",
                  self._campaign_font("consolas", 8), MUTED,
                  (rect.right - u(58), rect.y + u(18)), "midright")
             intel = self._room_campaign_intel(self.selected_sector)
@@ -8999,8 +8999,8 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         is_completed = (sector, stage) in self.modules.completed_stages
         is_unlocked = (sector < self.modules.highest_campaign or
                        (sector == self.modules.highest_campaign and stage <= self.modules.highest_stage))
-        is_boss = stage == 15
-        is_semi = stage in (5, 10)
+        is_boss = bool(campaign_system.boss_type_for(sector, stage))
+        is_semi = bool(campaign_system.elite_type_for(sector, stage))
         category = (ui_kit.HOT_PINK if is_boss else ui_kit.NEON_VIOLET
                     if is_semi else ui_kit.ELECTRIC_PURPLE)
         if not is_unlocked:
@@ -9011,44 +9011,17 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         state = ("disabled" if not is_unlocked else "pressed" if pressed
                  else "hover" if hovered else "idle")
         ui_kit.draw_neon_skin(SCREEN, rect, category, state)
-        mission_kind = "BOSS" if is_boss else "ELITE" if is_semi else "STANDARD"
-        text(SCREEN, f"OP-{stage:02d}  //  {mission_kind}",
-             self._campaign_font("consolas", 8), category,
-             (x + u(12), y + u(8)), "topleft")
-        number_col = WHITE if is_unlocked else MUTED
-        text(SCREEN, f"{stage:02d}",
-             self._campaign_font("bahnschrift", 22 if w > u(140) else 18),
-             number_col, (x + u(14), y + h // 2 + u(2)), "midleft")
-        status = ("CLEARED" if is_completed else
-                  "READY" if is_unlocked and stage == self.modules.highest_stage
-                  and sector == self.modules.highest_campaign else
-                  "REPLAY" if is_unlocked else "LOCKED")
-        status_col = GREEN if is_completed else category if is_unlocked else MUTED
-        text(SCREEN, status, self._campaign_font("consolas", 8), status_col,
-             (x + w - u(10), y + h // 2 + u(2)), "midright")
-        reward = pve_sys.stage_nominal_reward(
-            stage, self.modules.ship_hull_level, sector)
-        text(SCREEN, f"REWARD  ~{reward:,} CR", self._campaign_font("consolas", 8),
-             AMBER if is_unlocked else MUTED,
-             (x + u(14), y + h - u(18)), "midleft")
-        # Type-coded telemetry glyph: square / twin chevrons / command reticle.
-        gx, gy = x + w - u(19), y + u(14)
-        if is_boss:
-            pygame.draw.circle(SCREEN, category, (gx, gy), u(5), 1)
-            pygame.draw.line(SCREEN, category, (gx - u(8), gy), (gx + u(8), gy), 1)
-            pygame.draw.line(SCREEN, category, (gx, gy - u(8)), (gx, gy + u(8)), 1)
-        elif is_semi:
-            pygame.draw.polygon(SCREEN, category,
-                                [(gx, gy - u(6)), (gx + u(6), gy),
-                                 (gx, gy + u(6)), (gx - u(6), gy)], 1)
-
-    def draw_skill_tree(self):
-        if self.skill_v2_profile is None:
-            self._ui = {}
-            return
-        view = self._live_skill_view()
-        buttons = view.draw(SCREEN, self._live_skill_preview)
-        self._ui = {key: Btn(key, rect) for key, rect in buttons.items()}
+        mission_kind = "BOSS" if is_boss else "ELITE" if is_semi else "EINSATZ"
+        label = f"{stage:02d} · {mission_kind}"
+        status = ("WIEDERHOLEN" if is_completed else "BEREIT" if is_unlocked else "GESPERRT")
+        status_col = GREEN if is_completed else WHITE if is_unlocked else (185, 184, 201)
+        rows = [(label, WHITE if is_unlocked else status_col), (status, status_col)]
+        if h >= max(58, u(62)) and is_unlocked:
+            reward = pve_sys.stage_nominal_reward(stage, self.modules.ship_hull_level, sector)
+            rows.append((f"≈ {reward:,} CR", AMBER))
+        for index, (value, color) in enumerate(rows):
+            font = ui_kit.fit_font_box(value, 13 if index == 0 else 11, w-u(12), h//len(rows)-4)
+            text(SCREEN, value, font, color, (rect.centerx, y + (2*index+1)*h//(2*len(rows))), "center")
 
     def draw_settings(self):
         W, H = ui_kit.W, ui_kit.H

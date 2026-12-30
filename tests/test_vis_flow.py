@@ -39,3 +39,16 @@ class VisualFlow(unittest.TestCase):
                 pos = chart.to_screen(obj["uv"])
                 self.assertEqual(chart.hit(pos), obj["id"])
                 self.assertTrue(pygame.Rect((0, 0), size).collidepoint(pos))
+
+    def test_mission_sheet(self):
+        g = self.game
+        g.selected_sector = 1
+        g.modules.ship_hull_level = 1
+        g.modules.completed_stages = []
+        for size in ((640, 360), (960, 540), (540, 960)):
+            ui.set_screen(*size)
+            cells = [b.rect for k, b in g._layout_stages().items() if k.startswith("stage_")]
+            self.assertEqual(len(cells), 15)
+            for i, rect in enumerate(cells):
+                self.assertEqual(rect.collidelist(cells[:i]), -1)
+                self.assertTrue(g._stage_sheet_rect.contains(rect))

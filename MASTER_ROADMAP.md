@@ -28,10 +28,10 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 | --- | ---: |
 | Offen | 24 |
 | Analysiert | 2 |
-| Teilweise umgesetzt | 19 |
+| Teilweise umgesetzt | 18 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 39 |
+| Umgesetzt | 40 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -242,7 +242,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **VIS-02: Galaxiekarte überarbeiten.** — Umgesetzt · [VIS](reports/VIS_01_09.md). Beide Galaxiekarten mit lesbaren Zielen, Fortschritt und konsistenten Trefferflächen
 
-- **VIS-03: Sektor- und Missionsauswahl überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](campaign_system.py). Sektor- und Missionsdaten sowie Auswahl sind integriert. Eine vollständige visuelle Abnahme fehlt.
+- **VIS-03: Sektor- und Missionsauswahl überarbeiten.** — Umgesetzt · [VIS](reports/VIS_01_09.md). Missionsauswahl mit tatsächlichen Begegnungstypen, deutschen Zuständen und skalierbaren Feldern
 
 - **VIS-04: Kampf-HUD verbessern.** — Teilweise umgesetzt · [Nachweis oder Bezug](main.py). Boss-HUD und Kampfhinweise sind vorhanden. Ein vollständiger Abnahmestand ist nicht dokumentiert.
 
