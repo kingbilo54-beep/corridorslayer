@@ -43,7 +43,7 @@ def frequency(note):
     return 440 * 2 ** ((note - 69) / 12)
 
 
-def render(track, beat, rate):
+def render(track, beat, rate, intensity=0., target=0.):
     """Four-bar progression, alternating breaks and layered synth phrases."""
     bar, step = divmod(beat, 4)
     root = track.root + track.chords[bar % 4]
@@ -78,6 +78,15 @@ def render(track, beat, rate):
         if step % 2:
             signal += .105*noise*np.exp(-t*18)
         signal += .055*noise*np.exp(-np.abs(t-duration/2)*85)
+    if intensity or target:
+        mix = np.linspace(intensity, target, frames, dtype=np.float32)
+        pulse = np.exp(-np.mod(t, duration/4)*24)
+        chord = 2*np.pi*frequency(root+7)*t
+        drive = np.tanh(2.4*np.sin(chord) + .5*np.sin(chord*2.01))
+        signal += mix * (.15*drive*pulse + .08*np.sin(chord/2))
+        if max(intensity, target) > .5:
+            high = np.clip(2*mix-1, 0, 1)
+            signal += high * .16*np.sin(2*np.pi*frequency(root+24)*t + 1.8*np.sin(chord))*pulse
     edge = min(frames//4, max(1, rate//200))
     ramp = np.linspace(0, 1, edge, dtype=np.float32)
     signal[:edge] *= ramp

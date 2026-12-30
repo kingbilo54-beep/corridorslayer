@@ -5309,6 +5309,8 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
     # ---------------- Update (Logik unveraendert) ----------------
     def update(self, dt):
         if self.active_slot is not None:
+            fighting = self.state == self.PLAYING and not self.idle_mode
+            self.radio.scene(fighting, fighting and self.pve.boss_ref is not None)
             self.radio.update(SFX.muted)
         if self.state in (self.TITLE, self.SLOTS, self.CONFIRM):
             return

@@ -32,6 +32,8 @@ class Radio:
         self.volume = self.level(prefs.get("music_volume"), 65)
         self.voice_volume = self.level(prefs.get("voice_volume"), 75)
         self.levels = ()
+        self.dynamic = bool(prefs.get("dynamic_music", False))
+        self.mix = self.target = 0.
         self._meter = {}
         station = prefs.get("station")
         self.station = station if station in STATIONS else next(iter(STATIONS))
@@ -68,6 +70,7 @@ class Radio:
         self.format = None
         self.paused = False
         self._meter.clear()
+        self.mix = 0.
         self.levels = ()
 
     def _open(self):
@@ -81,6 +84,9 @@ class Radio:
         self.channel = pygame.mixer.Channel(0)
         self.channel.set_volume(self.volume / 100)
 
+    def scene(self, combat=False, boss=False):
+        self.target = (1. if boss else .5 if combat else 0.) if self.dynamic else 0.
+
     def next_block(self):
         if self.current in self.imports:
             entry = self.imports[self.current]
@@ -88,7 +94,8 @@ class Radio:
             bars = entry["bars"]
         else:
             track = score.SCORES[self.current]
-            samples = score.render(track, self.beat, self.rate)
+            samples = score.render(track, self.beat, self.rate, self.mix, self.target)
+            self.mix = self.target
             bars = track.bars
         self.beat += 1
         if self.beat >= bars * 4:

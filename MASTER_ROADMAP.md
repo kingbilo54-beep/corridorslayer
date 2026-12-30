@@ -28,12 +28,12 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 
 | Status | Anzahl |
 | --- | ---: |
-| Offen | 17 |
+| Offen | 16 |
 | Analysiert | 2 |
 | Teilweise umgesetzt | 13 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 52 |
+| Umgesetzt | 53 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -272,7 +272,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **VIS-16: Radio-Oberfläche und Musikvisualisierung.** — Umgesetzt · [Audio](reports/VIS_10_18.md). Radio-Oberfläche mit Live-Pegel, Titelwahl und getrennten Lautstärken
 
-- **VIS-17: Dynamische Kampf- und Bossmusik.** — Offen · [Nachweis oder Bezug](sound_system.py). Dynamische Kampf- und Bossmusik ist nicht belegt.
+- **VIS-17: Dynamische Kampf- und Bossmusik.** — Umgesetzt · [Audio](reports/VIS_10_18.md). Optionale Kampf- und Bossarrangements mit gleitenden Übergängen
 
 - **VIS-18: Optionale Radiomoderation und Lore-Beiträge.** — Offen · [Nachweis oder Bezug](sound_system.py). Radiomoderation und Lore-Beiträge sind nicht implementiert.
 

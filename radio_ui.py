@@ -30,6 +30,9 @@ class RadioUI:
                 return
             radio.play_track(key)
             self.prefs["radio"] = True
+        elif bid == "fm_dynamic":
+            radio.dynamic = not radio.dynamic
+            self.prefs["dynamic_music"] = radio.dynamic
         elif bid == "fm_power":
             radio.enabled = not radio.enabled
             radio.error = ""
@@ -91,6 +94,8 @@ class RadioUI:
             title = score.SCORES[track].title if unlocked else "Gesperrt"
             sub = "Aktiv" if track == key else "Abspielen" if unlocked else fm.requirements(track)
             button("fm_track_"+track, cell(.5, 2+i, .5), title, sub, active=track == key, enabled=unlocked)
+        button("fm_dynamic", cell(0, 8, .5), "Kampfmusik", "Dynamisch" if radio.dynamic else "Konstant",
+               active=radio.dynamic)
         status = "Audio nicht verfügbar" if radio.error else "Stumm" if SFX.muted else radio.station
         ui.text(surface, status, ui.fit_font(status, 12, w//2-pad*2), ui.ICE,
                 (w*3//4, line*9//2), "center")

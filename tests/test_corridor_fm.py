@@ -121,3 +121,22 @@ class RadioTests(unittest.TestCase):
         console._radio_action("fm_station_1")
         self.assertEqual(console.prefs["station"], "Dark Circuit")
         ui.set_screen(960, 540)
+
+    def test_dynamic_layers(self):
+        import numpy as np
+        from corridor_fm import Radio
+        radio = Radio({"dynamic_music": True})
+        radio.scene(True, True)
+        transition = radio.next_block()
+        self.assertEqual(radio.mix, 1)
+        radio.scene(True, False)
+        beat = radio.next_block()
+        self.assertEqual(radio.mix, .5)
+        radio.scene()
+        radio.next_block()
+        self.assertEqual(radio.mix, 0)
+        self.assertEqual(radio.beat, 3)
+        self.assertTrue(np.isfinite(transition).all())
+        self.assertFalse(np.array_equal(transition, beat))
+        self.assertEqual(transition[-1], 0)
+        self.assertEqual(beat[0], 0)
