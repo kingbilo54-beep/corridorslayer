@@ -16,6 +16,8 @@ Champion V2 ist technisch umgesetzt und mit sechs Identitäten, fünf Mannschaft
 
 **Wirtschaft V3.** Die [finale C2-Korrektur](reports/ECON_V3_FINAL.md) ist produktiv umgesetzt. R8 wurde in neun Läufen an Tag 5–6 und R10 an Tag 11–13 erreicht. Die Champion-Progression nutzt diese unveränderte Wirtschaftsgrundlage. Die Bossdiagnose und die offenen Grenzen stehen im Bericht.
 
+**QST-01 bis QST-07** sind umgesetzt. Der [Gesamtbericht](reports/QST_ABSCHLUSS.md) enthält den Prüfstand mit 1.001 bestandenen Tests in 104 Modulen, die Prämiengrenzen und die verbleibenden Einschränkungen laufender Altperioden.
+
 ## Status und Zählung
 
 Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der verbindlichen Einträge.
