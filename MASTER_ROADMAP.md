@@ -24,12 +24,12 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 
 | Status | Anzahl |
 | --- | ---: |
-| Offen | 29 |
+| Offen | 28 |
 | Analysiert | 2 |
 | Teilweise umgesetzt | 23 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 30 |
+| Umgesetzt | 31 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -220,7 +220,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **END-01: Mittleren Schwierigkeitsgrad entwickeln.** — Umgesetzt · [Endgame](reports/END_01_08_KONZEPT.md). Mittel mit eigenem Profilfortschritt und zwei Routen
 
-- **END-02: Hohen Schwierigkeitsgrad entwickeln.** — Offen · [Nachweis oder Bezug](campaign_system.py). Keine separate hohe Schwierigkeitsstufe nachgewiesen.
+- **END-02: Hohen Schwierigkeitsgrad entwickeln.** — Umgesetzt · [Endgame](reports/END_01_08_KONZEPT.md). Hoch mit gebietsweiser Freischaltung und festen Kampfwerten
 
 - **END-03: Schwierigkeitsgrade mit NG+ abstimmen.** — Teilweise umgesetzt · [Nachweis oder Bezug](boss_progression.py). NG+ besitzt feste Skalierungsregeln. Die Verbindung zu zusätzlichen Schwierigkeitsgraden fehlt.
 
