@@ -33,9 +33,9 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 | Offen | 15 |
 | Analysiert | 2 |
 | Teilweise umgesetzt | 12 |
-| Prüfung ausstehend | 4 |
+| Prüfung ausstehend | 3 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 55 |
+| Umgesetzt | 56 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -282,7 +282,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **TEC-01: Historische Asset-Referenzen bereinigen.** — Umgesetzt · [Technik](reports/TEC_01_08.md). Projektlokale Assetpfade ohne externe DS4-Rückgriffe
 
-- **TEC-02: Boss-HUD-Namen korrigieren.** — Prüfung ausstehend · [Nachweis oder Bezug](main.py). Boss-HUD ist im Renderer vorhanden. Eine gezielte vollständige Namensabnahme aller Begegnungen fehlt.
+- **TEC-02: Boss-HUD-Namen korrigieren.** — Umgesetzt · [Technik](reports/TEC_01_08.md). Einheitliche Bossnamen für alle 45 Begegnungen und 12 Archetypen
 
 - **TEC-03: Vollständige Versionierung relevanter Laufzeitdateien und Assets.** — Abgeschlossen · [Synchronisationsprüfung](reports/TEC_03_GITHUB_SYNCHRONISATION.md). Der synchronisierte Commit bfc6b9e wurde auf dem Remote-Branch unabhängig bestätigt.
 

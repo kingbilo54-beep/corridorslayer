@@ -7258,7 +7258,8 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         if not pair or pair[0] is None:
             return "KEIN ZIEL"
         e, m = pair
-        name = str(getattr(e, "boss_name", "") or e.enemy_type).replace("_", " ").upper()
+        name = (pve_sys.BOSS_NAMES.get(e.enemy_type, e.enemy_type) if e.is_boss
+                else e.enemy_type).replace("_", " ").upper()
         return name + (f" · {m.component_id}" if m else " · KÖRPER")
 
     @staticmethod
@@ -10101,8 +10102,9 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 # larger scales and preserve room for attack telegraphs.
                 bx = ui_kit.W // 2
                 name_y = margin() + u(26)
-                fnt = F(max(11, fs(14)))
-                text(SCREEN, boss.name, fnt, (238, 243, 250),
+                boss_label = pve_sys.BOSS_NAMES.get(boss.enemy_type, boss.name)
+                fnt = fit_font(boss_label, 15, ui_kit.W//2)
+                text(SCREEN, boss_label, fnt, (238, 243, 250),
                      (bx, name_y), anchor="midtop")
                 bw = int(min(u(430), ui_kit.W * 0.55))
                 bh = max(6, u(9))
@@ -10137,7 +10139,8 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                         phase_label += " · TRANSFORMATION"
                     elif boss.boss_phase_state == "dying":
                         phase_label += " · BESIEGT"
-                    text(SCREEN, phase_label, F(max(9, fs(10))), (220, 235, 250),
+                    phase_font = fit_font(phase_label, 10, ui_kit.W - bar.right - u(12))
+                    text(SCREEN, phase_label, phase_font, (220, 235, 250),
                          (bar.right + max(6, int(u(7))), bar.centery), anchor="midleft")
                 if boss.enemy_type == "spire_walker":
                     generators = pve_sys.spire_generator_count(boss)
@@ -10173,12 +10176,13 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 fade = max(0.0, min(1.0, bbt / 0.6))
                 bx, by = T(WORLD_W * 0.5, WORLD_H * 0.40)
                 col = boss.boss_col if boss is not None else AMBER
-                fnt = F(max(20, fs(32)))
-                img = fnt.render(getattr(combat, "boss_name", "BOSS"),
+                banner = getattr(combat, "boss_name", "BOSS")
+                fnt = fit_font(banner, 32, ui_kit.W - 2*margin())
+                img = fnt.render(banner,
                                  True, (12, 14, 18))
                 img.set_alpha(int(210 * fade))
                 SCREEN.blit(img, img.get_rect(center=(int(bx) + 2, int(by) + 2)))
-                img = fnt.render(getattr(combat, "boss_name", "BOSS"),
+                img = fnt.render(banner,
                                  True, col)
                 img.set_alpha(int(255 * fade))
                 SCREEN.blit(img, img.get_rect(center=(int(bx), int(by))))

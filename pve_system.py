@@ -644,6 +644,10 @@ def _with_boss_damage_reference(cfg, campaign, reference_type=None):
     return cfg
 
 
+BOSS_NAMES = {row["type"]: row["name"] for table in (BOSS_DATA, *BOSS_SECTOR_DATA.values())
+              for row in table.values()}
+
+
 def boss_cfg_for(campaign_id, stage_id):
     """Resolve the planet's boss archetype while retaining its tuned stats."""
     st = int(stage_id)
@@ -659,15 +663,8 @@ def boss_cfg_for(campaign_id, stage_id):
     reference_type = row.get("balance_reference_type", assigned_type)
     if assigned_type == base["type"]:
         return _with_boss_damage_reference(base, campaign, reference_type)
-    labels = {
-        "astral_centaur": "ASTRALKENTAUR", "colossal_armadillo": "KOLLOSS-PANZER",
-        "corrupted_gryphon": "KORRUPTER GREIF", "dreadmaw_behemoth": "DREADMAW",
-        "obsidian_mantis": "OBSIDIANMANTIS", "primordial_serpent": "UR-SERPENT",
-        "shadow_weave": "SCHATTENWEBER", "spire_walker": "TURMWANDLER",
-        "void_lurker": "LEERENHERRSCHER", "dragon": "EISDRACHE",
-    }
     tuned = dict(base)
-    tuned.update(type=assigned_type, name=labels.get(assigned_type, assigned_type.upper()),
+    tuned.update(type=assigned_type, name=BOSS_NAMES[assigned_type],
                  col=ENEMY_FX_COL.get(assigned_type, base["col"]))
     tuned["dr"] = {"interceptor": .10, "brute": .15, "astral_centaur": .17, "colossal_armadillo": .31,
                    "corrupted_gryphon": .12, "dreadmaw_behemoth": .24,
@@ -3293,7 +3290,7 @@ class PvECombat:
                 configure_spire_generators(e)
                 e.spire_attack_cooldown = SPIRE_WALKER_COMBAT["first_weapon_delay"]
             self.boss_ref = e
-            self.boss_name = boss_cfg["name"]
+            e.name = self.boss_name = boss_cfg["name"]
             self.boss_banner_t = 3.0
         else:
             # AUFTRAG 21: Typ-eigene Verhalten (Bewegung + Muster) setzen.

@@ -13,3 +13,22 @@ class TechnicalChecks(unittest.TestCase):
             self.assertTrue(Path(path).resolve().is_relative_to(root))
         self.assertEqual(main.ENEMY_FOLDER, pve_system.ENEMY_FOLDER)
         self.assertTrue(Path(main.BOSS_ART_FOLDER).is_dir())
+
+    def test_hud_names(self):
+        import pve_system as pve
+        import campaign_system as campaign
+        seen = set()
+        for sector in range(1, 16):
+            for stage in (5, 10, 15):
+                c = pve.PvECombat(is_idle=False, campaign_id=sector, stage_id=stage)
+                c._spawn_single_enemy()
+                kind = campaign.boss_type_for(sector, stage)
+                if kind is None:
+                    self.assertTrue(c.enemies[-1].is_elite)
+                    self.assertIsNone(c.boss_ref)
+                    continue
+                seen.add(kind)
+                self.assertEqual(c.boss_ref.name, pve.BOSS_NAMES[kind])
+                self.assertEqual(c.boss_name, c.boss_ref.name)
+                self.assertNotIn("_", c.boss_name)
+        self.assertEqual(seen, set(pve.BOSS_NAMES))
