@@ -86,7 +86,24 @@ MILESTONES += (
 )
 
 
+MASTERIES = (
+    goal("mastery_ship", "upgrades", "WERFTMEISTER", "75 Ausbauten", 75, cores=1),
+    goal("mastery_nexus", "nexus", "SPEZIALIST", "36 SP im Nexus investieren", 36, quantum=1),
+    goal("mastery_champions", "champion_ranks", "STERNENFLOTTE", "15 Sterne insgesamt", 15, cores=2),
+    goal("mastery_lab", "research", "TECHNOLOGE", "Vier Technologien erforschen", 4, credits=800),
+    goal("mastery_endless", "endless_wave", "AUSDAUER", "Welle 150 erreichen", 150, quantum=2),
+    goal("mastery_ops", "expeditions", "KARTOGRAF", "Fünf Expeditionen abschließen", 5, credits=600),
+    goal("mastery_rush", "rush_wins", "BOSSMEISTER", "Drei verschiedene Rush-Abschlüsse", 3, cores=1),
+    goal("mastery_defense", "defense_wins", "WÄCHTER", "Zwei Verteidigungsstufen schaffen", 2, credits=500),
+    goal("mastery_anomalies", "anomaly_wins", "FELDFORSCHER", "Zwei Anomalienstufen schaffen", 2, credits=500),
+    goal("mastery_campaign", "campaign_unique", "GALAXIS", "225 verschiedene Missionen", 225, quantum=3),
+)
+MILESTONES += MASTERIES
+
+
 def category(item):
+    if item["id"].startswith("mastery_"):
+        return "Langzeitziele"
     metric = item["metric"]
     if metric == "endless_wave": return "Endless"
     if metric in ("stage_clears","campaign_unique"): return "Kampagne"
@@ -115,11 +132,20 @@ class MilestoneSystem:
             "champion_ranks": sum(summon.v2.stars.values()),
             "nexus": sum(profile.ranks.values()) if profile else 0,
         }
+        clears = modules.series["clears"]
+        evidence.update(rush_wins=sum("/" in key and key.count("/") == 1 for key in clears),
+                        defense_wins=sum(key.startswith("fortress_defense/") for key in clears),
+                        anomaly_wins=sum(key.startswith("anomalies/") for key in clears))
         for metric, value in evidence.items():
             self.progress[metric] = max(self.progress[metric], value)
         for row in MILESTONES:
             if row.get("series_key") in modules.series["clears"]:
                 self.claimed.add(row["id"])
+
+    def visible(self, item):
+        if item["id"].startswith("mastery_"):
+            return self.progress[item["metric"]] > 0
+        return True
 
     def record(self, metric, amount=1):
         if metric not in _METRICS or metric == "level":

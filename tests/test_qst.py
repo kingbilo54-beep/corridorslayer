@@ -60,3 +60,19 @@ class Quests(unittest.TestCase):
         self.assertIsNone(m.claim("series_boss_rush_0_0"))
         self.assertEqual(len(ms._BY_ID),len(ms.MILESTONES))
         self.assertFalse(m.claimable("research_first"))
+
+    def test_masteries_unique_and_monotonic(self):
+        import milestone_system as ms
+        from module_system import FortressModules
+        from summon_system import SummonSystem
+        m = ms.MilestoneSystem()
+        modules = FortressModules(persistence_enabled=False)
+        summon = SummonSystem()
+        modules.series["clears"] = {"0/0":100,"0/1":2,"1/0":1}
+        m.sync_profile(modules,summon,None)
+        self.assertEqual(m.progress["rush_wins"],3)
+        self.assertTrue(m.claim("mastery_rush"))
+        other = ms.MilestoneSystem()
+        other.restore(m.serialize())
+        self.assertIsNone(other.claim("mastery_rush"))
+        self.assertFalse(other.visible(ms._BY_ID["mastery_lab"]))

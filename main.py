@@ -10517,7 +10517,7 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                                           tabw-u(3),u(30)),
                           name,accent=CYAN,active=i==getattr(self,"_milestone_category",0))
         items = [item for item in milestone_system.MILESTONES
-                 if milestone_system.category(item)==milestone_system.CATEGORIES[getattr(self,"_milestone_category",0)]]
+                 if self.milestones.visible(item) and milestone_system.category(item)==milestone_system.CATEGORIES[getattr(self,"_milestone_category",0)]]
         self._milestone_items = items
         viewport = self._milestone_viewport()
         cols = 4 if W > H else 2
