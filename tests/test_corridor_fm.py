@@ -39,3 +39,14 @@ class RadioTests(unittest.TestCase):
             self.assertIsNone(radio.channel)
         finally:
             radio.close()
+
+    def test_station_selection(self):
+        from corridor_fm import Radio, STATIONS
+        for station, playlist in STATIONS.items():
+            radio = Radio({"station": station})
+            self.assertEqual(radio.current, playlist[0])
+            radio.advance()
+            self.assertEqual(radio.current, playlist[1])
+            radio.advance()
+            self.assertEqual(radio.current, playlist[0])
+        self.assertEqual(Radio({"station": "missing"}).station, "Neon City")

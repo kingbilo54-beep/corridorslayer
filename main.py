@@ -5957,6 +5957,12 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 SFX.set_volume(SFX.volume + (10 if bid == "set_louder" else -10))
                 self.prefs["volume"] = SFX.volume
                 self._save_prefs()
+            elif bid == "set_station":
+                from corridor_fm import STATIONS
+                names = tuple(STATIONS)
+                self.radio.select(names[(names.index(self.radio.station)+1) % len(names)])
+                self.prefs["station"] = self.radio.station
+                self._save_prefs()
             elif bid == "set_radio":
                 self.radio.enabled = not self.radio.enabled
                 self.radio.error = ""
@@ -8399,6 +8405,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         rows = [("set_sound", "SOUND", f"Effekte & Sieg-Audio · {SFX.volume} %"),
                 ("set_motion", "MENÜANIMATIONEN", "Reduziert" if self.prefs.get("reduce_motion") else "Aktiv")]
         rows.insert(1, ("set_radio", "CORRIDOR FM", self.radio.title if self.radio.enabled else "Aus"))
+        rows.insert(2, ("set_station", "SENDER", self.radio.station))
         if not IS_ANDROID:
             rows.append(("set_full", "VOLLBILD", "Fenster / Vollbild umschalten"))
         rows.append(("set_debug", "DEBUG MODUS", "Entwicklerwerkzeuge (Desktop)"))

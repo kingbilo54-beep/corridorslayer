@@ -28,12 +28,12 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 
 | Status | Anzahl |
 | --- | ---: |
-| Offen | 21 |
+| Offen | 20 |
 | Analysiert | 2 |
 | Teilweise umgesetzt | 13 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 48 |
+| Umgesetzt | 49 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -264,7 +264,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **VIS-12: CORRIDOR FM implementieren.** — Umgesetzt · [Audio](reports/VIS_10_18.md). CORRIDOR FM mit eigenem Mixerkanal und begrenztem Audiopuffer
 
-- **VIS-13: Radiosender und Playlists.** — Offen · [Nachweis oder Bezug](sound_system.py). Radiosender und Playlists sind nicht nachgewiesen.
+- **VIS-13: Radiosender und Playlists.** — Umgesetzt · [Audio](reports/VIS_10_18.md). Drei Sender mit eigenen Playlists und speicherbarer Senderwahl
 
 - **VIS-14: Freischaltbare Songs und Cover.** — Offen · [Nachweis oder Bezug](sound_system.py). Keine Freischaltung von Songs und Covern nachgewiesen.
 

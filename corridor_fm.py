@@ -8,11 +8,20 @@ import pygame
 import corridor_score as score
 
 
+STATIONS = {
+    "Neon City": ("neon", "relay"),
+    "Dark Circuit": ("eclipse", "rift"),
+    "Deep Orbit": ("orbit", "drift"),
+}
+
+
 class Radio:
     def __init__(self, prefs=None):
         prefs = prefs or {}
         self.enabled = bool(prefs.get("radio", True))
-        self.current = "neon"
+        station = prefs.get("station")
+        self.station = station if station in STATIONS else next(iter(STATIONS))
+        self.current = STATIONS[self.station][0]
         self.beat = 0
         self.channel = None
         self.format = None
@@ -61,7 +70,22 @@ class Radio:
             self.advance()
         return samples
 
+    @property
+    def playlist(self):
+        return STATIONS[self.station] + tuple(key for key, entry in self.imports.items()
+                                             if entry.get("station") == self.station)
+
+    def select(self, station):
+        if station not in STATIONS:
+            raise ValueError("Unbekannter Sender")
+        if station != self.station:
+            self.station = station
+            self.current = self.playlist[0]
+            self.beat = 0
+
     def advance(self):
+        playlist = self.playlist
+        self.current = playlist[(playlist.index(self.current)+1) % len(playlist)]
         self.beat = 0
 
     def _sound(self):
