@@ -3946,8 +3946,8 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             self._slot_error = modules.load_error or skills.load_error
             return False
         self.active_slot = slot
-        self.radio.bind_profile(self.modules)
         self.modules, self.skills = modules, skills
+        self.radio.bind_profile(modules)
         self.skill_v2_profile = profile
         self._v2_core_budget = live_profile.core_budget(modules.skilltree_state)
         self.skill_v2_view = None
@@ -4806,6 +4806,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
 
     def _toggle_sound(self):
         SFX.toggle_mute()
+        self.radio.update(SFX.muted)
         self.prefs["muted"] = bool(SFX.muted)
         self._save_prefs()
         self.show_message(f"SOUND: {'AUS' if SFX.muted else 'AN'}")

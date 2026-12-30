@@ -28,12 +28,12 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 
 | Status | Anzahl |
 | --- | ---: |
-| Offen | 19 |
+| Offen | 18 |
 | Analysiert | 2 |
 | Teilweise umgesetzt | 13 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 50 |
+| Umgesetzt | 51 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -268,7 +268,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **VIS-14: Freischaltbare Songs und Cover.** — Umgesetzt · [Audio](reports/VIS_10_18.md). Profilbezogene Titel- und Coverfreischaltungen ohne Zusatzwährung
 
-- **VIS-15: Durchgängige Musikwiedergabe zwischen Menüs und Kämpfen.** — Offen · [Nachweis oder Bezug](sound_system.py). Sieg-Audio und SFX bestehen. Durchgängige Musik zwischen Menüs und Kämpfen fehlt.
+- **VIS-15: Durchgängige Musikwiedergabe zwischen Menüs und Kämpfen.** — Umgesetzt · [Audio](reports/VIS_10_18.md). Durchgängige Wiedergabe über Menü, Kampf, Pause und Sieg
 
 - **VIS-16: Radio-Oberfläche und Musikvisualisierung.** — Offen · [Nachweis oder Bezug](ui_kit.py). Keine Radio-Oberfläche mit Musikvisualisierung nachgewiesen.
 

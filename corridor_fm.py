@@ -36,6 +36,7 @@ class Radio:
         self.beat = 0
         self.channel = None
         self.format = None
+        self.paused = False
         self.error = ""
         self.blocks = 0
         self.rate = 44100
@@ -54,8 +55,10 @@ class Radio:
     def close(self):
         if self.channel is not None and pygame.mixer.get_init():
             self.channel.stop()
+            self.channel.set_volume(0)
         self.channel = None
         self.format = None
+        self.paused = False
 
     def _open(self):
         if not pygame.mixer.get_init():
@@ -66,6 +69,7 @@ class Radio:
             raise ValueError("PCM16 erforderlich")
         pygame.mixer.set_reserved(1)
         self.channel = pygame.mixer.Channel(0)
+        self.channel.set_volume(1)
 
     def next_block(self):
         if self.current in self.imports:
@@ -118,15 +122,25 @@ class Radio:
         return pygame.sndarray.make_sound(pcm)
 
     def update(self, muted=False):
-        if not self.enabled or muted or self.error:
+        if not self.enabled or self.error:
             self.close()
             return
+        if muted:
+            if self.channel is not None and pygame.mixer.get_init() and not self.paused:
+                self.channel.pause()
+                self.paused = True
+            return
         try:
-            if self.format != pygame.mixer.get_init() or self.channel is None:
+            opening = self.format != pygame.mixer.get_init() or self.channel is None
+            if opening:
                 self._open()
-            if not self.channel.get_busy():
+            if self.paused:
+                self.channel.unpause()
+                self.paused = False
+            starting = opening or not self.channel.get_busy()
+            if starting:
                 self.channel.play(self._sound())
-            if self.channel.get_queue() is None:
+            if starting or self.channel.get_queue() is None:
                 self.channel.queue(self._sound())
         except (OSError, ValueError, pygame.error, wave.Error, EOFError) as exc:
             self.close()

@@ -36,6 +36,12 @@ class RadioTests(unittest.TestCase):
             radio.update()
             self.assertEqual(radio.blocks, 2)
             radio.update(muted=True)
+            self.assertTrue(radio.paused)
+            radio.update()
+            self.assertFalse(radio.paused)
+            self.assertEqual(radio.blocks, 2)
+            radio.enabled = False
+            radio.update()
             self.assertIsNone(radio.channel)
         finally:
             radio.close()
@@ -75,3 +81,19 @@ class RadioTests(unittest.TestCase):
         images = [pygame.image.tobytes(cover(name, 128), "RGB") for name in SCORES]
         self.assertEqual(len(set(images)), 6)
         self.assertLessEqual(cover.cache_info().currsize, 6)
+
+    def test_wins_keep_music_channel(self):
+        import pygame
+        from corridor_fm import Radio
+        pygame.mixer.init()
+        radio = Radio()
+        try:
+            radio.update()
+            channel = radio.channel
+            SoundSystem().play_victory_audio()
+            radio.update()
+            self.assertIs(channel, radio.channel)
+            self.assertEqual(radio.blocks, 2)
+            self.assertEqual(radio.beat, 2)
+        finally:
+            radio.close()
