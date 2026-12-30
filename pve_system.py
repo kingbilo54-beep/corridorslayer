@@ -5210,7 +5210,8 @@ class PvECombat:
                     self.projectiles.append(retaliation)
                     self._record_arena_projectile("player", True)
             
-        director = getattr(self, "endless_director", None) or getattr(self, "series_director", None)
+        director = (getattr(self, "endless_director", None) or getattr(self, "series_director", None)
+                    or getattr(self, "endgame_director", None))
         if self.spawn_queue > 0:
             self.spawn_timer -= dt
             if self.spawn_timer <= 0 and (not director or director.can_spawn(self)):
@@ -6135,6 +6136,12 @@ class PvECombat:
         if getattr(self, "series_director", None):
             if self.logistics_runtime:
                 self.logistics_runtime.kill((self.series_director.position, enemy._endless_spawn_index),
+                                            boss=enemy.is_boss, eligible=enemy.reward > 0,
+                                            recursive=getattr(enemy, "_logistics_recursive", False))
+            return
+        if getattr(self, "endgame_director", None):
+            if self.logistics_runtime:
+                self.logistics_runtime.kill((self.endgame_director.mission.key, enemy._endless_spawn_index),
                                             boss=enemy.is_boss, eligible=enemy.reward > 0,
                                             recursive=getattr(enemy, "_logistics_recursive", False))
             return

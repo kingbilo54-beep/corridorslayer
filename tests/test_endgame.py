@@ -44,3 +44,15 @@ class Progression(unittest.TestCase):
         self.assertEqual(len(m.endgame["records"]), 2)
         self.assertEqual(eg.Mission(5, 6, 1, 10).boss_stats(), (907500, 8528))
         self.assertEqual(m.ng_plus, 11)
+
+    def test_director(self):
+        from endgame_combat import Director
+        from pve_system import PvECombat
+        for area, name in enumerate(("obsidian_mantis", "spire_walker", "dreadmaw_behemoth",
+                                     "colossal_armadillo", "astral_centaur"), 1):
+            c = PvECombat(is_idle=False)
+            d = Director(eg.Mission(area, 6, 1, 10))
+            d.start(c)
+            c.update(1/30, (120, 270), [(150, 270)])
+            self.assertEqual(c.boss_ref.enemy_type, name)
+            self.assertEqual(c.boss_ref.max_hp, d.mission.boss_stats()[0])

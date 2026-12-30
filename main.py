@@ -3613,7 +3613,10 @@ def _draw_shield_guard_fx(surface, center, scale, active_timer,
              (cx, cy + int(76 * scale)), anchor="midtop")
 
 
-class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
+from endgame_ui import EndgameUI
+
+
+class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
     STAGE_CLEAR = "stage_clear"
     VICTORY = "victory"          # AUFTRAG 6: Endscreen nach Kampagne 5 (+ NG+)
     INTRO = "intro"
@@ -4023,6 +4026,7 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         self._endless_active = False
         self._endless_director = None
         self._series_director = None
+        self._end_director = None
         self.active_slot = None
         if self._slot_lock:
             self._slot_lock.close()
@@ -5227,6 +5231,9 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             self._command_hud_key = None
             self._command_aiming = False
             return
+        if self.state == self.ENDGAME:
+            self._end_action("end_back")
+            return
         if self.state == self.SERIES:
             self._series_action("series_back")
             return
@@ -5475,6 +5482,9 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 dt,
                 combat.player_hp / max(1.0, combat.max_player_hp),
                 (ship_wx, ship_wy))
+            if self._end_director:
+                self._end_advance()
+                return
             if self._series_director:
                 self._series_advance()
                 return
@@ -5610,6 +5620,9 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             return
         st = self.state
 
+        if st == self.ENDGAME:
+            self._end_action(bid)
+            return
         if st == self.SERIES:
             self._series_action(bid)
             return
@@ -5866,7 +5879,10 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             return
 
         if st == self.STAGES:
-            if bid == "map_track":
+            if bid == "map_end":
+                self._map_deselect()
+                self._end_open()
+            elif bid == "map_track":
                 self.campaign_track = "ship" if self.campaign_track == "planet" else "planet"
                 self.selected_sector = 0
                 self._map_deselect()
@@ -6044,6 +6060,9 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             elif bid == "pau_sound":
                 self._toggle_sound()
             elif bid == "pau_giveup":
+                if self._end_director:
+                    self._end_return("Mission abgebrochen")
+                    return
                 if self._series_director:
                     try:
                         self._series_suspend()
@@ -8305,9 +8324,14 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 label, sub = (("FORTRESS", "SCHIFFSKAMPAGNE")
                               if self.campaign_track == "planet"
                               else ("STERNENKARTE", "PLANETENKAMPAGNE"))
+                import endgame
+                if self.campaign_track == "planet" and endgame.available(self.modules):
+                    tw = min(tw, (W - 2 * (isz + margin()) - 24) // 2)
+                    ui["map_end"] = Btn("map_end", pygame.Rect(W//2+4, margin(), tw, th),
+                                        "BRUCHGALAXIE", "", VIOLET)
                 ui["map_track"] = Btn(
                     "map_track",
-                    pygame.Rect((W - tw) // 2, margin(), tw, th),
+                    pygame.Rect(W//2-tw-4 if "map_end" in ui else (W-tw)//2, margin(), tw, th),
                     label, sub,
                     CYAN if self.campaign_track == "planet" else VIOLET)
         return ui
@@ -8943,6 +8967,8 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         self._ui = self._layout_stages()
         draw_compact_icon_btn(SCREEN, self._ui["stg_back"], pressed=self._pressed("stg_back"))
         draw_compact_icon_btn(SCREEN, self._ui["snd_stg"], pressed=self._pressed("snd_stg"))
+        if "map_end" in self._ui:
+            draw_compact_btn(SCREEN, self._ui["map_end"], pressed=self._pressed("map_end"))
         if "map_track" in self._ui:
             draw_compact_btn(SCREEN, self._ui["map_track"],
                              pressed=self._pressed("map_track"))
@@ -11098,6 +11124,8 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 self.draw_menu()
             elif st == self.MODES:
                 self.draw_modes()
+            elif st == self.ENDGAME:
+                self.draw_endgame(SCREEN, Btn, draw_compact_btn)
             elif st == self.SERIES:
                 self.draw_series(SCREEN)
             elif st in (self.ENDLESS_SETUP,self.ENDLESS_CHECKPOINT,self.ENDLESS_RESULT,self.ENDLESS_RECORDS):
