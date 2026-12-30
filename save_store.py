@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import tempfile
+import sys
 from pathlib import Path
 
 # File format and gameplay rules have independent lifecycles.
@@ -11,11 +12,22 @@ SAVE_SCHEMA_VERSION = 3
 GAME_RULES_VERSION = 1
 
 
+def is_android():
+    return sys.platform == "android" or any(os.environ.get(key) for key in
+        ("ANDROID_ARGUMENT", "ANDROID_PRIVATE", "ANDROID_ENTRYPOINT", "PYDROID3", "PYDROID"))
+
+
 def user_data_dir() -> Path:
     """Return the per-user writable data directory without creating it."""
     override = os.environ.get("CS_DATA_DIR")
     if override:
         return Path(override).expanduser()
+    if is_android() and os.environ.get("ANDROID_PRIVATE"):
+        private = Path(os.environ["ANDROID_PRIVATE"]) / "corridor-slayer"
+        legacy_root = Path(os.environ.get("XDG_DATA_HOME") or Path.home()/".local"/"share") / "corridor-slayer"
+        if legacy_root.exists() and not private.exists():
+            return legacy_root
+        return private
     if os.name == "nt":
         base = os.environ.get("APPDATA") or os.environ.get("LOCALAPPDATA")
         if base:

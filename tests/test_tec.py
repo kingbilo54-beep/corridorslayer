@@ -104,3 +104,19 @@ class TechnicalChecks(unittest.TestCase):
                                 pygame.image.tobytes(gif.surface_at(.8, (640, 360))[1], "RGB"))
         finally:
             gif.close()
+
+    def test_android_paths(self):
+        import os
+        from unittest.mock import patch
+        from tempfile import TemporaryDirectory
+        import save_store
+        import modular_ship_renderer
+        with TemporaryDirectory() as root, patch.dict(os.environ, {
+                "ANDROID_PRIVATE": root, "XDG_DATA_HOME": str(Path(root)/"old")}, clear=True):
+            self.assertTrue(modular_ship_renderer.mobile_default())
+            self.assertEqual(save_store.user_data_dir(), Path(root)/"corridor-slayer")
+            old = Path(root)/"old"/"corridor-slayer"
+            old.mkdir(parents=True)
+            self.assertEqual(save_store.user_data_dir(), old)
+            os.environ["CS_DATA_DIR"] = str(Path(root)/"explicit")
+            self.assertEqual(save_store.user_data_dir(), Path(root)/"explicit")

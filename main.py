@@ -200,7 +200,7 @@ import rpg_progression
 import quest_system
 import milestone_system
 import summon_system
-from save_store import data_file, legacy_file, read_json, user_data_dir, write_json
+from save_store import data_file, is_android, legacy_file, read_json, user_data_dir, write_json
 from save_slots import SaveSlots, SLOT_COUNT
 import uuid
 from skilltree_v2 import live_profile
@@ -287,9 +287,7 @@ class _FallbackCombatFX:
 pygame.init()
 
 # ---------- Anzeige: Landscape-Fenster (Desktop) / Vollbild (Handy) ----------
-IS_ANDROID = any(k in os.environ for k in
-                 ("ANDROID_ARGUMENT", "ANDROID_PRIVATE", "ANDROID_ENTRYPOINT",
-                  "PYDROID3", "PYDROID"))
+IS_ANDROID = is_android()
 FORCE_FULLSCREEN = IS_ANDROID or os.environ.get("CS_FULLSCREEN") == "1"
 
 if FORCE_FULLSCREEN:
@@ -4895,6 +4893,8 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             if self._fade > 0:
                 self._fade = max(0.0, self._fade - dt / .16)
             self.handle_events()
+            if getattr(self, "_backgrounded", False):
+                continue
             self.update(dt)
             self.draw()
         self.radio.close()
@@ -4910,6 +4910,18 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
 
     def handle_events(self):
         for event in pygame.event.get():
+            if IS_ANDROID and event.type == getattr(pygame, "APP_WILLENTERBACKGROUND", -1):
+                self._ptr = None
+                if self.state == self.PLAYING:
+                    self.state = self.PAUSED
+                if self.active_slot is not None:
+                    self._save_modules()
+                self.radio.update(muted=True)
+                self._backgrounded = True
+                continue
+            if IS_ANDROID and event.type == getattr(pygame, "APP_DIDENTERFOREGROUND", -1):
+                self._backgrounded = False
+                continue
             if event.type == pygame.QUIT:
                 self._quit()
                 return
@@ -5241,6 +5253,8 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
 
     # ---------------- Update (Logik unveraendert) ----------------
     def update(self, dt):
+        if getattr(self, "_backgrounded", False):
+            return
         if self.active_slot is not None:
             fighting = self.state == self.PLAYING and not self.idle_mode
             self.radio.scene(fighting, fighting and self.pve.boss_ref is not None)

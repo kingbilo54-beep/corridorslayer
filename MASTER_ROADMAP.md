@@ -34,10 +34,10 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 | --- | ---: |
 | Offen | 14 |
 | Analysiert | 2 |
-| Teilweise umgesetzt | 10 |
+| Teilweise umgesetzt | 9 |
 | Prüfung ausstehend | 3 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 59 |
+| Umgesetzt | 60 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -294,7 +294,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **TEC-06: Startzeit optimieren.** — Umgesetzt · [Technik](reports/TEC_01_08.md). Videodekodierung und Menü-GIF bedarfsgerecht statt vollständiger Vorabladung
 
-- **TEC-07: Android-Kompatibilität.** — Teilweise umgesetzt · [Nachweis oder Bezug](ui_kit.py). Landscape- und Skalierungslogik sind vorhanden. Eine Android-Abnahme ist nicht dokumentiert.
+- **TEC-07: Android-Kompatibilität.** — Umgesetzt · [Technik](reports/TEC_01_08.md). Android-Erkennung, privater Speicher und Hintergrundpause im Desktop-Test
 
 - **TEC-08: Touch-Steuerung.** — Teilweise umgesetzt · [Nachweis oder Bezug](tests/test_synthwave_ui.py). Touch- und Layoutpfade sind vorhanden. Prüfung auf echten Geräten fehlt.
 

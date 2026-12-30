@@ -4,9 +4,8 @@ from functools import lru_cache
 import json
 import logging
 import math
-import os
 from pathlib import Path
-import sys
+from save_store import is_android
 
 import pygame
 from ship_hardpoints import rotate_hull_offset, rotate_weapon_offset
@@ -71,7 +70,7 @@ def motif(level):
 
 
 def mobile_default():
-    return sys.platform == "android" or bool(os.environ.get("ANDROID_ARGUMENT"))
+    return is_android()
 
 
 class ModularShipRenderer:
