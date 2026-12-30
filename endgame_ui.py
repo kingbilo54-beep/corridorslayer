@@ -156,7 +156,7 @@ class EndgameUI:
             area_cells.append((f"end_area_{i}", symbol + (name if w >= 700 else str(i)),
                                i == self._end_area))
         row(2, area_cells)
-        for index, names in enumerate((("Einführung", "Route A", "Route B"),
+        for index, names in enumerate((("Einführung", *eg.ROUTES[self._end_area-1]),
                                        ("Kombination", "Elite", "Boss"))):
             cells = []
             for j, name in enumerate(names):
@@ -182,7 +182,8 @@ class EndgameUI:
             options.extend([("end_champion", champion.title(), True), ("end_claim", "2 Shards abholen", True)])
         if options:
             row(7, options)
-        label(8.5, self._end_note or "Mission antippen · gesperrte Ziele zeigen die Voraussetzung")
+        label(8.2, eg.STORIES[self._end_area-1])
+        label(8.7, self._end_note or "Eine Route genügt · gesperrte Ziele zeigen die Voraussetzung")
 
     def _end_overlay(self, surface, transform, scale):
         d = self._end_director

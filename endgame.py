@@ -3,6 +3,15 @@ from dataclasses import dataclass
 
 AREAS = ("Splittergürtel", "Relaisbruch", "Ionengrab", "Glutstrom", "Nullpunkt")
 GRADES = ("Mittel", "Hoch")
+STORIES = (
+    "Hinter dem Thronmond zerlegen Splitterträger die ersten Wracks.",
+    "Ein Relais im Wrackfeld speist die Schutzfelder der Eskorte.",
+    "Störsender verdecken den Kurs der Flotte durch das Ionengrab.",
+    "Glutwerfer sichern die letzte Passage zum Nullpunkt.",
+    "Am Nullpunkt hält ein Anker den Riss offen. Der Astralkentaur kehrt zurück.",
+)
+ROUTES = (("Schwarm", "Eskorte"), ("Generatoren", "Eskorte"), ("Abfangen", "Störsender"),
+          ("Salven", "Nahkampf"), ("Eskorte", "Belagerung"))
 OBJECTIVES = ("Konter meiden · in Erholung treffen", "Beide Generatoren vor dem Strahl zerstören",
               "Absorption ohne Ladung", "Zwei Öffnungen nutzen · Rollen abwehren",
               "Beide Sturmangriffe abwehren · mindestens 40 % Hülle")

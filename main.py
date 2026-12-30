@@ -3783,9 +3783,6 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         self._summon_result = None       # letztes Beschwörungs-Ergebnis
         self._ceremony = None            # PAKET 8.5: laufende Zeremonie
         self._summon_tab = "summon"      # "summon" | "collection"
-        self._menu_scroll = 0.0          # Overflow-Scroll der Menüleiste
-        self._menu_overflow = False
-        self._menu_max_scroll = 0
         self._nav_active = None          # PAKET 8.1: aktiver Menuepunkt
         self.last_xp_gain = 0            # für die STAGE-CLEAR-Anzeige
         self.last_levelups = 0
@@ -3996,6 +3993,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         self._disp_credits = None
         self._nav_active = None
         self._tutorial_page = None
+        self._tutorial_offer = False
         self._sync_modules_to_combat()
         report = self._compute_idle_report()
         if report:
@@ -4041,7 +4039,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
 
     def _activate_new_slot(self, slot):
         if self._activate_slot(slot):
-            self._tutorial_page = 0
+            self._tutorial_offer = True
 
     def _slot_action(self, bid):
         if self.state == self.TITLE:
@@ -5651,6 +5649,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                     self._collect_idle_report()
                 return
             if bid == "menu_help":
+                self._tutorial_offer = False
                 self._tutorial_page = 0
                 return
             if bid.startswith("tutorial_"):
@@ -6515,7 +6514,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 info["battles"] = [{"label": "BOSS \u00b7 STUFE 15",
                                     "note": "FLAGSCHIFF", "col": AMBER}]
             else:
-                info["story"] = "Ein gewaltiges Signal laeuert im Nebel."
+                info["story"] = "Ein gewaltiges Signal lauert im Nebel."
                 info["lines"] = [f"Erreiche Stufe 15 in Sektor {mods.highest_campaign}"]
                 info["battles"] = [{"label": "BOSS \u00b7 STUFE 15",
                                     "note": "GESPERRT", "col": MUTED}]
@@ -6763,6 +6762,10 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                               "Spielstände", accent=CYAN)
         ui["menu_help"] = Btn("menu_help", pygame.Rect(W-isz-u(138)-max(44,u(66)), u(8),
                                                      max(40,u(58)), isz), "Hilfe", accent=VIOLET)
+        if getattr(self, "_tutorial_offer", False) and not self.modules.completed_stages:
+            width = min(W - 2*margin(), max(190, u(235)))
+            ui["menu_help"] = Btn("menu_help", pygame.Rect((W-width)//2, u(64), width, max(44, u(48))),
+                                  "ERSTER EINSATZ", "Anleitung öffnen", CYAN)
         ui["menu_campaign"] = Btn(
             "menu_campaign", pygame.Rect(W // 2 - u(130), H - u(112), u(260), u(40)),
             "KAMPAGNE FORTSETZEN", "", GREEN, icon="map")
@@ -6791,7 +6794,6 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         cell = (width - gap*(columns - 1)) // columns
         bar = pygame.Rect(0, H - rows*(height + gap) - gap, W, rows*(height + gap) + gap)
         self._menu_bar_rect = bar
-        self._menu_overflow = False
         for index, (bid, label, icon, accent) in enumerate(items):
             row, col = divmod(index, columns)
             count = min(columns, len(items) - row*columns)
@@ -6803,7 +6805,8 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         action.rect.bottom = bar.top - max(14, u(22))
         action.rect.width = min(W - 2*gap, max(220, u(264)))
         action.rect.centerx = W//2
-        action.sub = f"Sektor {self.modules.highest_campaign} · Mission {self.modules.highest_stage}"
+        sector = min(rpg_config.CAMPAIGN_COUNT, self.modules.highest_campaign)
+        action.sub = f"Sektor {sector} · Mission {min(15, self.modules.highest_stage)}"
         return ui
 
     def _research_hud_rect(self):
@@ -8349,13 +8352,14 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             for rid, rr in src.items():
                 ui[rid] = Btn(rid, rr, accent=CYAN)
             if not self.map_scene.active:
-                tw, th = min(u(250), W - u(110)), compact_btn_h()
+                tw, th = min(u(250), W - u(110)), max(34, u(38))
                 label, sub = (("FORTRESS", "SCHIFFSKAMPAGNE")
                               if self.campaign_track == "planet"
                               else ("STERNENKARTE", "PLANETENKAMPAGNE"))
                 import endgame
                 if self.campaign_track == "planet" and endgame.available(self.modules):
-                    tw = min(tw, (W - 2 * (isz + margin()) - 24) // 2)
+                    tw = min(tw, W//4, (W - 2 * (isz + margin()) - 24) // 2)
+                    label, sub = "SCHIFFSKAMPAGNE", ""
                     ui["map_end"] = Btn("map_end", pygame.Rect(W//2+4, margin(), tw, th),
                                         "BRUCHGALAXIE", "", VIOLET)
                 ui["map_track"] = Btn(

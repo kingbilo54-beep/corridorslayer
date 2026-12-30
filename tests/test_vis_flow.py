@@ -116,3 +116,21 @@ class VisualFlow(unittest.TestCase):
         self.assertEqual(g._tutorial_page, 2)
         g._tutorial_action("tutorial_close")
         self.assertIsNone(g._tutorial_page)
+
+    def test_story_coverage(self):
+        import campaign_system as campaign
+        import endgame
+        self.assertTrue(all(campaign.planet_profile(i)["story"] for i in range(1, 16)))
+        self.assertEqual(len(endgame.STORIES), len(endgame.AREAS))
+        self.assertEqual(len(endgame.ROUTES), len(endgame.AREAS))
+        self.assertIn("Thronmond", endgame.STORIES[0])
+
+    def test_tutorial_offer_keeps_navigation_available(self):
+        g = self.game
+        g._tutorial_offer = True
+        g.modules.completed_stages = []
+        ui.set_screen(640, 360)
+        buttons = g._layout_menu()
+        self.assertIn("btn_skills", buttons)
+        self.assertIn("menu_help", buttons)
+        self.assertFalse(buttons["menu_help"].rect.colliderect(buttons["menu_campaign"].rect))

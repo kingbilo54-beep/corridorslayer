@@ -20,6 +20,8 @@ Champion V2 ist technisch umgesetzt und mit sechs Identitäten, fünf Mannschaft
 
 **END-01 bis END-08** · [Umsetzung und PvE-Proben](reports/END_01_08_IMPLEMENTIERUNG.md). Die zweite Galaxie ist über die Sternenkarte erreichbar. Manuelle Abnahme, Gegnergrafiken und die Hüllengefahr für R12/K15 bleiben offen.
 
+**VIS-01 bis VIS-09** · [Prüfbericht](reports/VIS_01_09.md) mit Pygame-Aufnahmen und Hüllenrechnung. VIS-10 bis VIS-18 verbleiben im Audioabschnitt.
+
 ## Status und Zählung
 
 Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der verbindlichen Einträge.
@@ -28,10 +30,10 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 | --- | ---: |
 | Offen | 24 |
 | Analysiert | 2 |
-| Teilweise umgesetzt | 14 |
+| Teilweise umgesetzt | 13 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 44 |
+| Umgesetzt | 45 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -254,7 +256,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **VIS-08: Tutorial und Spielereinführung.** — Umgesetzt · [VIS](reports/VIS_01_09.md). Überspringbare Einführung für neue Profile mit wiederaufrufbarer Hilfe und Missionsstart
 
-- **VIS-09: Story und Lore.** — Teilweise umgesetzt · [Nachweis oder Bezug](campaign_system.py). Sektor-Geschichten sind im Katalog enthalten. Eine vollständige Story- und Lore-Abnahme fehlt.
+- **VIS-09: Story und Lore.** — Umgesetzt · [VIS](reports/VIS_01_09.md). Sektorberichte und Übergang zur Bruchgalaxie.
 
 - **VIS-10: Musiklizenzen klären.** — Offen · [Nachweis oder Bezug](sound_system.py). Ein Sieg-Audio liegt vor. Ein Lizenznachweis für eine Musikbibliothek fehlt.
 

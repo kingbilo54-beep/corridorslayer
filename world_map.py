@@ -361,7 +361,10 @@ class GalaxyMap:
         f_info = F(11)
         # Zeilen umbrechen (max. 4 Logikzeilen)
         wrapped = []
-        for ln in info.get("lines", [])[:4]:
+        lines = list(info.get("lines", []))
+        if info.get("story"):
+            lines.append(info["story"])
+        for ln in lines[:4]:
             wrapped += ui_kit.wrap_text(ln, f_info, pw - u(24))[:2]   # je Logikzeile max. 2 Screenzeilen
         # dynamische Hoehe: Titel+Status+Basis vs. Fortschritt + Infozeilen
         ph = u(96) + (u(16) if info.get("progress") is not None else 0) \
@@ -377,7 +380,7 @@ class GalaxyMap:
 
         pad = u(12)
         # Titel
-        neon_text(surface, info["title"], ui_kit.fit_font(info["title"], 15, pw-2*pad), accent, (rect.x + pad, rect.y + u(8)),
+        neon_text(surface, info["title"], ui_kit.fit_font(info["title"], 15, pw-2*pad-u(32)), accent, (rect.x + pad, rect.y + u(8)),
                   "topleft", 1)
         # Status-Zeile
         f = ui_kit.fit_font(info["status"], 12, pw-2*pad)
@@ -402,7 +405,7 @@ class GalaxyMap:
             y += bh + u(18)
         # Info-Zeilen (umgebrochen)
         for ln in wrapped:
-            text(surface, ln, f_info, MUTED, (rect.x + pad, y))
+            text(surface, ln, f_info, ICE, (rect.x + pad, y))
             y += int(f_info.get_height() * 1.25)
         # Buttons (Rechtecke fuer main.py-Btns, Zeichnung hier)
         by = rect.bottom - u(34)
@@ -411,8 +414,8 @@ class GalaxyMap:
                                                    u(26), u(26))
         prim = info.get("primary")
         sec = info.get("second")
-        bw_prim = u(150)
-        bw_sec = u(104)
+        bw_prim = min(u(150), (pw - u(36))*3//5)
+        bw_sec = min(u(104), pw-u(36)-bw_prim)
         if sec:
             r_sec = pygame.Rect(rect.right - bw_prim - bw_sec - u(24), by, bw_sec, bh2)
             self._btn_rects["map_second"] = r_sec
@@ -446,7 +449,7 @@ class GalaxyMap:
             surface.blit(sh, rr.topleft)
             pygame.draw.rect(surface, col if en else _scaled_c(DIM, 0.9), rr,
                              2 if en else 1, border_radius=u(6))
-            f = ui_kit.fit_font(lbl, 9, rr.w - u(10))
+            f = ui_kit.fit_font(lbl, 12, rr.w - u(10))
             img = f.render(lbl, True, WHITE if en else MUTED)
             surface.blit(img, img.get_rect(center=rr.center))
             if en and rid == "map_primary":
