@@ -3751,6 +3751,7 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         self._hover_pos = None
         self._stage_terminal_cache = {}
         self._touch_guard = 0.0
+        self._active_finger = None
         self._milestone_scroll = 0
         self._collection_scroll = 0
 
@@ -4899,6 +4900,8 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             self.draw()
         self.radio.close()
         self._release_video()
+        if hasattr(self.menu_gif, "close"):
+            self.menu_gif.close()
         self.campaign_backgrounds.close()
         pygame.quit()
         sys.exit()
@@ -4906,12 +4909,15 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
     # ---------------- Eingabe (Touch + Maus, Tastatur optional) ----------------
     def _fpos(self, event):
         rw, rh = ui_kit.real_size()
-        return ui_kit.map_pos((event.x * rw, event.y * rh))
+        x = max(0, min(rw-1, int(event.x * rw)))
+        y = max(0, min(rh-1, int(event.y * rh)))
+        return ui_kit.map_pos((x, y))
 
     def handle_events(self):
         for event in pygame.event.get():
             if IS_ANDROID and event.type == getattr(pygame, "APP_WILLENTERBACKGROUND", -1):
                 self._ptr = None
+                self._active_finger = None
                 if self.state == self.PLAYING:
                     self.state = self.PAUSED
                 if self.active_slot is not None:
@@ -4922,12 +4928,26 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             if IS_ANDROID and event.type == getattr(pygame, "APP_DIDENTERFOREGROUND", -1):
                 self._backgrounded = False
                 continue
+            if event.type == getattr(pygame, "WINDOWFOCUSLOST", -1):
+                self._active_finger = None
+                self._ptr = None
+                continue
             if event.type == pygame.QUIT:
                 self._quit()
                 return
 
+            if event.type in (pygame.FINGERDOWN, pygame.FINGERUP, pygame.FINGERMOTION):
+                finger = (getattr(event, "touch_id", 0), getattr(event, "finger_id", 0))
+                if event.type == pygame.FINGERDOWN:
+                    if self._active_finger is not None:
+                        continue
+                    self._active_finger = finger
+                elif self._active_finger != finger:
+                    continue
+                elif event.type == pygame.FINGERUP:
+                    self._active_finger = None
+                self._touch_guard = self.elapsed + .45
             if event.type == pygame.FINGERDOWN:
-                self._touch_guard = self.elapsed + 0.45
                 self._press(self._fpos(event))
 
             elif event.type == pygame.FINGERUP:
@@ -4959,7 +4979,7 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                     self._collection_scroll = max(0, min(self._collection_max_scroll(area),
                         self._collection_scroll - int(event.y * u(80))))
             elif event.type == pygame.MOUSEBUTTONDOWN:
-                if self.elapsed < self._touch_guard:
+                if getattr(event, 'touch', False) or self.elapsed < self._touch_guard:
                     continue                     # synthetisches Touch-Maus-Event
                 pos = ui_kit.map_pos(event.pos)
                 if event.button == 1 and self._debug_drag_start(pos):
@@ -4977,7 +4997,7 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                         self.is_dragging_engine = True
 
             elif event.type == pygame.MOUSEBUTTONUP:
-                if self.elapsed < self._touch_guard:
+                if getattr(event, 'touch', False) or self.elapsed < self._touch_guard:
                     continue
                 if event.button == 1:
                     self._release(ui_kit.map_pos(event.pos))
@@ -4985,6 +5005,8 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 self.is_dragging_engine = False
 
             elif event.type == pygame.MOUSEMOTION:
+                if getattr(event, "touch", False) or self._active_finger is not None:
+                    continue
                 pos = ui_kit.map_pos(event.pos)
                 self._hover_pos = pos
                 self._debug_drag_move(pos)

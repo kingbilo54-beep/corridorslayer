@@ -125,6 +125,7 @@ def begin_frame():
     _real_w, _real_h = rw, rh
     if rw >= rh:                          # Querformat: direkter Pfad
         ROTATED = False
+        _vsurf = None
         set_screen(rw, rh)
         return surf
     # Hochformat: virtuelle Querformat-Surface (exakt gespiegelt getauscht)

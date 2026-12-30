@@ -34,10 +34,10 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 | --- | ---: |
 | Offen | 14 |
 | Analysiert | 2 |
-| Teilweise umgesetzt | 9 |
+| Teilweise umgesetzt | 8 |
 | Prüfung ausstehend | 3 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 60 |
+| Umgesetzt | 61 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -296,7 +296,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **TEC-07: Android-Kompatibilität.** — Umgesetzt · [Technik](reports/TEC_01_08.md). Android-Erkennung, privater Speicher und Hintergrundpause im Desktop-Test
 
-- **TEC-08: Touch-Steuerung.** — Teilweise umgesetzt · [Nachweis oder Bezug](tests/test_synthwave_ui.py). Touch- und Layoutpfade sind vorhanden. Prüfung auf echten Geräten fehlt.
+- **TEC-08: Touch-Steuerung.** — Umgesetzt · [Technik](reports/TEC_01_08.md). Einzelberührung, Randkoordinaten und beide Rotationsrichtungen geprüft. Physische Geräteprüfung ausstehend.
 
 - **TEC-09: Performance auf realen Mobilgeräten.** — Offen · [Nachweis oder Bezug](README.md). Keine Messung auf realen Mobilgeräten im geprüften Bestand gefunden.
 

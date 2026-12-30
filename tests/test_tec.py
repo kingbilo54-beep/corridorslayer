@@ -120,3 +120,40 @@ class TechnicalChecks(unittest.TestCase):
             self.assertEqual(save_store.user_data_dir(), old)
             os.environ["CS_DATA_DIR"] = str(Path(root)/"explicit")
             self.assertEqual(save_store.user_data_dir(), Path(root)/"explicit")
+
+    def test_mobile_touch(self):
+        import pygame
+        import main
+        import ui_kit as ui
+        from unittest.mock import patch, Mock
+        game = main.Game.__new__(main.Game)
+        game._active_finger = None
+        game.elapsed = 1.
+        game._press = Mock()
+        game._release = Mock()
+        pygame.init()
+        old = ui._ROTATE
+        try:
+            for size in ((640, 360), (360, 640), (720, 1280), (1080, 2340), (1920, 1080)):
+                for rotation in (-90, 90):
+                    ui._ROTATE = rotation
+                    pygame.display.set_mode(size)
+                    ui.begin_frame()
+                    game._press.reset_mock()
+                    game._release.reset_mock()
+                    def event(kind, ident):
+                        return pygame.event.Event(kind, x=1., y=1., finger_id=ident, touch_id=1)
+                    events = [event(pygame.FINGERDOWN, 1), event(pygame.FINGERDOWN, 2),
+                              event(pygame.FINGERUP, 2), event(pygame.FINGERUP, 1),
+                              pygame.event.Event(pygame.MOUSEBUTTONUP, pos=(0, 0), button=1, touch=True)]
+                    with patch("pygame.event.get", return_value=events):
+                        game.handle_events()
+                    game._press.assert_called_once()
+                    game._release.assert_called_once_with(*game._press.call_args.args)
+                    self.assertTrue(pygame.Rect(0, 0, ui.W, ui.H).collidepoint(game._press.call_args.args[0]))
+                    self.assertIsNone(game._active_finger)
+                    ui.end_frame()
+        finally:
+            ui._ROTATE = old
+            pygame.display.set_mode((960, 540))
+            ui.begin_frame()

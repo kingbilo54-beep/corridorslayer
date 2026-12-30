@@ -95,8 +95,13 @@ class MenuGif(AnimatedGifBackground):
         return pygame.image.frombytes(frame.tobytes(), frame.size, "RGBA")
 
     def close(self):
-        self.gif.close()
+        if getattr(self, "gif", None) is not None:
+            self.gif.close()
+            self.gif = None
         self._scaled_surface = None
+
+    def __del__(self):
+        self.close()
 
 
 def _gif_durations(path):
