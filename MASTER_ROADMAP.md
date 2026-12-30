@@ -24,12 +24,12 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 
 | Status | Anzahl |
 | --- | ---: |
-| Offen | 26 |
+| Offen | 25 |
 | Analysiert | 2 |
 | Teilweise umgesetzt | 22 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 34 |
+| Umgesetzt | 35 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -228,7 +228,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **END-05: Neue Gebiete und Gegner.** — Umgesetzt · [Endgame](reports/END_01_08_KONZEPT.md). Fünf Spezialgegner Gebietsangriffe und vorläufige Darstellung
 
-- **END-06: Endgame-Technologien und Ausrüstung.** — Offen · [Nachweis oder Bezug](upgrade_unlocks.py). Werftmodule sind vorhanden. Separate Endgame-Technologien sind nicht nachgewiesen.
+- **END-06: Endgame-Technologien und Ausrüstung.** — Umgesetzt · [Endgame](reports/END_01_08_KONZEPT.md). F12 F13 und F14 mit Bauplänen Fertigung und direkten Treffern
 
 - **END-07: Loot-System und Seltenheitsstufen.** — Offen · [Endless-Konzept](reports/MOD_01_ENDLESS_KONZEPT.md). Seltenheiten bestehen bei Beschwörungen. Endgame-Beute und ihre Seltenheiten bleiben gesondert zu konzipieren; Credits, Data Cores und Champion-Beschwörungen können an Etappen und Bosse angebunden werden. Dropregeln bleiben offen.
 

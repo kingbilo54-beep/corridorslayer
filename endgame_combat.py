@@ -132,6 +132,15 @@ class Director:
         enemy.max_hp = enemy.hp
 
     def disrupt(self, combat):
+        field = combat.research
+        if (field.aux == "F13" and field.field_until > field.clock and field.field_hp > 0
+                and self.special.owner.x > combat._last_combat_center[0]
+                and abs(self.special.owner.y - combat._last_combat_center[1]) <=
+                self.special.owner.x - combat._last_combat_center[0]):
+            field.field_hp = 0.
+            field.field_until = field.clock
+            field.metrics["disruptions_blocked"] += 1
+            return
         self.disrupted = True
 
     def block_ability(self, combat):

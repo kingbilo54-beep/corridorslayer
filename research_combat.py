@@ -33,6 +33,7 @@ class ResearchCombat:
         self.relay_link = None
         self.relay_ready = 0.
         self.mine_ready = 0.
+        self.impulse_hits = 0
         self.field_ready = 0.
         self.field_until = 0.
         self.field_hp = 0.
@@ -44,7 +45,7 @@ class ResearchCombat:
         self.mode = (AMMO.get(self.loadout.get("ammo")) or ("adhesive",))[0]
         self.ammo_left = 4 if self.loadout.get("ammo") == "F09" else 3
         aux = self.loadout.get("aux")
-        self.field_left = 2 if aux in ("F05", "F08", "F11") else 0
+        self.field_left = 2 if aux in ("F05", "F08", "F11", "F13") else 0
         self.relay_left = 3 if aux in ("F04", "F10") else 0
         self.mine_left = 2 if aux in ("F07", "F10") else 0
         self.shared_left = 3 if aux == "F10" else 0
@@ -60,6 +61,19 @@ class ResearchCombat:
     @property
     def interval_factor(self):
         return 1.65 if self.weapon == "F01" else 1.
+
+    def direct_hit(self, projectile, module):
+        """Return the direct multiplier and whether this hit bypasses a relay."""
+        factor = 1.
+        if self.weapon == "F14":
+            factor = 1.2 if module is not None else .8
+        bypass = False
+        if (self.loadout.get("ammo") == "F12" and not projectile.is_drone
+                and projectile.arsenal_lane == 0 and not getattr(projectile, "impulse_counted", False)):
+            projectile.impulse_counted = True
+            self.impulse_hits += 1
+            bypass = self.impulse_hits % 4 == 0
+        return factor, bypass
 
     def arm(self):
         if (self.loadout.get("ammo") not in AMMO or self.weapon != "F01"
@@ -148,13 +162,13 @@ class ResearchCombat:
         if action == "secondary":
             return self.cycle_secondary(combat)
         if action == "field":
-            if (self.aux not in ("F05", "F08", "F11") or self.field_ready > self.clock + 1e-9
+            if (self.aux not in ("F05", "F08", "F11", "F13") or self.field_ready > self.clock + 1e-9
                     or (reserve and (self.aux not in ("F08", "F11") or self.field_left != 0))
                     or (not reserve and self.field_left <= 0)):
                 return False
             if not reserve:
                 self.field_left -= 1
-            self.field_ready = self.clock + 18.
+            self.field_ready = self.clock + (20. if self.aux == "F13" else 18.)
             self.field_until = self.clock + 2.
             self.field_hp = .08 * combat.max_player_hp
             self.metrics["field_uses"] += 1

@@ -84,3 +84,21 @@ class Progression(unittest.TestCase):
                 self.assertEqual(len(c.projectiles), 3)
             else:
                 self.assertTrue(c.hit_events)
+
+    def test_equipment(self):
+        import interior_research as tech
+        from research_combat import ResearchCombat
+        from pve_system import Projectile
+        state = tech.empty()
+        state["researched"] = ["F03"]
+        self.assertTrue(tech.requirements("F12", state, 12, {"lab": 4}, 5))
+        state["plans"] = ["F12"]
+        self.assertFalse(tech.requirements("F12", state, 12, {"lab": 4}, 5))
+        state["inventory"] = ["F12", "F14"]
+        tech.equip(state, "weapon", "F14")
+        tech.equip(state, "ammo", "F12")
+        combat = ResearchCombat(tech.clean(state)["loadout"])
+        for i in range(4):
+            shot = Projectile(0, 0, 1, 0, 100, (), 4)
+            self.assertEqual(combat.direct_hit(shot, None), (.8, i == 3))
+            self.assertEqual(combat.direct_hit(shot, object()), (1.2, False))

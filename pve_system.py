@@ -2256,7 +2256,9 @@ class PvECombat:
             if self.champion_v2_runtime and self.champion_v2_runtime.captain(self, "solaris"):
                 raw *= 1.12
             before = module.hp if module is not None else enemy.hp
-            applied = self._apply_enemy_damage(enemy, raw, "cannon", module=module, command_direct=True)
+            factor, bypass = self.research.direct_hit(p, module)
+            applied = self._apply_enemy_damage(enemy, raw * factor, "cannon", module=module,
+                                               command_direct=True, bypass_relay=bypass)
             if applied > 0 and self.champion_v2_runtime:
                 self.champion_v2_runtime.direct_hit(self, enemy, salvo.id)
             if applied > 0 and p.arsenal_lane == 0:
@@ -2308,13 +2310,13 @@ class PvECombat:
         return (p.piercing and follow < runtime.stats.pierce_rank
                 and salvo.secondary_used < arsenal.SECONDARY_CAP * salvo.main_value)
 
-    def _apply_enemy_damage(self, enemy, raw, source="cannon", module=None, *, command_direct=False):
+    def _apply_enemy_damage(self, enemy, raw, source="cannon", module=None, *, command_direct=False, bypass_relay=False):
         raw = max(0.0, float(raw))
         director = getattr(self, "series_director", None)
         if director and director.mode.KEY == "anomalies":
             raw *= director.mode.outgoing(director, source, self.combat_time)
         galaxy = getattr(self, "endgame_director", None)
-        if galaxy and galaxy.protected(enemy):
+        if galaxy and not bypass_relay and galaxy.protected(enemy):
             raw *= .5
         if not enemy.is_boss and enemy.enemy_type in normal_enemies.PROFILES and enemy.hp <= 0:
             return 0
@@ -2658,6 +2660,8 @@ class PvECombat:
             return .90 * self.cannon_damage * self.expected_crit_mult()
         if self.research.weapon == "F01":
             factor = 1.55
+        elif self.research.weapon == "F14":
+            factor = .8
         else:
             factor = 1.
         if self.arsenal_runtime:
@@ -5561,6 +5565,7 @@ class PvECombat:
                                          (.8 if self.research.weapon == "F01" else 1.),
                                    piercing=(not self.is_idle and not ammo
                                              and self.mod("pierce", 0) > 0))
+                    projectile.arsenal_lane = 0 if lane == main_lane else 1
                     projectile.energy_factor = self._energy_factor(0)
                     projectile.research_weapon = self.research.weapon
                     projectile.research_ammo = ammo if lane == main_lane and ammo else ""
@@ -5893,10 +5898,14 @@ class PvECombat:
                         dmg *= 2.0 if self.arsenal_runtime else self.mod("crit_mult", 2.0)   # NEU PAKET 4: ZIELRECHNER/PANZERBRECHER
                     raw_critical = dmg
                     dmg *= self.research.direct_factor(p.research_ammo)
+                    bypass = False
+                    if not p.is_drone and p.weapon_level > 0:
+                        factor, bypass = self.research.direct_hit(p, module)
+                        dmg *= factor
                     hangar_before = (module.hp if module is not None else e.hp)
                     dmg = self._apply_enemy_damage(e, dmg,
                         "drone_strike" if p.fleet_packet else "drone" if p.is_drone else "cannon",
-                        module=module, command_direct=direct)
+                        module=module, command_direct=direct, bypass_relay=bypass)
                     if dmg > 0 and self.champion_v2_runtime and direct:
                         self.champion_v2_runtime.direct_hit(self, e, None, drone=p.is_drone)
                     if dmg > 0 and p.research_ammo:

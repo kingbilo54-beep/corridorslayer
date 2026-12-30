@@ -6804,11 +6804,11 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         r = self._research_hud_rect()
         rt = self.pve.research
         actions = []
-        if rt.loadout.get("ammo"):
+        if rt.loadout.get("ammo") and rt.loadout["ammo"] != "F12":
             actions.append(("arm", f"MUNITION SCHARF · {rt.ammo_left}"))
             if rt.loadout["ammo"] == "F09":
                 actions.append(("mode", f"ZÜNDER · {rt.mode}"))
-        if rt.aux in ("F05", "F08", "F11"):
+        if rt.aux in ("F05", "F08", "F11", "F13"):
             actions.append(("field", f"FRONTFELD · {rt.field_left}"))
             if self.pve.energy_room and self.pve.energy_room.can_reserve("field") and rt.field_left == 0:
                 actions.append(("reserve_field", "RESERVE · FELD"))
@@ -7576,7 +7576,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 self._research_choice = choice
         else:
             keys = list(tech.TECH)
-        # A compact selector with scrolling pages keeps all eleven projects reachable.
+        # A compact selector with scrolling pages keeps all projects reachable.
         page_size = 3
         if choice not in keys and choice == "none":
             choice = keys[0]

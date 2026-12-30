@@ -55,6 +55,12 @@ TECH = {
     "F11": Technology("Verbundkern", 4, 65000, 26, 90, "aux",
         "Einzelreserve für Feld oder Kommando", ("F08",), (("command", 1), ("reactor_chamber", 2), ("defense_center", 2)),
         ("F08",), 15000, 12, False),
+    "F12": Technology("Impulskassette", 2, 6000, 2, 20, "ammo",
+        "Jeder vierte Haupttreffer durchdringt Relais", ("F03",), craft_credits=2000, craft_cores=1),
+    "F13": Technology("Isolator", 3, 12000, 4, 35, "aux",
+        "Frontfeld neutralisiert Störimpuls · 20 s Sperre", ("F05",), craft_credits=4000, craft_cores=2),
+    "F14": Technology("Brecherkanone", 4, 18000, 6, 50, "weapon",
+        "Haupttreffer ×0,80 · Module ×1,20", ("F01",), craft_credits=6000, craft_cores=3),
 }
 TIER_GATES = {1: (9, 1), 2: (10, 1), 3: (11, 2), 4: (12, 3)}
 SLOTS = ("weapon", "ammo", "aux")
@@ -63,7 +69,7 @@ SLOT_NAMES = {"weapon": "Hauptwaffe", "ammo": "Munition", "aux": "Zusatzgerät"}
 
 
 def empty():
-    return {"researched": [], "inventory": [], "loadout": dict(DEFAULT), "project": None}
+    return {"plans": [], "researched": [], "inventory": [], "loadout": dict(DEFAULT), "project": None}
 
 
 def clean(raw):
@@ -73,6 +79,7 @@ def clean(raw):
     if not isinstance(raw, dict):
         raise ValueError("Ungültige Forschungsdaten.")
     result = empty()
+    result["plans"] = [k for k in raw.get("plans", []) if k in ("F12", "F13", "F14")]
     for key in ("researched", "inventory"):
         values = raw.get(key, [])
         if not isinstance(values, list) or any(v not in TECH for v in values):
@@ -149,6 +156,8 @@ def requirements(key, state, hull, rooms, hangar_rank):
             current = interior_command.rank_for_hull(current, hull)
         if current < rank:
             missing.append(f"{ {'hangar':'Hangar','production':'Fertigung','command':'Kommando','reactor_chamber':'Reaktor','defense_center':'Verteidigung'}.get(room, room)} {current}/{rank}")
+    if key in ("F12", "F13", "F14") and key not in state.get("plans", []):
+        missing.append(f"Bruchgalaxie {dict(F12=1, F13=3, F14=5)[key]} · Mittel")
     if t.deferred:
         missing.append("Technologie noch nicht verfügbar")
     return missing
@@ -194,7 +203,7 @@ def mission_win(state, sector, mission, now=None):
     p = state["project"]
     if not p or p["paused"]:
         return
-    key = f"{int(sector)}:{int(mission)}"
+    key = f"{sector}:{int(mission)}" if isinstance(sector, str) else f"{int(sector)}:{int(mission)}"
     if key in p["missions"] or len(p["missions"]) >= 5:
         return
     p["missions"].append(key)
@@ -243,12 +252,14 @@ def equip(state, slot, key, rooms=None, hull=None):
     if key is not None and key != "standard" and (
             key not in state["inventory"] or TECH[key].slot != slot or TECH[key].deferred):
         raise ValueError("Gerät nicht verfügbar oder inkompatibel.")
-    if (slot == "weapon" and key not in ("standard", "F01", "F02")) or (
+    if (slot == "weapon" and key not in ("standard", "F01", "F02", "F14")) or (
             slot != "weapon" and key == "standard"):
         raise ValueError("Ungültige Geräteauswahl.")
     load = dict(state["loadout"])
     load[slot] = key
-    if load["ammo"] and load["weapon"] != "F01":
+    if load["ammo"] == "F12" and load["weapon"] == "F02":
+        raise ValueError("Impulskassette benötigt eine Projektilwaffe.")
+    if load["ammo"] and load["ammo"] != "F12" and load["weapon"] != "F01":
         raise ValueError("Zuerst Munition ablegen; Spezialmunition benötigt die Druckkanone.")
     if load["aux"] == "F04" and load["weapon"] != "F02":
         raise ValueError("Strahlrelais benötigt die Thermallanze. Zuerst Zusatzgerät ablegen.")

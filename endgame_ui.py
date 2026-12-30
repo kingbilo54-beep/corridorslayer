@@ -59,10 +59,17 @@ class EndgameUI:
             self._end_return("Niederlage · Mission erneut starten")
         elif c.stage_cleared:
             old = deepcopy(self.modules.endgame)
+            research = deepcopy(self.modules.interior_research)
+            mission = self._end_director.mission
+            plan = {1: "F12", 3: "F13", 5: "F14"}.get(mission.area)
+            if plan and mission.boss and not mission.grade and plan not in self.modules.interior_research["plans"]:
+                self.modules.interior_research["plans"].append(plan)
+            self.modules.research_mission_win(f"end/{mission.area}", mission.number)
             eg.record_win(self.modules, self._end_director.mission, c.combat_time,
                           100 * c.player_hp / c.max_player_hp)
             if not self._save_modules():
                 self.modules.endgame = old
+                self.modules.interior_research = research
                 self.show_message("Speichern fehlgeschlagen · erneuter Versuch")
                 return
             self._end_return("Mission abgeschlossen")
