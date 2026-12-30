@@ -1702,7 +1702,13 @@ class PvECombat:
             return v * g
         return v + g
 
+    def _end_blocked(self):
+        director = getattr(self, "endgame_director", None)
+        return bool(director and director.block_ability(self))
+
     def activate_overdrive(self):
+        if self._end_blocked():
+            return False
         """NEU PAKET 4: UEBERTAKTUNG (Spezialsparte) - 8s doppelte Feuerrate, 45s CD."""
         if self.arsenal_runtime:
             if self.is_idle or not self.arsenal_runtime.activate():
@@ -1719,6 +1725,8 @@ class PvECombat:
         return True
 
     def activate_shield_guard(self, *, manual=True):
+        if self._end_blocked():
+            return False
         """Briefly reduce incoming combat damage; never persists to a save."""
         if self.is_idle or self.shield_guard_cd > 0.0:
             return False
@@ -1801,6 +1809,8 @@ class PvECombat:
         return self.dodge_offset_y
 
     def activate_dodge(self, direction):
+        if self._end_blocked():
+            return False
         if (self.is_idle or not (TACTICAL_ABILITY_UNLOCKS.get("dodge", False)
                 or getattr(self, "arena_tactical_enabled", False)
                 or (self.commander_runtime and self.commander_runtime.stats.rank(3)))
@@ -1844,6 +1854,8 @@ class PvECombat:
             self._commander_defense(c.dodge_manual)
 
     def activate_emp(self, target=None, *, manual=True):
+        if self._end_blocked():
+            return False
         if self.commander_runtime:
             return self._commander_emp(target, manual)
         if (self.is_idle or not (TACTICAL_ABILITY_UNLOCKS.get("emp", False)
@@ -1881,6 +1893,8 @@ class PvECombat:
         return self._arsenal_targets((self.arsenal_runtime.muzzle or (100., 270.))[0])
 
     def activate_logistics(self):
+        if self._end_blocked():
+            return False
         l = self.logistics_runtime
         if not l or self.is_idle:
             return False
@@ -2054,6 +2068,8 @@ class PvECombat:
         return contact
 
     def activate_room_scan(self):
+        if self._end_blocked():
+            return False
         import fortress_room_system
         if self.is_idle or self.room_scan_charges <= 0 or self.room_scan_timer > 0:
             return False
@@ -2297,6 +2313,9 @@ class PvECombat:
         director = getattr(self, "series_director", None)
         if director and director.mode.KEY == "anomalies":
             raw *= director.mode.outgoing(director, source, self.combat_time)
+        galaxy = getattr(self, "endgame_director", None)
+        if galaxy and galaxy.protected(enemy):
+            raw *= .5
         if not enemy.is_boss and enemy.enemy_type in normal_enemies.PROFILES and enemy.hp <= 0:
             return 0
         if phase_locked(enemy):
@@ -2405,6 +2424,8 @@ class PvECombat:
         return applied
 
     def activate_champ_skill(self, idx: int) -> bool:
+        if self._end_blocked():
+            return False
         """Activate once; Nova's damage resolves at the animated contact."""
         from champion_combat_visuals import ChampionAction
         if self.is_idle or not (0 <= int(idx) < len(self.champ_skills)):
@@ -2727,6 +2748,8 @@ class PvECombat:
 
     def activate_interior_command(self, key, *, target=None, module=None, alternate=None,
                                   alternate_module=None, point=None, mode="", reset_key=None, preview=False, use_reserve=False):
+        if not preview and self._end_blocked():
+            return "Störimpuls · 1 s Sperre"
         r = self.command_room
         if not r or self.is_idle or self.is_defeated or self.stage_cleared:
             return "Kommandozentrale nicht verfügbar"
@@ -2864,6 +2887,8 @@ class PvECombat:
         return sum(r in hangar.OFFENSIVE for r in roles) / len(roles) if roles else 1.
 
     def activate_hangar_tech(self, mode):
+        if self._end_blocked():
+            return False
         if self.is_idle:
             return False
         unlocked = (bool(self.commander_runtime.stats.rank(3)) if self.commander_runtime else
@@ -4415,6 +4440,8 @@ class PvECombat:
         return self._terminal_skill_hit(target, amount, "survival")
 
     def activate_bastion_discharge(self, target=None):
+        if self._end_blocked():
+            return False
         runtime = self.bastion_runtime
         if not runtime or self.is_idle:
             return False
@@ -4623,6 +4650,8 @@ class PvECombat:
     def _boss_fx_dmg(self):
         """Apply the fixed encounter curve to legacy beam and area constants."""
         values = boss_stats_for_stage(self.stage_id, self.campaign_id, self.ng_plus)
+        if getattr(self, "endgame_director", None):
+            values = self.endgame_director.mission.boss_stats()
         config = boss_cfg_for(self.campaign_id, self.stage_id)
         return (values[1] / float(config["damage"]) * damage_balance.BOSS_KIND_SCALE["ground"]
                 if values and config else 1.0)
@@ -5212,6 +5241,8 @@ class PvECombat:
             
         director = (getattr(self, "endless_director", None) or getattr(self, "series_director", None)
                     or getattr(self, "endgame_director", None))
+        if getattr(self, "endgame_director", None):
+            director.advance(self, dt, cx, cy)
         if self.spawn_queue > 0:
             self.spawn_timer -= dt
             if self.spawn_timer <= 0 and (not director or director.can_spawn(self)):
@@ -5240,7 +5271,8 @@ class PvECombat:
                 was_approaching = not e.normal_action or e.normal_action.stage == "approach"
                 normal_enemies.advance(
                     self, e, cx, cy, dt, (cx, cy) if dodge_y else previous_player_center,
-                    attacks_enabled=(getattr(self, "enemy_attacks_enabled", True)
+                    attacks_enabled=(not getattr(e, "end_special", None)
+                                     and getattr(self, "enemy_attacks_enabled", True)
                                      and (not director or director.attack_enabled(self)
                                           or not was_approaching)),
                     movement_enabled=getattr(self, "enemy_movement_enabled", True))

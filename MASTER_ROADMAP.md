@@ -24,12 +24,12 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 
 | Status | Anzahl |
 | --- | ---: |
-| Offen | 27 |
+| Offen | 26 |
 | Analysiert | 2 |
 | Teilweise umgesetzt | 22 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 33 |
+| Umgesetzt | 34 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -226,7 +226,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **END-04: Zweite Galaxiekarte entwickeln.** — Umgesetzt · [Endgame](reports/END_01_08_KONZEPT.md). Bruchgalaxie mit 30 Missionen und eigenem PvE-Einstieg
 
-- **END-05: Neue Gebiete und Gegner.** — Offen · [Nachweis oder Bezug](campaign_system.py). 15 vorhandene Sektoren sind belegt. Neue Endgame-Gebiete und deren Gegner fehlen.
+- **END-05: Neue Gebiete und Gegner.** — Umgesetzt · [Endgame](reports/END_01_08_KONZEPT.md). Fünf Spezialgegner Gebietsangriffe und vorläufige Darstellung
 
 - **END-06: Endgame-Technologien und Ausrüstung.** — Offen · [Nachweis oder Bezug](upgrade_unlocks.py). Werftmodule sind vorhanden. Separate Endgame-Technologien sind nicht nachgewiesen.
 

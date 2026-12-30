@@ -9162,6 +9162,8 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         SCREEN.set_clip(rect)
         try:
             self._draw_world(combat, s, ox, oy)
+            if self._end_director:
+                self._end_overlay(SCREEN, lambda x, y: (ox+x*s, oy+y*s), s)
             if not self.idle_mode and getattr(self, "_expedition", None):
                 self._ops_world(SCREEN, combat_render_view(s, ox, oy))
             if not self.idle_mode:

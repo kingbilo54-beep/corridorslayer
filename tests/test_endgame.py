@@ -56,3 +56,31 @@ class Progression(unittest.TestCase):
             c.update(1/30, (120, 270), [(150, 270)])
             self.assertEqual(c.boss_ref.enemy_type, name)
             self.assertEqual(c.boss_ref.max_hp, d.mission.boss_stats()[0])
+
+    def test_specials(self):
+        from endgame_combat import Director
+        from pve_system import PvECombat
+        for area in range(1, 6):
+            c = PvECombat(is_idle=False)
+            d = Director(eg.Mission(area, 1))
+            d.start(c)
+            c.main_fire_enabled = False
+            c.update(1/30, (120, 270), [(150, 270)])
+            s = d.special
+            s.owner.x = 400
+            c.update(1/30, (120, 270), [(150, 270)])
+            self.assertEqual(s.remaining, s.warning)
+            if area == 2:
+                c._spawn_single_enemy(forced_type="husk")
+            s.advance(c, s.warning, 120, 270)
+            if area == 1:
+                self.assertEqual(len(c.enemies), 4)
+            elif area == 2:
+                self.assertTrue(d.protected(c.enemies[-1]))
+            elif area == 3:
+                self.assertFalse(c.activate_shield_guard())
+                self.assertTrue(d.blocked_until > c.combat_time)
+            elif area == 4:
+                self.assertEqual(len(c.projectiles), 3)
+            else:
+                self.assertTrue(c.hit_events)

@@ -112,3 +112,29 @@ class EndgameUI:
               if record else "Für den Boss genügt eine der beiden Routen.")
         label(6.5, "Empfohlen · R11–12" if self._end_grade else "Empfohlen · R8–10")
         label(8.5, self._end_note or "Mission antippen · gesperrte Ziele zeigen die Voraussetzung")
+
+    def _end_overlay(self, surface, transform, scale):
+        d = self._end_director
+        if not d:
+            return
+        s = d.special
+        font = pygame.font.Font(None, max(14, round(20*scale)))
+        color = (255, 116, 95)
+        zone = None
+        if s and s.owner.hp > 0:
+            e = s.owner
+            text = e.name + (f" · {s.remaining:.1f}s" if s.remaining > 0 else "")
+            image = font.render(text, True, color)
+            surface.blit(image, image.get_rect(center=transform(e.x, e.y-60)))
+            if s.remaining > 0 and s.area in (3, 5):
+                zone = s.zone
+            if s.link and d.protected(s.link):
+                pygame.draw.line(surface, (98, 220, 255), transform(e.x, e.y),
+                                 transform(s.link.x, s.link.y), 3)
+        if d.phase_pressure:
+            zone = d.phase_pressure[1]
+        if zone:
+            pygame.draw.circle(surface, color, transform(*zone), round(68*scale), 3)
+        if d.disrupted or getattr(d, "blocked_until", 0.) > self.pve.combat_time:
+            surface.blit(font.render("Störung · nächste Fähigkeit +1 s", True, color),
+                         transform(24, 160))

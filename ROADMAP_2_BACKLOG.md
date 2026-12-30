@@ -54,3 +54,7 @@ Das [V2-Konzept](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) ersetzt die früheren W
 - Boss Rush mit eigenen Abzeichen je Route und Grad sowie klareren Markierungen der Generatoren im Kampf.
 - Kernintegrität und Feldwechsel mit eigenen Symbolen und einer kontrastreichen Zeitleiste darstellen.
 - Rekorde und Phasenzeiten im Serienmenü für kleine Touchdisplays aufbereiten.
+
+## Bruchgalaxie · Gegnergrafiken
+
+Splitterträger (Carrier), Relais (Hive), Störsender (Eye), Glutwerfer (Shard) und Anker (Crystal) verwenden zunächst die vorhandenen Körper. Individuelle Silhouetten, Warn- und Auslöseposen, Treffer- und Todesanimationen sowie passende Spalt-, Feld-, Stör-, Salven- und Flächen-FX nachproduzieren.
