@@ -97,3 +97,27 @@ class RadioTests(unittest.TestCase):
             self.assertEqual(radio.beat, 2)
         finally:
             radio.close()
+
+    def test_radio_ui(self):
+        import pygame
+        import ui_kit as ui
+        from radio_ui import RadioUI
+        from corridor_fm import Radio
+        pygame.init()
+        console = RadioUI()
+        console.radio = Radio()
+        console.prefs = {}
+        console._pressed = lambda key: False
+        console._save_prefs = lambda: None
+        for size in ((640, 360), (960, 540), (540, 960)):
+            ui.set_screen(*size)
+            console.draw_radio(pygame.Surface(size))
+            rects = [b.rect for b in console._ui.values()]
+            for i, rect in enumerate(rects):
+                self.assertEqual(rect.collidelist(rects[:i]), -1)
+                self.assertTrue(pygame.Rect((0, 0), size).contains(rect))
+        console._radio_action("fm_level_music_down")
+        self.assertEqual(console.prefs["music_volume"], 55)
+        console._radio_action("fm_station_1")
+        self.assertEqual(console.prefs["station"], "Dark Circuit")
+        ui.set_screen(960, 540)

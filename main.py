@@ -3616,7 +3616,10 @@ def _draw_shield_guard_fx(surface, center, scale, active_timer,
 from endgame_ui import EndgameUI
 
 
-class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
+from radio_ui import RadioUI
+
+
+class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
     STAGE_CLEAR = "stage_clear"
     VICTORY = "victory"          # AUFTRAG 6: Endscreen nach Kampagne 5 (+ NG+)
     INTRO = "intro"
@@ -5242,6 +5245,9 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         if self.state == self.MENU and getattr(self, "_tutorial_page", None) is not None:
             self._tutorial_page = None
             return
+        if self.state == self.RADIO:
+            self._radio_action("fm_back")
+            return
         if self.state == self.ENDGAME:
             self._end_action("end_back")
             return
@@ -5634,6 +5640,9 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             return
         st = self.state
 
+        if st == self.RADIO:
+            self._radio_action(bid)
+            return
         if st == self.ENDGAME:
             self._end_action(bid)
             return
@@ -5700,6 +5709,8 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 self.selected_sector = 0
                 self._map_deselect()
                 self.state = self.STAGES
+            elif bid == "btn_radio":
+                self._radio_open()
             elif bid == "btn_modes":
                 self.state = self.MODES
             elif bid == "btn_settings":
@@ -5961,11 +5972,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 self.prefs["volume"] = SFX.volume
                 self._save_prefs()
             elif bid == "set_station":
-                from corridor_fm import STATIONS
-                names = tuple(STATIONS)
-                self.radio.select(names[(names.index(self.radio.station)+1) % len(names)])
-                self.prefs["station"] = self.radio.station
-                self._save_prefs()
+                self._radio_open()
             elif bid == "set_radio":
                 self.radio.enabled = not self.radio.enabled
                 self.radio.error = ""
@@ -6792,6 +6799,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             ("btn_skills", "NEXUS", "hex", AMBER),
             ("btn_stages", "GALAXIE", "map", GREEN),
             ("btn_modes", "MODI", "play", CYAN),
+            ("btn_radio", "FM", "sound_on", VIOLET),
             ("btn_daily", "DAILY", "list", ICE),
             ("btn_weekly", "WEEKLY", "calendar", VIOLET),
         ]
@@ -8408,7 +8416,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         rows = [("set_sound", "SOUND", f"Effekte & Sieg-Audio · {SFX.volume} %"),
                 ("set_motion", "MENÜANIMATIONEN", "Reduziert" if self.prefs.get("reduce_motion") else "Aktiv")]
         rows.insert(1, ("set_radio", "CORRIDOR FM", self.radio.title if self.radio.enabled else "Aus"))
-        rows.insert(2, ("set_station", "SENDER", self.radio.station))
+        rows.insert(2, ("set_station", "RADIO & MIXER", self.radio.station))
         if not IS_ANDROID:
             rows.append(("set_full", "VOLLBILD", "Fenster / Vollbild umschalten"))
         rows.append(("set_debug", "DEBUG MODUS", "Entwicklerwerkzeuge (Desktop)"))
@@ -11192,7 +11200,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             y += int(f.get_height() * 1.3)
 
     def _menu_transition(self, state):
-        menus = (self.MENU, self.STAGES, self.ENDGAME, self.MODES, self.RESEARCH, self.SKILLTREE,
+        menus = (self.MENU, self.STAGES, self.RADIO, self.ENDGAME, self.MODES, self.RESEARCH, self.SKILLTREE,
                  self.QUESTS_DAILY, self.QUESTS_WEEKLY, self.MILESTONES, self.SUMMON, self.SETTINGS)
         return float(state in menus and not getattr(self, "prefs", {}).get("reduce_motion"))
 
@@ -11227,6 +11235,8 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 self.draw_menu()
             elif st == self.MODES:
                 self.draw_modes()
+            elif st == self.RADIO:
+                self.draw_radio(SCREEN)
             elif st == self.ENDGAME:
                 self.draw_endgame(SCREEN, Btn, draw_compact_btn)
             elif st == self.SERIES:

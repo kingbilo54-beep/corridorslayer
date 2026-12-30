@@ -29,6 +29,10 @@ class Radio:
     def __init__(self, prefs=None):
         prefs = prefs or {}
         self.enabled = bool(prefs.get("radio", True))
+        self.volume = self.level(prefs.get("music_volume"), 65)
+        self.voice_volume = self.level(prefs.get("voice_volume"), 75)
+        self.levels = ()
+        self._meter = {}
         station = prefs.get("station")
         self.station = station if station in STATIONS else next(iter(STATIONS))
         self.current = STATIONS[self.station][0]
@@ -46,6 +50,10 @@ class Radio:
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
             logging.warning("CORRIDOR FM · Import übersprungen: %s", exc)
 
+    @staticmethod
+    def level(value, default):
+        return min(100, max(0, value)) if type(value) is int else default
+
     @property
     def title(self):
         if self.current in self.imports:
@@ -59,6 +67,8 @@ class Radio:
         self.channel = None
         self.format = None
         self.paused = False
+        self._meter.clear()
+        self.levels = ()
 
     def _open(self):
         if not pygame.mixer.get_init():
@@ -69,7 +79,7 @@ class Radio:
             raise ValueError("PCM16 erforderlich")
         pygame.mixer.set_reserved(1)
         self.channel = pygame.mixer.Channel(0)
-        self.channel.set_volume(1)
+        self.channel.set_volume(self.volume / 100)
 
     def next_block(self):
         if self.current in self.imports:
@@ -108,6 +118,13 @@ class Radio:
             self.current = self.playlist[0]
             self.beat = 0
 
+    def play_track(self, key):
+        if key in self.playlist:
+            self.current = key
+            self.beat = 0
+            self.enabled = True
+            self.error = ""
+
     def advance(self):
         playlist = self.playlist
         self.current = playlist[(playlist.index(self.current)+1) % len(playlist)]
@@ -119,7 +136,9 @@ class Radio:
         if self.format[2] == 2:
             pcm = np.repeat(pcm[:, None], 2, axis=1)
         self.blocks += 1
-        return pygame.sndarray.make_sound(pcm)
+        sound = pygame.sndarray.make_sound(pcm)
+        self._meter[sound] = tuple(float(np.max(abs(chunk))) for chunk in np.array_split(samples, 24))
+        return sound
 
     def update(self, muted=False):
         if not self.enabled or self.error:
@@ -134,6 +153,7 @@ class Radio:
             opening = self.format != pygame.mixer.get_init() or self.channel is None
             if opening:
                 self._open()
+            self.channel.set_volume(self.volume / 100)
             if self.paused:
                 self.channel.unpause()
                 self.paused = False
@@ -142,6 +162,10 @@ class Radio:
                 self.channel.play(self._sound())
             if starting or self.channel.get_queue() is None:
                 self.channel.queue(self._sound())
+            current = self.channel.get_sound()
+            queued = self.channel.get_queue()
+            self.levels = self._meter.get(current, ())
+            self._meter = {s: self._meter[s] for s in (current, queued) if s in self._meter}
         except (OSError, ValueError, pygame.error, wave.Error, EOFError) as exc:
             self.close()
             self.error = str(exc)
