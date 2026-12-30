@@ -55,7 +55,7 @@ class Mission:
 
 
 def empty():
-    return {"wins": [], "records": {}}
+    return {"wins": [], "records": {}, "budget": [], "seals": [], "claims": {}}
 
 
 def clean(raw):
@@ -64,6 +64,10 @@ def clean(raw):
         wins = raw.get("wins")
         if isinstance(wins, list):
             data["wins"] = sorted(set(k for k in wins if isinstance(k, str)))
+        data["budget"] = [row for row in raw.get("budget", []) if isinstance(row, list)
+                          and len(row) == 3 and all(type(v) is int and v >= 0 for v in row)]
+        data["seals"] = sorted(set(k for k in raw.get("seals", []) if k in data["wins"]))
+        data["claims"] = {k: v for k, v in raw.get("claims", {}).items() if k in data["seals"]}
         records = raw.get("records")
         if isinstance(records, dict):
             for key, row in records.items():
@@ -113,3 +117,40 @@ def record_win(modules, mission, elapsed=0, hull=0):
         return False
     wins.append(mission.key)
     return True
+
+
+def remaining(data, now):
+    rows = [r for r in data["budget"] if r[0] > now - 86400]
+    return (max(0, 30000 - sum(r[1] for r in rows)), max(0, 5 - sum(r[2] for r in rows)))
+
+
+def award(modules, mission, elapsed, hull, now, precision=False):
+    data = modules.endgame
+    first = record_win(modules, mission, elapsed, hull)
+    high = mission.grade == 1
+    jewels = 0
+    if first:
+        credits = (3000 if high else 2000) * (3 if mission.boss else 1)
+        cores = (3 if high else 2) if mission.boss else 0
+        if mission.boss:
+            jewels = 5 if high else 3
+    else:
+        credit_limit, core_limit = remaining(data, now)
+        credits = min(credit_limit, (900 if high else 600) * (3 if mission.boss else 1))
+        cores = min(core_limit, int(mission.boss))
+        data["budget"] = [r for r in data["budget"] if r[0] > now - 86400]
+        if credits or cores:
+            data["budget"].append([int(now), credits, cores])
+    if precision and mission.precision and mission.boss and high and mission.key not in data["seals"]:
+        data["seals"].append(mission.key)
+        jewels += 5
+    modules.credits += credits
+    modules.data_cores += cores
+    return credits, cores, jewels
+
+
+def claim(data, champion, key, shards):
+    if key not in data["seals"] or key in data["claims"] or champion not in shards:
+        raise ValueError("Keine offene Prämie")
+    data["claims"][key] = champion
+    shards[champion] += 2

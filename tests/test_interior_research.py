@@ -28,7 +28,7 @@ def rich(path=None):
 
 class ResearchRules(unittest.TestCase):
     def test_catalog_gates_and_deferred(self):
-        self.assertEqual(len(tech.TECH), 11)
+        self.assertEqual(set(tech.TECH), {f"F{i:02}" for i in range(1, 15)})
         m = rich()
         for key in ("F08", "F11"):
             self.assertFalse(tech.TECH[key].deferred)

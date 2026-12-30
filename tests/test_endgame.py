@@ -102,3 +102,26 @@ class Progression(unittest.TestCase):
             shot = Projectile(0, 0, 1, 0, 100, (), 4)
             self.assertEqual(combat.direct_hit(shot, None), (.8, i == 3))
             self.assertEqual(combat.direct_hit(shot, object()), (1.2, False))
+
+    def test_rewards(self):
+        m = self.m
+        m.ng_plus = 10
+        total = [0, 0, 0]
+        for grade in (0, 1):
+            for area in range(1, 6):
+                for number in range(1, 7):
+                    mission = eg.Mission(area, number, grade, 0, bool(grade and number == 6))
+                    award = eg.award(m, mission, 10, 90, 100, True)
+                    total = [x+y for x, y in zip(total, award)]
+        self.assertEqual(total, [200000, 25, 65])
+        mission = eg.Mission(5, 6, 1, 10, True)
+        for i in range(15):
+            amount = eg.award(m, mission, 10, 90, 200, True)
+            self.assertEqual(amount[2], 0)
+        self.assertEqual(eg.remaining(m.endgame, 200), (0, 0))
+        self.assertEqual(eg.remaining(m.endgame, 86600), (30000, 5))
+        shards = {"nova": 0}
+        eg.claim(m.endgame, "nova", mission.key, shards)
+        with self.assertRaises(ValueError):
+            eg.claim(eg.clean(m.endgame), "nova", mission.key, shards)
+        self.assertEqual(shards["nova"], 2)

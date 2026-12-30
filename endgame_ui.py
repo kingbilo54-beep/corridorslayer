@@ -1,5 +1,6 @@
 """Entry from the star map and isolated mission settlement."""
 from copy import deepcopy
+import time
 
 import pygame
 
@@ -15,6 +16,7 @@ class EndgameUI:
         self._end_area = 1
         self._end_grade = self._end_ng = 0
         self._end_note = ""
+        self._end_champion = 0
         self.state = self.ENDGAME
 
     def _end_mission(self, number):
@@ -28,6 +30,19 @@ class EndgameUI:
             self._end_grade = 1 - self._end_grade
         elif bid == "end_ng":
             self._end_ng = (self._end_ng + 1) % (min(10, self.modules.ng_plus) + 1)
+        elif bid == "end_champion":
+            self._end_champion = (self._end_champion + 1) % len(self.summon.v2.shards)
+        elif bid == "end_claim":
+            champion = list(self.summon.v2.shards)[self._end_champion]
+            key = self._end_pending()
+            if key:
+                eg.claim(self.modules.endgame, champion, key, self.summon.v2.shards)
+                if self._save_modules():
+                    self._end_note = f"2 Shards · {champion.title()}"
+                else:
+                    del self.modules.endgame["claims"][key]
+                    self.summon.v2.shards[champion] -= 2
+                    self._end_note = "Speichern fehlgeschlagen"
         elif bid.startswith("end_area_"):
             self._end_area = int(bid[-1])
         elif bid.startswith("end_stage_"):
@@ -36,6 +51,10 @@ class EndgameUI:
             if not self._end_note:
                 self._end_start(mission)
 
+    def _end_pending(self):
+        data = self.modules.endgame
+        return next((k for k in data["seals"] if k not in data["claims"]), None)
+
     def _end_start(self, mission):
         self._collect_idle_loot()
         self._endless_setup_combat(dict(sector=15, ng=0))
@@ -43,6 +62,7 @@ class EndgameUI:
         self._reset_idle_grace()
         self._end_director = Director(mission)
         self._end_director.start(self.pve)
+        self._end_kills = dict(self.pve.kill_stats)
         self.state = self.PLAYING
 
     def _end_return(self, note):
@@ -54,10 +74,17 @@ class EndgameUI:
 
     def _end_advance(self):
         c = self.pve
+        for kind, metric in (("normal", "kills"), ("elite", "elite_kills"), ("boss", "boss_kills")):
+            delta = c.kill_stats[kind] - self._end_kills[kind]
+            if delta > 0:
+                self.quests.record(metric, delta)
+                self._record_kill_milestones(metric, delta)
+                self._end_kills[kind] = c.kill_stats[kind]
         if c.is_defeated:
             self.quests.note_loss()
             self._end_return("Niederlage · Mission erneut starten")
         elif c.stage_cleared:
+            wallet = self.modules.credits, self.modules.data_cores, self.rpg.quantum
             old = deepcopy(self.modules.endgame)
             research = deepcopy(self.modules.interior_research)
             mission = self._end_director.mission
@@ -65,14 +92,17 @@ class EndgameUI:
             if plan and mission.boss and not mission.grade and plan not in self.modules.interior_research["plans"]:
                 self.modules.interior_research["plans"].append(plan)
             self.modules.research_mission_win(f"end/{mission.area}", mission.number)
-            eg.record_win(self.modules, self._end_director.mission, c.combat_time,
-                          100 * c.player_hp / c.max_player_hp)
+            credits, cores, jewels = eg.award(self.modules, mission, c.combat_time,
+                100 * c.player_hp / c.max_player_hp, int(time.time()),
+                getattr(self._end_director, "precision_passed", False))
+            self.rpg.add_quantum(jewels)
             if not self._save_modules():
+                self.modules.credits, self.modules.data_cores, self.rpg.quantum = wallet
                 self.modules.endgame = old
                 self.modules.interior_research = research
                 self.show_message("Speichern fehlgeschlagen · erneuter Versuch")
                 return
-            self._end_return("Mission abgeschlossen")
+            self._end_return(f"Sieg · {credits:,} CR · {cores} Cores · {jewels} Juwelen")
 
     def draw_endgame(self, surface, button, draw):
         w, h = surface.get_size()
@@ -117,7 +147,11 @@ class EndgameUI:
         record = self.modules.endgame["records"].get(self._end_mission(6).record_key)
         label(5.5, f"Boss · {record['ms']/1000:.1f} s · {record['hull']/100:.1f} % Hülle"
               if record else "Für den Boss genügt eine der beiden Routen.")
-        label(6.5, "Empfohlen · R11–12" if self._end_grade else "Empfohlen · R8–10")
+        credits, cores = eg.remaining(self.modules.endgame, int(time.time()))
+        label(6.5, f"Wiederholungen · {credits:,} CR / {cores} Cores verfügbar")
+        if self._end_pending():
+            champion = list(self.summon.v2.shards)[self._end_champion]
+            row(7, [("end_champion", champion.title(), True), ("end_claim", "2 Shards abholen", True)])
         label(8.5, self._end_note or "Mission antippen · gesperrte Ziele zeigen die Voraussetzung")
 
     def _end_overlay(self, surface, transform, scale):

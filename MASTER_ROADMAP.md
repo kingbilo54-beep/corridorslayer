@@ -24,12 +24,12 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 
 | Status | Anzahl |
 | --- | ---: |
-| Offen | 25 |
+| Offen | 24 |
 | Analysiert | 2 |
 | Teilweise umgesetzt | 22 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 35 |
+| Umgesetzt | 36 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -230,7 +230,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **END-06: Endgame-Technologien und Ausrüstung.** — Umgesetzt · [Endgame](reports/END_01_08_KONZEPT.md). F12 F13 und F14 mit Bauplänen Fertigung und direkten Treffern
 
-- **END-07: Loot-System und Seltenheitsstufen.** — Offen · [Endless-Konzept](reports/MOD_01_ENDLESS_KONZEPT.md). Seltenheiten bestehen bei Beschwörungen. Endgame-Beute und ihre Seltenheiten bleiben gesondert zu konzipieren; Credits, Data Cores und Champion-Beschwörungen können an Etappen und Bosse angebunden werden. Dropregeln bleiben offen.
+- **END-07: Loot-System und Seltenheitsstufen.** — Umgesetzt · [Endgame](reports/END_01_08_KONZEPT.md). Einmalbeute Wiederholungsbudget und wählbare Champion-Shards
 
 - **END-08: Langfristige Schiffsspezialisierung.** — Teilweise umgesetzt · [Nachweis oder Bezug](upgrade_unlocks.py). Rumpf- und Modulentscheidungen sowie Nexus-Builds bestehen. Zusätzliche langfristige Spezialisierung bleibt offen.
 
