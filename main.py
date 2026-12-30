@@ -6954,7 +6954,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 grenze -= bw_od + u(8)
             if (getattr(self.pve, "interior_hangar", None) is not None
                     and self.pve.interior_hangar.has("tech", self.pve._hangar_count())
-                    and x + u(58) < grenze):
+                    ):
                 h = self.pve.interior_hangar
                 ui["hud_tech"] = Btn("hud_tech", pygame.Rect(x, bar.y + (bar.h-isz)//2, u(52), isz),
                     "TECH", f"{h.charges}/2", GREEN, enabled=h.clock >= h.tech_ready and h.charges > 0)
@@ -6993,6 +6993,24 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             status = f"SCHULD {command.debt:,.0f}" if command.debt > 0 else f"{command.points:.0f}/100 KP"
             ui["hud_command"] = Btn("hud_command", pygame.Rect(margin(), u(58), u(132), u(34)),
                                     "BEFEHLE", status, CYAN)
+        controls = [b for b in ui.values() if b.rect.centery >= bar.top and not b.id.startswith("hud_champ")]
+        gap = max(3, u(5))
+        available = W - gap*(len(controls)+1)
+        if sum(b.rect.w for b in controls) > available:
+            width = available // len(controls)
+            for i, button in enumerate(controls):
+                button.rect.x = gap + i*(width+gap)
+                button.rect.w = width
+                if width < u(85) and button.id == "hud_upgrades":
+                    button.label, button.sub = "WERFT", ""
+                if width < u(85) and button.id == "hud_overdrive":
+                    button.label = "BOOST"
+        tools = [ui[key] for key in ("hud_command", "hud_energy", "hud_research") if key in ui]
+        for i, button in enumerate(tools):
+            width = min(u(132), (W - 2*margin() - 2*gap)//3)
+            button.rect.width = width
+            button.rect.centerx = (margin()+width//2 if button.id == "hud_command" else
+                                   W-margin()-width//2 if button.id == "hud_research" else W//2)
         return ui
 
     def _layout_upgrades(self):
@@ -9023,6 +9041,14 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             font = ui_kit.fit_font_box(value, 13 if index == 0 else 11, w-u(12), h//len(rows)-4)
             text(SCREEN, value, font, color, (rect.centerx, y + (2*index+1)*h//(2*len(rows))), "center")
 
+    def draw_skill_tree(self):
+        if self.skill_v2_profile is None:
+            self._ui = {}
+            return
+        view = self._live_skill_view()
+        buttons = view.draw(SCREEN, self._live_skill_preview)
+        self._ui = {key: Btn(key, rect) for key, rect in buttons.items()}
+
     def draw_settings(self):
         W, H = ui_kit.W, ui_kit.H
         m = margin()
@@ -9130,9 +9156,10 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         self.damage_fx.draw_vignette(SCREEN)
         isz = max(u(40), min(W, H) // 14)
         if not self.idle_mode:
-            hp_ratio = combat.player_hp / max(1.0, combat.max_player_hp)
+            hp_ratio = min(1., max(0., combat.player_hp / max(1.0, combat.max_player_hp)))
             if landscape:
-                bar = pygame.Rect(int(W * 0.5 - u(215)), m + u(2), u(430), u(16))
+                bw = min(u(430), W - 2*min(u(185), W//4))
+                bar = pygame.Rect((W-bw)//2, m + u(2), bw, max(20, u(22)))
             else:
                 bar = pygame.Rect(m, m + isz + u(10), W - 2 * m, u(16))
             pygame.draw.rect(SCREEN, (20, 30, 45), bar, border_radius=u(8))
@@ -9151,12 +9178,22 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 SCREEN.blit(glow, glow.get_rect(center=bar.center),
                             special_flags=pygame.BLEND_ADD)
             pygame.draw.rect(SCREEN, border_c, bar, 2, border_radius=u(8))
-            text(SCREEN, f"HÜLLE {int(combat.player_hp)} / {int(combat.max_player_hp)}",
-                 F(10), WHITE, bar.center, "center")
-            neon_text(SCREEN, f"CREDITS: {combat.credits:,}", F(12), GREEN,
+            hp = f"HÜLLE {hp_ratio:.1%} · {int(combat.player_hp):,} / {int(combat.max_player_hp):,}"
+            font = ui_kit.fit_font_box(hp, 12, bar.w-u(10), bar.h-2)
+            text(SCREEN, hp, font, (8, 13, 24) if hp_ratio > .65 else WHITE, bar.center, "center")
+            director = getattr(self, "_end_director", None)
+            if director:
+                mission = director.mission
+                status = f"BRUCH · {mission.area}/{mission.number} · {('MITTEL', 'HOCH')[mission.grade]}"
+                credits = f"NG+{mission.ng}"
+            else:
+                status = f"SEKTOR {combat.campaign_id} · STUFE {combat.stage_id:02d}"
+                credits = f"CREDITS: {combat.credits:,}"
+            right_width = max(50, W-bar.right-m-u(8)) if landscape else W//2-m
+            neon_text(SCREEN, credits, fit_font(credits, 12, right_width), GREEN,
                       (W - m, m + u(2)), "topright")
-            neon_text(SCREEN, f"SEKTOR {combat.campaign_id} · STUFE {combat.stage_id:02d}",
-                      F(10), AMBER, (W - m, m + u(24)), "topright")
+            neon_text(SCREEN, status, fit_font(status, 11, right_width), AMBER,
+                      (W - m, m + u(24)), "topright")
         else:
             state = self._idle_state()
             grace = max(0, int(idle_economy.GRACE - state["grace_seconds"]))
@@ -9181,7 +9218,9 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             r = self._research_hud_rect()
             glass_panel(SCREEN, r, accent=VIOLET, radius=10, alpha=245)
             rt = self.pve.research
-            status = f"GERÄTE · {rt.ammo_left} MUNITION · {rt.field_hp:.0f} FELD"
+            ammo = (f"IMPULS {rt.impulse_hits % 4}/4" if rt.loadout.get("ammo") == "F12"
+                    else f"{rt.ammo_left} MUNITION" if rt.loadout.get("ammo") else "KEINE MUNITION")
+            status = f"GERÄTE · {ammo} · {rt.field_hp:.0f} FELD"
             text(SCREEN, status, fit_font(status, 10, r.w-u(16)), ICE, (r.centerx,r.y+u(9)), "midtop")
             if rt.secondary:
                 text(SCREEN, rt.secondary.enemy_type, F(8), VIOLET, (r.centerx,r.y+u(24)), "midtop")
@@ -9219,11 +9258,13 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             elif cd <= 0.0:
                 state_label, state_color = "BEREIT", GREEN
             else:
-                state_label, state_color = f"{cd:.1f}s", MUTED
+                state_label, state_color = f"{cd:.1f}s", ICE
             text(SCREEN, state_label, F(9), state_color,
                  (guard.rect.centerx, guard.rect.top - u(2)), anchor="midbottom")
             if cd > 0:
-                prog = 1.0 - min(1.0, cd / 5.0)
+                runtime = getattr(self.pve, "bastion_runtime", None)
+                duration = runtime.stats.shield_ready if runtime else 5.0
+                prog = 1.0 - min(1.0, cd / duration)
                 lr = guard.rect.inflate(-u(10), -u(10))
                 pygame.draw.line(SCREEN, CYAN, (lr.x, lr.bottom - u(3)),
                                  (lr.x + int(lr.w * prog), lr.bottom - u(3)), max(2, u(2)))

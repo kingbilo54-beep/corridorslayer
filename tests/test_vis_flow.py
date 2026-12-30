@@ -52,3 +52,21 @@ class VisualFlow(unittest.TestCase):
             for i, rect in enumerate(cells):
                 self.assertEqual(rect.collidelist(cells[:i]), -1)
                 self.assertTrue(g._stage_sheet_rect.contains(rect))
+
+    def test_combat_controls(self):
+        from pve_system import PvECombat
+        g = self.game
+        g.idle_mode = False
+        g.modules.fortress_rooms = {"lab": 1}
+        g.modules.repair_cells = 1
+        g.pve = PvECombat(is_idle=False)
+        g.pve.repair_uses_left = 1
+        g.pve.champ_skills = [{"key": "nova"}] * 5
+        g.pve.champ_cd = [0.] * 5
+        for size in ((640, 360), (960, 540), (540, 960)):
+            ui.set_screen(*size)
+            controls = g._layout_hud()
+            rects = [b.rect for b in controls.values()]
+            for i, rect in enumerate(rects):
+                self.assertEqual(rect.collidelist(rects[:i]), -1)
+                self.assertTrue(pygame.Rect((0, 0), size).contains(rect))

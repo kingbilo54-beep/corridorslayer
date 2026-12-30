@@ -28,10 +28,10 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 | --- | ---: |
 | Offen | 24 |
 | Analysiert | 2 |
-| Teilweise umgesetzt | 18 |
+| Teilweise umgesetzt | 17 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 40 |
+| Umgesetzt | 41 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -244,7 +244,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **VIS-03: Sektor- und Missionsauswahl überarbeiten.** — Umgesetzt · [VIS](reports/VIS_01_09.md). Missionsauswahl mit tatsächlichen Begegnungstypen, deutschen Zuständen und skalierbaren Feldern
 
-- **VIS-04: Kampf-HUD verbessern.** — Teilweise umgesetzt · [Nachweis oder Bezug](main.py). Boss-HUD und Kampfhinweise sind vorhanden. Ein vollständiger Abnahmestand ist nicht dokumentiert.
+- **VIS-04: Kampf-HUD verbessern.** — Umgesetzt · [VIS](reports/VIS_01_09.md). Kampf-HUD mit Hüllenquote, Einsatzstatus und platzsparender Bedienung
 
 - **VIS-05: Typografie vereinheitlichen.** — Abgeschlossen · [Nachweis oder Bezug](tests/test_synthwave_ui.py). Schriftarten und Lizenzen liegen lokal vor. Tests prüfen die eingebundenen Dateien und Rollen.
 
