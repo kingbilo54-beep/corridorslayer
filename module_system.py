@@ -250,6 +250,8 @@ class FortressModules:
         self.endless = endless_system.empty()
         import mode_series
         self.series = mode_series.empty()
+        import endgame
+        self.endgame = endgame.empty()
         self.interior_crew = []
         if not self.modules:
             self.modules = {
@@ -688,6 +690,8 @@ class FortressModules:
             endless = endless_system.clean(data.get("endless"))
             import mode_series
             series = mode_series.clean(data.get("series"))
+            import endgame
+            galaxy = endgame.clean(data.get("endgame"))
             crew = interior_crew.clean(data.get("interior_crew"), room_levels.get("crew_quarters", 0))
             raw_levels = data.get("levels", {})
             if not isinstance(raw_levels, dict):
@@ -768,6 +772,7 @@ class FortressModules:
         self.interior_expeditions = expeditions
         self.endless = endless
         self.series = series
+        self.endgame = galaxy
         self.interior_crew = crew
         for key, level in module_levels.items():
             self.modules[key].level = level
@@ -815,6 +820,7 @@ class FortressModules:
                 "interior_expeditions": self.interior_expeditions,
                 "endless": self.endless,
                 "series": self.series,
+                "endgame": self.endgame,
                 "interior_crew": self.interior_crew,
                 "saved_at": time.time(),
                 "play_time_s": float(self.play_time_s),

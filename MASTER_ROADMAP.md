@@ -24,12 +24,12 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 
 | Status | Anzahl |
 | --- | ---: |
-| Offen | 30 |
+| Offen | 29 |
 | Analysiert | 2 |
 | Teilweise umgesetzt | 23 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 29 |
+| Umgesetzt | 30 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -216,7 +216,9 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 ### END – Endgame
 
-- **END-01: Mittleren Schwierigkeitsgrad entwickeln.** — Offen · [Nachweis oder Bezug](campaign_system.py). Keine separate mittlere Schwierigkeitsstufe nachgewiesen.
+[Gemeinsame Entscheidungsvorlage END-01 bis END-08](reports/END_01_08_KONZEPT.md) · Freigegebene Grundlage. Die Zahlen bleiben vorläufig.
+
+- **END-01: Mittleren Schwierigkeitsgrad entwickeln.** — Umgesetzt · [Endgame](reports/END_01_08_KONZEPT.md). Mittel mit eigenem Profilfortschritt und zwei Routen
 
 - **END-02: Hohen Schwierigkeitsgrad entwickeln.** — Offen · [Nachweis oder Bezug](campaign_system.py). Keine separate hohe Schwierigkeitsstufe nachgewiesen.
 
