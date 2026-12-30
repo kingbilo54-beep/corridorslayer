@@ -11,6 +11,7 @@ class SoundSystem:
     def __init__(self):
         self.enabled = True
         self.muted = False
+        self.volume = 100
         self._built = False
         self.sounds = {}
 
@@ -88,15 +89,24 @@ class SoundSystem:
         self.sounds["victory"] = [self._to_sound(self._seq([523.25, 659.25, 783.99, 1046.50], 0.15, 0.55, "square"))]
 
     # ---------- öffentliche API ----------
+    def set_volume(self, percent):
+        self.volume = max(0, min(100, int(percent)))
+        if pygame.mixer.get_init():
+            pygame.mixer.music.set_volume(self.volume / 100)
+            if not self.volume:
+                for pool in self.sounds.values():
+                    for sound in pool:
+                        sound.stop()
+
     def play(self, name, volume=1.0):
-        if not self.enabled or self.muted:
+        if not self.enabled or self.muted or not self.volume:
             return False
         self._ensure_built()
         pool = self.sounds.get(name)
         if not pool:
             return False
         snd = random.choice(pool)
-        snd.set_volume(max(0.0, min(1.0, volume)))
+        snd.set_volume(max(0.0, min(1.0, volume)) * self.volume / 100)
         snd.play()
         return True
 
@@ -113,12 +123,13 @@ class SoundSystem:
         return False
 
     def _play_music(self, filename):
-        if not self.enabled or self.muted:
+        if not self.enabled or self.muted or not self.volume:
             return False
         try:
             if pygame.mixer.get_init() is None:
                 pygame.mixer.init()
             pygame.mixer.music.load(filename)
+            pygame.mixer.music.set_volume(self.volume / 100)
             pygame.mixer.music.play()
             return True
         except Exception:
@@ -135,6 +146,9 @@ class SoundSystem:
         self.muted = not self.muted
         if self.muted:
             self.stop_music(150)
+            for pool in self.sounds.values():
+                for sound in pool:
+                    sound.stop()
         return self.muted
 
 

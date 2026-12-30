@@ -4254,8 +4254,9 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         except Exception as e:
             _log.warning("ui_prefs.json unlesbar, Einstellungen zurueckgesetzt: %s", e)
             self.prefs = {}
-        if self.prefs.get("muted"):
-            SFX.muted = True
+        SFX.muted = bool(self.prefs.get("muted"))
+        level = self.prefs.get("volume", 100)
+        SFX.set_volume(level if type(level) is int else 100)
 
     def _save_prefs(self):
         try:
@@ -5933,6 +5934,10 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 self.state = self.settings_return_state
             elif bid == "set_sound":
                 self._toggle_sound()
+            elif bid in ("set_quieter", "set_louder"):
+                SFX.set_volume(SFX.volume + (10 if bid == "set_louder" else -10))
+                self.prefs["volume"] = SFX.volume
+                self._save_prefs()
             elif bid == "set_full":
                 self._toggle_fullscreen()
             elif bid == "set_debug":
@@ -8359,9 +8364,8 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         ui = {}
         isz = icon_touch()
         ui["set_back"] = Btn("set_back", pygame.Rect(m, m, isz, isz), icon="back", accent=VIOLET)
-        bh = int(btn_h() * 1.15)
-        y = m + isz + u(40)
-        rows = [("set_sound", "SOUND", "Effekte & Sieg-Musik")]
+        y = m + isz + u(12)
+        rows = [("set_sound", "SOUND", f"Effekte & Sieg-Audio · {SFX.volume} %")]
         if not IS_ANDROID:
             rows.append(("set_full", "VOLLBILD", "Fenster / Vollbild umschalten"))
         rows.append(("set_debug", "DEBUG MODUS", "Entwicklerwerkzeuge (Desktop)"))
@@ -8370,9 +8374,19 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                          "Gegner, Bosse, Assets und Kampfmechaniken prüfen"))
         rw = min(W - 2 * m, u(560))
         rx = (W - rw) // 2
+        gap = max(5, u(8))
+        bh = min(btn_h(), (H - y - u(58))//len(rows) - gap)
         for bid, lab, sub in rows:
-            ui[bid] = Btn(bid, pygame.Rect(rx, y, rw, bh), lab, sub, VIOLET)
-            y += bh + u(12)
+            rect = pygame.Rect(rx, y, rw, bh)
+            if bid == "set_sound":
+                side = max(44, u(56))
+                rect.inflate_ip(-2*(side+gap), 0)
+                for key, x, label, enabled in (
+                        ("set_quieter", rx, "−", SFX.volume > 0),
+                        ("set_louder", rx+rw-side, "+", SFX.volume < 100)):
+                    ui[key] = Btn(key, pygame.Rect(x, y, side, bh), label, "", CYAN, enabled=enabled)
+            ui[bid] = Btn(bid, rect, lab, sub, VIOLET)
+            y += bh + gap
         self._settings_rows_end = y
         return ui
 
@@ -9052,7 +9066,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             if bid.startswith("set_") and bid != "set_back":
                 draw_compact_btn(SCREEN, b, pressed=self._pressed(bid))
                 if bid in toggles:
-                    trect = pygame.Rect(b.rect.right - u(66) - u(12), b.rect.centery - u(14), u(56), u(28))
+                    trect = pygame.Rect(b.rect.right - u(46), b.rect.centery - u(10), u(38), u(20))
                     draw_toggle(SCREEN, trect, toggles.get(bid, False))
         draw_compact_icon_btn(SCREEN, self._ui["set_back"], pressed=self._pressed("set_back"))
         info_y = getattr(self, "_settings_rows_end", H // 2) + u(10)

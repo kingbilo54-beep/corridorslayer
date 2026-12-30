@@ -78,3 +78,21 @@ class VisualFlow(unittest.TestCase):
             font = ui.fit_font_box(text, 12, size[0]//2, 20)
             self.assertLessEqual(font.size(text)[0], size[0]//2)
             self.assertLessEqual(font.get_height(), 20)
+
+    def test_audio(self):
+        from unittest.mock import Mock, patch
+        from sound_system import SoundSystem
+        audio = SoundSystem()
+        audio._built = True
+        effect = Mock()
+        audio.sounds["click"] = [effect]
+        with patch("pygame.mixer.get_init", return_value=None):
+            audio.set_volume(40)
+            self.assertTrue(audio.play("click", .5))
+            effect.set_volume.assert_called_once_with(.2)
+            audio.set_volume(-1)
+            self.assertFalse(audio.play("click"))
+            audio.set_volume(120)
+            self.assertEqual(audio.volume, 100)
+            audio.toggle_mute()
+            self.assertFalse(audio.play("click"))
