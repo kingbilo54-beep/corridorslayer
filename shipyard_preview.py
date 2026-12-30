@@ -77,8 +77,8 @@ def _values(combat, kind, key):
                 ("Hauptwaffen-DPS", combat.cannon_dps(), "", 1),
                 ("Drohnen-DPS", combat.drone_dps(), "", 1))
     if key == "hangar":
-        count = pve_system.hangar_drone_count(
-            combat.hangar_level, combat.mod("extra_drones", 0))
+        count = (combat.drone_runtime.stats.count if combat.drone_runtime else
+                 pve_system.hangar_drone_count(combat.hangar_level, combat.mod("extra_drones", 0)))
         return (("Drohnen", count, "", 0),
                 ("Drohnen-DPS", combat.drone_dps(), "", 1),
                 ("Hangar-Schadensbonus", (combat.hangar_drone_damage_mult() - 1) * 100, "%", 1))
@@ -98,6 +98,7 @@ def comparison(game, kind, key=None):
     profile = getattr(game, "skill_v2_profile", None)
     state = (game.modules.ship_hull_level,
              tuple((k, m.level) for k, m in game.modules.modules.items()),
+             tuple(game.modules.interior_hangar_slots), game.modules.hangar_interior_rank,
              game.rpg.level, repr(game.rpg.stat_bonuses()),
              repr(getattr(profile, "ranks", None)),
              repr(game.summon.equipped_heroes()), repr(game.summon.collection_mods()))

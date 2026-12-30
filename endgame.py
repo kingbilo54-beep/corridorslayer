@@ -44,10 +44,20 @@ class Mission:
 
     @property
     def pause(self):
-        return 1. if self.grade else 3.
+        return (1. if self.grade else 3.) / (1 + .10 * self.ng)
+
+    @property
+    def heavy_multiplier(self):
+        return 3.0 if self.grade and self.area == 5 and self.boss else 1.0
+
+    @property
+    def rift_interval(self):
+        return 9.0 - .4 * self.ng
 
     def scaled(self, hp, damage):
-        return round(hp * (1 + .01 * self.ng)), round(damage * (1 + .004 * self.ng))
+        # The optional cycle is fixed by the selected grade, independent of the ship.
+        damage_step = .35 if self.boss else .18
+        return round(hp * (1 + .06 * self.ng)), round(damage * (1 + damage_step * self.ng))
 
     def normal_stats(self, hp, damage):
         hp *= 1.15 if self.grade else .85

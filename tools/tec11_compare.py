@@ -10,8 +10,6 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tools import probe_mod01_build_diversity as builds
 from tools.probe_mod01_concept import make_combat
-import hull_progression as hull
-import rpg_config as cfg
 import pve_system as pve
 from endgame_combat import Director
 from endgame import Mission
@@ -23,33 +21,7 @@ LATE = Loadout(hull=10, cannon=11, drive=12, shield=12, hull_module=18,
                reactor=11, hangar=12, radar=12, repair=13, player=40)
 MAX = replace(builds.GEAR["r12"], cannon=15, drive=15, reactor=15, hangar=15,
               shield=15, hull_module=27, repair=15, radar=15)
-OLD_HP, OLD_CANNON = hull.armor_bonus, cfg.cannon_base_damage
 R9 = replace(MID, hull=9, cannon=10, shield=11, hull_module=14, player=32)
-
-
-def armor(level):
-    return OLD_HP(level) if level <= 15 else round(OLD_HP(15) * 1.20**(min(27, level)-15))
-
-
-def cannon(level, base, factor):
-    return OLD_CANNON(min(level, 11), base, factor) * 1.45**max(0, level-11)
-
-
-def armor_c(level):
-    if level <= 18:
-        return armor(level)
-    return round(armor(18) * 1.10**(min(27, level)-18))
-
-
-def variant(stack, curve):
-    stack.enter_context(patch.object(pve.SFX, "play", return_value=False))
-    if curve == "A":
-        return
-    if curve not in ("B", "C"):
-        raise ValueError(curve)
-    stack.enter_context(patch.object(hull, "armor_bonus", armor_c if curve == "C" else armor))
-    stack.enter_context(patch.object(cfg, "cannon_base_damage", cannon))
-    stack.enter_context(patch.object(pve, "cannon_base_damage", cannon))
 
 
 def full_nexus(_tree):
@@ -74,10 +46,10 @@ def champions(c):
 
 
 def run(gear, sector, tree="A", points=24, ng=0, high=False, guard=True,
-        curve="A", seed=1901, pressure=False, area=5, precision=True, skills=True):
+        seed=1901, area=5, precision=True, skills=True):
     random.seed(seed)
     with ExitStack() as stack:
-        variant(stack, curve)
+        stack.enter_context(patch.object(pve.SFX, "play", return_value=False))
         if gear == MAX:
             stack.enter_context(patch.dict(builds.GEAR, r12=gear))
             if tree == "full":
@@ -91,21 +63,14 @@ def run(gear, sector, tree="A", points=24, ng=0, high=False, guard=True,
         c.spawn_timer = 0.
         if high:
             Director(Mission(area, 6, 1, ng, precision)).start(c)
-        if pressure and high and area == 5:
-            apply = c._apply_player_damage
-            def incoming(raw, x, y, **context):
-                boss = c.boss_ref
-                if boss and context.get("source") is boss:
-                    if context.get("attack_kind") == "contact" and boss.boss_sequence_key == "centaur_charge":
-                        raw *= 3
-                    elif context.get("attack_kind") == "area" and context.get("event_id", (None,))[0] == "end_phase":
-                        raw *= 3
-                return apply(raw, x, y, **context)
-            c._apply_player_damage = incoming
         metrics, damage = builds.instrument(c)
         for tick in range(120*30):
             boss = c.boss_ref
             if boss and guard:
+                if high and c.endgame_director.rift_pressure and not (precision and area == 5):
+                    remaining = c.endgame_director.rift_pressure[0]
+                    if remaining <= .35:
+                        c.activate_shield_guard()
                 state = boss.mantis_state or boss.dreadmaw_state
                 if high and area in (1, 3):
                     c.main_fire_enabled = not (state and state.stage in ("prepare", "hold", "active"))
@@ -136,8 +101,7 @@ def replay_winners():
     rows = [row for row in json.loads(path.read_text(encoding="utf-8")) if row["seed"] == 1901]
     for row in rows:
         row["snapshots"] = {"15:1": row["snapshots"]["15:1"]}
-    with ExitStack() as stack:
-        variant(stack, "C")
+    with patch.object(pve.SFX, "play", return_value=False):
         for result in replay(rows):
             print("R9 replay", result["strategy"], result["control"], result["won"],
                   result["seconds"], result["hp"])
@@ -145,34 +109,13 @@ def replay_winners():
 
 if __name__ == "__main__":
     replay_winners()
-    for curve in "ABC":
-        for gear, sector in ((R9, 15), (LATE, 15), (MAX, 15)):
-            print("Final", curve, gear.hull, run(gear, sector, curve=curve))
-        for tree in ("A", "B", "D"):
-            for guard in (False, True):
-                print("High", curve, tree, guard, run(MAX, 15, tree, ng=10, high=True,
-                      curve=curve, guard=guard, pressure=curve != "A"))
-        print("High R10", curve, run(LATE, 15, high=True, curve=curve, pressure=curve != "A"))
-    print("NG+1 R10", run(LATE, 15, ng=1))
-    for curve in "AC":
-        for skills in (False, True):
-            print("Champion", curve, skills, run(MAX, 15, high=True, ng=10, curve=curve,
-                  skills=skills))
-    for curve in "AC":
-        for guard in (True, False):
-            print("Full", curve, guard, run(MAX, 15, tree="full", high=True, ng=10, curve=curve,
-                  guard=guard, pressure=curve == "C"))
-    for area in range(1, 6):
-        print("No tactics", area, run(MAX, 15, high=True, ng=10, area=area, guard=False, curve="C"))
-        print("Live", area, run(MAX, 15, high=True, ng=10, area=area))
+    for gear in (R9, LATE, MAX):
+        print("Final", gear.hull, run(gear, 15))
+    for tree in ("A", "B", "D", "full"):
         for ng in (0, 10):
-            print("Precision", area, ng, run(MAX, 15, "A", ng=ng, high=True, area=area,
-                  curve="C", pressure=True))
+            for guard in (False, True):
+                print("High", tree, ng, guard, run(MAX, 15, tree, ng=ng, high=True, guard=guard))
+    for area in range(1, 6):
+        print("NG+10", area, run(MAX, 15, high=True, ng=10, area=area))
     for guard in (False, True):
-        for tree in ("A", "B"):
-            print("High normal pressure", tree, guard, run(MAX, 15, tree, ng=10, high=True,
-                  guard=guard, curve="C"))
-    for seed in (1901, 1902, 1903):
-        for guard in (False, True):
-            print("R10 High", seed, guard, run(LATE, 15, high=True, guard=guard, curve="C",
-                  pressure=True, seed=seed))
+        print("R10 High", guard, run(LATE, 15, high=True, guard=guard))

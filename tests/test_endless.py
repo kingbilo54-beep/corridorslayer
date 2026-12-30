@@ -273,6 +273,28 @@ class CombatTests(unittest.TestCase):
         self.assertEqual(d.index,1)
         d.stop(c)
 
+    def test_old_checkpoint_resumes_with_same_hull_fraction(self):
+        import json
+        from skilltree_v2.arsenal import Loadout
+        from pve_system import PvECombat
+        gear = Loadout(hull=12, hull_module=27, player=60, cannon=15, hangar=15)
+        c = PvECombat(False)
+        c.enable_arsenal({}, gear, captain_hull_factor=1.12)
+        c.shield_guard_cd = 3.5
+        snapshot = ec.capture(c, "old")
+        snapshot.pop("max_player_hp")
+        snapshot["combat"]["player_hp"] = 55781899.264 * .43
+        ec.restore(c, json.loads(json.dumps(snapshot)), "old")
+        self.assertAlmostEqual(c.player_hp/c.max_player_hp, .43)
+        self.assertEqual(c.shield_guard_cd, 3.5)
+        fresh = ec.capture(c, "old")
+        ec.restore(c, fresh, "old")
+        self.assertAlmostEqual(c.player_hp/c.max_player_hp, .43)
+        fresh["max_player_hp"] = 0
+        with self.assertRaises(ValueError):
+            ec.restore(c, fresh, "old")
+        self.assertAlmostEqual(c.player_hp/c.max_player_hp, .43)
+
     def test_checkpoint_roundtrip_preserves_cooldowns(self):
         c,d=self.combat()
         d.stop(c)

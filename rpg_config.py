@@ -46,6 +46,10 @@ MAIN_CANNON_BASE_DAMAGE = 19.2
 MAIN_CANNON_EARLY_GROWTH = 1.22
 MAIN_CANNON_LATE_GROWTH = 1.94
 MAIN_CANNON_EARLY_PURCHASES = 3
+MAIN_CANNON_LATE_PURCHASES = 7
+MAIN_CANNON_END_GROWTH = 1.45
+DRONE_END_GROWTH = 1.65
+DRONE_END_RANK_BONUS = .30
 
 
 def drive_fire_rate_multiplier(level):
@@ -59,13 +63,25 @@ def cannon_base_damage(level, base_damage, level_multiplier):
     purchases = max(0, int(level) - 1)
     return (MAIN_CANNON_BASE_DAMAGE
             * MAIN_CANNON_EARLY_GROWTH ** min(purchases, MAIN_CANNON_EARLY_PURCHASES)
-            * MAIN_CANNON_LATE_GROWTH ** max(0, purchases - MAIN_CANNON_EARLY_PURCHASES))
+            * MAIN_CANNON_LATE_GROWTH ** min(MAIN_CANNON_LATE_PURCHASES,
+                                              max(0, purchases - MAIN_CANNON_EARLY_PURCHASES))
+            * MAIN_CANNON_END_GROWTH ** max(0, purchases - MAIN_CANNON_EARLY_PURCHASES
+                                            - MAIN_CANNON_LATE_PURCHASES))
 
 
 def support_cannon_base_damage(level, base_damage, level_multiplier):
     """Bisherige Grundkurve für Drohnen und unterstützende Fähigkeiten."""
     return (float(base_damage) * float(level_multiplier) ** (max(1, int(level)) - 1)
             * BAL_PLAYER_DMG)
+
+
+def drone_damage_factor(cannon, level_multiplier, mastery=0):
+    """Late offensive drone growth relative to the unchanged support curve."""
+    steps = max(0, min(15, int(cannon)) - 11)
+    if not steps:
+        return 1.0
+    return (DRONE_END_GROWTH / level_multiplier) ** steps * (
+        1 + DRONE_END_RANK_BONUS * mastery * steps / 4)
 
 
 def hangar_drone_count(level, extra=0):

@@ -48,7 +48,7 @@ def check(game):
     import pve_system as pve
     import shipyard_preview
     previews = []
-    for cannon, expected in ((11, 5494), (12, 10659)):
+    for cannon, expected in ((11, 5494), (12, 7967)):
         configure_game(game, cannon, 12)
         combat = game.pve
         assert combat.max_player_hp == combat.player_hp

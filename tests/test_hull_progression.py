@@ -16,14 +16,17 @@ from skilltree_v2.arsenal import Loadout
 class HullProgressionTests(unittest.TestCase):
     def test_base_and_gains_increase_without_time_or_player_level(self):
         self.assertEqual(hp.maximum_hp(1, 1), 1000)
-        for bonus, cap in ((hp.hull_bonus, hp.HULL_MAX_LEVEL),
-                           (hp.armor_bonus, hp.ARMOR_MAX_LEVEL)):
-            gains = [bonus(n + 1) - bonus(n) for n in range(1, cap)]
+        for bonus, start, cap in ((hp.hull_bonus, 1, hp.HULL_MAX_LEVEL),
+                                  (hp.armor_bonus, 1, 15),
+                                  (hp.armor_bonus, 15, 18),
+                                  (hp.armor_bonus, 18, hp.ARMOR_MAX_LEVEL)):
+            gains = [bonus(n + 1) - bonus(n) for n in range(start, cap)]
+            self.assertTrue(all(gain > 0 for gain in gains))
             self.assertTrue(all(b > a for a, b in zip(gains, gains[1:])))
         self.assertEqual(hp.hull_bonus(2), 80)
         self.assertEqual(hp.armor_bonus(2), 100)
-        self.assertGreater(hp.armor_bonus(20) - hp.armor_bonus(19), 50_000)
-        self.assertGreater(hp.armor_bonus(hp.ARMOR_MAX_LEVEL), 3_000_000)
+        self.assertEqual(hp.armor_bonus(20) - hp.armor_bonus(19), 22_796)
+        self.assertEqual(hp.armor_bonus(hp.ARMOR_MAX_LEVEL), 488_654)
 
     def test_percentage_and_flat_bonuses_are_applied_once(self):
         expected = (1000 + hp.hull_bonus(12) + hp.armor_bonus(19) + 35 + 60) * 1.416

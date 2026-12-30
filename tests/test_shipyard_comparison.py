@@ -71,6 +71,31 @@ class ShipyardComparisonTests(unittest.TestCase):
                 for metric, (_, value, _, _) in zip(metrics, actual):
                     self.assertAlmostEqual(metric.following, value)
 
+    def test_late_preview_shows_new_hull_and_weapon_values(self):
+        game = self.game
+        from skilltree_v2 import live_profile
+        self.addCleanup(setattr, game, "skill_v2_profile", game.skill_v2_profile)
+        game.skill_v2_profile = live_profile.load_state(live_profile.new_state("tec11-preview"))
+        game.modules.cosmetic_hull = 12
+        for key in game.modules.modules:
+            game.modules.get(key).level = 15
+        game.modules.get("huelle").level = 26
+        game.modules.get("kanonen").level = 14
+        game._sync_modules_to_combat(new_round=True, prepare_visuals=False)
+        hull = shipyard_preview.comparison(game, "module", "huelle")[0]
+        cannon, _, drones = shipyard_preview.comparison(game, "module", "kanonen")
+        self.assertAlmostEqual(hull.current, game.pve.max_player_hp)
+        self.assertAlmostEqual(cannon.current, game.pve.cannon_damage)
+        self.assertAlmostEqual(drones.current, game.pve.drone_dps())
+        self.assertAlmostEqual(cannon.following / cannon.current, 1.45)
+        self.assertAlmostEqual(drones.following / drones.current, 1.65)
+        game.modules.get("huelle").level = 27
+        game.modules.get("kanonen").level = 15
+        game._sync_modules_to_combat(new_round=True, prepare_visuals=False)
+        self.assertAlmostEqual(hull.following, game.pve.max_player_hp)
+        self.assertAlmostEqual(cannon.following, game.pve.cannon_damage)
+        self.assertAlmostEqual(drones.following, game.pve.drone_dps())
+
     def test_ship_selection_previews_before_purchase(self):
         game = self.game
         game.modules.get("antrieb").level = 2

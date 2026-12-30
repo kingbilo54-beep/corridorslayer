@@ -6,7 +6,7 @@ import sys
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from tools.tec11_compare import MAX, builds, champions, variant
+from tools.tec11_compare import MAX, builds, champions
 from tools.probe_mod01_concept import controls
 import endless_combat as ec
 import endless_system as es
@@ -153,9 +153,9 @@ def expedition(c):
             route.reward()[:2] if route.done else None)
 
 
-def measure(curve, tree, fn, *args):
+def measure(tree, fn, *args):
     with ExitStack() as stack:
-        variant(stack, curve)
+        stack.enter_context(patch.object(pve.SFX, "play", return_value=False))
         stack.enter_context(patch.dict(builds.GEAR, r12=MAX))
         random.seed(SEED)
         c = builds.configure(tree, "r12")
@@ -166,10 +166,9 @@ def measure(curve, tree, fn, *args):
 
 
 if __name__ == "__main__":
-    for curve in "ABC":
-        for tree in ("A", "B"):
-            print("Rush", curve, tree, measure(curve, tree, finite, series.rush), flush=True)
-            print("Endless", curve, tree, measure(curve, tree, endless, 91, 20), flush=True)
-        for mode in (series.defense, series.anomalies):
-            print(mode.KEY, curve, measure(curve, "A", finite, mode), flush=True)
-        print("Expedition", curve, measure(curve, "A", expedition), flush=True)
+    for tree in ("A", "B"):
+        print("Rush", tree, measure(tree, finite, series.rush), flush=True)
+        print("Endless", tree, measure(tree, endless, 91, 20), flush=True)
+    for mode in (series.defense, series.anomalies):
+        print(mode.KEY, measure("A", finite, mode), flush=True)
+    print("Expedition", measure("A", expedition), flush=True)

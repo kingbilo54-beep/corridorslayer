@@ -1,6 +1,44 @@
 # TEC-11 · Entscheidungsvorlage zur Gesamtbalance
 
-## Umsetzungsstand · NG+-Finale und Vergleich B/C
+## Technischer Abschluss · Produktivstand
+
+**A und C sind aktiv.** Das erste Finale und die NG+-Untergrenze aus A bleiben erhalten. Für die Panzerung gilt bis P15 der bisherige Bonus, P16–18 jeweils ×1,20 und P19–27 jeweils ×1,10 auf den kumulierten Bonus mit Rundung an P18. P27 liefert 488.654 Basis-HP. Kanone 1 startet mit 19,2, bis K4 gilt ×1,22, K5–11 ×1,94, K12–15 ×1,45. Der Grundschaden bei K15 beträgt 15.939,14. Am Nullpunkt auf Hoch gelten ×3 auf Sturmangriff und Phasenstoß. Der Sturm behält seinen bisherigen Faktor ×1,85. Die Sonderregel gilt für beide Formen. Die Bedingungen hängen nur von Begegnung, Grad und NG+ ab.
+
+**Optionale Bruchgalaxie.** NG+0 bleibt abgesehen vom Nullpunkt unverändert. Für Grad n von 1 bis 10 gilt HP ×(1 + 0,06n), Schaden ×(1 + 0,35n) bei Bossen bzw. ×(1 + 0,18n) bei regulären Gegnern. Die Pause zwischen Angriffen wird durch 1 + 0,10n geteilt. Bosskämpfe erhalten einen Rissstoß nach 2 s und danach alle 9 − 0,4n s aktiver Gefechtszeit. Der markierte Kreis mit Radius 68 warnt 2 s auf Mittel bzw. 1,5 s auf Hoch. Ein Kontakt verursacht das Dreifache des jeweiligen Bossbasisschadens vor Abwehr. Der Rissstoß unterbricht weder die Angriffsfolge noch schützt er den Boss. Transformation und Phasenstoß haben Vorrang. Die Karte zeigt die festen Bossfaktoren und den Abstand. Auf NG+10 hat der Astralkentaur auf Hoch 1.320.000 HP je Form und 36.900 Basisschaden.
+
+**Offensive Drohnen.** Ab K12 wächst der reine Drohnenschaden um Faktor 1,65 je Kauf statt 1,20. Zusätzlich gilt für D1-Rang r der Faktor 1 + 0,075 × r × max(0, K−11). Bei K15 und D1 Rang 3 ergibt das ×1,90 zusätzlich zum bisherigen D1-Bonus. Die Steigerung betrifft die offensiven Rollen und den Staffelschlag. Jäger, Bomber und Belagerung behalten ihre Rollenfaktoren, Schussintervalle, Zielwahl und Wirkungsgrenzen. Schutz, Stör und Technik erhalten keine zusätzlichen Schüsse. Die gemeinsame Unterstützungsbasis und Referenzwerte der übrigen Nexus-Bäume bleiben getrennt. K11 und darunter bleiben unverändert.
+
+**Kompatibilität.** Die Werft verwendet die Kampfformeln für aktuelle und nachfolgende Werte. Die Hangarvorschau berücksichtigt die tatsächliche Flottenstärke einschließlich Leihdrohne. Ausrüstung, Guthaben, Freischaltungen, Rekorde und V3-Preise bleiben erhalten. Neue Prüfpunkte speichern die maximale Hülle. Für alte Prüfpunkte ohne Maximalwert rekonstruiert der gemeinsame Ladepfad die frühere Hülle anhand der Ausrüstung und erhält den verbleibenden Anteil. Ein Altprüfpunkt mit 43 % Hülle bleibt nach Wiederaufnahme bei 43 %. Die Signatur, Cooldowns und Abrechnung bleiben gültig. Das gilt für Expeditionen, Endless und die drei endlichen Serien.
+
+### Abnahme · Automatisierte PvE-Proben
+
+30 Hz, Seed 1901, feste Position. Die Einzelproben verwenden denselben Ausrüstungsstand wie Abschnitt 3. R12 nutzt die dort beschriebene gemischte Flotte und das Fünferteam. Die Steuerung reserviert den Schildimpuls für den Sturmangriff bei freiwilliger Präzision. Das sind keine manuellen Spieltests.
+
+| Profil | Hülle | Finale 15/15 NG+0 | Resthülle |
+|---|---:|---:|---:|
+| R9/K10/P14 | 103.000 | 62,80 s | 78,65 % |
+| R10/K11/P18 | 287.684 | 33,80 s | 96,37 % |
+| R12/K15/P27 | 857.136 | 14,57 s | 99,86 % |
+
+Alle drei aufgezeichneten R9-Siegprofile aus den V3-Kaufpfaden gewannen beim erneuten Test mit reaktivem Impuls. Ohne Impuls gewann nur das defensive Profil. Das R10-Schiff gewann am Nullpunkt auf Hoch mit Impuls in 62,43 s mit 42,37 % Resthülle. Ohne Impuls verlor es nach 53,37 s. Der reguläre Kampagnenstart mit der separaten R12/P10-Referenz und 6 SP Arsenal ergab 59.894 HP sowie 5.494 und 7.967 normale Treffer nach Panzerung mit K11 bzw. K12. Die Werftvorschau und der tatsächliche Ausrüstungswechsel stimmen überein.
+
+| Nullpunkt Hoch, R12 | Zeit | Resthülle | Präzision | Erfasster Drohnenschaden |
+|---|---:|---:|---|---:|
+| NG+0 Arsenal 24 SP | 21,23 s | 97,00 % | Ja | 20.672 |
+| NG+10 Arsenal 24 SP | 25,70 s | 92,52 % | Ja | 38.761 |
+| NG+10 Bastion 24 SP | 36,30 s | 89,73 % | Nein | 93.997 |
+| NG+10 Drohnenkommando 24 SP | 34,30 s | 22,59 % | Nein | 162.846 |
+| NG+10 gemischt 90 SP | 22,43 s | 100 % | Ja | 75.728 |
+
+Die 90-SP-Verteilung ist A36/D24/B12/U6/K6/L6. Ohne aktive Championfähigkeiten endete derselbe 90-SP-Build auf NG+0 mit 99,23 % und auf NG+10 mit 73,53 % Resthülle. Die vier übrigen Gebietsfinale auf Hoch bei NG+10 gewann das 24-SP-Arsenal in 21,27 / 31,87 / 26,90 / 52,03 s. Drei der vier Präzisionsziele gelangen, die Rollabwehr am Glutstrom blieb offen. Der direkte offensive Drohnenwert steigt gegenüber der C-Probe von 504 auf 1.802 bei Arsenal und von 553 auf 3.165 bei Drohnenkommando. Die Erfassung kann Übertreffer enthalten. Ohne aktive Championfähigkeiten sank die Resthülle bei Arsenal von 97,33 % auf NG+0 über 81,32 % auf NG+5 auf 63,61 % auf NG+10. Aktive Heilung kann Verluste ausgleichen. In der Meisterserie gewann Arsenal sieben Kämpfe in 141,77 s, Drohnenkommando in 185,37 s. Beide erreichten fünf Siegel. Drohnenkommando erzielte im Abschnitt W91–100 909.812 direkten Drohnenschaden und 22.560 Flächenschaden gegenüber 1.481.318 Kanonenschaden. Die 740,93 s ergaben 8.778 Credits und zwei Cores. Der Abschnitt begann mit voller Hülle.
+
+**Vollständige Regression.** 1.047 von 1.047 Tests bestanden in 264,95 s mit python -B -m unittest discover -s tests -q und temporärem Datenordner. Der erste Lauf fand die veraltete Annahme durchgehend steigender absoluter Panzerungsgewinne. Der korrigierte Test prüft die drei Abschnitte und die konkreten Grenzwerte.
+
+**Manuelle Beta-Abnahme.** Prüfen, ob Rissstoß und Sturm für verschiedene Positionen und Touch rechtzeitig erkennbar sind. Besonders die Rollabwehr im Glutstrom und das zweite Sturmfenster bei Bastion und Drohnenkommando auf NG+10 prüfen. Die automatisierte Steuerung verfehlte dort die Präzision. Heilung und Schutz beim vollen Nexus, kontinuierliche Versorgung in langen Serien sowie die Wahl zwischen Jäger, Bomber und Belagerung mit Modulen beobachten. R8/R10 und Championzeiten wurden nicht neu simuliert. Die letzten V3-Messungen bleiben die wirtschaftliche Referenz.
+
+[Einzelkämpfe](../tools/tec11_compare.py) · [Serien](../tools/tec11_series.py) · [Kampagnenstart](../tools/playtest_final_curve.py) · [Werftprüfung](../tests/test_shipyard_comparison.py) · [Prüfpunkte](../expedition_checkpoint.py)
+
+## Frühere Entscheidung · NG+-Finale und Vergleich B/C
 
 **A ist produktiv.** Nur der Astralkentaur in 15/15 erhält die beiden NG+-Untergrenzen aus Abschnitt 4. Sein Sturmangriff verwendet ×1,85 in beiden Formen. NG+0 behält 383.126 HP pro Form und 1.919 Basisschaden. Bei NG+1 gelten 386.957,26 und 1.926,676 vor Rundung. Das R10-Profil gewinnt bei NG+1 in 33,83 statt 13,40 s. Der Kampfabschluss bleibt mit 98,41 % Resthülle komfortabel. [Produktiver Pfad](../pve_system.py) · [Regression](../tests/test_astral_centaur_finale.py)
 
@@ -8,7 +46,7 @@
 
 ### Kontrollierte Einzelkämpfe
 
-30 Hz, automatisierte PvE-Proben, Seed 1901, feste Position. A bezeichnet den produktiven Stand einschließlich der Finalkorrektur. B und C ersetzen nur im Prozess die Panzerung und Kanone. In den ausgewiesenen Druckproben kommt für beide Varianten ×3 auf Sturmangriff und Phasenstoß am Nullpunkt auf Hoch hinzu. Alle anderen Serien verwenden ihren regulären Angriffsdruck. [Einzelkämpfe](../tools/tec11_compare.py) mit **python -B tools/tec11_compare.py**, [Serien](../tools/tec11_series.py) mit **python -B tools/tec11_series.py**. Die beiden Werkzeuge benutzen temporäre Daten und keine Profiländerungen.
+30 Hz, automatisierte PvE-Proben, Seed 1901, feste Position. A bezeichnet den produktiven Stand einschließlich der Finalkorrektur. B und C ersetzen nur im Prozess die Panzerung und Kanone. In den ausgewiesenen Druckproben kommt für beide Varianten ×3 auf Sturmangriff und Phasenstoß am Nullpunkt auf Hoch hinzu. Alle anderen Serien verwenden ihren regulären Angriffsdruck. Der Vergleich ist historisch. Die Werkzeuge verwenden inzwischen die produktiven Formeln.
 
 C übernimmt B bis P18 und die gesamte B-Kanone. Ab P19 gilt rund(207.237 × 1,10^(P−18)). Der reine Panzerungsbonus erreicht P19 227.961, P23 333.757, P26 444.231 und P27 488.654. Der letzte Kauf bringt weitere 44.423 Basis-HP bzw. 73.238 HP mit L60 und Lunara. Die Werftstufen und die übrigen Ausrüstungsparameter entsprechen Abschnitt 3.
 
@@ -64,7 +102,7 @@ Alle Serien endeten siegreich. Zitadelle, Instabilität und Expedition jeweils 1
 
 ## Frühere Entscheidungsvorlage
 
-**Ursprüngliche Empfehlung.** Zuerst den Rückgang des Finales in NG+ korrigieren. Danach die späte Panzerungs- und Kanonenkurve zusammen mit zwei gezielten Gefahren auf Hoch erproben. Das erste Finale, die frühen Ausbaustufen, die Kaufregeln und die Wirtschaft V3 bleiben in beiden Vorschlägen erhalten. Die zweite Änderung braucht vor einer Übernahme einen Test mit regulären R9-Siegprofilen und eine Prüfung der langen Modi. Die folgenden Abschnitte 1–7 dokumentieren den Stand vor der Umsetzung von A. Die aktuellen Vergleichswerte stehen oben.
+**Ursprüngliche Empfehlung.** Zuerst den Rückgang des Finales in NG+ korrigieren. Danach die späte Panzerungs- und Kanonenkurve zusammen mit zwei gezielten Gefahren auf Hoch erproben. Das erste Finale, die frühen Ausbaustufen, die Kaufregeln und die Wirtschaft V3 bleiben in beiden Vorschlägen erhalten. Die zweite Änderung braucht vor einer Übernahme einen Test mit regulären R9-Siegprofilen und eine Prüfung der langen Modi. Die folgenden Abschnitte 1–7 dokumentieren den Stand vor der Umsetzung von A.
 
 ## 1 · Hülle und tatsächlich erworbene Leistung
 

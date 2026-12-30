@@ -62,6 +62,8 @@ def unpack(v):
 
 def capture(combat, signature):
     state={"version":VERSION,"signature":signature,"combat":{},"runtimes":{}}
+    if hasattr(combat, "max_player_hp"):
+        state["max_player_hp"] = pack(combat.max_player_hp)
     for key in COMBAT_FIELDS:
         if hasattr(combat,key):
             state["combat"][key]=pack(getattr(combat,key))
@@ -96,7 +98,16 @@ def restore(combat, state, signature):
     changes=[]
     for key,value in state.get("combat",{}).items():
         if key in COMBAT_FIELDS and hasattr(combat,key):
-            changes.append((combat,key,unpack(value)))
+            decoded = unpack(value)
+            if key == "player_hp" and hasattr(combat, "max_player_hp"):
+                old_max = state.get("max_player_hp", getattr(
+                    combat, "legacy_checkpoint_max_hp", combat.max_player_hp))
+                if (type(old_max) not in (int, float) or not isfinite(old_max) or old_max <= 0
+                        or type(decoded) not in (int, float) or not isfinite(decoded)):
+                    raise ValueError("Ungültige Hülle im Einsatzprüfpunkt.")
+                if old_max != combat.max_player_hp:
+                    decoded = min(1., max(0., decoded / old_max)) * combat.max_player_hp
+            changes.append((combat,key,decoded))
     for name,values in state.get("runtimes",{}).items():
         if name not in RUNTIMES:
             continue

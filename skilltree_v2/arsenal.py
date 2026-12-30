@@ -271,9 +271,10 @@ def resolve(ranks, loadout, *, base_damage, cannon_mult, base_interval, hull_bon
     drone_damage = (0.5 * support * hangar_mult *
                     (1 + 0.06 * (loadout.reactor - 1) + loadout.collection
                      + 0.05 * d(1) + 0.04 * blocked))
-    drone = DroneStats(drone_damage * (0.35 if loan else 1.0), support_crit,
+    offensive_factor = cfg.drone_damage_factor(loadout.cannon, cannon_mult, d(1))
+    drone = DroneStats(drone_damage * offensive_factor * (0.35 if loan else 1.0), support_crit,
                        min(0.45, 0.05 * d(2)), count, loan,
-                       tuple(d(i) for i in range(1, 11)), reference)
+                       tuple(d(i) for i in range(1, 11)), reference * offensive_factor)
     return Stats(support, main, 0.05 * r(2), crit, min(2.50, 2.0 + 0.20 * r(9)),
                  support_crit, 600.0 * (1 + 0.08 * r(3)), 0.06 * r(3), r(4), r(5),
                  bool(r(7)), bool(r(8)), 0.08 * r(9), bool(r(10)), base_frequency, drone, bastion, survival,

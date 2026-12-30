@@ -13,12 +13,38 @@ class CombatProgressionTests(unittest.TestCase):
         self.assertAlmostEqual(cfg.cannon_base_damage(1, 12, 1.2), 19.2)
         for level in range(1, 15):
             ratio = cfg.cannon_base_damage(level + 1, 12, 1.2) / cfg.cannon_base_damage(level, 12, 1.2)
-            self.assertAlmostEqual(ratio, 1.22 if level < 4 else 1.94)
+            self.assertAlmostEqual(ratio, 1.22 if level < 4 else 1.94 if level < 11 else 1.45)
         self.assertAlmostEqual(cfg.support_cannon_base_damage(11, 12, 1.2), 19.2 * 1.2**10)
+
+    def test_armor_breakpoints_and_maximum(self):
+        for level, bonus in ((15, 119929), (16, 143915), (18, 207237), (19, 227961),
+                             (23, 333757), (27, 488654)):
+            self.assertEqual(hull.armor_bonus(level), bonus)
+        self.assertEqual(hull.armor_bonus(28), hull.armor_bonus(27))
+        self.assertEqual(round(hull.maximum_hp(12, 27, .472) * 1.12), 857136)
+
+    def test_late_drone_growth_is_independent_of_support_and_arsenal(self):
+        for level in (1, 10, 11, 12, 15):
+            loadout = arsenal.Loadout(cannon=level, hangar=15, reactor=15, hull=12, player=60)
+            def stats(ranks, drones):
+                return arsenal.resolve(ranks, loadout, base_damage=12, cannon_mult=1.2,
+                                       base_interval=.704, drone_ranks=drones)
+            base = stats({}, {})
+            skilled = stats({}, {"D1": 3})
+            self.assertEqual(skilled.drone, stats(arsenal.PRESETS[36], {"D1": 3}).drone)
+            self.assertEqual(base.support_damage, skilled.support_damage)
+            expected = 19.2 * 1.2**(level-1) * (1 + .33 + .354)
+            self.assertAlmostEqual(base.support_damage, expected)
+            self.assertAlmostEqual(base.drone.damage, .5 * expected * 1.32 * 1.84 *
+                                   (1.65/1.2)**max(0, level-11))
+            self.assertAlmostEqual(skilled.drone.damage / base.drone.damage,
+                                   (1.99 / 1.84) * (1 + .9 * max(0, level-11)/4))
+            self.assertEqual(base.drone.count, 6)
+            self.assertEqual(base.drone.interval(0), skilled.drone.interval(0))
 
     def test_reference_hull_and_main_damage(self):
         self.assertEqual(round(hull.maximum_hp(12, 10, cfg.player_level_bonuses(52)["hp_pct"])), 59894)
-        for cannon, expected in ((11, 5494), (12, 10659)):
+        for cannon, expected in ((11, 5494), (12, 7967)):
             with self.subTest(cannon=cannon):
                 combat = pve.PvECombat(is_idle=False, campaign_id=15, stage_id=15)
                 loadout = arsenal.Loadout(cannon=cannon, drive=10, hull=12, reactor=10,

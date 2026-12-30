@@ -182,7 +182,12 @@ class EndgameUI:
             options.extend([("end_champion", champion.title(), True), ("end_claim", "2 Shards abholen", True)])
         if options:
             row(7, options)
-        label(8.2, eg.STORIES[self._end_area-1])
+        if self._end_ng:
+            mission = self._end_mission(6)
+            label(8.2, f"Boss · HP +{6*mission.ng} % · Schaden +{35*mission.ng} % · "
+                       f"Rissstoß alle {mission.rift_interval:g} s")
+        else:
+            label(8.2, eg.STORIES[self._end_area-1])
         label(8.7, self._end_note or "Eine Route genügt · gesperrte Ziele zeigen die Voraussetzung")
 
     def _end_overlay(self, surface, transform, scale):
@@ -206,9 +211,11 @@ class EndgameUI:
             if s.link and d.protected(s.link):
                 pygame.draw.line(surface, (98, 220, 255), transform(e.x, e.y),
                                  transform(s.link.x, s.link.y), 3)
-        if d.phase_pressure:
-            zone = d.phase_pressure[1]
-            surface.blit(font.render(f"Phasenstoß · {d.phase_pressure[0]:.1f}s", True, color),
+        pulse = d.phase_pressure or d.rift_pressure
+        if pulse:
+            zone = pulse[1]
+            name = "Phasenstoß" if d.phase_pressure else "Rissstoß"
+            surface.blit(font.render(f"{name} · {pulse[0]:.1f}s", True, color),
                          transform(24, 160))
         if zone:
             pygame.draw.circle(surface, color, transform(*zone), round(68*scale), 3)

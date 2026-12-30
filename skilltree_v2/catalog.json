@@ -419,8 +419,8 @@
       "requires_any": [],
       "capstone": false,
       "concept": {
-        "Wirkung je Rang / Formel": "Schalte mit Rang 1 bei Hangar 1 eine einzelne Leihdrohne mit 35 % normaler Projektilstärke frei. Für alle offensiven Drohnen +0,05r zum Drohnenschadensbonus.",
-        "Wirkung maximal": "Leihdrohne oder reguläre Flotte, +15 Prozentpunkte",
+        "Wirkung je Rang / Formel": "Schalte mit Rang 1 bei Hangar 1 eine einzelne Leihdrohne mit 35 % normaler Projektilstärke frei. Offensive Drohnen erhalten +5 Prozentpunkte je Rang. Ab Kanone 12 zusätzlich ×(1 + 0,075 × Rang × (Kanonenstufe − 11)).",
+        "Wirkung maximal": "Leihdrohne oder reguläre Flotte, +15 Prozentpunkte und auf Kanone 15 zusätzlich ×1,90",
         "Status": "erweitern",
         "Aufwand": "mittel",
         "Andere Skills": "D4 greift erst mit regulärem Hangar.",

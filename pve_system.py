@@ -144,7 +144,7 @@ import boss_progression
 # SCHRITT 3: Globale BAL_*-Koeffizienten liegen zentral im BALANCE-Block
 # von rpg_config.py und werden nur noch importiert (Werte identisch).
 from rpg_config import (BAL_PLAYER_DMG, BAL_PLAYER_RATE,
-                        drive_fire_rate_multiplier, cannon_base_damage, support_cannon_base_damage,
+                        drive_fire_rate_multiplier, cannon_base_damage, support_cannon_base_damage, drone_damage_factor,
                         hangar_drone_count, hangar_damage_multiplier,
                         repair_regeneration, EMERGENCY_COOLING_INTERVAL_FACTOR,
                         BAL_ENEMY_HP, BAL_ENEMY_DMG, BAL_BOSS_HP,
@@ -1587,7 +1587,7 @@ class PvECombat:
         self.ship_level, self.hangar_level, self.repair_level = loadout.hull, loadout.hangar, loadout.repair
         self.ship_collision_level = loadout.hull
         from rpg_config import player_level_bonuses
-        from hull_progression import maximum_hp
+        from hull_progression import maximum_hp, legacy_checkpoint_hp
         hull_rank = stats.bastion.rank(1) if stats.bastion else 0
         champion_hp = loadout.champion_hp
         if stats.commander and champion_hp > 0:
@@ -1595,6 +1595,8 @@ class PvECombat:
         hp = maximum_hp(loadout.hull, loadout.hull_module,
                         player_level_bonuses(loadout.player)["hp_pct"] + .06 * hull_rank,
                         champion_hp=champion_hp) * captain_hull_factor
+        self.legacy_checkpoint_max_hp = legacy_checkpoint_hp(
+            hp, loadout.hull, loadout.hull_module, champion_hp)
         from skilltree_v2.commander import CommanderRuntime
         from skilltree_v2.logistics import LogisticsRuntime
         from skilltree_v2.survival import SurvivalRuntime
@@ -3114,6 +3116,12 @@ class PvECombat:
     def toggle_fleet_formation(self):
         return bool(self.drone_runtime and self.drone_runtime.toggle_formation())
 
+    def _base_drone_damage(self):
+        mult = float(PLAYER_DATA.get("cannon_dmg_mult", 1.2))
+        return (self.support_cannon_damage * float(PLAYER_DATA.get("drone_damage_mult", 0.5))
+                * (1.0 + self.mod("drone_dmg_pct", 0.0)) * self.hangar_drone_damage_mult()
+                * drone_damage_factor(self.dmg_level, mult))
+
     def drone_dps(self):
         """Hangar-Drohnen (PAKET 7C): Anzahl + Feuerraten wie update()."""
         if self.drone_runtime:
@@ -3130,9 +3138,7 @@ class PvECombat:
         n = hangar_drone_count(self.hangar_level, self.mod("extra_drones", 0))
         if n <= 0:
             return 0.0
-        drone_dmg = self.support_cannon_damage * float(PLAYER_DATA.get("drone_damage_mult", 0.5)) \
-            * (1.0 + self.mod("drone_dmg_pct", 0.0)) \
-            * self.hangar_drone_damage_mult()
+        drone_dmg = self._base_drone_damage()
         rate_mult = max(0.4, self.mod("drone_rate_mult", 1.0))
         # Each drone fires on its own interval in update(). Sum its rate;
         # dividing by the mean interval underestimates the combined DPS.
@@ -3596,6 +3602,9 @@ class PvECombat:
         if (action.key == "centaur_charge" and (getattr(self, "endgame_director", None)
                 or is_astral_centaur_finale(self.campaign_id, self.stage_id, self.ng_plus, e.enemy_type))):
             strike_damage *= ASTRAL_CENTAUR_FINALE_CHARGE_MULT
+            galaxy = getattr(self, "endgame_director", None)
+            if galaxy:
+                strike_damage *= galaxy.mission.heavy_multiplier
         old = e.boss_sequence_elapsed
         new = min(action.duration, old + max(0., dt))
         old_frame = action.first + old * action.fps
@@ -5599,9 +5608,7 @@ class PvECombat:
                         idx=i, x=cx + 26.0, y=cy - 44.0,
                         phase=i * (math.tau / max(1, desired)) ,
                         fire_cd=0.7 + 0.25 * i, spawn_t=0.0))
-            drone_dmg = (self.support_cannon_damage * float(PLAYER_DATA.get("drone_damage_mult", 0.5))
-                         * (1.0 + self.mod("drone_dmg_pct", 0.0))
-                         * self.hangar_drone_damage_mult() * self._energy_factor(1))
+            drone_dmg = self._base_drone_damage() * self._energy_factor(1)
             rate_mult = max(0.4, self.mod("drone_rate_mult", 1.0))
             roles = self._hangar_roles(len(self.drones))
             for d in self.drones:

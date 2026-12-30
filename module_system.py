@@ -911,7 +911,7 @@ def module_next_effect(key, lvl=1):
         return "-3% erlittener Schaden"
     if key == "huelle":
         gain = hull_stats.armor_bonus(lvl + 1) - hull_stats.armor_bonus(lvl)
-        return f"+{gain} maximale Hülle"
+        return f"+{gain} Basis-HP durch Panzerung"
     if key == "reaktor":
         return "+2% Krit-Chance, +6% Drohnen-Schaden"
     if key == "antrieb":

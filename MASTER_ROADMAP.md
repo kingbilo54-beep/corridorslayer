@@ -34,13 +34,13 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 | --- | ---: |
 | Offen | 14 |
 | Analysiert | 2 |
-| Teilweise umgesetzt | 9 |
+| Teilweise umgesetzt | 8 |
 | Prüfung ausstehend | 3 |
 | Abgeschlossen | 17 |
 | Umgesetzt | 61 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
-| Technisch abgeschlossen | 2 |
+| Technisch abgeschlossen | 3 |
 | Zurückgestellt | 8 |
 | **Gesamt** | **120** |
 
@@ -302,7 +302,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **TEC-10: Manuelle Langzeittests.** — Offen · [Nachweis oder Bezug](artifacts/boss_v3_quality/BOSS_ANIMATIONS_BOS04_BOS10.md). Headless- und Simulationsläufe liegen vor. Ein manueller Langzeitnachweis fehlt.
 
-- **TEC-11: Abschließendes Gesamtbalancing.** — Teilweise umgesetzt · [Vergleich und Entscheidung](reports/TEC_11_GESAMTBALANCING.md) · [Einzelkämpfe](tools/tec11_compare.py) · [Serien](tools/tec11_series.py). A für das NG+-Finale produktiv. B und C nur in isolierten Proben. Freigabe der Schiffskurven und manuelle Abnahme offen. [Frühere Analyse](artifacts/BAL_02_04_05.md).
+- **TEC-11: Abschließendes Gesamtbalancing.** — Technisch abgeschlossen · [Balance und Abnahme](reports/TEC_11_GESAMTBALANCING.md) · [Einzelkämpfe](tools/tec11_compare.py) · [Serien](tools/tec11_series.py). A und C produktiv. Nullpunkt Hoch, optionale Bruchgalaxie-NG+, späte Drohnen und Prüfpunktkompatibilität umgesetzt. Feinabstimmung von Rissstößen, Präzisionsfenstern, Heilung und Flottenrollen in der manuellen Beta-Abnahme unter TEC-10/12. [Frühere Analyse](artifacts/BAL_02_04_05.md).
 
 - **TEC-12: Beta-Vorbereitung.** — Offen · [Nachweis oder Bezug](README.md). Keine vollständige Beta-Freigabe oder Checkliste im geprüften Bestand gefunden.
 

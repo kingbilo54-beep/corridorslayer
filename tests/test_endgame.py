@@ -42,7 +42,7 @@ class Progression(unittest.TestCase):
         self.assertTrue(eg.record_win(m, mission, 15, 75))
         self.assertFalse(eg.record_win(m, eg.Mission(1, 1), 12, 50))
         self.assertEqual(len(m.endgame["records"]), 2)
-        self.assertEqual(eg.Mission(5, 6, 1, 10).boss_stats(), (907500, 8528))
+        self.assertEqual(eg.Mission(5, 6, 1, 10).boss_stats(), (1320000, 36900))
         self.assertEqual(m.ng_plus, 11)
 
     def test_director(self):
@@ -142,6 +142,64 @@ class Progression(unittest.TestCase):
         self.assertTrue(d.failed)
         self.assertFalse(d.precision_passed)
         self.assertGreater(c._apply_enemy_damage(boss, 10), 0)
+
+    def test_ng_challenge_and_heavy_attack_scope(self):
+        from endgame_combat import Director
+        from pve_system import PvECombat
+        from unittest.mock import patch
+        self.assertEqual(eg.Mission(5, 6, 0).heavy_multiplier, 1)
+        self.assertEqual(eg.Mission(4, 6, 1).heavy_multiplier, 1)
+        self.assertEqual(eg.Mission(5, 5, 1).heavy_multiplier, 1)
+        self.assertEqual(eg.Mission(5, 6, 1).heavy_multiplier, 3)
+        self.assertEqual(eg.Mission(1, 1, 1, 10).normal_stats(1000, 100), (1840, 350))
+        for ng in (0, 10):
+            c = PvECombat(False)
+            d = Director(eg.Mission(5, 6, 1, ng))
+            d.start(c)
+            c.update(1/30, (120, 270), [(150, 270)])
+            boss = c.boss_ref
+            boss.x = 400
+            with patch.object(c, "_ship_damage") as hit:
+                d.advance(c, 2.1, 120, 270)
+                self.assertEqual(d.rift_pressure is not None, bool(ng))
+                d.advance(c, 1.6, 120, 270)
+                self.assertEqual(hit.call_count, int(bool(ng)))
+                if ng:
+                    self.assertEqual(hit.call_args.args[0], 36900 * 3)
+                    self.assertEqual(d.rift_count, 1)
+                boss.boss_phase = 2
+                d.advance(c, .1, 120, 270)
+                d.advance(c, 1.5, 120, 270)
+                self.assertEqual(hit.call_args.args[0], boss.damage * 3)
+                self.assertEqual(d.pressure_hits, 1)
+                d.advance(c, .1, 120, 270)
+                self.assertEqual(hit.call_count, 1 + int(bool(ng)))
+
+    def test_nullpoint_charge_is_triple_only_on_high(self):
+        from endgame_combat import Director
+        import enemy_damage_balance as balance
+        import pve_system as pve
+        from unittest.mock import patch
+        for grade in (0, 1):
+            for phase in (1, 2):
+                c = pve.PvECombat(False)
+                d = Director(eg.Mission(5, 6, grade))
+                d.start(c)
+                c.update(1/30, (120, 270), [(150, 270)])
+                boss = c.boss_ref
+                if phase == 2:
+                    c._apply_enemy_damage(boss, 1e9)
+                    c._advance_boss_phases(boss.boss_phase_duration + .01)
+                boss.x, boss.y = 390., 270.
+                boss.boss_sequence_wait = 0.
+                boss.boss_sequence_cursor = 1
+                with patch.object(pve.hit_geometry, "bodies_touch", return_value=True), \
+                        patch.object(c, "_apply_player_damage", return_value=0.) as hit:
+                    c._update_authored_boss(boss, 100., 270., .7)
+                self.assertEqual(boss.boss_sequence_key, "centaur_charge")
+                hit.assert_called_once()
+                expected = boss.damage * balance.boss_hit_scale("contact", "centaur_charge") * 1.85
+                self.assertAlmostEqual(hit.call_args.args[0], expected * (3 if grade else 1))
 
     def test_phase_pulse(self):
         from endgame_combat import Director

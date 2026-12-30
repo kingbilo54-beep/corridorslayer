@@ -81,6 +81,9 @@ class Director:
         self.special = None
         self.disrupted = False
         self.phase_pressure = None
+        self.rift_pressure = None
+        self.rift_timer = 2.0
+        self.rift_count = 0
         self.pressure_done = False
         self.pressure_hits = 0
         self.precision_passed = False
@@ -262,21 +265,53 @@ class Director:
         boss = c.boss_ref
         if boss and self.mission.precision and boss.hp > 0:
             self.observe(c, boss)
-        if not self.mission.grade or not boss or boss.hp <= 0 or boss.boss_phase != 2:
+        if not boss or boss.hp <= 0:
+            self.rift_pressure = None
+            return
+        if self.mission.ng:
+            self._rift_pulse(c, boss, dt, x, y)
+        if not self.mission.grade or boss.boss_phase != 2:
             return
         if not self.pressure_done and not self.phase_pressure and c._in_player_range(boss):
             self.phase_pressure = [self.mission.warning, (x, y)]
         if self.phase_pressure:
             self.phase_pressure[0] -= dt
             if self.phase_pressure[0] <= 0:
+                damage = boss.damage * self.mission.heavy_multiplier
                 if math.dist((x, y), self.phase_pressure[1]) <= 68:
                     self.pressure_hits += 1
-                    c._ship_damage(boss.damage, x, y, source=boss, attack_kind="area",
+                    c._ship_damage(damage, x, y, source=boss, attack_kind="area",
                                    event_id=("end_phase", id(boss)))
                 else:
-                    c._record_dodge_avoid(boss, boss.damage)
+                    c._record_dodge_avoid(boss, damage)
                 self.pressure_done = True
                 self.phase_pressure = None
+
+    def _rift_pulse(self, c, boss, dt, x, y):
+        """An independent, dodgeable hazard for optional NG+ bosses."""
+        if boss.boss_phase_state == "transforming":
+            self.rift_pressure = None
+            return
+        if self.phase_pressure or (self.mission.grade and boss.boss_phase == 2 and not self.pressure_done):
+            self.rift_pressure = None
+            return
+        self.rift_timer -= dt
+        if self.rift_pressure is None:
+            if self.rift_timer <= 0:
+                self.rift_pressure = [self.mission.warning, (x, y)]
+                self.rift_timer = self.mission.rift_interval
+            return
+        self.rift_pressure[0] -= dt
+        if self.rift_pressure[0] > 0:
+            return
+        self.rift_count += 1
+        damage = self.mission.boss_stats()[1] * 3.0
+        if math.dist((x, y), self.rift_pressure[1]) <= 68:
+            c._ship_damage(damage, x, y, source=boss, attack_kind="area",
+                           event_id=("end_rift", id(boss), self.rift_count))
+        else:
+            c._record_dodge_avoid(boss, damage)
+        self.rift_pressure = None
 
     def attack_enabled(self, combat):
         return combat.combat_time >= self.next_attack
