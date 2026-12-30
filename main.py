@@ -5709,7 +5709,7 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 self._milestone_scroll = 0
             elif bid.startswith("ms_claim_"):
                 milestone_id = bid[len("ms_claim_"):]
-                if milestone_id.startswith("rush_"):
+                if milestone_id.startswith("series_"):
                     return
                 if milestone_id.startswith(("endless_","campaign_unique_")):
                     try:
@@ -10583,9 +10583,8 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 continue
             claimed = self.milestones.is_claimed(item["id"])
             progress = self.milestones.progress_of(item)
-            if item["id"].startswith("rush_"):
-                _, route, grade = item["id"].split("_")
-                claimed = bool(self.modules.series["clears"].get(f"{route}/{grade}"))
+            if "series_key" in item:
+                claimed = bool(self.modules.series["clears"].get(item["series_key"]))
                 progress = int(claimed)
             complete = progress >= item["goal"]
             ready = complete and not claimed

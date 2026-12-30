@@ -99,6 +99,7 @@ def bank(ledger, run, now, final):
     mode = MODES[run["mode"]]
     wins = len(run["fights"])
     if (ledger["pending"] is not run or run["state"] != "choice"
+            or not all(f["won"] for f in run["fights"])
             or final != (wins == len(mode.ROUTES[run["route"]][4]))
             or (not final and wins % 2) or any(a[0] == wins for a in run["payments"])):
         raise ValueError("Prüfpunkt bereits abgerechnet oder ungültig.")
@@ -123,6 +124,8 @@ def bank(ledger, run, now, final):
             award.append(mode.KEY)
         ledger["awards"].append(award)
     run["banked"] = gross
+    run["capped_credits"] = run.get("capped_credits",0) + credits-paid[0]
+    run["capped_cores"] = run.get("capped_cores",0) + cores-paid[1]
     run["payments"].append([wins, *paid])
     run["state"] = "finished" if final else "stop"
     total = paid[0] + first[0], paid[1] + first[1], first[2]
@@ -137,7 +140,8 @@ def finish(ledger, run, outcome):
     row = dict(outcome=outcome, seconds=run["elapsed"], seals=run["seals"], wins=sum(f["won"] for f in run["fights"]),
                loss=sum(f["loss"] for f in run["fights"]), fights=run["fights"],
                credits=run["credits"], cores=run["cores"], jewels=run["jewels"],
-               resumed=run["resumed"], supplies=run["supplies"])
+               resumed=run["resumed"], supplies=run["supplies"],
+               capped_credits=run.get("capped_credits",0), capped_cores=run.get("capped_cores",0))
     if run["mode"] == rush.KEY and outcome == "win":
         count = len(run["fights"])
         medal = "Gold" if run["seals"] == count else "Silber" if run["seals"] >= (2, 4, 5)[run["route"]] else "Bronze"

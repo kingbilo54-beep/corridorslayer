@@ -8,7 +8,7 @@ Diese Datei ist die zentrale, verbindliche Entwicklungsroadmap. Die bisherige [R
 
 **MOD-01** ist im produktiven Umfang technisch abgeschlossen. Das [Endless-Konzept](reports/MOD_01_ENDLESS_KONZEPT.md), der [Implementierungsbericht](reports/MOD_01_IMPLEMENTIERUNG.md) und die [Wirtschaftskorrektur](reports/MOD_01_WIRTSCHAFT.md) ergänzen die früheren [PvE-Proben](reports/MOD_01_PROBEMESSUNG.csv). Der GitHub-Stand des technischen Abschlusses wurde auf `codex/combat-campaign-revamp` bei `745e3db` bestätigt. Die verbleibende Abnahme steht unter MOD-01, MOD-06, MOD-08, TEC-05 und TEC-09.
 
-**Nächster Schritt** – MOD-06 Belohnungen. Die sichtbaren Außenmodule nach **INT-03, INT-07 und INT-16** sowie die abschließende Gesamtbalance bleiben zurückgestellt.
+**Nächster Schritt** – MOD-07 Freischaltungen. Die sichtbaren Außenmodule nach **INT-03, INT-07 und INT-16** sowie die abschließende Gesamtbalance bleiben zurückgestellt.
 
 Champion V2 ist technisch umgesetzt und mit sechs Identitäten, fünf Mannschaftsplätzen und individuellen Fähigkeiten produktiv angebunden. Der [Implementierungsbericht](reports/CHAMPION_V2_IMPLEMENTIERUNG.md) dokumentiert 947 bestandene Regressionstests und die Laufzeitproben. Die manuelle Sichtabnahme bewegter Kontakte und der mobilen Bedienung bleibt offen. Die manuelle Sichtabnahme von Endless und Champion-Kontakten bleibt offen. Die [numerische Vorlage](reports/MOD_01_ENDLESS_KONZEPT.md) bildet die Grundlage der produktiven V4-Regeln.
 
@@ -24,10 +24,10 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 | --- | ---: |
 | Offen | 32 |
 | Analysiert | 3 |
-| Teilweise umgesetzt | 29 |
+| Teilweise umgesetzt | 28 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 20 |
+| Umgesetzt | 21 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -179,7 +179,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **MOD-05: Anomalien mit wechselnden Kampfregeln.** — Umgesetzt · [Anomalien](anomalies.py) · [Prüfung](tests/test_boss_rush.py). Zwei Routen ab S5/S12, je drei Gruppen mit wechselnden Kampfregeln im 8- oder 5-Sekunden-Takt. HUD mit Vorschau. R6 absolvierte Resonanz in 72,7 s mit zwei Anpassungszielen. 97 gezielte Tests bestanden.
 
-- **MOD-06: Individuelle Belohnungen je Spielmodus.** — Teilweise umgesetzt · [Endless-Abrechnung](reports/MOD_01_WIRTSCHAFT.md). Fester Wellenfaktor bis ×2,70, ab W205 normierte Fünferabschnitte und ein gemeinsames rollierendes Slotlimit. Erstabschluss-Juwelen und Meilensteine bleiben getrennt. Bei der Gesamtbalance Core-Stufen und lange Läufe am Limit prüfen. Weitere Spielmodi benötigen eigene Regeln.
+- **MOD-06: Individuelle Belohnungen je Spielmodus.** — Umgesetzt · [Abrechnung](mode_series.py) · [Meilensteine](milestone_system.py). 20 automatische Erstprämien, getrennte Budgets pro Modus und Profil. Boss Rush 60.000/12, Fortress Defense 24.000/4, Anomalien 30.000/5 Credits/DC je 24 h. 88 Tests bestanden. Wiederholung nach Slot-Lektüre ohne doppelte Erstbuchung geprüft. Gesamtwirtschaft bleibt Abnahmepunkt.
 
 - **MOD-07: Fortschrittsabhängige Freischaltung der Spielmodi.** — Teilweise umgesetzt · [Moduswahl](game_modes.py). Endless und Expeditionen verwenden Fortschrittsbedingungen. Weitere Modi bleiben gesperrt und benötigen eine eigene Integration.
 

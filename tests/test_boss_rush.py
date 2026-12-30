@@ -61,6 +61,29 @@ class Rules(unittest.TestCase):
         self.assertEqual(sum(rush.cores(2,3,i) for i in range(1,5)),3)
         self.assertEqual(ledger["records"]["2/3/v1"]["medal"],3)
 
+    def test_independent_budgets_and_automatic_milestones(self):
+        import milestone_system
+        ledger = series.empty()
+        rewards = [item for item in milestone_system.MILESTONES if "series_key" in item]
+        self.assertEqual(len(rewards),20)
+        self.assertEqual(len({item["series_key"] for item in rewards}),20)
+        milestones = milestone_system.MilestoneSystem()
+        for mode in series.MODES.values():
+            run = series.begin(ledger,mode,0,0,{3,5,6},"sig",{},.10)
+            run.update(state="choice",position=4,kept=3,seals=3,
+                       fights=[dict(won=True, loss=0)]*3)
+            total = series.bank(ledger,run,1000,True)
+            first = mode.FIRST[0][0]
+            self.assertEqual(total,(first[0]+mode.credits(0,0,3,3,.10),first[1],first[2]))
+            series.finish(ledger,run,"win")
+            self.assertEqual(series.remaining(ledger,mode,1000),
+                             (mode.LIMITS[0]-mode.credits(0,0,3,3,.10),mode.LIMITS[1]))
+            ledger = series.clean(ledger)
+        self.assertEqual(len(ledger["clears"]),3)
+        self.assertEqual(len(ledger["records"]),3)
+        for item in rewards:
+            self.assertIsNone(milestones.claim(item["id"]))
+
     def test_generator_and_counter(self):
         c = PvECombat(False,campaign_id=10,stage_id=15)
         c._spawn_single_enemy()

@@ -254,6 +254,8 @@ class SeriesUI:
             result = self._series_result
             lines.append(f"{result.get('medal', {'loss':'Niederlage','exit':'Ausfahrt','abandoned':'Aufgabe'}.get(result['outcome'],'Sieg'))} · {result['wins']} Siege · {result['seals']} Siegel · {result['seconds']:.1f} s")
             lines.append(f"+{result['credits']} Credits · +{result['cores']} DC · +{result['jewels']} Juwelen")
+            if result["capped_credits"] or result["capped_cores"]:
+                lines.append(f"24-h-Limit · {result['capped_credits']} Credits · {result['capped_cores']} DC gekappt")
             if mode is series.defense:
                 lines.append(f"Kern · {result['fights'][-1]['integrity']:.0f}/100" if result["fights"] else "Kern · 100/100")
             for fight in result["fights"]:
