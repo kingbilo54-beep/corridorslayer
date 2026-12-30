@@ -1,5 +1,4 @@
 """CORRIDOR SLAYER | Prozeduraler Sound: Retro-SFX komplett ohne Asset-Dateien."""
-import os
 import random
 import numpy as np
 import pygame
@@ -111,41 +110,11 @@ class SoundSystem:
         return True
 
     def play_victory_audio(self):
-        """Sieg-Sound: echte Audio-Datei, sonst synthetischer Jingle.
-        AUFTRAG 3: MP4 (victory_screen.mp4) wird NICHT mehr als Audiodatei
-        versucht - pygame.mixer.music kann MP4 je nach SDL_mixer-Build
-        gar nicht oder nur stumm/fehlerhaft oeffnen. Nur echte Audio-
-        Endungen, und nur wenn die Datei existiert (kein Exception-Flow)."""
-        for name in ("victory_audio.mp3", "victory_audio.ogg", "victory_audio.wav"):
-            if os.path.exists(name) and self._play_music(name):
-                return True
-        self.play("victory", 0.8)
-        return False
-
-    def _play_music(self, filename):
-        if not self.enabled or self.muted or not self.volume:
-            return False
-        try:
-            if pygame.mixer.get_init() is None:
-                pygame.mixer.init()
-            pygame.mixer.music.load(filename)
-            pygame.mixer.music.set_volume(self.volume / 100)
-            pygame.mixer.music.play()
-            return True
-        except Exception:
-            return False
-
-    def stop_music(self, fade_ms=400):
-        try:
-            if pygame.mixer.get_init() is not None and pygame.mixer.music.get_busy():
-                pygame.mixer.music.fadeout(fade_ms)
-        except Exception:
-            pass
+        return self.play("victory", .8)
 
     def toggle_mute(self):
         self.muted = not self.muted
         if self.muted:
-            self.stop_music(150)
             for pool in self.sounds.values():
                 for sound in pool:
                     sound.stop()

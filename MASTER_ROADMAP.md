@@ -20,7 +20,7 @@ Champion V2 ist technisch umgesetzt und mit sechs Identitäten, fünf Mannschaft
 
 **END-01 bis END-08** · [Umsetzung und PvE-Proben](reports/END_01_08_IMPLEMENTIERUNG.md). Die zweite Galaxie ist über die Sternenkarte erreichbar. Manuelle Abnahme, Gegnergrafiken und die Hüllengefahr für R12/K15 bleiben offen.
 
-**VIS-01 bis VIS-09** · [Prüfbericht](reports/VIS_01_09.md) mit Pygame-Aufnahmen und Hüllenrechnung. VIS-10 bis VIS-18 verbleiben im Audioabschnitt.
+**VIS-01 bis VIS-09** · [Prüfbericht](reports/VIS_01_09.md) mit Pygame-Aufnahmen und Hüllenrechnung. Der Audioabschnitt wird separat dokumentiert.
 
 ## Status und Zählung
 
@@ -28,12 +28,12 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 
 | Status | Anzahl |
 | --- | ---: |
-| Offen | 24 |
+| Offen | 23 |
 | Analysiert | 2 |
 | Teilweise umgesetzt | 13 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 45 |
+| Umgesetzt | 46 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -258,7 +258,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **VIS-09: Story und Lore.** — Umgesetzt · [VIS](reports/VIS_01_09.md). Sektorberichte und Übergang zur Bruchgalaxie.
 
-- **VIS-10: Musiklizenzen klären.** — Offen · [Nachweis oder Bezug](sound_system.py). Ein Sieg-Audio liegt vor. Ein Lizenznachweis für eine Musikbibliothek fehlt.
+- **VIS-10: Musiklizenzen klären.** — Umgesetzt · [Audio](reports/VIS_10_18.md). Herkunft dokumentiert und unbelegte Siegdatei aus dem Wiedergabepfad entfernt
 
 - **VIS-11: Cyberpunk-Soundtrack.** — Offen · [Nachweis oder Bezug](sound_system.py). Ein zusammenhängender Cyberpunk-Soundtrack ist nicht nachgewiesen.
 
