@@ -3946,6 +3946,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             self._slot_error = modules.load_error or skills.load_error
             return False
         self.active_slot = slot
+        self.radio.bind_profile(self.modules)
         self.modules, self.skills = modules, skills
         self.skill_v2_profile = profile
         self._v2_core_budget = live_profile.core_budget(modules.skilltree_state)
@@ -5575,6 +5576,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                                 self.selected_sector, self.pve.stage_id)
                     if final_win:
                         self.modules.ng_plus = int(getattr(self.modules, "ng_plus", 0)) + 1
+                    self.radio.bind_profile(self.modules)
                     self.milestones.set_level(self.rpg.level)
                     if self.last_levelups:
                         self._award_level_cores(self.last_levelups)

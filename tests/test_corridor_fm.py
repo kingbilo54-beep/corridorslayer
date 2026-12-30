@@ -45,8 +45,33 @@ class RadioTests(unittest.TestCase):
         for station, playlist in STATIONS.items():
             radio = Radio({"station": station})
             self.assertEqual(radio.current, playlist[0])
+            radio.unlocked.update(playlist)
             radio.advance()
             self.assertEqual(radio.current, playlist[1])
             radio.advance()
             self.assertEqual(radio.current, playlist[0])
         self.assertEqual(Radio({"station": "missing"}).station, "Neon City")
+
+    def test_profile_unlocks(self):
+        from corridor_fm import Radio
+        from types import SimpleNamespace
+        radio = Radio()
+        m = SimpleNamespace(completed_stages=[(1, 5)], completed_campaigns=[], ng_plus=0)
+        radio.bind_profile(m)
+        self.assertIn("relay", radio.playlist)
+        radio.advance()
+        m.completed_stages = []
+        radio.bind_profile(m)
+        self.assertEqual(radio.current, "neon")
+        self.assertNotIn("relay", radio.playlist)
+        m.ng_plus = 1
+        radio.bind_profile(m)
+        self.assertEqual(len(radio.unlocked), 6)
+
+    def test_covers(self):
+        from radio_covers import cover
+        from corridor_score import SCORES
+        import pygame
+        images = [pygame.image.tobytes(cover(name, 128), "RGB") for name in SCORES]
+        self.assertEqual(len(set(images)), 6)
+        self.assertLessEqual(cover.cache_info().currsize, 6)

@@ -15,6 +15,16 @@ STATIONS = {
 }
 
 
+UNLOCKS = {"relay": (1, 5), "drift": (1, 15), "rift": (15, 15)}
+
+
+def requirements(key):
+    if key in UNLOCKS:
+        sector, stage = UNLOCKS[key]
+        return f"Sektor {sector} · Mission {stage} abschließen"
+    return ""
+
+
 class Radio:
     def __init__(self, prefs=None):
         prefs = prefs or {}
@@ -22,6 +32,7 @@ class Radio:
         station = prefs.get("station")
         self.station = station if station in STATIONS else next(iter(STATIONS))
         self.current = STATIONS[self.station][0]
+        self.unlocked = set(score.SCORES) - set(UNLOCKS)
         self.beat = 0
         self.channel = None
         self.format = None
@@ -70,9 +81,19 @@ class Radio:
             self.advance()
         return samples
 
+    def bind_profile(self, modules):
+        completed = set(modules.completed_stages)
+        sectors = set(modules.completed_campaigns)
+        self.unlocked = {key for key in score.SCORES if key not in UNLOCKS or
+                         UNLOCKS[key] in completed or UNLOCKS[key][0] in sectors or modules.ng_plus > 0}
+        if self.current not in self.playlist:
+            self.close()
+            self.current = self.playlist[0]
+            self.beat = 0
+
     @property
     def playlist(self):
-        return STATIONS[self.station] + tuple(key for key, entry in self.imports.items()
+        return tuple(k for k in STATIONS[self.station] if k in self.unlocked) + tuple(key for key, entry in self.imports.items()
                                              if entry.get("station") == self.station)
 
     def select(self, station):
