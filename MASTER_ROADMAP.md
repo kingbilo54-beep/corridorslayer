@@ -24,10 +24,10 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 | --- | ---: |
 | Offen | 30 |
 | Analysiert | 3 |
-| Teilweise umgesetzt | 24 |
+| Teilweise umgesetzt | 23 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 27 |
+| Umgesetzt | 28 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -208,7 +208,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **QST-05: Individuelle Sektorziele.** — Umgesetzt · [Prüfung](tests/test_qst.py). Fünfzehn Sektorziele mit einmaliger Abholung
 
-- **QST-06: Visuelle Fortschrittsdarstellung.** — Teilweise umgesetzt · [Nachweis oder Bezug](quest_system.py). Fortschritt und Abholzustände werden geführt. Eine vollständige visuelle Abnahme fehlt.
+- **QST-06: Visuelle Fortschrittsdarstellung.** — Umgesetzt · [Prüfung](tests/test_qst.py). Gemeinsame Abholung mit Rücknahme bei Speicherfehlern und Kartenstatus
 
 - **QST-07: Belohnungen und Ressourcenwirtschaft abstimmen.** — Analysiert · [Nachweis oder Bezug](reports/BAL_06_08_UMSETZUNG.md). Quests und Meilensteine wurden in der Wirtschaftssimulation berücksichtigt. Weitere Belohnungsabstimmung bleibt offen.
 

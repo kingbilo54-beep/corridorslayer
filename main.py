@@ -3553,14 +3553,14 @@ def _quest_card_layout(rect, name, description, status, reward):
     status_font = fit_font_box(status, 9, max(u(40), width // 3),
                                max(1, rect.h // 4))
     reward_font = fit_font_box(reward, 10, width, max(1, rect.h // 4))
-    bar_y = rect.bottom - u(31)
+    bar_y = rect.y + int(rect.h * .57)
     bar_h = u(5)
     progress_row_h = max(bar_h, status_font.get_height())
     bar_width = max(1, width - status_font.size(status)[0] - u(8))
     bar = pygame.Rect(x, bar_y, bar_width, bar_h)
     progress_y = bar_y + progress_row_h // 2
     title_pos = (x, rect.y + u(3))
-    desc_pos = (x, rect.y + u(23))
+    desc_pos = (x, rect.y + int(rect.h * .30))
     reward_pos = (x, rect.bottom - u(8))
     return {
         "content_width": width, "title_font": title_font,
@@ -5711,58 +5711,22 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             elif bid.startswith("ms_claim_"):
                 self.milestones.sync_profile(self.modules, self.summon, self.skill_v2_profile)
                 milestone_id = bid[len("ms_claim_"):]
-                if milestone_id.startswith("series_"):
-                    return
-                if milestone_id.startswith(("endless_","campaign_unique_")):
-                    try:
-                        def claim():
-                            reward = self.milestones.claim(milestone_id)
-                            if not reward: raise ValueError("Meilenstein nicht verfügbar.")
-                            self.modules.credits += reward.get("credits",0)
-                            self.modules.data_cores += reward.get("cores",0)
-                            self.rpg.add_quantum(reward.get("quantum",0))
-                        self._endless_transaction(claim)
-                        self.show_message("MEILENSTEIN ABGEHOLT")
-                    except (ValueError,OSError) as exc:
-                        self.show_message(str(exc))
-                    return
-                rewards = self.milestones.claim(milestone_id)
-                if rewards:
-                    self._apply_rewards(rewards, "MEILENSTEIN")
-                else:
-                    self.show_message("Meilenstein noch nicht verfuegbar")
+                self._claim_goal(lambda: self.milestones.claim(milestone_id), "MEILENSTEIN")
             return
 
         if st in (self.QUESTS_DAILY, self.QUESTS_WEEKLY):
             scope_key = "daily" if st == self.QUESTS_DAILY else "weekly"
             if bid == "q_back":
                 self.state = self.MENU
-            elif bid == "q_tab_d" and scope_key != "daily":
+            elif bid == "q_tab_d":
                 self.state = self.QUESTS_DAILY
-            elif bid == "q_tab_w" and scope_key != "weekly":
+            elif bid == "q_tab_w":
                 self.state = self.QUESTS_WEEKLY
             elif bid in ("q_bonus", "q_bonus_go"):
-                rw = self.quests.claim_bonus(scope_key)
-                if rw:
-                    self._apply_rewards(rw, "BONUS")
-                else:
-                    self.show_message("Bonus noch nicht verfuegbar")
-            elif bid.startswith("q_claim_"):
-                # PAKET 8.7 FIX: Off-by-One (bid[7:] lieferte "_id" statt
-                # "id") - genau deshalb liess sich KEINE Daily-Quest
-                # abholen. Korrekt: Praefix "q_claim_" hat 8 Zeichen.
-                rw = self.quests.claim(scope_key, bid[len("q_claim_"):])
-                if rw:
-                    self._apply_rewards(rw, "QUEST")
-                else:
-                    self.show_message("Belohnung nicht verfuegbar")
-            elif bid.startswith("qcard_"):
-                # PAKET 8.7 MOBILE: Tipp auf die GANZE Karte holt ab
-                rw = self.quests.claim(scope_key, bid[len("qcard_"):])
-                if rw:
-                    self._apply_rewards(rw, "QUEST")
-                else:
-                    self.show_message("Belohnung nicht verfuegbar")
+                self._claim_goal(lambda: self.quests.claim_bonus(scope_key), "BONUS")
+            elif bid.startswith(("q_claim_", "qcard_")):
+                qid = bid.removeprefix("q_claim_").removeprefix("qcard_")
+                self._claim_goal(lambda: self.quests.claim(scope_key, qid), "QUEST")
             return
 
         # ---------------- PAKET 8: BESCHWOERUNG ----------------
@@ -10382,6 +10346,24 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             parts.append(f"+{rw['cores']} CORES")
         return "  ".join(parts)
 
+    def _claim_goal(self, claim, source):
+        quests = self.quests.serialize()
+        milestones = self.milestones.serialize()
+        player = self.rpg.serialize()
+        wallet = self.modules.credits, self.modules.data_cores
+        reward = claim()
+        if not reward:
+            self.show_message("Belohnung nicht verfügbar")
+            return
+        if not self._apply_rewards(reward, source):
+            self.quests.restore(quests)
+            self.milestones.restore(milestones)
+            self.rpg.restore(player)
+            self.modules.credits, self.modules.data_cores = wallet
+            self.show_message("Speichern fehlgeschlagen · Belohnung erneut abholen")
+        elif player["level"] != self.rpg.level:
+            self._sync_modules_to_combat()
+
     def _apply_rewards(self, rw, source=""):
         """Belohnungen gutschreiben (XP/QUANTUM -> rpg, Credits/Cores ->
         modules) und als Nachricht zusammenfassen. Einzige Gutschreib-
@@ -10398,8 +10380,7 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 parts.append(f"LEVEL {self.rpg.level}!")
                 cores = self._award_level_cores(ups)
                 parts.append(f"LEVELBONUS +{cores} CORES")
-                if hasattr(self, "_sync_modules_to_combat") and hasattr(self, "pve"):
-                    self._sync_modules_to_combat()
+
         if rw.get("credits"):
             self.modules.credits += int(rw["credits"])
             parts.append(f"+{rw['credits']:,} Cr")
@@ -10409,8 +10390,10 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         if rw.get("cores"):
             self.modules.data_cores += int(rw["cores"])
             parts.append(f"+{rw['cores']} CORES")
-        self._save_modules()
+        if not self._save_modules():
+            return False
         self.show_message((source + ": " if source else "") + "  ".join(parts))
+        return True
 
     def _draw_rpg_chips(self, y, extra=None):
         """PAKET 8: zentrale Ressourcen-Anzeige - Level (mit XP-Balken),
@@ -10474,7 +10457,7 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         card_area_bottom = bonus_y - u(6)
         card_gaps = max(0, len(defs) - 1) * gap
         available_h = max(1, card_area_bottom - y - card_gaps)
-        ch = max(u(58), min(u(76), available_h // max(1, len(defs))))
+        ch = min(u(76), available_h // max(1, len(defs)))
         cards = []
         for q in defs:
             rect = pygame.Rect(m, y, W - 2 * m, ch)
@@ -10721,6 +10704,7 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                             special_flags=pygame.BLEND_ADD)
                 ui_kit.draw_mini_btn(SCREEN, cb, pressed=self._pressed(cb.id))
             else:
+                cb.label = "OFFEN"
                 ui_kit.draw_mini_btn(SCREEN, cb, pressed=self._pressed(cb.id))
         # Abschlussbonus
         scope = self.quests.daily if scope_key == "daily" else self.quests.weekly

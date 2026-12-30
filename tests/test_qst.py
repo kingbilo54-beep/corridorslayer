@@ -94,3 +94,23 @@ class Quests(unittest.TestCase):
             self.assertTrue(m.claim(key))
             self.assertIsNone(m.claim(key))
         self.assertEqual(len(ms.SECTOR_TARGETS),15)
+
+    def test_claim_rollback(self):
+        import main
+        import milestone_system
+        from module_system import FortressModules
+        from rpg_progression import PlayerProgress
+        from types import SimpleNamespace
+        g = SimpleNamespace(quests=quests.QuestSystem(), milestones=milestone_system.MilestoneSystem(),
+                            modules=FortressModules(persistence_enabled=False), rpg=PlayerProgress(),
+                            show_message=lambda *args: None, _save_modules=lambda: False)
+        g._apply_rewards = lambda *args: main.Game._apply_rewards(g,*args)
+        g.milestones.record("upgrades",10)
+        before = g.modules.credits, g.modules.data_cores
+        claim = lambda: g.milestones.claim("upgrades_10")
+        main.Game._claim_goal(g,claim,"TEST")
+        self.assertEqual(before,(g.modules.credits,g.modules.data_cores))
+        self.assertTrue(g.milestones.claimable("upgrades_10"))
+        g._save_modules = lambda: True
+        main.Game._claim_goal(g,claim,"TEST")
+        self.assertIsNone(claim())
