@@ -101,7 +101,24 @@ MASTERIES = (
 MILESTONES += MASTERIES
 
 
+import campaign_system
+
+# Each sector has a distinct set of mission objectives, with a single permanent receipt.
+SECTOR_TARGETS = (
+    (1, 2, 3), (2, 4, 5), (1, 5, 10), (3, 6, 9), (5, 10, 15),
+    (2, 7, 12), (4, 8, 12), (3, 10, 15), (5, 8, 13), (1, 10, 15),
+    (5, 9, 15), (4, 10, 14), (3, 7, 15), (5, 10, 14, 15), (5, 10, 15),
+)
+MILESTONES += tuple(
+    goal(f"sector_{s}", f"sector_{s}", f"S{s} · {campaign_system.PLANETS[s]['name']}",
+         "Missionen " + " / ".join(map(str, targets)), len(targets), credits=50*s)
+    for s, targets in enumerate(SECTOR_TARGETS, 1)
+)
+
+
 def category(item):
+    if item["id"].startswith("sector_"):
+        return "Kampagne"
     if item["id"].startswith("mastery_"):
         return "Langzeitziele"
     metric = item["metric"]
@@ -136,6 +153,9 @@ class MilestoneSystem:
         evidence.update(rush_wins=sum("/" in key and key.count("/") == 1 for key in clears),
                         defense_wins=sum(key.startswith("fortress_defense/") for key in clears),
                         anomaly_wins=sum(key.startswith("anomalies/") for key in clears))
+        wins = set(modules.completed_stages)
+        for sector, targets in enumerate(SECTOR_TARGETS, 1):
+            evidence[f"sector_{sector}"] = sum((sector, stage) in wins for stage in targets)
         for metric, value in evidence.items():
             self.progress[metric] = max(self.progress[metric], value)
         for row in MILESTONES:
@@ -143,6 +163,8 @@ class MilestoneSystem:
                 self.claimed.add(row["id"])
 
     def visible(self, item):
+        if item["id"].startswith("sector_"):
+            return self.progress[item["metric"]] > 0
         if item["id"].startswith("mastery_"):
             return self.progress[item["metric"]] > 0
         return True

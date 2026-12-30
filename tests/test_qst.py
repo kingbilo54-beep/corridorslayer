@@ -76,3 +76,21 @@ class Quests(unittest.TestCase):
         other.restore(m.serialize())
         self.assertIsNone(other.claim("mastery_rush"))
         self.assertFalse(other.visible(ms._BY_ID["mastery_lab"]))
+
+    def test_sector_goals(self):
+        import milestone_system as ms
+        from module_system import FortressModules
+        from summon_system import SummonSystem
+        m = ms.MilestoneSystem()
+        modules = FortressModules(persistence_enabled=False)
+        summon = SummonSystem()
+        for sector, targets in enumerate(ms.SECTOR_TARGETS,1):
+            key = f"sector_{sector}"
+            modules.completed_stages = [(sector, targets[0])]*10
+            m.sync_profile(modules, summon, None)
+            self.assertEqual(m.progress[key],1)
+            modules.completed_stages = [(sector,t) for t in targets]
+            m.sync_profile(modules, summon, None)
+            self.assertTrue(m.claim(key))
+            self.assertIsNone(m.claim(key))
+        self.assertEqual(len(ms.SECTOR_TARGETS),15)

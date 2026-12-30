@@ -22,12 +22,12 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 
 | Status | Anzahl |
 | --- | ---: |
-| Offen | 31 |
+| Offen | 30 |
 | Analysiert | 3 |
 | Teilweise umgesetzt | 24 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 26 |
+| Umgesetzt | 27 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -206,7 +206,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **QST-04: Masteries und Herausforderungen.** — Umgesetzt · [Prüfung](tests/test_qst.py). Zehn langfristige Masteries mit eindeutigen Abschlussnachweisen
 
-- **QST-05: Individuelle Sektorziele.** — Offen · [Nachweis oder Bezug](quest_system.py). Allgemeine Aufgabenmetriken existieren. Eigene Sektorziele sind nicht nachgewiesen.
+- **QST-05: Individuelle Sektorziele.** — Umgesetzt · [Prüfung](tests/test_qst.py). Fünfzehn Sektorziele mit einmaliger Abholung
 
 - **QST-06: Visuelle Fortschrittsdarstellung.** — Teilweise umgesetzt · [Nachweis oder Bezug](quest_system.py). Fortschritt und Abholzustände werden geführt. Eine vollständige visuelle Abnahme fehlt.
 
