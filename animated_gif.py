@@ -51,12 +51,15 @@ class AnimatedGifBackground:
         t = float(elapsed) % self.duration
         return min(len(self.frames) - 1, bisect_right(self.ends, t))
 
+    def source(self, index):
+        return self.frames[index]
+
     def surface_at(self, elapsed, target_size):
         """Cover-scale the current frame, caching only the active scaled frame."""
         idx = self.frame_index(elapsed)
         key = (idx, tuple(map(int, target_size)))
         if key != self._scaled_key:
-            source = self.frames[idx]
+            source = self.source(idx)
             width, height = key[1]
             scale = max(width / source.get_width(), height / source.get_height())
             scaled = pygame.transform.smoothscale(
@@ -67,6 +70,33 @@ class AnimatedGifBackground:
             self._scaled_surface = scaled.subsurface((x, y, width, height)).copy()
             self._scaled_key = key
         return idx, self._scaled_surface
+
+
+class MenuGif(AnimatedGifBackground):
+    """Keep the original GIF canvas and only the currently requested RGBA frame."""
+    def __init__(self, path):
+        from PIL import Image
+        self.gif = Image.open(path)
+        self.durations = _gif_durations(path)
+        self.ends = []
+        total = 0.
+        for value in self.durations:
+            total += value
+            self.ends.append(total)
+        self.duration = total
+        self._scaled_key = self._scaled_surface = None
+
+    def frame_index(self, elapsed):
+        return min(len(self.ends)-1, bisect_right(self.ends, float(elapsed) % self.duration))
+
+    def source(self, index):
+        self.gif.seek(index)
+        frame = self.gif.convert("RGBA")
+        return pygame.image.frombytes(frame.tobytes(), frame.size, "RGBA")
+
+    def close(self):
+        self.gif.close()
+        self._scaled_surface = None
 
 
 def _gif_durations(path):

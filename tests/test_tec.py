@@ -82,3 +82,25 @@ class TechnicalChecks(unittest.TestCase):
         finally:
             radio.close()
         self.assertIsNone(radio._worker)
+
+    def test_video_and_menu_stream(self):
+        import main
+        import pygame
+        from animated_gif import MenuGif
+        root = Path(main.__file__).resolve().parent
+        stream = main.load_video_frames(str(root/"intro2.mp4"))
+        if stream:
+            self.assertIsNone(stream.decoder)
+            frame = stream[0]
+            self.assertIs(frame, stream[0])
+            self.assertIsNot(frame, stream[1])
+            stream.close()
+            self.assertIsNone(stream.cached)
+        gif = MenuGif(root/"Bruecke_Hyperlapse_Loop.gif")
+        try:
+            first = gif.surface_at(0, (640, 360))[1]
+            self.assertEqual(first.get_size(), (640, 360))
+            self.assertNotEqual(pygame.image.tobytes(first, "RGB"),
+                                pygame.image.tobytes(gif.surface_at(.8, (640, 360))[1], "RGB"))
+        finally:
+            gif.close()

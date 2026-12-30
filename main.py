@@ -3439,77 +3439,19 @@ def _sequence_index(frames, seconds):
 
 
 def load_video_frames(path):
-    """PAKET 8.3: Liest ein Video NATIV ein - primaer mit OpenCV (cv2),
-    Fallback imageio. Dekodierte Frames werden fuer den Speicherbedarf
-    auf maximal 960x540 und 12 FPS begrenzt.
-    Liefert [] wenn Datei fehlt oder kein Decoder vorhanden ist."""
-    frames = FrameSequence(fps=VIDEO_TARGET_FPS)
-    if not os.path.exists(path):
+    if not os.path.isfile(path):
         return []
-    cap = None
+    from video_stream import VideoStream
     try:
-        import cv2
-        cap = cv2.VideoCapture(path)
-        source_fps = float(cap.get(cv2.CAP_PROP_FPS) or 30.0)
-        if not math.isfinite(source_fps) or source_fps <= 0:
-            source_fps = 30.0
-        sample_step = max(1, int(round(source_fps / VIDEO_TARGET_FPS)))
-        frames.fps = source_fps / sample_step
-        while True:
-            ret, frame = cap.read()
-            if not ret:
-                break
-            source_index = max(0, int(cap.get(cv2.CAP_PROP_POS_FRAMES)) - 1)
-            if source_index % sample_step == 0:
-                frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-                frames.append(_video_surface(frame))
-        if frames:
-            return frames
-    except Exception as e:
-        _log.warning("Video-Einlesen mit cv2 fehlgeschlagen (%s): %s",
-                     os.path.basename(path), e)
-        frames = FrameSequence(fps=VIDEO_TARGET_FPS)
-    finally:
-        if cap is not None:
-            cap.release()
-    # PAKET 8.3: Fallback ohne opencv (imageio/FFMPEG), falls installiert
-    try:
-        import imageio
-        reader = imageio.get_reader(path)
-        meta = reader.get_meta_data()
-        source_fps = float(meta.get("fps") or 30.0)
-        if not math.isfinite(source_fps) or source_fps <= 0:
-            source_fps = 30.0
-        sample_step = max(1, int(round(source_fps / VIDEO_TARGET_FPS)))
-        frames.fps = source_fps / sample_step
-        try:
-            for source_index, fr in enumerate(reader):
-                if source_index % sample_step == 0:
-                    frames.append(_video_surface(fr))
-        finally:
-            reader.close()
-    except Exception as e:
-        _log.warning("Video-Fallback imageio fehlgeschlagen (%s): %s",
-                     os.path.basename(path), e)
-    return frames
+        return VideoStream(path, VIDEO_TARGET_FPS, _video_surface)
+    except (ImportError, OSError, ValueError, RuntimeError, KeyError, OverflowError) as exc:
+        _log.warning("Video unavailable: %s (%s)", path, exc)
+        return []
 
 
 def load_frame_folder(path):
-    """PAKET 8.3: Laedt eine Bildsequenz (defeat_001.jpg ...) als Video-
-    Ersatz. Reines pygame - funktioniert OHNE cv2/imageio auf jedem
-    Rechner. Fuer das prozedurale Defeat-Fallback gedacht."""
-    frames = FrameSequence(fps=30.0)
-    if not os.path.isdir(path):
-        return []
-    for name in sorted(os.listdir(path)):
-        if not name.lower().endswith((".jpg", ".jpeg", ".png")):
-            continue
-        try:
-            img = pygame.image.load(os.path.join(path, name)).convert()
-            frames.append(img)
-        except Exception as e:
-            _log.warning("Frame-Datei unlesbar uebersprungen (%s): %s", name, e)
-    return frames
+    from video_stream import FrameFolder
+    return FrameFolder(path)
 
 
 def load_video_any(candidates, label="Video"):
@@ -3709,13 +3651,7 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         self.menu_gif = None
         self._menu_backdrop_cache = OrderedDict()
         _menu_gif_path = os.path.join(_BASE, "Bruecke_Hyperlapse_Loop.gif")
-        if os.path.isfile(_menu_gif_path):
-            try:
-                self.menu_gif = AnimatedGifBackground.load(_menu_gif_path)
-                logging.info("Loaded bridge GIF (%d frames)",
-                             len(self.menu_gif.frames))
-            except (OSError, RuntimeError, ValueError, pygame.error) as exc:
-                logging.warning("Bridge GIF unavailable: %s", exc)
+        self._menu_gif_path = _menu_gif_path if os.path.isfile(_menu_gif_path) else None
         self.world_bg = self._try_img("bg_world.jpg", conv=True)
         self.logo_img = None
         logo = self._try_img("logo.png", conv=False)
@@ -3724,6 +3660,7 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         self._fit_cache = {}
         self.campaign_backgrounds = CampaignBackgroundRenderer()
         self._vcache = {}
+        self._active_video = None
 
         self.skills = SkillTree(persistence_enabled=False)
         self.nexus = skill_nexus.NexusUI()
@@ -4238,11 +4175,11 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
     def _video_frame(self, frames, idx):
         """Skaliert das Videoframe bildschirmfuellend (kleiner Cache)."""
         W, H = ui_kit.W, ui_kit.H
-        k = (W, H, idx)
+        k = (id(frames), W, H, idx)
         c = self._vcache
         out = c.get(k)
         if out is None:
-            if len(c) > 3:
+            if len(c) >= 2:
                 c.clear()
             f = frames[idx]
             fw, fh = f.get_size()
@@ -4961,6 +4898,7 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             self.update(dt)
             self.draw()
         self.radio.close()
+        self._release_video()
         self.campaign_backgrounds.close()
         pygame.quit()
         sys.exit()
@@ -8572,6 +8510,13 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
     # ---------------- Zeichnen ----------------
     def _draw_menu_backdrop(self, overlay_alpha=96, use_menu_asset=True):
         W, H = ui_kit.W, ui_kit.H
+        if use_menu_asset and self.menu_gif is None and getattr(self, "_menu_gif_path", None):
+            from animated_gif import MenuGif
+            try:
+                self.menu_gif = MenuGif(self._menu_gif_path)
+            except (OSError, RuntimeError, ValueError, pygame.error) as exc:
+                logging.warning("Bridge GIF unavailable: %s", exc)
+                self._menu_gif_path = None
         if use_menu_asset and self.menu_gif is not None:
             # Composite the alpha GIF and darkening once per frame, then use
             # an opaque blit on subsequent draws. Keep only two frames.
@@ -10364,6 +10309,13 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         text(SCREEN, "DEBUG: TAB = Ziel · Pfeile = justieren", F(9), RED,
              (ui_kit.W // 2, ui_kit.H - btn_h() - margin() - u(26)), "midtop")
 
+    def _release_video(self):
+        if self._active_video is not None:
+            if hasattr(self._active_video, "close"):
+                self._active_video.close()
+            self._active_video = None
+            self._vcache.clear()
+
     def _video_overlay(self, frames, timer, speed=1.0):
         """Zeichnet das aktuelle Videoframe; True, wenn beendet.
         PAKET 8.8b: Frame wird auf "cover" skaliert (füllt den Screen
@@ -10374,7 +10326,13 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             return True
         full = _sequence_duration(frames)
         idx = _sequence_index(frames, timer)
-        frame = self._video_frame(frames, idx)
+        self._active_video = frames
+        try:
+            frame = self._video_frame(frames, idx)
+        except (ValueError, OSError, pygame.error, IndexError) as exc:
+            _log.warning("Video playback failed: %s", exc)
+            self._release_video()
+            return True
         SCREEN.fill((0, 0, 0))
         fw, fh = frame.get_size()
         if fw < W or fh < H:                     # cover-fit (8.8b)
@@ -11216,6 +11174,11 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         if st not in (self.MENU, self.PLAYING, self.PAUSED, self.STAGE_CLEAR, self.VICTORY):
             self.campaign_backgrounds.close()
         if self._prev_state != st:
+            self._release_video()
+            if st in (self.PLAYING, self.TITLE, self.SLOTS) and hasattr(self.menu_gif, "close"):
+                self.menu_gif.close()
+                self.menu_gif = None
+                self._menu_backdrop_cache.clear()
             self._prev_state = st
             self._fade = self._menu_transition(st)
         if st == self.INTRO:

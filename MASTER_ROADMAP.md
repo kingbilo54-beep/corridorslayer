@@ -32,12 +32,12 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 
 | Status | Anzahl |
 | --- | ---: |
-| Offen | 15 |
+| Offen | 14 |
 | Analysiert | 2 |
 | Teilweise umgesetzt | 10 |
 | Prüfung ausstehend | 3 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 58 |
+| Umgesetzt | 59 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -292,7 +292,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **TEC-05: RAM-Verbrauch optimieren.** — Umgesetzt · [Technik](reports/TEC_01_08.md). Begrenzte Grafikcaches und Audioerzeugung außerhalb des Hauptthreads
 
-- **TEC-06: Startzeit optimieren.** — Offen · [Nachweis oder Bezug](README.md). Startanleitung vorhanden. Eine belegte Optimierung der Startzeit fehlt.
+- **TEC-06: Startzeit optimieren.** — Umgesetzt · [Technik](reports/TEC_01_08.md). Videodekodierung und Menü-GIF bedarfsgerecht statt vollständiger Vorabladung
 
 - **TEC-07: Android-Kompatibilität.** — Teilweise umgesetzt · [Nachweis oder Bezug](ui_kit.py). Landscape- und Skalierungslogik sind vorhanden. Eine Android-Abnahme ist nicht dokumentiert.
 
