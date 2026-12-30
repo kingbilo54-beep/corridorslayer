@@ -5672,7 +5672,7 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 self.quests.refresh()
                 self.state = self.QUESTS_WEEKLY
             elif bid == "btn_milestones":
-                self._endless_sync_milestones()
+                self.milestones.sync_profile(self.modules, self.summon, self.skill_v2_profile)
                 self._milestone_category = 0
                 self._milestone_scroll = 0
                 self.state = self.MILESTONES
@@ -5708,6 +5708,7 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 self._milestone_category = int(bid.rsplit("_",1)[1])
                 self._milestone_scroll = 0
             elif bid.startswith("ms_claim_"):
+                self.milestones.sync_profile(self.modules, self.summon, self.skill_v2_profile)
                 milestone_id = bid[len("ms_claim_"):]
                 if milestone_id.startswith("series_"):
                     return
@@ -8687,6 +8688,8 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 continue
             ui_kit.draw_nav_btn(SCREEN, button, pressed=self._pressed(bid))
             rect = button.rect
+            if bid == "btn_milestones":
+                self.milestones.sync_profile(self.modules, self.summon, self.skill_v2_profile)
             ready = ((bid == "btn_daily" and self.quests.claimable_count("daily") > 0) or
                      (bid == "btn_weekly" and self.quests.claimable_count("weekly") > 0) or
                      (bid == "btn_milestones" and self.milestones.claimable_count() > 0))

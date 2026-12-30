@@ -44,3 +44,19 @@ class Quests(unittest.TestCase):
         self.assertFalse(clone.claim_bonus("weekly"))
         clone.refresh(sunday+datetime.timedelta(days=1))
         self.assertFalse(clone.all_complete("weekly"))
+
+    def test_milestone_evidence(self):
+        import milestone_system as ms
+        from module_system import FortressModules
+        from summon_system import SummonSystem
+        m = ms.MilestoneSystem()
+        modules = FortressModules(persistence_enabled=False)
+        summon = SummonSystem()
+        modules.completed_stages = [(1,1),(1,1)]
+        modules.series["clears"]["0/0"] = 1
+        m.sync_profile(modules,summon,None)
+        self.assertEqual(m.progress["campaign_unique"],1)
+        self.assertTrue(m.is_claimed("series_boss_rush_0_0"))
+        self.assertIsNone(m.claim("series_boss_rush_0_0"))
+        self.assertEqual(len(ms._BY_ID),len(ms.MILESTONES))
+        self.assertFalse(m.claimable("research_first"))

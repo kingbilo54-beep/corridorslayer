@@ -202,7 +202,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **QST-02: Weekly Quests überarbeiten.** — Umgesetzt · [Prüfung](tests/test_qst.py). Wochenziele mit ISO-Wechsel und aktiven Abschüssen
 
-- **QST-03: Meilensteine ausbauen.** — Umgesetzt · [Meilensteine](milestone_system.py) und [Endless-Bericht](reports/MOD_01_IMPLEMENTIERUNG.md). Eigenständige Oberfläche mit sechs Kategorien, Fortschritt, Belohnungen und profilbezogener Abholung.
+- **QST-03: Meilensteine ausbauen.** — Umgesetzt · [Prüfung](tests/test_qst.py). Meilensteine aus Profilnachweisen und automatischen Modusprämien
 
 - **QST-04: Masteries und Herausforderungen.** — Offen · [Nachweis oder Bezug](milestone_system.py). Meilensteine sind vorhanden. Ein separates Mastery- und Herausforderungssystem ist nicht nachgewiesen.
 

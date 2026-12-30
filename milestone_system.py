@@ -73,13 +73,26 @@ MILESTONES += tuple(
     for grade, difficulty in enumerate(mode.GRADES))
 
 
+def goal(identifier, metric, name, desc, target, **rewards):
+    return dict(id=identifier, metric=metric, name=name, desc=desc, goal=target, rewards=rewards)
+
+
+MILESTONES += (
+    goal("nexus_first", "nexus", "NEXUS", "Ersten Skill übernehmen", 1, credits=100),
+    goal("room_first", "rooms", "INNENAUSBAU", "Einen Raum ausbauen", 1, credits=300),
+    goal("research_first", "research", "FORSCHUNG", "Eine Technologie erforschen", 1, cores=1),
+    goal("expedition_first", "expeditions", "ENTDECKER", "Eine Expedition abschließen", 1, credits=300),
+    goal("hull_8", "hull", "NEUER RUMPF", "Rumpfstufe 8 erreichen", 8, credits=500),
+)
+
+
 def category(item):
     metric = item["metric"]
     if metric == "endless_wave": return "Endless"
     if metric in ("stage_clears","campaign_unique"): return "Kampagne"
-    if metric == "upgrades": return "Schiffsausbau"
+    if metric in ("upgrades","rooms","research","hull"): return "Schiffsausbau"
     if metric in ("summons","champion_ranks"): return "Champions"
-    if metric in ("boss_kills","kills","mode_clear"): return "Spielmodi"
+    if metric in ("boss_kills","kills","mode_clear","expeditions"): return "Spielmodi"
     return "Langzeitziele"
 
 _BY_ID = {item["id"]: item for item in MILESTONES}
@@ -90,6 +103,23 @@ class MilestoneSystem:
     def __init__(self):
         self.progress = {metric: 0 for metric in _METRICS}
         self.claimed = set()
+
+    def sync_profile(self, modules, summon, profile):
+        evidence = {
+            "campaign_unique": len(set(modules.completed_stages)),
+            "endless_wave": modules.endless["highest_wave"],
+            "hull": modules.ship_hull_level,
+            "rooms": sum(modules.fortress_rooms.values()) + modules.hangar_interior_rank,
+            "research": len(modules.interior_research["researched"]),
+            "expeditions": len(modules.interior_expeditions["paid"]),
+            "champion_ranks": sum(summon.v2.stars.values()),
+            "nexus": sum(profile.ranks.values()) if profile else 0,
+        }
+        for metric, value in evidence.items():
+            self.progress[metric] = max(self.progress[metric], value)
+        for row in MILESTONES:
+            if row.get("series_key") in modules.series["clears"]:
+                self.claimed.add(row["id"])
 
     def record(self, metric, amount=1):
         if metric not in _METRICS or metric == "level":
