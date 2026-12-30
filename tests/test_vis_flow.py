@@ -27,3 +27,15 @@ class VisualFlow(unittest.TestCase):
                 self.assertEqual(rect.collidelist(rects[:i]), -1)
             self.assertTrue(buttons["btn_stages"].active)
             self.assertGreaterEqual(buttons["btn_quit"].rect.h, 44)
+
+    def test_map_focus(self):
+        import world_map
+        chart = world_map.GalaxyMap()
+        for size in ((640, 360), (960, 540), (540, 960)):
+            ui.set_screen(*size)
+            chart.prepare(None)
+            for obj in world_map.OBJECTS:
+                chart.select(obj["id"])
+                pos = chart.to_screen(obj["uv"])
+                self.assertEqual(chart.hit(pos), obj["id"])
+                self.assertTrue(pygame.Rect((0, 0), size).collidepoint(pos))

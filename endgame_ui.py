@@ -49,6 +49,7 @@ class EndgameUI:
                     self._end_note = "Speichern fehlgeschlagen"
         elif bid.startswith("end_area_"):
             self._end_area = int(bid[-1])
+            self._end_note = eg.lock_reason(self.modules, self._end_mission(1))
         elif bid.startswith("end_stage_"):
             mission = self._end_mission(int(bid[-1]))
             self._end_note = eg.lock_reason(self.modules, mission)
@@ -145,7 +146,15 @@ class EndgameUI:
         for i in range(1, 5):
             pygame.draw.line(surface, (126, 85, 197), (w*i//5-w//10, h*5//18),
                              (w*i//5+w//10, h*5//18), 3)
-        row(2, [(f"end_area_{i}", str(i), i == self._end_area) for i in range(1, 6)])
+        wins = self.modules.endgame["wins"]
+        area_cells = []
+        for i, name in enumerate(eg.AREAS, 1):
+            first = eg.Mission(i, 1, self._end_grade)
+            cleared = eg.Mission(i, 6, self._end_grade).key in wins
+            symbol = "✓ " if cleared else "– " if eg.lock_reason(self.modules, first) else ""
+            area_cells.append((f"end_area_{i}", symbol + (name if w >= 700 else str(i)),
+                               i == self._end_area))
+        row(2, area_cells)
         for index, names in enumerate((("Einführung", "Route A", "Route B"),
                                        ("Kombination", "Elite", "Boss"))):
             cells = []

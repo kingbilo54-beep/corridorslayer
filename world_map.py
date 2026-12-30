@@ -140,9 +140,9 @@ class GalaxyMap:
         Hit-Test -> Bild und Hitboxen bleiben beim Skalieren exakt vereint)."""
         s, ox, oy, iw, ih = self._tr
         x, y = ox + uv[0] * iw * s, oy + uv[1] * ih * s
-        if self.selected in BY_ID and self.selected in SECTOR_UV:
-            ax, ay = (ox + SECTOR_UV[BY_ID[self.selected]["sector"]][0] * iw * s,
-                      oy + SECTOR_UV[BY_ID[self.selected]["sector"]][1] * ih * s)
+        if self.selected in BY_ID:
+            uv_anchor = BY_ID[self.selected]["uv"]
+            ax, ay = ox + uv_anchor[0] * iw * s, oy + uv_anchor[1] * ih * s
             zoom = 1.06
             x, y = ax + (x - ax) * zoom, ay + (y - ay) * zoom
         return (int(x), int(y))
@@ -269,10 +269,10 @@ class GalaxyMap:
             name = st.get("name") or o["name"]
             # Compact numbered sector tags keep the artwork visible. Names
             # only appear for the focused or hovered destination.
-            f = F(7)
-            tag_col = col
+            f = F(11)
+            tag_col = (184, 187, 204) if locked else col
             label = f.render(f'{o["sector"]:02d}', True, tag_col)
-            tag = pygame.Rect(0, 0, u(20), u(15))
+            tag = pygame.Rect(0, 0, max(u(26), label.get_width()+8), label.get_height()+4)
             tag.center = (g["cx"] + g["r"] // 2, g["cy"] - g["r"] // 2)
             pygame.draw.rect(lay, (3, 9, 20, 180), tag, border_radius=u(2))
             pygame.draw.line(lay, (*tag_col, 210 if not locked else 95),
@@ -280,7 +280,7 @@ class GalaxyMap:
                              (tag.left + u(3), tag.bottom - u(3)), 1)
             lay.blit(label, label.get_rect(center=tag.center))
             if o["id"] in (self.hovered, self.selected):
-                title = F(9).render(name, True, WHITE)
+                title = ui_kit.fit_font(name, 12, W-u(32)).render(name, True, WHITE)
                 badge = pygame.Rect(0, 0, title.get_width() + u(14),
                                     title.get_height() + u(6))
                 badge.center = (g["cx"], max(u(52), g["cy"] - g["r"] - u(13)))
@@ -358,7 +358,7 @@ class GalaxyMap:
         W, H = ui_kit.W, ui_kit.H
         m = u(10)
         pw = min(int(W * 0.46), u(430))
-        f_info = F(9)
+        f_info = F(11)
         # Zeilen umbrechen (max. 4 Logikzeilen)
         wrapped = []
         for ln in info.get("lines", [])[:4]:
@@ -377,10 +377,10 @@ class GalaxyMap:
 
         pad = u(12)
         # Titel
-        neon_text(surface, info["title"], F(13), accent, (rect.x + pad, rect.y + u(8)),
+        neon_text(surface, info["title"], ui_kit.fit_font(info["title"], 15, pw-2*pad), accent, (rect.x + pad, rect.y + u(8)),
                   "topleft", 1)
         # Status-Zeile
-        f = F(10)
+        f = ui_kit.fit_font(info["status"], 12, pw-2*pad)
         text(surface, info["status"], f, info.get("status_col", WHITE),
              (rect.x + pad, rect.y + u(30)))
         y = rect.y + u(46)
