@@ -5558,7 +5558,8 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                         self._award_level_cores(self.last_levelups)
                         self._sync_modules_to_combat()
                     self.milestones.record("stage_clears", 1)
-                    self.quests.record_mission_clear()
+                    if not ship_mission:
+                        self.quests.record_mission_clear()
                     self._save_modules()
                     self.last_stage_reward = result["credits_earned"]
                     self.victory_timer = 0.0

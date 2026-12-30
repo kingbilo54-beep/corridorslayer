@@ -1,0 +1,29 @@
+import datetime
+import unittest
+from unittest.mock import patch
+import quest_system as quests
+
+
+class Quests(unittest.TestCase):
+    def test_daily_rotation_and_clock_rollback(self):
+        q = quests.QuestSystem()
+        today = datetime.datetime.now() + datetime.timedelta(days=2)
+        q.refresh(today)
+        active = q.active_defs("daily")
+        self.assertEqual(len(active), 4)
+        self.assertTrue(all(x["metric"] in ("kills","stages","mission_clean") for x in active))
+        q.record("stages", 10)
+        before = q.serialize()
+        q.refresh(today-datetime.timedelta(days=1))
+        self.assertEqual(before, q.serialize())
+        restored = quests.QuestSystem()
+        restored.restore(before)
+        self.assertEqual(active, restored.active_defs("daily"))
+        self.assertEqual(restored.daily, q.daily)
+
+    def test_legacy_rotation(self):
+        q = quests.QuestSystem()
+        old = quests.pick_pool(quests.rcfg.DAILY_POOL, 4, q.daily["period"])
+        q.restore({"daily":dict(period=q.daily["period"], claimed=[old[0]["id"]])})
+        self.assertEqual(q.active_defs("daily"), old)
+        self.assertIsNone(q.claim("daily", old[0]["id"]))

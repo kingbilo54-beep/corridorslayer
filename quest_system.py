@@ -64,21 +64,25 @@ class QuestSystem:
         des Bereichs neu aufgesetzt (neue Perioden = neue Aufgaben)."""
         now = now or datetime.datetime.now()
         dk, wk = day_key(now), week_key(now)
-        if self.daily["period"] != dk:
+        if self.daily["period"] < dk:
             self.daily = {"period": dk, "prog": {}, "claimed": [],
                           "bonus_claimed": False}
-        if self.weekly["period"] != wk:
+        if self.weekly["period"] < wk:
             self.weekly = {"period": wk, "prog": {}, "claimed": [],
                            "bonus_claimed": False}
 
     # ---------------- Aktive Aufgaben ----------------
     def active_defs(self, scope_key):
         """Aktive Quest-Definitionen des Bereichs ('daily'/'weekly')."""
-        if scope_key == "daily":
-            return pick_pool(rcfg.DAILY_POOL, rcfg.DAILY_ACTIVE,
-                             self.daily["period"])
-        return pick_pool(rcfg.WEEKLY_POOL, rcfg.WEEKLY_ACTIVE,
-                         self.weekly["period"])
+        scope = self.daily if scope_key == "daily" else self.weekly
+        pool = rcfg.DAILY_POOL if scope_key == "daily" else rcfg.WEEKLY_POOL
+        count = rcfg.DAILY_ACTIVE if scope_key == "daily" else rcfg.WEEKLY_ACTIVE
+        if "rotation" not in scope:
+            eligible = ([q for q in pool if q["metric"] in ("stages", "kills", "mission_clean")]
+                        if scope_key == "daily" else pool)
+            scope["rotation"] = [q["id"] for q in pick_pool(eligible, count, scope["period"])]
+        by_id = {q["id"]: q for q in pool}
+        return [by_id[qid] for qid in scope["rotation"]]
 
     def progress_of(self, scope_key, qid):
         scope = self.daily if scope_key == "daily" else self.weekly
@@ -189,6 +193,14 @@ class QuestSystem:
             period = raw.get("period", "")
             if isinstance(period, str) and len(period) <= 16:
                 scope["period"] = period
+            pool = rcfg.DAILY_POOL if key == "daily" else rcfg.WEEKLY_POOL
+            count = rcfg.DAILY_ACTIVE if key == "daily" else rcfg.WEEKLY_ACTIVE
+            ids = {q["id"] for q in pool}
+            rotation = raw.get("rotation")
+            if isinstance(rotation, list) and len(rotation) == count and all(isinstance(q, str) and q in ids for q in rotation) and len(set(rotation)) == count:
+                scope["rotation"] = list(rotation)
+            elif "rotation" not in raw:
+                scope["rotation"] = [q["id"] for q in pick_pool(pool, count, scope["period"])]
             prog = raw.get("prog", {})
             if isinstance(prog, dict):
                 goals = {q["id"]: q["goal"] for q in self.active_defs(key)}

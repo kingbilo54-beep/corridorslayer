@@ -24,10 +24,10 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 | --- | ---: |
 | Offen | 32 |
 | Analysiert | 3 |
-| Teilweise umgesetzt | 26 |
+| Teilweise umgesetzt | 25 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 23 |
+| Umgesetzt | 24 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -198,7 +198,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 - **CHM-07: Summon- und Championprogression ausbalancieren.** — Umgesetzt · [Modell](reports/CHM_V2_IMPLEMENTATION_MODEL.json) und [Bericht](reports/CHAMPION_V2_IMPLEMENTIERUNG.md). 4/36 Cores, feste 70er-Garantie, einmalige Shard-Meilensteine und gemeinsame EXP.
 - **CHM-08: Champion- und Summon-Oberfläche überarbeiten.** — Umgesetzt · [Pygame-Aufnahmen](artifacts/CHM_V2/). Sammlung, Details, Mannschaft, Auswahl, Meilensteine und fünf Kampfaktionen sind angebunden. Manuelle mobile Sichtabnahme bleibt offen.
 
-- **QST-01: Daily Quests überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](quest_system.py). Tagesrotation und Fortschritt sind implementiert. Die geforderte Überarbeitung ist nicht separat abgenommen.
+- **QST-01: Daily Quests überarbeiten.** — Umgesetzt · [Prüfung](tests/test_qst.py). Tagesrotation mit erreichbaren Zielen und gespeicherter Auswahl
 
 - **QST-02: Weekly Quests überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](quest_system.py). Wochenrotation und Fortschritt sind implementiert. Die geforderte Überarbeitung ist nicht separat abgenommen.
 
