@@ -175,22 +175,13 @@ except Exception as e:
     print(f"⚠️ Fehler beim Laden der Excel-Datei: {e}")
 
 # PAKET 8.2: Asset-Ordner erst neben dieser Datei, dann alter Hartpfad
-# (gleiche Logik wie main._folder) - damit die lokalen Gegnerbilder in
+# (projektlokal) - damit die lokalen Gegnerbilder in
 # enemys/ greifen und der Spawn-Pool sie findet.
 _BASE = os.path.dirname(os.path.abspath(__file__))
 
 
-def _folder(name, old_abs):
-    p = os.path.join(_BASE, name)
-    if os.path.isdir(p):
-        return p
-    if os.path.isdir(old_abs):
-        return old_abs
-    return p
 
-
-ENEMY_FOLDER = _folder("enemys",
-                       r"C:\Users\bsahi\Desktop\corridorSlayers\DS4\enemys")
+ENEMY_FOLDER = os.path.join(_BASE, "enemys")
 
 # AUFTRAG DRACHEN-HURT: Dauer der Verletz-Animation (Sekunden). Wird bei
 # JEDEM Schaden auf e.hurt_t gesetzt und dort pro Frame runtergezaehlt;

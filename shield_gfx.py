@@ -9,9 +9,6 @@ Modul sucht die generierten Schild-Bilder und liefert sie pro Stufe:
 
   1. Suchordner (neben main.py, in dieser Reihenfolge):
        schilder/, schild/, DS4/schilder/, DS4/schild/, DS4/
-     plus - falls vorhanden - der alte Entwicklungspfad
-       C:\\Users\\bsahi\\Desktop\\corridorSlayers\\DS4\\schilder
-       ...\\DS4\\schild  und  ...\\DS4
   2. Dateinamen: alles mit "schild" im Namen (.png/.jpg/.jpeg/.webp).
      Stufen-Zuordnung ueber die ERSTE Zahl im Namen:
        schild_lvl_3.png / schild_3.png / schild3.jpg  -> Stufe 3
@@ -31,21 +28,13 @@ import pygame
 
 _BASE = os.path.dirname(os.path.abspath(__file__))
 
-# Alte Entwicklungspfade (wie main._folder / pve_system) - nur aktiv,
-# wenn es sie wirklich gibt.
-_LEGACY = [
-    r"C:\Users\bsahi\Desktop\corridorSlayers\DS4\schilder",
-    r"C:\Users\bsahi\Desktop\corridorSlayers\DS4\schild",
-    r"C:\Users\bsahi\Desktop\corridorSlayers\DS4",
-]
-
 _SEARCH_DIRS = [
     os.path.join(_BASE, "schilder"),
     os.path.join(_BASE, "schild"),
     os.path.join(_BASE, "DS4", "schilder"),
     os.path.join(_BASE, "DS4", "schild"),
     os.path.join(_BASE, "DS4"),
-] + _LEGACY
+]
 
 _IMG_EXT = (".png", ".jpg", ".jpeg", ".webp")
 _NUM_RE = re.compile(r"(\d+)")

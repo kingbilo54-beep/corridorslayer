@@ -32,10 +32,10 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 | --- | ---: |
 | Offen | 15 |
 | Analysiert | 2 |
-| Teilweise umgesetzt | 13 |
+| Teilweise umgesetzt | 12 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 54 |
+| Umgesetzt | 55 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -280,7 +280,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 ### TEC – Technik und Optimierung
 
-- **TEC-01: Historische Asset-Referenzen bereinigen.** — Teilweise umgesetzt · [Archivregel](reports/SHP_01_SCHIFFSKONSTRUKTION.md#10-archivierung-ersetzter-schiffsgrafiken). [Schiffsinventar](asset_archive/legacy_ship_assets/manifest.json) und [Ausschlussvorgabe](asset_archive/legacy_ship_assets/android_release_excludes.txt) liegen vor. Aktive Originale bleiben bis zur Renderer-Abnahme SHP-05/06 erhalten. Laufzeit und Android-Pakete müssen das Archiv ausschließen. Die Bereinigung älterer Gegnerpfade bleibt offen.
+- **TEC-01: Historische Asset-Referenzen bereinigen.** — Umgesetzt · [Technik](reports/TEC_01_08.md). Projektlokale Assetpfade ohne externe DS4-Rückgriffe
 
 - **TEC-02: Boss-HUD-Namen korrigieren.** — Prüfung ausstehend · [Nachweis oder Bezug](main.py). Boss-HUD ist im Renderer vorhanden. Eine gezielte vollständige Namensabnahme aller Begegnungen fehlt.
 

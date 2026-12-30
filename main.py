@@ -329,15 +329,7 @@ VERSION = "LANDSCAPE EDITION v8.7"
 _BASE = os.path.dirname(os.path.abspath(__file__))
 _PREFS_PATH = data_file("ui_prefs.json")
 
-# ---------- Asset-Ordner: erst neben dieser Datei, dann alter Hartpfad ----------
-def _folder(name, old_abs):
-    p = os.path.join(_BASE, name)
-    if os.path.isdir(p):
-        return p
-    if os.path.isdir(old_abs):
-        return old_abs
-    return p
-
+# ---------- Asset-Ordner relativ zum Projekt ----------
 
 # ---------- REFAKTOR SCHRITT 2: FEHLER-LOGGING ----------
 # Alle bisher still verschluckten Fehler ("except: pass") landen ab jetzt
@@ -359,11 +351,11 @@ except Exception:
     # nur die Protokolldatei. Kein anderer Rueckfall moeglich/nuetzlich.
     pass
 
-ENEMY_FOLDER = _folder("enemys", r"C:\Users\bsahi\Desktop\corridorSlayers\DS4\enemys")
+ENEMY_FOLDER = os.path.join(_BASE, "enemys")
 ENEMY_SPRITES_FOLDER = os.path.join(_BASE, "enemys_sprites")
 BOSS_ART_FOLDER = os.path.join(_BASE, "boss_battle_spritesheets", "bosses")
-MODULE_FOLDER = _folder("modules", r"C:\Users\bsahi\Desktop\corridorSlayers\DS4\modules")
-KANONEN_FOLDER = _folder("kanonen", r"C:\Users\bsahi\Desktop\corridorSlayers\DS4\kanonen")
+MODULE_FOLDER = os.path.join(_BASE, "modules")
+KANONEN_FOLDER = os.path.join(_BASE, "kanonen")
 
 enemy_images = {}
 module_images = {}
@@ -2902,10 +2894,10 @@ def load_kanonen_image(level):
 # Waffenposition CANNON_OFFSETS abgeleitet, damit Werft und Gefecht
 # denselben Geschuetzstandort zeigen.
 # =====================================================================
-ANTRIEB_FOLDER = _folder("antrieb", r"C:\Users\bsahi\Desktop\corridorSlayers\DS4\antrieb")
-RADAR_FOLDER = _folder("radar", r"C:\Users\bsahi\Desktop\corridorSlayers\DS4\radar")
-HANGAR_FOLDER = _folder("hangar", r"C:\Users\bsahi\Desktop\corridorSlayers\DS4\hangar")
-DRONEN_FOLDER = _folder("drohnen", r"C:\Users\bsahi\Desktop\corridorSlayers\DS4\drohnen")
+ANTRIEB_FOLDER = os.path.join(_BASE, "antrieb")
+RADAR_FOLDER = os.path.join(_BASE, "radar")
+HANGAR_FOLDER = os.path.join(_BASE, "hangar")
+DRONEN_FOLDER = os.path.join(_BASE, "drohnen")
 
 _part_files_cache = {}
 _part_img_cache = {}
