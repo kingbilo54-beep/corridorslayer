@@ -36,6 +36,8 @@ class ModeInteriorTests(unittest.TestCase):
     def setUp(self):
         g = self.game
         g.modules = FortressModules(persistence_enabled=False)
+        g.skill_v2_profile = None
+        g._series_director = None
         g.summon = SummonSystem()
         g.state = g.MENU
         g._idle_report = None
@@ -92,6 +94,37 @@ class ModeInteriorTests(unittest.TestCase):
         self.assertEqual(g._fortress_nav_stack, ["ship"])
         g._fire("modes_back")
         self.assertEqual(g.state, g.MENU)
+
+    def test_series_unlock_evidence_and_pending_mode(self):
+        g = self.game
+        for key, sector in (("fortress_defense",3),("anomalies",5),("boss_rush",6)):
+            self.assertFalse(game_modes.entry_available(key,1,{},sector))
+            self.assertTrue(game_modes.entry_available(key,1,{},sector+1))
+            self.assertTrue(game_modes.entry_available(key,1,{},1,[(sector,15)]))
+            self.assertTrue(game_modes.entry_available(key,1,{},1,(),[sector]))
+            self.assertTrue(game_modes.entry_available(key,1,{},1,(),(),1))
+        g.modules.highest_campaign = 7
+        g._fire("btn_modes")
+        g._fire("mode_boss_rush")
+        g._fire("series_grade")
+        g._fire("series_start")
+        self.assertIsNone(g.modules.series["pending"])
+        g._fire("series_grade")
+        g._fire("series_grade")
+        g._fire("series_grade")
+        g._fire("series_start")
+        self.assertEqual(g.state,g.PLAYING,g.message)
+        g.state = g.PAUSED
+        g._fire("pau_giveup")
+        g._fire("series_back")
+        g._fire("mode_anomalies")
+        g._fire("series_start")
+        self.assertEqual(g.modules.series["pending"]["mode"],"boss_rush")
+        g._fire("series_back")
+        g._fire("mode_boss_rush")
+        g._fire("series_discard")
+        g._fire("series_confirm")
+        self.assertIsNone(g.modules.series["pending"])
 
     def test_legacy_navigation_rank_opens_below_r9(self):
         g = self.game

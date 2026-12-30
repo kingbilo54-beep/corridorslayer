@@ -55,12 +55,17 @@ def clean(raw):
     return data
 
 
-def sectors(modules):
-    result = set(modules.completed_campaigns) | set(range(1, modules.highest_campaign))
-    result.update(s for s, stage in modules.completed_stages if stage == 15)
-    if modules.ng_plus > 0:
-        result.update(range(1, 16))
+def completed_sectors(highest, stages, campaigns, ng_plus):
+    if ng_plus > 0:
+        return set(range(1, 16))
+    result = set(campaigns) | set(range(1, min(16, highest)))
+    result.update(s for s, stage in stages if stage == 15)
     return result
+
+
+def sectors(modules):
+    return completed_sectors(modules.highest_campaign, modules.completed_stages,
+                             modules.completed_campaigns, modules.ng_plus)
 
 
 def begin(ledger, mode, route, grade, completed, signature, snapshot, bonus):

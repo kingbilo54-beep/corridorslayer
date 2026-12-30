@@ -30,8 +30,8 @@ def entry_available(key, hull, levels, highest_campaign=1, completed_stages=(), 
         return highest_campaign >= 2 or (1,15) in completed_stages
     if key in mode_series.MODES:
         sector = mode_series.MODES[key].ROUTES[0][1]
-        return (ng_plus > 0 or highest_campaign > sector or (sector, 15) in completed_stages
-                or sector in completed_campaigns)
+        return sector in mode_series.completed_sectors(highest_campaign, completed_stages,
+                                                       completed_campaigns, ng_plus)
     return bool(mode and mode.entry_room and rooms.interior_accessible(mode.entry_room, hull, levels))
 
 

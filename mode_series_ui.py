@@ -16,6 +16,9 @@ class SeriesUI:
     def _series_open(self, key):
         self._series_mode = series.MODES[key]
         self._series_route = self._series_grade = 0
+        pending = self.modules.series["pending"]
+        if pending and pending["mode"] == key:
+            self._series_route, self._series_grade = pending["route"], pending["grade"]
         self._series_page = "start"
         self._series_result = None
         self.state = self.SERIES
@@ -194,24 +197,24 @@ class SeriesUI:
                     self._series_page = "start"
                 else:
                     self.state = self.MODES
-            elif bid == "series_route":
+            elif bid == "series_route" and not run and self._series_page == "start":
                 self._series_route = (self._series_route+1) % len(self._series_mode.ROUTES)
                 self._series_grade = 0
-            elif bid == "series_grade":
+            elif bid == "series_grade" and not run and self._series_page == "start":
                 self._series_grade = (self._series_grade+1) % len(self._series_mode.GRADES)
             elif bid == "series_records":
                 self._series_page = "records"
-            elif bid == "series_start" and run is None:
+            elif bid == "series_start" and run is None and self._series_page == "start":
                 self._series_start()
-            elif bid == "series_resume" and run and run["mode"] == self._series_mode.KEY:
+            elif bid == "series_resume" and run and run["mode"] == self._series_mode.KEY and self._series_page == "start":
                 if run["state"] == "fight":
                     self._series_play()
                 else:
                     self._series_prepare(run)
                     self._series_page = "checkpoint"
-            elif bid == "series_discard" and run:
+            elif bid == "series_discard" and run and run["mode"] == self._series_mode.KEY:
                 self._series_page = "confirm"
-            elif bid in ("series_exit", "series_confirm") and run:
+            elif bid in ("series_exit", "series_confirm") and run and run["mode"] == self._series_mode.KEY:
                 if bid == "series_confirm" and self._series_page != "confirm":
                     return
                 if bid == "series_exit" and run["state"] != "stop":
@@ -303,6 +306,7 @@ class SeriesUI:
                 add("discard", "AUFGEBEN", "Bestätigung erforderlich")
             else:
                 lines.append("Aktiver Einsatz · "+series.MODES[run["mode"]].TITLE)
+                lines.append("Dort fortsetzen oder beenden")
         else:
             error = mode.unlock(ledger, route, grade, series.sectors(self.modules))
             add("route", "ROUTE · "+name, "Wechseln")
