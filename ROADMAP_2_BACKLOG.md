@@ -48,3 +48,9 @@ Die [Abschlussübersicht](reports/CHM10_ABSCHLUSS.md) trennt produktive Champion
 - Umschaltbaren Auto-Modus für Champion-Fähigkeiten entwerfen. Manuelle Auswahl bleibt erhalten. Priorität, Zielprüfung und Cooldowns müssen dieselben Regeln wie bei manueller Aktivierung nutzen.
 
 Das [V2-Konzept](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) ersetzt die früheren Werte- und Poolvorschläge. Die bisherigen Vorschauen bleiben historische Nachweise.
+
+## Spielmodi
+
+- Boss Rush mit eigenen Abzeichen je Route und Grad sowie klareren Markierungen der Generatoren im Kampf.
+- Kernintegrität und Feldwechsel mit eigenen Symbolen und einer kontrastreichen Zeitleiste darstellen.
+- Rekorde und Phasenzeiten im Serienmenü für kleine Touchdisplays aufbereiten.
