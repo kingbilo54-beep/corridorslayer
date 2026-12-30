@@ -125,3 +125,76 @@ class Progression(unittest.TestCase):
         with self.assertRaises(ValueError):
             eg.claim(eg.clean(m.endgame), "nova", mission.key, shards)
         self.assertEqual(shards["nova"], 2)
+
+    def test_precision_cannot_be_bypassed(self):
+        from endgame_combat import Director
+        from pve_system import PvECombat
+        c = PvECombat(is_idle=False)
+        d = Director(eg.Mission(5, 6, 1, 0, True))
+        d.start(c)
+        c.update(1/30, (120, 270), [(150, 270)])
+        boss = c.boss_ref
+        self.assertEqual(c._apply_enemy_damage(boss, 1e9), 0)
+        boss.x = 400
+        boss.boss_sequence_key = "centaur_charge"
+        d.observe(c, boss)
+        d.contact(c, boss)
+        self.assertTrue(d.failed)
+        self.assertFalse(d.precision_passed)
+        self.assertGreater(c._apply_enemy_damage(boss, 10), 0)
+
+    def test_phase_pulse(self):
+        from endgame_combat import Director
+        from pve_system import PvECombat
+        c = PvECombat(is_idle=False)
+        d = Director(eg.Mission(5, 6, 1))
+        d.start(c)
+        c.update(1/30, (120, 270), [(150, 270)])
+        boss = c.boss_ref
+        boss.boss_phase = 2
+        boss.x = 400
+        d.advance(c, .1, 120, 270)
+        self.assertTrue(d.protected_body(boss))
+        d.advance(c, 1.5, 120, 400)
+        self.assertFalse(d.protected_body(boss))
+        self.assertEqual(d.pressure_hits, 0)
+        self.assertEqual(c.dodge_avoided_hits, 1)
+
+    def test_map_and_recovery(self):
+        import os
+        import tempfile
+        from unittest.mock import patch
+        import pygame
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as temp, patch.dict(
+                os.environ, {"CS_DATA_DIR": temp}):
+            import main
+            pygame.init()
+            pygame.display.set_mode((960, 540))
+            game = main.Game()
+            game.modules.persistence_enabled = False
+            game.modules.ng_plus = 1
+            game.state = game.STAGES
+            game.draw_stages()
+            self.assertIn("map_end", game._ui)
+            game._fire("map_end")
+            for size in ((960, 540), (540, 960)):
+                game.draw_endgame(pygame.Surface(size), main.Btn, main.draw_compact_btn)
+                self.assertIn("end_stage_1", game._ui)
+            game._fire("end_stage_1")
+            game.update(1/30)
+            game.draw_playing()
+            self.assertEqual(game.pve.enemies[0].name, "Splitterträger")
+            game.pve.stage_cleared = True
+            credits = game.modules.credits
+            with patch.object(game, "_save_modules", return_value=False):
+                game._end_advance()
+            self.assertEqual(game.modules.credits, credits)
+            self.assertEqual(game.modules.endgame["wins"], [])
+            game._end_advance()
+            self.assertEqual(game.modules.credits, credits + 2000)
+            self.assertEqual(game.state, game.ENDGAME)
+            self.assertEqual(game.modules.ng_plus, 1)
+            self.assertEqual(game.modules.completed_stages, [])
+            game._fire("end_grade")
+            game._fire("end_stage_1")
+            self.assertEqual(game.state, game.ENDGAME)

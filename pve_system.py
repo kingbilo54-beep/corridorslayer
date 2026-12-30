@@ -2316,6 +2316,8 @@ class PvECombat:
         if director and director.mode.KEY == "anomalies":
             raw *= director.mode.outgoing(director, source, self.combat_time)
         galaxy = getattr(self, "endgame_director", None)
+        if galaxy and module is None and galaxy.protected_body(enemy):
+            return 0
         if galaxy and not bypass_relay and galaxy.protected(enemy):
             raw *= .5
         if not enemy.is_boss and enemy.enemy_type in normal_enemies.PROFILES and enemy.hp <= 0:
@@ -2324,6 +2326,8 @@ class PvECombat:
             return 0
         if enemy.is_boss and enemy.defense_state and enemy.defense_state.invulnerable:
             return 0
+        if galaxy and enemy.is_boss and raw > 0 and module is None:
+            galaxy.strike(enemy)
         if module is not None:
             if module.destroyed or not module.attackable:
                 return 0
@@ -3600,8 +3604,8 @@ class PvECombat:
             begin_attack_occurrence(e, action.key)
         strike_damage = e.damage * damage_balance.boss_hit_scale(
             action.kind, action.key, bool(action.hits or action.releases))
-        if (action.key == "centaur_charge" and is_astral_centaur_finale(
-                self.campaign_id, self.stage_id, self.ng_plus, e.enemy_type)):
+        if (action.key == "centaur_charge" and (getattr(self, "endgame_director", None)
+                or is_astral_centaur_finale(self.campaign_id, self.stage_id, self.ng_plus, e.enemy_type))):
             strike_damage *= ASTRAL_CENTAUR_FINALE_NG0_CHARGE_MULT
         old = e.boss_sequence_elapsed
         new = min(action.duration, old + max(0., dt))
@@ -4498,6 +4502,9 @@ class PvECombat:
         Die schwebenden Schadenszahlen/Impact-Events bleiben beim Aufrufer
         (unterschiedliche Anzeige-Positionen/Farben). Liefert den
         angewendeten Schaden zurueck."""
+        galaxy = getattr(self, "endgame_director", None)
+        if galaxy and source is self.boss_ref and source is not None and attack_kind == "contact":
+            galaxy.contact(self, source)
         bastion = self.bastion_runtime
         u = self.survival_runtime
         # A continuous packet can straddle the precision or shield expiry boundary.
@@ -5464,7 +5471,8 @@ class PvECombat:
             # Boss combat starts at its actual encounter position. Normal
             # enemies retain their previous attack-range behavior.
             if authored_bosses.owns_sequences(e):
-                if e.enemy_type != "colossal_armadillo" or e.boss_phase != 1:
+                if (e.enemy_type != "colossal_armadillo" or e.boss_phase != 1) and not (
+                        getattr(self, "endgame_director", None) and director.phase_pressure):
                     self._update_authored_boss(e, cx, cy, dt)
                     if dt > 0.:
                         e.vx, e.vy = (e.x - previous_x) / dt, (e.y - previous_y) / dt
@@ -6145,7 +6153,8 @@ class PvECombat:
         # power loss wins and the pending beam is discarded.
         if not self.is_idle:
             for enemy in self.enemies:
-                if enemy.is_boss and enemy.enemy_type == "spire_walker":
+                if enemy.is_boss and enemy.enemy_type == "spire_walker" and not (
+                        getattr(self, "endgame_director", None) and director.phase_pressure):
                     self._update_spire_walker(enemy, cx, cy, dt)
 
         # NEU: Stufe abgeschlossen, aber NICHT automatisch die nächste starten!

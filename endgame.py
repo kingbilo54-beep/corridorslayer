@@ -3,6 +3,9 @@ from dataclasses import dataclass
 
 AREAS = ("Splittergürtel", "Relaisbruch", "Ionengrab", "Glutstrom", "Nullpunkt")
 GRADES = ("Mittel", "Hoch")
+OBJECTIVES = ("Konter meiden · in Erholung treffen", "Beide Generatoren vor dem Strahl zerstören",
+              "Absorption ohne Ladung", "Zwei Öffnungen nutzen · Rollen abwehren",
+              "Beide Sturmangriffe abwehren · mindestens 40 % Hülle")
 BOSS_STATS = ((420000, 2200), (560000, 2650), (700000, 3100),
               (820000, 3550), (960000, 4000))
 
@@ -86,6 +89,8 @@ def lock_reason(modules, mission):
     a, n, g = mission.area, mission.number, mission.grade
     if a not in range(1, 6) or n not in range(1, 7) or g not in range(2):
         return "Ungültige Mission"
+    if mission.precision and not (mission.boss and g):
+        return "Präzision nur bei Bossen auf Hoch"
     if mission.ng not in range(min(10, modules.ng_plus) + 1):
         return "NG+-Grad noch nicht erreicht"
     if not available(modules):

@@ -82,6 +82,13 @@ class Director:
         self.disrupted = False
         self.phase_pressure = None
         self.pressure_done = False
+        self.pressure_hits = 0
+        self.precision_passed = False
+        self.failed = False
+        self.windows = set()
+        self.guarded = set()
+        self.opening = None
+        self.protected_phase = 0
 
     def encounter(self):
         m = self.mission
@@ -118,6 +125,12 @@ class Director:
         m = self.mission
         if m.boss:
             enemy.hp, enemy.damage = m.boss_stats()
+            if m.grade:
+                enemy.rush_pause = .8
+                enemy.rush_reload = 2.4
+                enemy.rush_opening = 2.4
+            if m.precision:
+                self.prepare(enemy)
             for module in enemy.boss_modules:
                 module.hp = module.max_hp = enemy.hp * .1
         else:
@@ -130,6 +143,96 @@ class Director:
             elif enemy.is_elite:
                 enemy.name = "ELITE · " + enemy.name
         enemy.max_hp = enemy.hp
+
+    def prepare(self, boss):
+        """Reserve the first opportunity for the selected objective, per form."""
+        self.protected_phase = boss.boss_phase
+        if self.mission.area == 1:
+            boss.mantis_state.attacks = 100
+        elif self.mission.area == 3:
+            boss.dreadmaw_state.rotation = 100
+        elif self.mission.area == 5:
+            boss.boss_sequence_cursor = 1
+
+    def protected_body(self, enemy):
+        return (enemy.is_boss and
+                ((self.mission.grade and enemy.boss_phase == 2 and not self.pressure_done)
+                 or (self.mission.precision and not self.failed and self.protected_phase == enemy.boss_phase)))
+
+    def contact(self, c, boss):
+        if not self.mission.precision:
+            return
+        if self.mission.area == 5 and boss.boss_sequence_key == "centaur_charge":
+            if c.shield_guard_timer > 0:
+                self.guarded.add(boss.boss_phase)
+            else:
+                self.failed = True
+        if self.mission.area == 4 and boss.armadillo_state == "rolling" and c.shield_guard_timer > 0:
+            self.guarded.add(boss.animation_attack_occurrence)
+
+    def strike(self, boss):
+        if not self.mission.precision or self.failed:
+            return
+        if self.mission.area == 1 and self.opening == "recovery":
+            self.precision_passed = True
+        elif self.mission.area == 4 and self.opening == "recovery":
+            self.windows.add(boss.animation_attack_occurrence)
+            if len(self.windows) == 1:
+                self.protected_phase = 1
+            self.precision_passed = len(self.windows) >= 2 and bool(self.guarded)
+
+    def observe(self, c, boss):
+        area = self.mission.area
+        if self.failed or self.precision_passed or boss.hp <= 0:
+            return
+        if area == 5 and boss.boss_phase == 2 and self.protected_phase == 0 and 2 not in self.windows:
+            self.prepare(boss)
+        if area == 1:
+            stage = boss.mantis_state.stage
+            if stage in ("triggered", "attack"):
+                self.failed = True
+            if stage == "recovery":
+                self.protected_phase = 0
+            if self.opening == "recovery" and stage != "recovery":
+                self.failed = True
+            self.opening = stage
+        elif area == 2:
+            if all(e.destroyed for e in boss.boss_modules):
+                self.precision_passed = True
+                self.protected_phase = 0
+            elif boss.spire_state == "active":
+                self.failed = True
+        elif area == 3:
+            state = boss.dreadmaw_state
+            if state.action == "absorb" and state.energy > 0:
+                self.failed = True
+            if state.action == "absorb" and state.stage == "discharge":
+                self.precision_passed = not self.failed
+                self.protected_phase = 0
+            elif self.opening == "absorb" and state.action != "absorb":
+                self.failed = True
+            self.opening = state.action
+        elif area == 4:
+            stage = boss.armadillo_state
+            if stage == "recovery" and self.opening != "recovery":
+                if boss.armadillo_dodge_recorded:
+                    self.guarded.add(boss.animation_attack_occurrence)
+                self.protected_phase = 0
+            if self.opening == "recovery" and stage != "recovery" and len(self.windows) < 2:
+                self.protected_phase = 1
+            if len(self.windows) >= 2 and not self.guarded:
+                self.failed = True
+            self.opening = stage
+        elif area == 5:
+            if boss.boss_sequence_key == "centaur_charge":
+                self.opening = "charge"
+            elif self.opening == "charge":
+                self.windows.add(boss.boss_phase)
+                self.protected_phase = 0
+                self.opening = None
+                if boss.boss_phase not in self.guarded:
+                    self.failed = True
+                self.precision_passed = not self.failed and len(self.guarded) == 2
 
     def disrupt(self, combat):
         field = combat.research
@@ -157,6 +260,8 @@ class Director:
         if self.special:
             self.special.advance(c, dt, x, y)
         boss = c.boss_ref
+        if boss and self.mission.precision and boss.hp > 0:
+            self.observe(c, boss)
         if not self.mission.grade or not boss or boss.hp <= 0 or boss.boss_phase != 2:
             return
         if not self.pressure_done and not self.phase_pressure and c._in_player_range(boss):
@@ -165,6 +270,7 @@ class Director:
             self.phase_pressure[0] -= dt
             if self.phase_pressure[0] <= 0:
                 if math.dist((x, y), self.phase_pressure[1]) <= 68:
+                    self.pressure_hits += 1
                     c._ship_damage(boss.damage, x, y, source=boss, attack_kind="area",
                                    event_id=("end_phase", id(boss)))
                 else:

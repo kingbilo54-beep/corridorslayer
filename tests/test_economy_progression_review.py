@@ -14,7 +14,7 @@ class EconomyReviewTests(unittest.TestCase):
         self.assertEqual(sum(r["gate"]["cores"] for r in data["hulls"]), 42)
         self.assertEqual(len(data["modules"]), 124)
         self.assertTrue(all(r["cores"] == 0 for r in data["modules"]))
-        self.assertEqual(len(data["technologies"]), 11)
+        self.assertEqual(len(data["technologies"]), 14)
 
     def test_proposals_are_ordered_and_live_prices_use_c2(self):
         import economy_pricing

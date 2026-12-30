@@ -129,6 +129,11 @@ def category(item):
     if metric in ("boss_kills","kills","mode_clear","expeditions"): return "Spielmodi"
     return "Langzeitziele"
 
+MILESTONES += tuple(dict(goal(f"endgame_{key}", f"endgame_{key}", title, description, target),
+                         automatic=True)
+                    for key, title, description, target in (
+                        ("routes", "BRUCHGALAXIE", "Alle Missionen auf Mittel und Hoch", 60),
+                        ("seals", "PRÄZISION", "Alle fünf Präzisionsziele", 5)))
 _BY_ID = {item["id"]: item for item in MILESTONES}
 _METRICS = {item["metric"] for item in MILESTONES}
 
@@ -150,6 +155,12 @@ class MilestoneSystem:
             "champion_ranks": sum(summon.v2.stars.values()),
             "nexus": live_profile.service().validate(profile)[1] if profile else 0,
         }
+        for key, count, target in (("routes", len(modules.endgame["wins"]), 60),
+                                   ("seals", len(modules.endgame["seals"]), 5)):
+            identifier = "endgame_" + key
+            evidence[identifier] = count
+            if count >= target:
+                self.claimed.add(identifier)
         clears = modules.series["clears"]
         evidence.update(rush_wins=sum("/" in key and key.count("/") == 1 for key in clears),
                         defense_wins=sum(key.startswith("fortress_defense/") for key in clears),
@@ -166,6 +177,8 @@ class MilestoneSystem:
                 self.claimed.add(row["id"])
 
     def visible(self, item):
+        if item.get("automatic"):
+            return self.progress[item["metric"]] > 0
         if item["metric"] in ("nexus", "research", "rooms", "expeditions", "champion_ranks", "endless_wave", "boss_kills"):
             return self.progress[item["metric"]] > 0 or self.is_claimed(item["id"])
         if item.get("series_key"):
@@ -206,7 +219,7 @@ class MilestoneSystem:
 
     def claimable(self, milestone_id):
         item = _BY_ID.get(milestone_id)
-        return bool(item and item["metric"] != "mode_clear" and milestone_id not in self.claimed
+        return bool(item and not item.get("automatic") and item["metric"] != "mode_clear" and milestone_id not in self.claimed
                     and self.progress_of(item) >= item["goal"])
 
     def claim(self, milestone_id):

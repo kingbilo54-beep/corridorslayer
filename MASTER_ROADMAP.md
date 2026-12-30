@@ -18,6 +18,8 @@ Champion V2 ist technisch umgesetzt und mit sechs Identitäten, fünf Mannschaft
 
 **QST-01 bis QST-07** sind umgesetzt. Der [Gesamtbericht](reports/QST_ABSCHLUSS.md) enthält den Prüfstand mit 1.001 bestandenen Tests in 104 Modulen, die Prämiengrenzen und die verbleibenden Einschränkungen laufender Altperioden.
 
+**END-01 bis END-08** · [Umsetzung und PvE-Proben](reports/END_01_08_IMPLEMENTIERUNG.md). Die zweite Galaxie ist über die Sternenkarte erreichbar. Manuelle Abnahme, Gegnergrafiken und die Hüllengefahr für R12/K15 bleiben offen.
+
 ## Status und Zählung
 
 Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der verbindlichen Einträge.
@@ -26,10 +28,10 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 | --- | ---: |
 | Offen | 24 |
 | Analysiert | 2 |
-| Teilweise umgesetzt | 22 |
+| Teilweise umgesetzt | 21 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 36 |
+| Umgesetzt | 37 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -232,7 +234,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **END-07: Loot-System und Seltenheitsstufen.** — Umgesetzt · [Endgame](reports/END_01_08_KONZEPT.md). Einmalbeute Wiederholungsbudget und wählbare Champion-Shards
 
-- **END-08: Langfristige Schiffsspezialisierung.** — Teilweise umgesetzt · [Nachweis oder Bezug](upgrade_unlocks.py). Rumpf- und Modulentscheidungen sowie Nexus-Builds bestehen. Zusätzliche langfristige Spezialisierung bleibt offen.
+- **END-08: Langfristige Schiffsspezialisierung.** — Umgesetzt · [Endgame](reports/END_01_08_IMPLEMENTIERUNG.md). Drei Ausrüstungsoptionen, fünf Präzisionsziele und getrennte Rekorde. Die Hüllengefahr beim Maximalausbau bleibt offen.
 
 ### VIS – Optik, Audio und Präsentation
 

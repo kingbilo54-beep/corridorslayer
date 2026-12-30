@@ -17,10 +17,12 @@ class EndgameUI:
         self._end_grade = self._end_ng = 0
         self._end_note = ""
         self._end_champion = 0
+        self._end_precision = False
         self.state = self.ENDGAME
 
     def _end_mission(self, number):
-        return eg.Mission(self._end_area, number, self._end_grade, self._end_ng)
+        return eg.Mission(self._end_area, number, self._end_grade, self._end_ng,
+                          bool(number == 6 and self._end_grade and self._end_precision))
 
     def _end_action(self, bid):
         self._end_note = ""
@@ -30,6 +32,8 @@ class EndgameUI:
             self._end_grade = 1 - self._end_grade
         elif bid == "end_ng":
             self._end_ng = (self._end_ng + 1) % (min(10, self.modules.ng_plus) + 1)
+        elif bid == "end_precision":
+            self._end_precision = not self._end_precision
         elif bid == "end_champion":
             self._end_champion = (self._end_champion + 1) % len(self.summon.v2.shards)
         elif bid == "end_claim":
@@ -94,10 +98,14 @@ class EndgameUI:
             self.modules.research_mission_win(f"end/{mission.area}", mission.number)
             credits, cores, jewels = eg.award(self.modules, mission, c.combat_time,
                 100 * c.player_hp / c.max_player_hp, int(time.time()),
-                getattr(self._end_director, "precision_passed", False))
+                self._end_director.precision_passed and
+                (mission.area != 5 or c.player_hp >= .4 * c.max_player_hp))
             self.rpg.add_quantum(jewels)
+            milestones = self.milestones.serialize()
+            self.milestones.sync_profile(self.modules, self.summon, self.skill_v2_profile)
             if not self._save_modules():
                 self.modules.credits, self.modules.data_cores, self.rpg.quantum = wallet
+                self.milestones.restore(milestones)
                 self.modules.endgame = old
                 self.modules.interior_research = research
                 self.show_message("Speichern fehlgeschlagen · erneuter Versuch")
@@ -122,14 +130,18 @@ class EndgameUI:
 
         def label(y, text):
             font = pygame.font.Font(None, max(14, min(30, h // 22)))
-            while font.size(text)[0] > w - 24 and font.get_height() > 10:
-                font = pygame.font.Font(None, font.get_height() - 2)
+            size = max(14, min(30, h // 22))
+            while font.size(text)[0] > w - 24 and size > 10:
+                size -= 1
+                font = pygame.font.Font(None, size)
             glyph = font.render(text, True, (230, 222, 255))
             surface.blit(glyph, glyph.get_rect(center=(w // 2, round(y * h / 9))))
 
         row(0, [("end_back", "Zurück", True), ("end_grade", eg.GRADES[self._end_grade], True),
                 ("end_ng", f"NG+{self._end_ng}", True)])
-        label(1.5, "BRUCHGALAXIE · " + eg.AREAS[self._end_area - 1])
+        count = len(self.modules.endgame["wins"])
+        seals = len(self.modules.endgame["seals"])
+        label(1.5, f"BRUCHGALAXIE · {eg.AREAS[self._end_area - 1]} · {count}/60 · Präzision {seals}/5")
         for i in range(1, 5):
             pygame.draw.line(surface, (126, 85, 197), (w*i//5-w//10, h*5//18),
                              (w*i//5+w//10, h*5//18), 3)
@@ -147,11 +159,19 @@ class EndgameUI:
         record = self.modules.endgame["records"].get(self._end_mission(6).record_key)
         label(5.5, f"Boss · {record['ms']/1000:.1f} s · {record['hull']/100:.1f} % Hülle"
               if record else "Für den Boss genügt eine der beiden Routen.")
+        if self._end_grade:
+            label(6.1, eg.OBJECTIVES[self._end_area-1])
         credits, cores = eg.remaining(self.modules.endgame, int(time.time()))
         label(6.5, f"Wiederholungen · {credits:,} CR / {cores} Cores verfügbar")
+        options = []
+        if self._end_grade:
+            options.append(("end_precision", "Präzision · " + ("AN" if self._end_precision else "AUS"),
+                            self._end_precision))
         if self._end_pending():
             champion = list(self.summon.v2.shards)[self._end_champion]
-            row(7, [("end_champion", champion.title(), True), ("end_claim", "2 Shards abholen", True)])
+            options.extend([("end_champion", champion.title(), True), ("end_claim", "2 Shards abholen", True)])
+        if options:
+            row(7, options)
         label(8.5, self._end_note or "Mission antippen · gesperrte Ziele zeigen die Voraussetzung")
 
     def _end_overlay(self, surface, transform, scale):
@@ -162,6 +182,9 @@ class EndgameUI:
         font = pygame.font.Font(None, max(14, round(20*scale)))
         color = (255, 116, 95)
         zone = None
+        if d.mission.precision:
+            objective = "Erfüllt" if d.precision_passed else "Verfehlt" if d.failed else eg.OBJECTIVES[d.mission.area-1]
+            surface.blit(font.render("Präzision · " + objective, True, color), transform(24, 136))
         if s and s.owner.hp > 0:
             e = s.owner
             text = e.name + (f" · {s.remaining:.1f}s" if s.remaining > 0 else "")
@@ -174,6 +197,8 @@ class EndgameUI:
                                  transform(s.link.x, s.link.y), 3)
         if d.phase_pressure:
             zone = d.phase_pressure[1]
+            surface.blit(font.render(f"Phasenstoß · {d.phase_pressure[0]:.1f}s", True, color),
+                         transform(24, 160))
         if zone:
             pygame.draw.circle(surface, color, transform(*zone), round(68*scale), 3)
         if d.disrupted or getattr(d, "blocked_until", 0.) > self.pve.combat_time:
