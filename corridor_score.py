@@ -118,6 +118,11 @@ def imported(root=ROOT):
         with (root/entry["file"]).open("rb") as stream:
             if sha256_stream(stream) != entry["sha256"]:
                 raise ValueError("Falsche Prüfsumme")
+        with wave.open(str(root/entry["file"]), "rb") as audio:
+            frames = round(audio.getframerate() * 60 / entry["bpm"])
+            if (audio.getsampwidth() != 2 or audio.getnchannels() != 1
+                    or audio.getnframes() != frames * entry["bars"] * 4):
+                raise ValueError("Format oder Länge ungültig")
         result[name] = entry
     return result
 

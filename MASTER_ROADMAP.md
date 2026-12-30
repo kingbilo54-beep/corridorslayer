@@ -22,18 +22,20 @@ Champion V2 ist technisch umgesetzt und mit sechs Identitäten, fünf Mannschaft
 
 **VIS-01 bis VIS-09** · [Prüfbericht](reports/VIS_01_09.md) mit Pygame-Aufnahmen und Hüllenrechnung. Der Audioabschnitt wird separat dokumentiert.
 
+**VIS-10 bis VIS-18** · [CORRIDOR FM](reports/VIS_10_18.md) mit drei Sendern, sechs eigenen Partituren und Profilfreischaltungen. Hardwareprüfung und spätere Studioproduktion bleiben offen.
+
 ## Status und Zählung
 
 Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der verbindlichen Einträge.
 
 | Status | Anzahl |
 | --- | ---: |
-| Offen | 16 |
+| Offen | 15 |
 | Analysiert | 2 |
 | Teilweise umgesetzt | 13 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 53 |
+| Umgesetzt | 54 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -274,7 +276,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **VIS-17: Dynamische Kampf- und Bossmusik.** — Umgesetzt · [Audio](reports/VIS_10_18.md). Optionale Kampf- und Bossarrangements mit gleitenden Übergängen
 
-- **VIS-18: Optionale Radiomoderation und Lore-Beiträge.** — Offen · [Nachweis oder Bezug](sound_system.py). Radiomoderation und Lore-Beiträge sind nicht implementiert.
+- **VIS-18: Optionale Radiomoderation und Lore-Beiträge.** — Umgesetzt · [Audio](reports/VIS_10_18.md). Synthetische Stationsrufe, Lore-Texte und unabhängige Lautstärke. Akustische Abnahme offen.
 
 ### TEC – Technik und Optimierung
 

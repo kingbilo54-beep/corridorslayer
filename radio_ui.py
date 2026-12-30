@@ -23,6 +23,7 @@ class RadioUI:
         if bid.startswith("fm_station_"):
             radio.select(tuple(fm.STATIONS)[int(bid[-1])])
             self.prefs["station"] = radio.station
+            self.prefs["radio"] = radio.enabled
         elif bid.startswith("fm_track_"):
             key = bid[9:]
             if key not in radio.playlist:
@@ -30,6 +31,10 @@ class RadioUI:
                 return
             radio.play_track(key)
             self.prefs["radio"] = True
+        elif bid == "fm_host":
+            radio.host = not radio.host
+            radio.pending_call = radio.host
+            self.prefs["radio_host"] = radio.host
         elif bid == "fm_dynamic":
             radio.dynamic = not radio.dynamic
             self.prefs["dynamic_music"] = radio.dynamic
@@ -89,16 +94,30 @@ class RadioUI:
                 x = left + i*width//24
                 height = round(value*area.h*.65)
                 pygame.draw.rect(surface, tint, (x, area.bottom-height, max(1, width//24-2), height))
-        for i, track in enumerate(fm.STATIONS[radio.station]):
+        tracks = fm.STATIONS[radio.station]
+        if radio.imports:
+            imports = tuple(k for k in radio.playlist if k in radio.imports)
+            if imports:
+                next_index = (imports.index(key)+1) % len(imports) if key in imports else 0
+                tracks = (tracks[0], imports[next_index])
+        for i, track in enumerate(tracks):
             unlocked = track in radio.playlist
-            title = score.SCORES[track].title if unlocked else "Gesperrt"
+            title = (radio.imports[track]["title"] if track in radio.imports else
+                     score.SCORES[track].title if unlocked else "Gesperrt")
             sub = "Aktiv" if track == key else "Abspielen" if unlocked else fm.requirements(track)
             button("fm_track_"+track, cell(.5, 2+i, .5), title, sub, active=track == key, enabled=unlocked)
         button("fm_dynamic", cell(0, 8, .5), "Kampfmusik", "Dynamisch" if radio.dynamic else "Konstant",
                active=radio.dynamic)
+        button("fm_host", cell(.5, 8, .5), "Moderation", "An" if radio.host else "Aus", active=radio.host)
         status = "Audio nicht verfügbar" if radio.error else "Stumm" if SFX.muted else radio.station
-        ui.text(surface, status, ui.fit_font(status, 12, w//2-pad*2), ui.ICE,
-                (w*3//4, line*9//2), "center")
+        if radio.caption and not SFX.muted:
+            font = ui.F(11, False)
+            lines = ui.wrap_text(radio.caption, font, w//2-pad*2)
+            for i, text in enumerate(lines[:2]):
+                ui.text(surface, text, font, ui.ICE, (w//2+pad, line*4+4+i*font.get_linesize()))
+        else:
+            ui.text(surface, status, ui.fit_font(status, 12, w//2-pad*2), ui.ICE,
+                    (w*3//4, line*9//2), "center")
         for i, (field, text, value) in enumerate((
                 ("music", "Musik", radio.volume), ("volume", "Effekte", SFX.volume),
                 ("voice", "Moderation", radio.voice_volume))):

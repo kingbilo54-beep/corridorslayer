@@ -140,3 +140,47 @@ class RadioTests(unittest.TestCase):
         self.assertFalse(np.array_equal(transition, beat))
         self.assertEqual(transition[-1], 0)
         self.assertEqual(beat[0], 0)
+
+    def test_host_volume_and_combat(self):
+        import pygame
+        from corridor_fm import Radio
+        pygame.mixer.init()
+        radio = Radio({"radio_host": True, "voice_volume": 40})
+        try:
+            radio.update()
+            self.assertTrue(radio.caption)
+            self.assertTrue(radio.voice.get_busy())
+            self.assertAlmostEqual(radio.voice.get_volume(), .4, places=2)
+            radio.scene(True)
+            radio.update()
+            self.assertFalse(radio.caption)
+            self.assertFalse(radio.voice.get_busy())
+            self.assertTrue(radio.channel.get_busy())
+        finally:
+            radio.close()
+
+    def test_import_identity_and_stream(self):
+        import corridor_score as score
+        import hashlib
+        import json
+        import tempfile
+        import wave
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)
+            with wave.open(str(path/"track.wav"), "wb") as stream:
+                stream.setparams((1, 2, 44100, 0, "NONE", ""))
+                stream.writeframes(bytes(44100*4))
+            entry = dict(id="custom", title="Test", author="Test", station="Neon City",
+                         file="track.wav", rights="rights.txt", bpm=120, bars=1,
+                         sha256=hashlib.sha256((path/"track.wav").read_bytes()).hexdigest())
+            (path/"catalog.json").write_text(json.dumps([entry]), encoding="utf-8")
+            with self.assertRaises(FileNotFoundError):
+                score.imported(path)
+            (path/"rights.txt").write_text("Testnachweis", encoding="utf-8")
+            tracks = score.imported(path)
+            self.assertEqual(len(score.read_beat(tracks["custom"], 3, 44100, path)), 22050)
+            entry["sha256"] = "invalid"
+            (path/"catalog.json").write_text(json.dumps([entry]), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                score.imported(path)

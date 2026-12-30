@@ -6,6 +6,7 @@ import numpy as np
 import pygame
 
 import corridor_score as score
+import radio_voice
 
 
 STATIONS = {
@@ -33,6 +34,11 @@ class Radio:
         self.voice_volume = self.level(prefs.get("voice_volume"), 75)
         self.levels = ()
         self.dynamic = bool(prefs.get("dynamic_music", False))
+        self.host = bool(prefs.get("radio_host", False))
+        self.voice = None
+        self.caption = ""
+        self.pending_call = True
+        self.fighting = False
         self.mix = self.target = 0.
         self._meter = {}
         station = prefs.get("station")
@@ -64,8 +70,13 @@ class Radio:
 
     def close(self):
         if self.channel is not None and pygame.mixer.get_init():
-            self.channel.stop()
             self.channel.set_volume(0)
+            self.channel.stop()
+        if self.voice is not None and pygame.mixer.get_init():
+            self.voice.stop()
+        self.voice = None
+        self.caption = ""
+        self.pending_call = True
         self.channel = None
         self.format = None
         self.paused = False
@@ -80,11 +91,13 @@ class Radio:
         self.rate, fmt, channels = self.format
         if fmt != -16 or channels not in (1, 2):
             raise ValueError("PCM16 erforderlich")
-        pygame.mixer.set_reserved(1)
+        pygame.mixer.set_reserved(2)
+        self.voice = pygame.mixer.Channel(1)
         self.channel = pygame.mixer.Channel(0)
         self.channel.set_volume(self.volume / 100)
 
     def scene(self, combat=False, boss=False):
+        self.fighting = combat
         self.target = (1. if boss else .5 if combat else 0.) if self.dynamic else 0.
 
     def next_block(self):
@@ -114,56 +127,82 @@ class Radio:
 
     @property
     def playlist(self):
-        return tuple(k for k in STATIONS[self.station] if k in self.unlocked) + tuple(key for key, entry in self.imports.items()
-                                             if entry.get("station") == self.station)
+        available = tuple(k for k in STATIONS[self.station] if k in self.unlocked)
+        return available + tuple(key for key, entry in self.imports.items()
+                                 if entry.get("station") == self.station)
 
     def select(self, station):
         if station not in STATIONS:
             raise ValueError("Unbekannter Sender")
         if station != self.station:
+            self.pending_call = True
             self.station = station
             self.current = self.playlist[0]
             self.beat = 0
 
     def play_track(self, key):
         if key in self.playlist:
+            self.pending_call = True
             self.current = key
             self.beat = 0
             self.enabled = True
             self.error = ""
 
     def advance(self):
+        self.pending_call = True
         playlist = self.playlist
         self.current = playlist[(playlist.index(self.current)+1) % len(playlist)]
         self.beat = 0
 
     def _sound(self):
         samples = self.next_block()
-        pcm = (np.clip(samples, -1, 1) * 32767).astype(np.int16)
-        if self.format[2] == 2:
-            pcm = np.repeat(pcm[:, None], 2, axis=1)
         self.blocks += 1
-        sound = pygame.sndarray.make_sound(pcm)
+        sound = self._pcm(samples)
         self._meter[sound] = tuple(float(np.max(abs(chunk))) for chunk in np.array_split(samples, 24))
         return sound
 
+    def _moderate(self):
+        if not self.host or self.fighting or not self.voice_volume:
+            if self.voice.get_busy():
+                self.voice.stop()
+            self.caption = ""
+            return
+        self.voice.set_volume(self.voice_volume / 100)
+        if self.pending_call:
+            key = "rift" if self.current == "rift" else self.station
+            title, _, story = radio_voice.CALLS[key]
+            self.caption = f"{title} · {story}"
+            self.voice.play(self._pcm(radio_voice.call(key, self.rate)))
+            self.pending_call = False
+
+    def _pcm(self, samples):
+        pcm = (np.clip(samples, -1, 1) * 32767).astype(np.int16)
+        if self.format[2] == 2:
+            pcm = np.repeat(pcm[:, None], 2, axis=1)
+        return pygame.sndarray.make_sound(pcm)
+
     def update(self, muted=False):
         if not self.enabled or self.error:
-            self.close()
+            if self.channel is not None:
+                self.close()
             return
         if muted:
             if self.channel is not None and pygame.mixer.get_init() and not self.paused:
                 self.channel.pause()
+                self.voice.pause()
                 self.paused = True
             return
         try:
             opening = self.format != pygame.mixer.get_init() or self.channel is None
             if opening:
                 self._open()
-            self.channel.set_volume(self.volume / 100)
             if self.paused:
+                self.voice.unpause()
                 self.channel.unpause()
                 self.paused = False
+            self._moderate()
+            duck = .45 if self.voice.get_busy() else 1.
+            self.channel.set_volume(self.volume * duck / 100)
             starting = opening or not self.channel.get_busy()
             if starting:
                 self.channel.play(self._sound())
