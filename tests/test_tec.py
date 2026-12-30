@@ -32,3 +32,10 @@ class TechnicalChecks(unittest.TestCase):
                 self.assertEqual(c.boss_name, c.boss_ref.name)
                 self.assertNotIn("_", c.boss_name)
         self.assertEqual(seen, set(pve.BOSS_NAMES))
+
+    def test_runtime_manifest(self):
+        from tools.check_runtime_files import required
+        paths = required()
+        self.assertEqual(len([x for x in paths if x.suffix == ".bgpack"]), 45)
+        for path in paths:
+            self.assertTrue(path.is_file(), str(path))

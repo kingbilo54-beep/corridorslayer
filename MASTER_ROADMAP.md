@@ -284,7 +284,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **TEC-02: Boss-HUD-Namen korrigieren.** — Umgesetzt · [Technik](reports/TEC_01_08.md). Einheitliche Bossnamen für alle 45 Begegnungen und 12 Archetypen
 
-- **TEC-03: Vollständige Versionierung relevanter Laufzeitdateien und Assets.** — Abgeschlossen · [Synchronisationsprüfung](reports/TEC_03_GITHUB_SYNCHRONISATION.md). Der synchronisierte Commit bfc6b9e wurde auf dem Remote-Branch unabhängig bestätigt.
+- **TEC-03: Vollständige Versionierung relevanter Laufzeitdateien und Assets.** — Abgeschlossen · [Technik](reports/TEC_01_08.md). GitHub-Stand und 605 Laufzeitdateien inklusive LFS geprüft
 
 - **TEC-04: Roadmap- und Dokumentationsverweise pflegen.** — Teilweise umgesetzt · [Nachweis oder Bezug](MASTER_ROADMAP.md). Zentrale Roadmap und Verweise sind angelegt. Laufende Pflege weiterer historischer Verweise bleibt erforderlich.
 
