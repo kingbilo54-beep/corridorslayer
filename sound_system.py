@@ -91,7 +91,6 @@ class SoundSystem:
     def set_volume(self, percent):
         self.volume = max(0, min(100, int(percent)))
         if pygame.mixer.get_init():
-            pygame.mixer.music.set_volume(self.volume / 100)
             if not self.volume:
                 for pool in self.sounds.values():
                     for sound in pool:

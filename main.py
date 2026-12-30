@@ -3825,6 +3825,8 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         self._collection_scroll = 0
 
         self._load_prefs()
+        from corridor_fm import Radio
+        self.radio = Radio(self.prefs)
         self._ui = {}
         self._sync_modules_to_combat()
 
@@ -4024,6 +4026,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         self._endless_director = None
         self._series_director = None
         self._end_director = None
+        self.radio.close()
         self.active_slot = None
         if self._slot_lock:
             self._slot_lock.close()
@@ -4957,6 +4960,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             self.handle_events()
             self.update(dt)
             self.draw()
+        self.radio.close()
         self.campaign_backgrounds.close()
         pygame.quit()
         sys.exit()
@@ -5296,6 +5300,8 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
 
     # ---------------- Update (Logik unveraendert) ----------------
     def update(self, dt):
+        if self.active_slot is not None:
+            self.radio.update(SFX.muted)
         if self.state in (self.TITLE, self.SLOTS, self.CONFIRM):
             return
         if self.active_slot is not None:
@@ -5950,6 +5956,11 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             elif bid in ("set_quieter", "set_louder"):
                 SFX.set_volume(SFX.volume + (10 if bid == "set_louder" else -10))
                 self.prefs["volume"] = SFX.volume
+                self._save_prefs()
+            elif bid == "set_radio":
+                self.radio.enabled = not self.radio.enabled
+                self.radio.error = ""
+                self.prefs["radio"] = self.radio.enabled
                 self._save_prefs()
             elif bid == "set_motion":
                 self.prefs["reduce_motion"] = not self.prefs.get("reduce_motion", False)
@@ -8387,6 +8398,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         y = m + isz + u(12)
         rows = [("set_sound", "SOUND", f"Effekte & Sieg-Audio · {SFX.volume} %"),
                 ("set_motion", "MENÜANIMATIONEN", "Reduziert" if self.prefs.get("reduce_motion") else "Aktiv")]
+        rows.insert(1, ("set_radio", "CORRIDOR FM", self.radio.title if self.radio.enabled else "Aus"))
         if not IS_ANDROID:
             rows.append(("set_full", "VOLLBILD", "Fenster / Vollbild umschalten"))
         rows.append(("set_debug", "DEBUG MODUS", "Entwicklerwerkzeuge (Desktop)"))
@@ -9137,6 +9149,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         self._ui = self._layout_settings()
         self._draw_header("EINSTELLUNGEN", VIOLET)
         toggles = {"set_sound": not SFX.muted,
+                   "set_radio": self.radio.enabled,
                    "set_motion": not self.prefs.get("reduce_motion"),
                    "set_full": bool(pygame.display.is_fullscreen()),
                    "set_debug": self.debug_mode}

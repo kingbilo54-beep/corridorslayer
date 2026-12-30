@@ -1,0 +1,89 @@
+"""One continuous music transport for the entire game session."""
+import logging
+import wave
+
+import numpy as np
+import pygame
+
+import corridor_score as score
+
+
+class Radio:
+    def __init__(self, prefs=None):
+        prefs = prefs or {}
+        self.enabled = bool(prefs.get("radio", True))
+        self.current = "neon"
+        self.beat = 0
+        self.channel = None
+        self.format = None
+        self.error = ""
+        self.blocks = 0
+        self.rate = 44100
+        self.imports = {}
+        try:
+            self.imports = score.imported()
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            logging.warning("CORRIDOR FM · Import übersprungen: %s", exc)
+
+    @property
+    def title(self):
+        if self.current in self.imports:
+            return self.imports[self.current]["title"]
+        return score.SCORES[self.current].title
+
+    def close(self):
+        if self.channel is not None and pygame.mixer.get_init():
+            self.channel.stop()
+        self.channel = None
+        self.format = None
+
+    def _open(self):
+        if not pygame.mixer.get_init():
+            pygame.mixer.init()
+        self.format = pygame.mixer.get_init()
+        self.rate, fmt, channels = self.format
+        if fmt != -16 or channels not in (1, 2):
+            raise ValueError("PCM16 erforderlich")
+        pygame.mixer.set_reserved(1)
+        self.channel = pygame.mixer.Channel(0)
+
+    def next_block(self):
+        if self.current in self.imports:
+            entry = self.imports[self.current]
+            samples = score.read_beat(entry, self.beat, self.rate)
+            bars = entry["bars"]
+        else:
+            track = score.SCORES[self.current]
+            samples = score.render(track, self.beat, self.rate)
+            bars = track.bars
+        self.beat += 1
+        if self.beat >= bars * 4:
+            self.advance()
+        return samples
+
+    def advance(self):
+        self.beat = 0
+
+    def _sound(self):
+        samples = self.next_block()
+        pcm = (np.clip(samples, -1, 1) * 32767).astype(np.int16)
+        if self.format[2] == 2:
+            pcm = np.repeat(pcm[:, None], 2, axis=1)
+        self.blocks += 1
+        return pygame.sndarray.make_sound(pcm)
+
+    def update(self, muted=False):
+        if not self.enabled or muted or self.error:
+            self.close()
+            return
+        try:
+            if self.format != pygame.mixer.get_init() or self.channel is None:
+                self._open()
+            if not self.channel.get_busy():
+                self.channel.play(self._sound())
+            if self.channel.get_queue() is None:
+                self.channel.queue(self._sound())
+        except (OSError, ValueError, pygame.error, wave.Error, EOFError) as exc:
+            self.close()
+            self.error = str(exc)
+            logging.warning("CORRIDOR FM · %s", exc)
