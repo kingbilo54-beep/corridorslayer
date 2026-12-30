@@ -13,6 +13,7 @@ are listed in `requirements.txt`.
 - `tools/` contains maintenance and simulation scripts, `tests/` contains automated tests, `reports/` contains audits and stage reports, and `artifacts/` contains rendered reviews.
 - `audio/` documents approved audio imports. CORRIDOR FM uses the original scores in `corridor_score.py`.
 - `bg/compiled/v1/` contains the 45 runtime background packs. Check out Git LFS objects before starting.
+- [Local Windows beta, Android build and device checklist](reports/TEC_09_10_12_BETA.md)
 - [Technical checks and benchmarks](reports/TEC_01_08.md)
 - [Master Roadmap](MASTER_ROADMAP.md) is the authoritative development roadmap.
 - [Historical roadmap](ROADMAP.md) retains the previous project status and report links.

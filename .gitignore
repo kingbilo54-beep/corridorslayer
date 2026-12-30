@@ -36,6 +36,10 @@ check_orientation.png
 
 # Historical ZIPs are retained locally. Extracted source material is versioned.
 *.zip
+/dist/
+/.buildozer/
+*.apk
+*.aab
 
 # Per-module test output is reproducible. Keep the suite summary.
 /artifacts/**/suite/test_*.py.json

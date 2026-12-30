@@ -3599,6 +3599,10 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         self.loading_time = 0.0
 
         self.debug_mode = False
+        self.diagnostics = None
+        if os.environ.get("CS_BETA") == "1":
+            from beta_diagnostics import Diagnostics
+            self.diagnostics = Diagnostics()
         self.test_arena = None
         self.last_stage_reward = 0
         self.debug_target = "cannon"
@@ -4190,7 +4194,8 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
     def _load_prefs(self):
         self.prefs = {}
         try:
-            self.prefs = read_json(_PREFS_PATH, legacy_file("ui_prefs.json"), {})
+            legacy = None if os.environ.get("CS_BETA") == "1" else legacy_file("ui_prefs.json")
+            self.prefs = read_json(_PREFS_PATH, legacy, {})
         except Exception as e:
             _log.warning("ui_prefs.json unlesbar, Einstellungen zurueckgesetzt: %s", e)
             self.prefs = {}
@@ -4895,6 +4900,8 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 self._fade = max(0.0, self._fade - dt / .16)
             self.handle_events()
             if getattr(self, "_backgrounded", False):
+                if getattr(self, "diagnostics", None):
+                    self.diagnostics.last = 0.
                 continue
             self.update(dt)
             self.draw()
@@ -5954,6 +5961,8 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 self._save_prefs()
             elif bid == "set_full":
                 self._toggle_fullscreen()
+            elif bid == "set_diagnostics" and self.diagnostics:
+                self.diagnostics.toggle()
             elif bid == "set_debug":
                 self.debug_mode = not self.debug_mode
                 self.show_message(f"DEBUG MODUS: {'AN' if self.debug_mode else 'AUS'}")
@@ -8391,6 +8400,9 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         rows.insert(2, ("set_station", "RADIO & MIXER", self.radio.station))
         if not IS_ANDROID:
             rows.append(("set_full", "VOLLBILD", "Fenster / Vollbild umschalten"))
+        if getattr(self, "diagnostics", None):
+            rows.append(("set_diagnostics", "DIAGNOSE", "FPS · Framezeit · RAM · " +
+                         ("AN" if self.diagnostics.enabled else "AUS")))
         rows.append(("set_debug", "DEBUG MODUS", "Entwicklerwerkzeuge (Desktop)"))
         if combat_test_arena.ENABLED and self.debug_mode:
             rows.append(("set_test_arena", "TESTARENA",
@@ -11281,6 +11293,8 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                     self._upgrade_panel = None
         if self._fade > 0.01 and st != self.TEST_ARENA:
             ui_kit.overlay(surf, int(95 * self._fade ** 2))
+        if getattr(self, "diagnostics", None) and self.diagnostics.enabled:
+            self.diagnostics.draw(surf, st)
         ui_kit.end_frame()
         pygame.display.flip()
 

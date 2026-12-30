@@ -8,7 +8,7 @@ Diese Datei ist die zentrale, verbindliche Entwicklungsroadmap. Die bisherige [R
 
 **MOD-01** ist im produktiven Umfang technisch abgeschlossen. Das [Endless-Konzept](reports/MOD_01_ENDLESS_KONZEPT.md), der [Implementierungsbericht](reports/MOD_01_IMPLEMENTIERUNG.md) und die [Wirtschaftskorrektur](reports/MOD_01_WIRTSCHAFT.md) ergänzen die früheren [PvE-Proben](reports/MOD_01_PROBEMESSUNG.csv). Der GitHub-Stand des technischen Abschlusses wurde auf `codex/combat-campaign-revamp` bei `745e3db` bestätigt. Die verbleibende Abnahme steht unter MOD-01, MOD-06, MOD-08, TEC-05 und TEC-09.
 
-**MOD-Abschnitt** – [Gesamtbericht](reports/MOD_ABSCHLUSS.md) mit 991 bestandenen Tests in 103 Modulen. Manuelle Abnahme und spätere Balanceprüfung bleiben offen. Die sichtbaren Außenmodule nach **INT-03, INT-07 und INT-16** sowie die abschließende Gesamtbalance bleiben zurückgestellt.
+**MOD-Abschnitt** – [Gesamtbericht](reports/MOD_ABSCHLUSS.md) mit 991 bestandenen Tests in 103 Modulen. Manuelle Abnahme und spätere Balanceprüfung bleiben offen. Die sichtbaren Außenmodule nach **INT-03, INT-07 und INT-16** bleiben zurückgestellt. Die Gesamtbalance wurde in TEC-11 umgesetzt.
 
 Champion V2 ist technisch umgesetzt und mit sechs Identitäten, fünf Mannschaftsplätzen und individuellen Fähigkeiten produktiv angebunden. Der [Implementierungsbericht](reports/CHAMPION_V2_IMPLEMENTIERUNG.md) dokumentiert 947 bestandene Regressionstests und die Laufzeitproben. Die manuelle Sichtabnahme bewegter Kontakte und der mobilen Bedienung bleibt offen. Die manuelle Sichtabnahme von Endless und Champion-Kontakten bleibt offen. Die [numerische Vorlage](reports/MOD_01_ENDLESS_KONZEPT.md) bildet die Grundlage der produktiven V4-Regeln.
 
@@ -18,7 +18,7 @@ Champion V2 ist technisch umgesetzt und mit sechs Identitäten, fünf Mannschaft
 
 **QST-01 bis QST-07** sind umgesetzt. Der [Gesamtbericht](reports/QST_ABSCHLUSS.md) enthält den Prüfstand mit 1.001 bestandenen Tests in 104 Modulen, die Prämiengrenzen und die verbleibenden Einschränkungen laufender Altperioden.
 
-**END-01 bis END-08** · [Umsetzung und PvE-Proben](reports/END_01_08_IMPLEMENTIERUNG.md). Die zweite Galaxie ist über die Sternenkarte erreichbar. Manuelle Abnahme, Gegnergrafiken und die Hüllengefahr für R12/K15 bleiben offen.
+**END-01 bis END-08** · [Umsetzung und PvE-Proben](reports/END_01_08_IMPLEMENTIERUNG.md). Die zweite Galaxie ist über die Sternenkarte erreichbar. Die Hüllenkurve und optionale NG+-Gefahren wurden in TEC-11 angepasst. Gegnergrafiken und manuelle Abnahme bleiben offen.
 
 **VIS-01 bis VIS-09** · [Prüfbericht](reports/VIS_01_09.md) mit Pygame-Aufnahmen und Hüllenrechnung. Der Audioabschnitt wird separat dokumentiert.
 
@@ -26,22 +26,24 @@ Champion V2 ist technisch umgesetzt und mit sechs Identitäten, fünf Mannschaft
 
 **TEC-01 bis TEC-08** · [Technische Prüfung und Messwerte](reports/TEC_01_08.md). Desktopmessungen und Android-Emulation werden separat ausgewiesen.
 
+**TEC-09, TEC-10 und TEC-12** · [Beta-Installation und manuelle Prüfliste](reports/TEC_09_10_12_BETA.md). Nächster Schritt ist der Android-Build auf Linux und die manuelle Abnahme auf Windows und Android. Die produktive Gesamtbalance ist unter TEC-11 dokumentiert.
+
 ## Status und Zählung
 
 Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der verbindlichen Einträge.
 
 | Status | Anzahl |
 | --- | ---: |
-| Offen | 14 |
-| Analysiert | 2 |
-| Teilweise umgesetzt | 8 |
-| Prüfung ausstehend | 3 |
+| Offen | 11 |
+| Analysiert | 1 |
+| Teilweise umgesetzt | 9 |
+| Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 61 |
+| Umgesetzt | 64 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
-| Technisch abgeschlossen | 3 |
-| Zurückgestellt | 8 |
+| Technisch abgeschlossen | 4 |
+| Zurückgestellt | 6 |
 | **Gesamt** | **120** |
 
 **Bewertung** Abgeschlossen setzt einen konkreten Nachweis für den genannten Umfang voraus. Teilweise umgesetzt kennzeichnet vorhandene Teile mit offenen Anforderungen. Prüfung ausstehend kennzeichnet vorhandene Ansätze ohne ausreichende Abnahme. Analysiert bezeichnet eine vorliegende Untersuchung mit offenen Entscheidungen. Offen kennzeichnet fehlende Umsetzung oder fehlenden Nachweis. Die Statusbezeichnungen werden wie in den jeweiligen Einträgen gezählt.
@@ -94,15 +96,15 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 ### BAL – Balancing und Wirtschaft
 
-- **BAL-01: Ursachen der One-Shot-Bosskämpfe untersuchen.** — Analysiert · [Nachweis oder Bezug](artifacts/BAL_02_04_05.md). Rückkehr mit R12 besiegt frühe Bosse schnell. Der Bericht belegt die Rolle der Ausrüstung.
+- **BAL-01: Ursachen der One-Shot-Bosskämpfe untersuchen.** — Analysiert · [Frühere Analyse](artifacts/BAL_02_04_05.md) · [TEC-11](reports/TEC_11_GESAMTBALANCING.md). Der beinahe maximale Spielstand dominierte frühere Sektoren. Kein nachgewiesener Fehler. Die neue Kanonenkurve flacht ab K12 ab.
 
-- **BAL-02: Zu geringen Gegnerschaden untersuchen.** — Zurückgestellt · [Nachweis oder Bezug](artifacts/BAL_02_04_05.md). Schadenspakete und Hüllenverlust wurden für repräsentative Bosse mit und ohne Schild verglichen. Weitere Balanceentscheidungen bleiben offen. Endgültige Balanceentscheidungen und die vorgesehene spätere Verstärkung folgen nach Champions, Interior, Forschung und Fertigung. Die [separate Prüfung von Brute S11/15 und Astralkentaur S15/15](reports/ECON_V3_FINAL.md) dokumentiert hohe Niederlagenzahlen, Bot-Steuerung und Abwehrwirkung. Eine eigenständige Kampfprüfung bleibt offen.
+- **BAL-02: Zu geringen Gegnerschaden untersuchen.** — Umgesetzt · [Abnahme](reports/TEC_11_GESAMTBALANCING.md). Feste NG+-Untergrenze für den Astralkentaur, Sturmangriff und Phasenstoß am Nullpunkt auf Hoch ×3 sowie zusätzlicher Rissstoß in optionalen Bruchgalaxie-NG+-Kämpfen. Brute und erstes Finale mit reaktiver Abwehr geprüft. Heilung und Abwehrfenster bleiben Betathemen.
 
 - **BAL-03: Chronologische Bossfreischaltung.** — Abgeschlossen · [Nachweis oder Bezug](artifacts/BAL03_BOSSCHRONOLOGIE.md). Einführungen, 45 Plätze, NG+ und Elitepfade wurden mit Regressionen geprüft.
 
-- **BAL-04: Schadenszahlen und numerische Progression.** — Zurückgestellt · [Nachweis oder Bezug](artifacts/BAL_02_04_05.md). Rohschaden, Panzerung, DPS und reale Schadenspakete sind verglichen. Der Bericht trennt Zahlen und Spielstärke. Die bisherigen Messungen bleiben erhalten. Die endgültige numerische Abstimmung folgt nach den weiteren Systemen. Die [separate Bossdiagnose](reports/ECON_V3_FINAL.md) dokumentiert S11/15 und S15/15 ohne Änderung der Kampfwerte. Brute und Astralkentaur sind separat auf Angriffsdruck und Abwehrfenster zu prüfen; keine Kampfwerte im Champion-Konzept geändert.
+- **BAL-04: Schadenszahlen und numerische Progression.** — Umgesetzt · [Produktive Kurven](reports/TEC_11_GESAMTBALANCING.md) · [Kampf und Werft](tests/test_combat_progression.py). Kanone ab K12 ×1,45 je Kauf, offensive Drohnen ×1,65 mit eigenem D1-Bonus. Die alte Referenz K12 mit 10.659 Trefferschaden wurde durch 7.967 ersetzt.
 
-- **BAL-05: HP-Entwicklung aller zwölf Rumpfstufen.** — Analysiert · [Nachweis oder Bezug](hull_progression.py). Zwölf Rümpfe und Grenznutzen sind berechnet. Einzelne Bonusvorschläge des älteren Berichts sind keine Freigabe.
+- **BAL-05: HP-Entwicklung aller zwölf Rumpfstufen.** — Umgesetzt · [Hüllenformel](hull_progression.py) · [Abnahme](reports/TEC_11_GESAMTBALANCING.md). Variante C mit P16–18 ×1,20 und P19–27 ×1,10. R12/P27 mit L60 und Lunara ergibt bei 24 SP Arsenal 857.136 HP. Alte Prüfpunkte behalten den Hüllenanteil.
 
 - **BAL-06: Upgrade-Kosten und Einnahmen abstimmen.** — Umgesetzt · [C2-Abschluss](reports/ECON_V3_FINAL.md). R7/R8 moderat angepasst, R9/R10 nach C2 übernommen. R11/R12 unverändert.
 
@@ -110,17 +112,17 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **BAL-08: Fortschrittsdauer und frühe Rumpfprogression.** — Umgesetzt · [Neun 30-Hz-Läufe](reports/ECON_V3_FINAL.md). R8 an Tag 5–6, R10 an Tag 11–13. Die Abweichungen zum Richtwert bleiben dokumentiert.
 
-- **BAL-09: Kampagnenabschluss mit Rumpfstufe 8–10.** — Teilweise umgesetzt · [Nachweis oder Bezug](reports/BAL_06_08_UMSETZUNG.md). R8 wurde bei 30 Hz einmal und bei 10 Hz mit drei Seeds erreicht. Die Modellgrenzen und Wiederholungen bleiben relevant.
+- **BAL-09: Kampagnenabschluss mit Rumpfstufe 8–10.** — Teilweise umgesetzt · [V3-Kaufpfade](reports/ECON_V3_FINAL.md) · [TEC-11](reports/TEC_11_GESAMTBALANCING.md). Neun erste Kampagnenabschlüsse mit R9. Drei aufgezeichnete R9-Profile gewannen unter C erneut mit reaktivem Schild. Frühere R8-Proben und offene manuelle Prüfung unter [BAL-06 bis 08](reports/BAL_06_08_UMSETZUNG.md).
 
-- **BAL-10: NG+-Finale-Skalierung korrigieren.** — Prüfung ausstehend · [Nachweis oder Bezug](boss_progression.py). Feste NG+-Kurven und Referenzen sind vorhanden. Eine eigene Abnahme der Finalskalierung über mehrere NG+-Grade fehlt im vorliegenden Bericht.
+- **BAL-10: NG+-Finale-Skalierung korrigieren.** — Technisch abgeschlossen · [Regression](tests/test_astral_centaur_finale.py) · [Messung](reports/TEC_11_GESAMTBALANCING.md). Feste Untergrenze je Form und Basisschaden im Finale ab NG+1. NG+0, 1, 10, 20 und 50 geprüft. Sturmangriff ×1,85 in beiden Formen.
 
-- **BAL-11: Vollständige Zweiphasensimulation.** — Teilweise umgesetzt · [Nachweis oder Bezug](artifacts/BAL_02_04_05.md). Die dokumentierten PvE-Läufe erfassen beide Formen, Transformation und Niederlagen. Eine vollständige Abnahme aller Begegnungen und Phasen steht aus.
+- **BAL-11: Vollständige Zweiphasensimulation.** — Teilweise umgesetzt · [TEC-11](reports/TEC_11_GESAMTBALANCING.md) · [Chronologie](tests/test_boss_chronology.py). 45 Begegnungen auf Zuordnung und Startwerte geprüft. Zweiphasenläufe für repräsentative Bosse und alle fünf Gebietsfinale auf Hoch. Manuelle Abnahme sämtlicher Phasen noch offen.
 
-- **BAL-12: Aktive Kampfmechaniken erweitern.** — Teilweise umgesetzt · [Nachweis oder Bezug](tests/test_tactical_combat.py). Individuelle Angriffe, EMP und Bosszustände bestehen. Umfang und Ziel der zusätzlichen aktiven Mechaniken sind nicht abschließend belegt.
+- **BAL-12: Aktive Kampfmechaniken erweitern.** — Teilweise umgesetzt · [Kampfmechaniken](tests/test_tactical_combat.py) · [Bruchgalaxie](tests/test_endgame.py). Schildimpuls, Bosszustände und angekündigte Rissstöße sind integriert. Abwehrfenster und Bedienbarkeit im Langzeittest prüfen.
 
-- **BAL-13: Balancing anhand regulärer Spielstände.** — Teilweise umgesetzt · [Nachweis oder Bezug](tools/audit_saved_campaign_progression.py). Ein Werkzeug prüft isolierte Slot-Kopien. Eine vollständige Auswertung realer Builds ist nicht für alle Begegnungen belegt.
+- **BAL-13: Balancing anhand regulärer Spielstände.** — Teilweise umgesetzt · [V3-Profile](reports/ECON_V3_BOSS_SNAPSHOTS.json) · [Wiederholungsproben](reports/TEC_11_GESAMTBALANCING.md). Drei tatsächlich erspielte automatisierte R9-Siegprofile unter C erneut geprüft. Persönliche Spielstände wurden nicht verwendet. Weitere manuelle Stichproben offen.
 
-- **BAL-14: Nexus-Synergien unter Erhalt des bestehenden Konzepts.** — Prüfung ausstehend · [Nachweis oder Bezug](tests/test_stage10_comparison.py). Nexus-Synergien sind im Spiel vorhanden. Vergleichswerkzeuge decken frühe Builds ab. Eine vollständige Balanceabnahme fehlt.
+- **BAL-14: Nexus-Synergien unter Erhalt des bestehenden Konzepts.** — Prüfung ausstehend · [Nexus-Vergleiche](reports/TEC_11_GESAMTBALANCING.md). Sechs Richtungen mit 24 SP und ein gemischter 90-SP-Build verglichen. Heileffekte und Präzisionsfenster auf NG+10 in der manuellen Beta prüfen.
 
 ### SHP – Modulare Schiffskonstruktion
 
@@ -298,13 +300,13 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **TEC-08: Touch-Steuerung.** — Umgesetzt · [Technik](reports/TEC_01_08.md). Einzelberührung, Randkoordinaten und beide Rotationsrichtungen geprüft. Physische Geräteprüfung ausstehend.
 
-- **TEC-09: Performance auf realen Mobilgeräten.** — Offen · [Nachweis oder Bezug](README.md). Keine Messung auf realen Mobilgeräten im geprüften Bestand gefunden.
+- **TEC-09: Performance auf realen Mobilgeräten.** — Prüfung ausstehend · [Beta-Checkliste](reports/TEC_09_10_12_BETA.md). Diagnose für FPS, Framezeit, P95 und RAM vorhanden. Die Android-Paketdaten wurden mit Windows-SDL getestet. Messungen auf physischer Hardware stehen aus.
 
-- **TEC-10: Manuelle Langzeittests.** — Offen · [Nachweis oder Bezug](artifacts/boss_v3_quality/BOSS_ANIMATIONS_BOS04_BOS10.md). Headless- und Simulationsläufe liegen vor. Ein manueller Langzeitnachweis fehlt.
+- **TEC-10: Manuelle Langzeittests.** — Prüfung ausstehend · [Manuelle Abnahme](reports/TEC_09_10_12_BETA.md). Drei isolierte Testprofile und Prüfpunkte für Langzeittests vorbereitet. Manuelle Sitzungen ausstehend.
 
 - **TEC-11: Abschließendes Gesamtbalancing.** — Technisch abgeschlossen · [Balance und Abnahme](reports/TEC_11_GESAMTBALANCING.md) · [Einzelkämpfe](tools/tec11_compare.py) · [Serien](tools/tec11_series.py). A und C produktiv. Nullpunkt Hoch, optionale Bruchgalaxie-NG+, späte Drohnen und Prüfpunktkompatibilität umgesetzt. Feinabstimmung von Rissstößen, Präzisionsfenstern, Heilung und Flottenrollen in der manuellen Beta-Abnahme unter TEC-10/12. [Frühere Analyse](artifacts/BAL_02_04_05.md).
 
-- **TEC-12: Beta-Vorbereitung.** — Offen · [Nachweis oder Bezug](README.md). Keine vollständige Beta-Freigabe oder Checkliste im geprüften Bestand gefunden.
+- **TEC-12: Beta-Vorbereitung.** — Teilweise umgesetzt · [Lokale Beta](reports/TEC_09_10_12_BETA.md) · [Android-Build](android/build_debug.py). Windows-Paket und Android-Projektordner geprüft. Linux-Build, signierte Debug-APK und Geräteabnahme bleiben offen.
 
 ### ONL – Online-Systeme und Veröffentlichung
 
