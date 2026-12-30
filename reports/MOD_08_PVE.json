@@ -1,0 +1,292 @@
+[
+  {
+    "mode": "boss_rush",
+    "build": "A",
+    "seconds": 96.47,
+    "loss": 21.51,
+    "goals": 1,
+    "wins": 3,
+    "hp": 96.49,
+    "integrity": 100,
+    "drone": 48172,
+    "abilities": {
+      "activate_champ_skill": 18,
+      "activate_interior_command": 4,
+      "activate_shield_guard": 8,
+      "activate_hangar_tech": 4
+    }
+  },
+  {
+    "mode": "boss_rush",
+    "build": "D",
+    "seconds": 144.37,
+    "loss": 30.92,
+    "goals": 2,
+    "wins": 3,
+    "hp": 87.73,
+    "integrity": 100,
+    "drone": 114542,
+    "abilities": {
+      "activate_champ_skill": 28,
+      "activate_interior_command": 8,
+      "activate_shield_guard": 14,
+      "activate_hangar_tech": 5
+    }
+  },
+  {
+    "mode": "boss_rush",
+    "build": "B",
+    "seconds": 139.97,
+    "loss": 19.15,
+    "goals": 2,
+    "wins": 3,
+    "hp": 100.0,
+    "integrity": 100,
+    "drone": 90168,
+    "abilities": {
+      "activate_champ_skill": 27,
+      "activate_interior_command": 7,
+      "activate_bastion_discharge": 7,
+      "activate_shield_guard": 9,
+      "activate_hangar_tech": 5
+    }
+  },
+  {
+    "mode": "boss_rush",
+    "build": "U",
+    "seconds": 140.23,
+    "loss": 37.56,
+    "goals": 3,
+    "wins": 3,
+    "hp": 94.14,
+    "integrity": 100,
+    "drone": 92473,
+    "abilities": {
+      "activate_champ_skill": 27,
+      "activate_interior_command": 7,
+      "activate_shield_guard": 13,
+      "activate_hangar_tech": 5
+    }
+  },
+  {
+    "mode": "boss_rush",
+    "build": "K",
+    "seconds": 139.57,
+    "loss": 29.25,
+    "goals": 1,
+    "wins": 3,
+    "hp": 93.52,
+    "integrity": 100,
+    "drone": 90157,
+    "abilities": {
+      "activate_champ_skill": 29,
+      "activate_interior_command": 7,
+      "activate_shield_guard": 13,
+      "activate_hangar_tech": 5
+    }
+  },
+  {
+    "mode": "boss_rush",
+    "build": "L",
+    "seconds": 140.6,
+    "loss": 37.56,
+    "goals": 3,
+    "wins": 3,
+    "hp": 92.73,
+    "integrity": 100,
+    "drone": 92026,
+    "abilities": {
+      "activate_champ_skill": 29,
+      "activate_interior_command": 7,
+      "activate_logistics": 10,
+      "activate_shield_guard": 13,
+      "activate_hangar_tech": 5
+    }
+  },
+  {
+    "mode": "fortress_defense",
+    "build": "A",
+    "seconds": 78.3,
+    "loss": 0.0,
+    "goals": 3,
+    "wins": 3,
+    "hp": 100.0,
+    "integrity": 100.0,
+    "drone": 1963,
+    "abilities": {
+      "activate_champ_skill": 12,
+      "activate_interior_command": 1
+    }
+  },
+  {
+    "mode": "fortress_defense",
+    "build": "D",
+    "seconds": 82.33,
+    "loss": 0.0,
+    "goals": 3,
+    "wins": 3,
+    "hp": 100.0,
+    "integrity": 100.0,
+    "drone": 23990,
+    "abilities": {
+      "activate_champ_skill": 15,
+      "activate_interior_command": 2,
+      "activate_shield_guard": 1,
+      "activate_hangar_tech": 1
+    }
+  },
+  {
+    "mode": "fortress_defense",
+    "build": "B",
+    "seconds": 82.33,
+    "loss": 0.0,
+    "goals": 3,
+    "wins": 3,
+    "hp": 100.0,
+    "integrity": 100.0,
+    "drone": 21897,
+    "abilities": {
+      "activate_champ_skill": 15,
+      "activate_interior_command": 2,
+      "activate_shield_guard": 1,
+      "activate_hangar_tech": 1
+    }
+  },
+  {
+    "mode": "fortress_defense",
+    "build": "U",
+    "seconds": 77.4,
+    "loss": 0.0,
+    "goals": 3,
+    "wins": 3,
+    "hp": 100.0,
+    "integrity": 100.0,
+    "drone": 22209,
+    "abilities": {
+      "activate_champ_skill": 13,
+      "activate_interior_command": 2
+    }
+  },
+  {
+    "mode": "fortress_defense",
+    "build": "K",
+    "seconds": 82.13,
+    "loss": 0.0,
+    "goals": 3,
+    "wins": 3,
+    "hp": 100.0,
+    "integrity": 100.0,
+    "drone": 23217,
+    "abilities": {
+      "activate_champ_skill": 15,
+      "activate_interior_command": 2
+    }
+  },
+  {
+    "mode": "fortress_defense",
+    "build": "L",
+    "seconds": 82.3,
+    "loss": 0.0,
+    "goals": 3,
+    "wins": 3,
+    "hp": 100.0,
+    "integrity": 100.0,
+    "drone": 20559,
+    "abilities": {
+      "activate_champ_skill": 14,
+      "activate_interior_command": 2,
+      "activate_logistics": 4
+    }
+  },
+  {
+    "mode": "anomalies",
+    "build": "A",
+    "seconds": 78.27,
+    "loss": 0.0,
+    "goals": 0,
+    "wins": 3,
+    "hp": 100.0,
+    "integrity": 100,
+    "drone": 1936,
+    "abilities": {
+      "activate_champ_skill": 10,
+      "activate_interior_command": 1
+    }
+  },
+  {
+    "mode": "anomalies",
+    "build": "D",
+    "seconds": 84.4,
+    "loss": 0.0,
+    "goals": 1,
+    "wins": 3,
+    "hp": 100.0,
+    "integrity": 100,
+    "drone": 24251,
+    "abilities": {
+      "activate_champ_skill": 15,
+      "activate_interior_command": 2
+    }
+  },
+  {
+    "mode": "anomalies",
+    "build": "B",
+    "seconds": 84.77,
+    "loss": 0.0,
+    "goals": 2,
+    "wins": 3,
+    "hp": 100.0,
+    "integrity": 100,
+    "drone": 23163,
+    "abilities": {
+      "activate_champ_skill": 15,
+      "activate_interior_command": 2
+    }
+  },
+  {
+    "mode": "anomalies",
+    "build": "U",
+    "seconds": 84.8,
+    "loss": 0.0,
+    "goals": 2,
+    "wins": 3,
+    "hp": 100.0,
+    "integrity": 100,
+    "drone": 23679,
+    "abilities": {
+      "activate_champ_skill": 15,
+      "activate_interior_command": 2
+    }
+  },
+  {
+    "mode": "anomalies",
+    "build": "K",
+    "seconds": 84.4,
+    "loss": 0.0,
+    "goals": 1,
+    "wins": 3,
+    "hp": 100.0,
+    "integrity": 100,
+    "drone": 21058,
+    "abilities": {
+      "activate_champ_skill": 17,
+      "activate_interior_command": 2
+    }
+  },
+  {
+    "mode": "anomalies",
+    "build": "L",
+    "seconds": 80.47,
+    "loss": 0.0,
+    "goals": 2,
+    "wins": 3,
+    "hp": 100.0,
+    "integrity": 100,
+    "drone": 18071,
+    "abilities": {
+      "activate_champ_skill": 14,
+      "activate_interior_command": 1,
+      "activate_logistics": 4
+    }
+  }
+]

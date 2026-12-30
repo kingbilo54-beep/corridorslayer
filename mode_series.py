@@ -201,6 +201,7 @@ class Director(combat.Director):
         self.initial_hp = c.player_hp
         self.resources_before = self.start_resources(c)
         self.command_start = c.commander_runtime.metrics["interruptions"] if c.commander_runtime else 0
+        self.energy_start = dict(c.energy_room.charges) if c.energy_room else {}
 
     def stop(self, c):
         super().stop(c)
@@ -271,6 +272,8 @@ class Director(combat.Director):
                     integrity=getattr(self, "integrity", None), fields=sorted(getattr(self,"used", set())),
                     damage=self.loss, sources=dict(self.sources), modules=dict(self.modules),
                     abilities=dict(self.abilities), healing=self.metrics["healing"],
+                    defenses={key: count-c.energy_room.charges[key] for key, count in self.energy_start.items()},
+                    prevented=self.metrics["prevented"],
                     resources=max(0, self.resources_before-self.start_resources(c)), seal=seal,
                     fallback=bool(seal and objective and objective.fallback), phase2=objective.phase_time if objective else None,
                     disabled=objective.module_time if objective else None, energy=objective.energy if objective else 0,

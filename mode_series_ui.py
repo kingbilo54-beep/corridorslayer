@@ -316,13 +316,21 @@ class SeriesUI:
                 lines.append(mode.GOAL)
             if mode is series.anomalies:
                 lines.append(f"Wechsel alle {mode.GRADES[grade].seconds} s · Kanone → Drohnen → Schutz → Überladung")
+            hints = {
+                series.rush: "Belagerung gegen Generatoren · EMP für Absorption · Feuerpause beim Konter",
+                series.defense: "Schutzdrohnen und Schildimpuls schützen den Kern · Bomber gegen Gruppen",
+                series.anomalies: "Kanone und Drohnen im Wechsel nutzen · Schild bei Überladung",
+            }
+            lines.append(hints[mode])
             free = series.remaining(ledger, mode, time.time())
             lines.append(f"24 h verfügbar · {free[0]} Credits · {free[1]} DC")
             count = ledger["clears"].get(record_key, 0)
             first = mode.FIRST[route][grade]
             if not count:
                 lines.append(f"Erstabschluss · {first[0]} Credits · {first[1]} DC · {first[2]} Juwelen")
-            add("start", "START", error or f"{mode.credits(route,grade,len(refs),0,0)}–{mode.credits(route,grade,len(refs),len(refs),0)} Credits · {mode.cores(route,grade,count+1)} DC", not error)
+            low = mode.credits(route,grade,len(refs),0,0)
+            high = mode.credits(route,grade,len(refs),len(refs),0)
+            add("start", "START", error or f"{low}–{high} Credits vor Logistik · {mode.cores(route,grade,count+1)} DC", not error)
             add("records", "REKORDE")
         add("back", "ZURÜCK")
         return title, [line.replace("Siegel", seal_name) for line in lines], buttons

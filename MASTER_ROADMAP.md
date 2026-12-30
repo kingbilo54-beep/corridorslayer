@@ -8,7 +8,7 @@ Diese Datei ist die zentrale, verbindliche Entwicklungsroadmap. Die bisherige [R
 
 **MOD-01** ist im produktiven Umfang technisch abgeschlossen. Das [Endless-Konzept](reports/MOD_01_ENDLESS_KONZEPT.md), der [Implementierungsbericht](reports/MOD_01_IMPLEMENTIERUNG.md) und die [Wirtschaftskorrektur](reports/MOD_01_WIRTSCHAFT.md) ergänzen die früheren [PvE-Proben](reports/MOD_01_PROBEMESSUNG.csv). Der GitHub-Stand des technischen Abschlusses wurde auf `codex/combat-campaign-revamp` bei `745e3db` bestätigt. Die verbleibende Abnahme steht unter MOD-01, MOD-06, MOD-08, TEC-05 und TEC-09.
 
-**Nächster Schritt** – MOD-08 Build-Diversität. Die sichtbaren Außenmodule nach **INT-03, INT-07 und INT-16** sowie die abschließende Gesamtbalance bleiben zurückgestellt.
+**Nächster Schritt** – MOD-Abschnitt umgesetzt. Die sichtbaren Außenmodule nach **INT-03, INT-07 und INT-16** sowie die abschließende Gesamtbalance bleiben zurückgestellt.
 
 Champion V2 ist technisch umgesetzt und mit sechs Identitäten, fünf Mannschaftsplätzen und individuellen Fähigkeiten produktiv angebunden. Der [Implementierungsbericht](reports/CHAMPION_V2_IMPLEMENTIERUNG.md) dokumentiert 947 bestandene Regressionstests und die Laufzeitproben. Die manuelle Sichtabnahme bewegter Kontakte und der mobilen Bedienung bleibt offen. Die manuelle Sichtabnahme von Endless und Champion-Kontakten bleibt offen. Die [numerische Vorlage](reports/MOD_01_ENDLESS_KONZEPT.md) bildet die Grundlage der produktiven V4-Regeln.
 
@@ -24,10 +24,10 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 | --- | ---: |
 | Offen | 32 |
 | Analysiert | 3 |
-| Teilweise umgesetzt | 27 |
+| Teilweise umgesetzt | 26 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 22 |
+| Umgesetzt | 23 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -183,7 +183,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **MOD-07: Fortschrittsabhängige Freischaltung der Spielmodi.** — Umgesetzt · [Moduswahl](game_modes.py) · [Prüfung](tests/test_mode_interior_closure.py). Alle fünf Zugänge, Sektorabschlüsse, NG+, Routen- und Gradfolgen geprüft. Ein aktiver Serienlauf pro Slot. 54 gezielte Tests bestanden.
 
-- **MOD-08: Unterschiedliche Nexus-Builds in den Spielmodi sinnvoll einsetzen.** — Teilweise umgesetzt · [Build-Nachweis](reports/MOD_01_BUILD_AUSWERTUNG.md) und [Endless-Validierung](reports/MOD_01_WIRTSCHAFT.md). Feste Begegnungsrezepte berücksichtigen Zielzahl, Druck und Ressourcen. Logistikvorteil bei W100 bestätigt. Build-Balance der sechs Richtungen und 15 Paare mit vollständigen Schiffskonfigurationen, Ausfällen und ausgeschöpften Budgets bleibt offen. Boss Rush, Fortress Defense und Anomalien benötigen eigene Validierung.
+- **MOD-08: Unterschiedliche Nexus-Builds in den Spielmodi sinnvoll einsetzen.** — Umgesetzt · [PvE-Vergleich](reports/MOD_08_BUILDVERGLEICH.md) · [Endless](reports/MOD_01_BUILD_AUSWERTUNG.md). 18 Serien mit sechs Nexus-Richtungen und vollständigem R12-Profil. Taktische Hinweise in der Auswahl. 99 gezielte Tests bestanden. R12-Druck in Verteidigung und Anomalien, 15 Paare, NG+ und manuelle Kontrolle bleiben Aufgaben der Balanceabnahme.
 
 ### CHM – Champions und Summons
 
