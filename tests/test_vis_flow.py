@@ -96,3 +96,12 @@ class VisualFlow(unittest.TestCase):
             self.assertEqual(audio.volume, 100)
             audio.toggle_mute()
             self.assertFalse(audio.play("click"))
+
+    def test_motion(self):
+        g = self.game
+        g.prefs = {}
+        self.assertEqual(g._menu_transition(g.MENU), 1)
+        self.assertEqual(g._menu_transition(g.PLAYING), 0)
+        self.assertEqual(g._menu_transition(g.PAUSED), 0)
+        g.prefs["reduce_motion"] = True
+        self.assertEqual(g._menu_transition(g.STAGES), 0)

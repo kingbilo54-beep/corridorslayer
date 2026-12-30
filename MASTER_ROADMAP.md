@@ -28,10 +28,10 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 | --- | ---: |
 | Offen | 24 |
 | Analysiert | 2 |
-| Teilweise umgesetzt | 16 |
+| Teilweise umgesetzt | 15 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 42 |
+| Umgesetzt | 43 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -250,7 +250,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **VIS-06: Soundeffekte und Musik.** — Umgesetzt · [VIS](reports/VIS_01_09.md). Lautstärke für bestehende Effekte und Sieg-Audio mit gespeicherter Einstellung
 
-- **VIS-07: Animationen und Menüübergänge.** — Teilweise umgesetzt · [Nachweis oder Bezug](ui_kit.py). Gemeinsame UI-Effekte und Animationen bestehen. Durchgängige Menüübergänge sind nicht vollständig belegt.
+- **VIS-07: Animationen und Menüübergänge.** — Umgesetzt · [VIS](reports/VIS_01_09.md). Kurze Menüübergänge ohne Kampfverdunkelung und reduzierte Menüanimationen
 
 - **VIS-08: Tutorial und Spielereinführung.** — Teilweise umgesetzt · [Nachweis oder Bezug](main.py). Einleitung und UI-Hinweise bestehen. Ein vollständiges Tutorial ist nicht nachgewiesen.
 

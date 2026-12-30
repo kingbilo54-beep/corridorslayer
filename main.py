@@ -4951,7 +4951,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 self.message_timer -= dt
             self.elapsed += dt
             if self._fade > 0:
-                self._fade = max(0.0, self._fade - dt * 3.5)
+                self._fade = max(0.0, self._fade - dt / .16)
             self.handle_events()
             self.update(dt)
             self.draw()
@@ -5937,6 +5937,9 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             elif bid in ("set_quieter", "set_louder"):
                 SFX.set_volume(SFX.volume + (10 if bid == "set_louder" else -10))
                 self.prefs["volume"] = SFX.volume
+                self._save_prefs()
+            elif bid == "set_motion":
+                self.prefs["reduce_motion"] = not self.prefs.get("reduce_motion", False)
                 self._save_prefs()
             elif bid == "set_full":
                 self._toggle_fullscreen()
@@ -8365,7 +8368,8 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         isz = icon_touch()
         ui["set_back"] = Btn("set_back", pygame.Rect(m, m, isz, isz), icon="back", accent=VIOLET)
         y = m + isz + u(12)
-        rows = [("set_sound", "SOUND", f"Effekte & Sieg-Audio · {SFX.volume} %")]
+        rows = [("set_sound", "SOUND", f"Effekte & Sieg-Audio · {SFX.volume} %"),
+                ("set_motion", "MENÜANIMATIONEN", "Reduziert" if self.prefs.get("reduce_motion") else "Aktiv")]
         if not IS_ANDROID:
             rows.append(("set_full", "VOLLBILD", "Fenster / Vollbild umschalten"))
         rows.append(("set_debug", "DEBUG MODUS", "Entwicklerwerkzeuge (Desktop)"))
@@ -8526,11 +8530,12 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         if use_menu_asset and self.menu_gif is not None:
             # Composite the alpha GIF and darkening once per frame, then use
             # an opaque blit on subsequent draws. Keep only two frames.
-            idx = self.menu_gif.frame_index(self.elapsed)
+            clock = 0. if getattr(self, "prefs", {}).get("reduce_motion") else self.elapsed
+            idx = self.menu_gif.frame_index(clock)
             key = (self.menu_gif, idx, W, H, overlay_alpha, SCREEN.get_bitsize())
             backdrop = self._menu_backdrop_cache.get(key)
             if backdrop is None:
-                _frame_idx, img = self.menu_gif.surface_at(self.elapsed, (W, H))
+                _frame_idx, img = self.menu_gif.surface_at(clock, (W, H))
                 backdrop = pygame.Surface((W, H)).convert(SCREEN)
                 backdrop.fill(VOID)
                 backdrop.blit(img, (0, 0))
@@ -9060,6 +9065,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         self._ui = self._layout_settings()
         self._draw_header("EINSTELLUNGEN", VIOLET)
         toggles = {"set_sound": not SFX.muted,
+                   "set_motion": not self.prefs.get("reduce_motion"),
                    "set_full": bool(pygame.display.is_fullscreen()),
                    "set_debug": self.debug_mode}
         for bid, b in self._ui.items():
@@ -11090,6 +11096,11 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             text(SCREEN, ln, f, WHITE, (rect.centerx, y), "midtop")
             y += int(f.get_height() * 1.3)
 
+    def _menu_transition(self, state):
+        menus = (self.MENU, self.STAGES, self.ENDGAME, self.MODES, self.RESEARCH, self.SKILLTREE,
+                 self.QUESTS_DAILY, self.QUESTS_WEEKLY, self.MILESTONES, self.SUMMON, self.SETTINGS)
+        return float(state in menus and not getattr(self, "prefs", {}).get("reduce_motion"))
+
     def draw(self):
         # Landscape-Layer: liefert die Zeichen-Surface (real oder virtuell gedreht)
         surf = ui_kit.begin_frame()
@@ -11100,7 +11111,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             self.campaign_backgrounds.close()
         if self._prev_state != st:
             self._prev_state = st
-            self._fade = 0.0 if st == self.TEST_ARENA else 1.0
+            self._fade = self._menu_transition(st)
         if st == self.INTRO:
             self.draw_intro()
         elif st == self.DEFEAT:
@@ -11162,7 +11173,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 else:
                     self._upgrade_panel = None
         if self._fade > 0.01 and st != self.TEST_ARENA:
-            ui_kit.overlay(surf, int(170 * self._fade))
+            ui_kit.overlay(surf, int(95 * self._fade ** 2))
         ui_kit.end_frame()
         pygame.display.flip()
 
