@@ -3823,7 +3823,6 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         self._ptr = None
         self._hover_pos = None
         self._stage_terminal_cache = {}
-        self._campaign_font_cache = {}
         self._touch_guard = 0.0
         self._milestone_scroll = 0
         self._collection_scroll = 0
@@ -8507,15 +8506,6 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         return bool(pointer and pointer.get("kind") == "btn"
                     and pointer["id"] == bid)
 
-    def _campaign_font(self, family, pt, bold=True):
-        px = ui_kit.fs(pt)
-        key = (family, px, bold)
-        font = self._campaign_font_cache.get(key)
-        if font is None:
-            font = pygame.font.SysFont(family, px, bold=bold)
-            self._campaign_font_cache[key] = font
-        return font
-
     # ---------------- Zeichnen ----------------
     def _draw_menu_backdrop(self, overlay_alpha=96, use_menu_asset=True):
         W, H = ui_kit.W, ui_kit.H
@@ -8982,7 +8972,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             profile = campaign_system.planet_profile(self.selected_sector) or {}
             planet_name = profile.get("name", SECTOR_DATA[self.selected_sector]["name"])
             neon_text(SCREEN, "KAMPAGNE  ·  EINSATZPLAN",
-                      self._campaign_font("bahnschrift", 9), CYAN_SOFT,
+                      F(11), CYAN_SOFT,
                       (rect.x + u(18), rect.y + u(8)), "topleft", 1)
             ui_kit.heading_text(SCREEN, planet_name, 16, WHITE,
                                 (rect.x + u(18), rect.y + u(24)), "topleft", rect.w - u(78))
@@ -8990,7 +8980,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                               else min(15, self.modules.highest_stage)
                               if self.selected_sector == self.modules.highest_campaign else 0)
             text(SCREEN, f"{unlocked_count:02d}/15 FREI",
-                 self._campaign_font("consolas", 8), MUTED,
+                 F(10), MUTED,
                  (rect.right - u(58), rect.y + u(18)), "midright")
             intel = self._room_campaign_intel(self.selected_sector)
             if intel:
@@ -9003,11 +8993,11 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                     self._draw_stage_cell(b.rect, int(bid[6:]),
                                           pressed=self._pressed(bid), hovered=hovered)
             footer_y = rect.bottom - u(24)
-            technical = self._campaign_font("consolas", 8)
+            technical = F(10)
             text(SCREEN, "EINSATZ", technical, CYAN, (rect.x + u(18), footer_y), "midleft")
             text(SCREEN, "ELITE", technical, VIOLET, (rect.x + u(98), footer_y), "midleft")
             text(SCREEN, "BOSS", technical, AMBER, (rect.x + u(158), footer_y), "midleft")
-            text(SCREEN, "MISSION AUSWÄHLEN", self._campaign_font("bahnschrift", 8),
+            text(SCREEN, "MISSION AUSWÄHLEN", F(10),
                  MUTED, (rect.right - u(18), footer_y), "midright")
             draw_compact_icon_btn(SCREEN, self._ui["stg_close"],
                                   pressed=self._pressed("stg_close"))

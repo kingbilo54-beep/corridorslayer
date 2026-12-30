@@ -246,7 +246,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **VIS-04: Kampf-HUD verbessern.** — Umgesetzt · [VIS](reports/VIS_01_09.md). Kampf-HUD mit Hüllenquote, Einsatzstatus und platzsparender Bedienung
 
-- **VIS-05: Typografie vereinheitlichen.** — Abgeschlossen · [Nachweis oder Bezug](tests/test_synthwave_ui.py). Schriftarten und Lizenzen liegen lokal vor. Tests prüfen die eingebundenen Dateien und Rollen.
+- **VIS-05: Typografie vereinheitlichen.** — Abgeschlossen · [VIS](reports/VIS_01_09.md). Gemeinsame Schriftrollen für Karten, Missionen und Statusanzeigen
 
 - **VIS-06: Soundeffekte und Musik.** — Teilweise umgesetzt · [Nachweis oder Bezug](sound_system.py). Prozedurale Soundeffekte und ein Sieg-Audio sind vorhanden. Durchgängige Musik fehlt.
 

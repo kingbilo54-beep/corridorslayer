@@ -3,6 +3,7 @@ from copy import deepcopy
 import time
 
 import pygame
+import ui_kit as ui
 
 import endgame as eg
 from endgame_combat import Director
@@ -130,13 +131,13 @@ class EndgameUI:
                 draw(surface, item, pressed=self._pressed(key))
 
         def label(y, text):
-            font = pygame.font.Font(None, max(14, min(30, h // 22)))
-            size = max(14, min(30, h // 22))
-            while font.size(text)[0] > w - 24 and size > 10:
-                size -= 1
-                font = pygame.font.Font(None, size)
-            glyph = font.render(text, True, (230, 222, 255))
-            surface.blit(glyph, glyph.get_rect(center=(w // 2, round(y * h / 9))))
+            bounds = (w-24, max(14, h//11))
+            pos = (w//2, round(y*h/9))
+            if y == 1.5:
+                ui.heading_text(surface, text, 17, ui.HOT_PINK, pos, "center", bounds[0])
+            else:
+                font = ui.fit_font_box(text, 14, *bounds)
+                ui.text(surface, text, font, ui.ICE, pos, "center")
 
         row(0, [("end_back", "Zurück", True), ("end_grade", eg.GRADES[self._end_grade], True),
                 ("end_ng", f"NG+{self._end_ng}", True)])
@@ -188,7 +189,7 @@ class EndgameUI:
         if not d:
             return
         s = d.special
-        font = pygame.font.Font(None, max(14, round(20*scale)))
+        font = ui.F(12)
         color = (255, 116, 95)
         zone = None
         if d.mission.precision:

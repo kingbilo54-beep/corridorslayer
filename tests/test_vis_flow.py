@@ -70,3 +70,11 @@ class VisualFlow(unittest.TestCase):
             for i, rect in enumerate(rects):
                 self.assertEqual(rect.collidelist(rects[:i]), -1)
                 self.assertTrue(pygame.Rect((0, 0), size).contains(rect))
+
+    def test_status_font(self):
+        for size in ((640, 360), (960, 540), (1280, 720)):
+            ui.set_screen(*size)
+            text = "HÜLLE 100,0 % · 55.781.899 / 55.781.899"
+            font = ui.fit_font_box(text, 12, size[0]//2, 20)
+            self.assertLessEqual(font.size(text)[0], size[0]//2)
+            self.assertLessEqual(font.get_height(), 20)
