@@ -4546,7 +4546,7 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             self.idle_combat.credits, self.idle_combat.data_cores_earned = credits, cores
             return False
         if cores:
-            self.quests.record("cores_earned", cores)
+            # Passive income does not count towards active objectives.
             self._save_modules()
         return True
 
@@ -5492,8 +5492,7 @@ class Game(EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                     seen[k] = 0
                 d = cur - seen[k]
                 seen[k] = cur
-                if d > 0 and (not self.idle_mode
-                              or rpg_config.QUEST_COUNT_IDLE_KILLS):
+                if d > 0 and not self.idle_mode:
                     self.quests.record(metric, d)
                 if d > 0 and not self.idle_mode:
                     self._record_kill_milestones(metric, d)

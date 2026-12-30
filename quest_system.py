@@ -44,6 +44,15 @@ def pick_pool(pool, count, period):
     return items[:max(0, min(count, len(items)))]
 
 
+def weekly_extra():
+    return (
+                    dict(id="weekly_patrol", name="PATROUILLE", metric="stages", goal=10,
+                         desc="10 Kampagnenmissionen abschließen", rewards={"xp":1200,"credits":600}),
+                    dict(id="weekly_fleet", name="FLOTTENDIENST", metric="kills", goal=80,
+                         desc="80 normale Gegner aktiv besiegen", rewards={"xp":1300,"credits":650,"quantum":4}),
+    )
+
+
 def _new_scope():
     return {"period": "", "prog": {}, "claimed": [], "bonus_claimed": False}
 
@@ -78,10 +87,13 @@ class QuestSystem:
         pool = rcfg.DAILY_POOL if scope_key == "daily" else rcfg.WEEKLY_POOL
         count = rcfg.DAILY_ACTIVE if scope_key == "daily" else rcfg.WEEKLY_ACTIVE
         if "rotation" not in scope:
-            eligible = ([q for q in pool if q["metric"] in ("stages", "kills", "mission_clean")]
-                        if scope_key == "daily" else pool)
+            eligible = [q for q in pool if q["metric"] in ("stages", "kills", "mission_clean")]
+            if scope_key == "weekly":
+                eligible.extend(weekly_extra())
             scope["rotation"] = [q["id"] for q in pick_pool(eligible, count, scope["period"])]
         by_id = {q["id"]: q for q in pool}
+        if scope_key == "weekly":
+            by_id.update({q["id"]: q for q in weekly_extra()})
         return [by_id[qid] for qid in scope["rotation"]]
 
     def progress_of(self, scope_key, qid):
@@ -196,6 +208,8 @@ class QuestSystem:
             pool = rcfg.DAILY_POOL if key == "daily" else rcfg.WEEKLY_POOL
             count = rcfg.DAILY_ACTIVE if key == "daily" else rcfg.WEEKLY_ACTIVE
             ids = {q["id"] for q in pool}
+            if key == "weekly":
+                ids.update(q["id"] for q in weekly_extra())
             rotation = raw.get("rotation")
             if isinstance(rotation, list) and len(rotation) == count and all(isinstance(q, str) and q in ids for q in rotation) and len(set(rotation)) == count:
                 scope["rotation"] = list(rotation)

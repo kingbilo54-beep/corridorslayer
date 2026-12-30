@@ -24,10 +24,10 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 | --- | ---: |
 | Offen | 32 |
 | Analysiert | 3 |
-| Teilweise umgesetzt | 25 |
+| Teilweise umgesetzt | 24 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 24 |
+| Umgesetzt | 25 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -200,7 +200,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **QST-01: Daily Quests überarbeiten.** — Umgesetzt · [Prüfung](tests/test_qst.py). Tagesrotation mit erreichbaren Zielen und gespeicherter Auswahl
 
-- **QST-02: Weekly Quests überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](quest_system.py). Wochenrotation und Fortschritt sind implementiert. Die geforderte Überarbeitung ist nicht separat abgenommen.
+- **QST-02: Weekly Quests überarbeiten.** — Umgesetzt · [Prüfung](tests/test_qst.py). Wochenziele mit ISO-Wechsel und aktiven Abschüssen
 
 - **QST-03: Meilensteine ausbauen.** — Umgesetzt · [Meilensteine](milestone_system.py) und [Endless-Bericht](reports/MOD_01_IMPLEMENTIERUNG.md). Eigenständige Oberfläche mit sechs Kategorien, Fortschritt, Belohnungen und profilbezogener Abholung.
 
