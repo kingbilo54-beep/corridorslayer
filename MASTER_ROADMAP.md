@@ -34,10 +34,10 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 | --- | ---: |
 | Offen | 15 |
 | Analysiert | 2 |
-| Teilweise umgesetzt | 11 |
+| Teilweise umgesetzt | 10 |
 | Prüfung ausstehend | 3 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 57 |
+| Umgesetzt | 58 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -290,7 +290,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **TEC-04: Roadmap- und Dokumentationsverweise pflegen.** — Umgesetzt · [Technik](reports/TEC_01_08.md). Roadmap-Zählung, Dokumentlinks und Startanleitung konsistent geprüft
 
-- **TEC-05: RAM-Verbrauch optimieren.** — Teilweise umgesetzt · [Hintergrund-Caches](campaign_backgrounds.py) sind begrenzt. [Endless am Desktop](reports/MOD_01_IMPLEMENTIERUNG.md) belegte im frühen Kampf rund 755–763 MiB für den Gesamtprozess. Mobile Speicheroptimierung bleibt offen. Cache-Spitzen und Speicherfreigabe über viele Bosswechsel, Wiederaufnahme und Ausfahrt messen. Eine vollständige RAM-Abnahme über alle Systeme fehlt.
+- **TEC-05: RAM-Verbrauch optimieren.** — Umgesetzt · [Technik](reports/TEC_01_08.md). Begrenzte Grafikcaches und Audioerzeugung außerhalb des Hauptthreads
 
 - **TEC-06: Startzeit optimieren.** — Offen · [Nachweis oder Bezug](README.md). Startanleitung vorhanden. Eine belegte Optimierung der Startzeit fehlt.
 

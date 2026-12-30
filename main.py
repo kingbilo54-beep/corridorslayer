@@ -4023,6 +4023,9 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         self._series_director = None
         self._end_director = None
         self.radio.close()
+        import champion_presentation
+        champion_presentation.CACHE.clear()
+        champion_presentation.background.cache_clear()
         self.active_slot = None
         if self._slot_lock:
             self._slot_lock.close()
@@ -9083,6 +9086,8 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 pygame.draw.rect(terminal, (100, 175, 188, 78),
                                  terminal.get_rect(), 1,
                                  border_radius=u(18))
+                if len(self._stage_terminal_cache) >= 3:
+                    self._stage_terminal_cache.clear()
                 self._stage_terminal_cache[rect.size] = terminal
             SCREEN.blit(terminal, rect.topleft)
             profile = campaign_system.planet_profile(self.selected_sector) or {}

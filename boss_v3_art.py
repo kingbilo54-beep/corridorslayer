@@ -11,7 +11,7 @@ import boss_v3_motion as motion
 ROOT = Path(__file__).parent / "boss_battle_spritesheets" / "bosses_V3"
 POSE_ROOT = ROOT.parent / "bosses_V3_motion_poses"
 PREFIX = "v3:"
-CACHE_BYTES = 128 * 1024 * 1024
+CACHE_BYTES = 64 * 1024 * 1024
 _cache = OrderedDict()
 _cache_bytes = 0
 _log = logging.getLogger(__name__)
@@ -334,7 +334,7 @@ def frame_index(enemy, state, count, fps):
     return int(max(0., float(getattr(enemy, "boss_anim_elapsed", 0.))) * fps) % count
 
 
-@lru_cache(maxsize=24)
+@lru_cache(maxsize=6)
 def effect_frames(boss, name):
     data = manifest(boss)
     clip = data and data["clips"].get("effects/" + name)

@@ -14,7 +14,7 @@ FX_DIR = ROOT / "champions" / "summon_fx" / "v2"
 
 
 class SheetCache:
-    def __init__(self, budget=96 * 1024 * 1024):
+    def __init__(self, budget=48 * 1024 * 1024):
         self.budget = budget
         self.bytes = 0
         self.items = OrderedDict()
@@ -94,7 +94,7 @@ def phase_at(progress):
         start = end
 
 
-@lru_cache(maxsize=12)
+@lru_cache(maxsize=3)
 def background(size, color):
     w, h = size
     surface = pygame.Surface(size)

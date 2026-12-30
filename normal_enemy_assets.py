@@ -74,7 +74,7 @@ def layout(kind, boxes, idle_size):
     return factor, (ax, ay), canvas_size
 
 
-@lru_cache(maxsize=68)
+@lru_cache(maxsize=24)
 def clip(kind, state):
     """Return small, consistently anchored surfaces. No source atlas is retained."""
     if kind not in PROFILES or state not in GRIDS:
@@ -102,7 +102,7 @@ def clip(kind, state):
     return tuple(result)
 
 
-@lru_cache(maxsize=16)
+@lru_cache(maxsize=6)
 def _flipped(kind, state):
     return tuple(pygame.transform.flip(frame, True, False) for frame in clip(kind, state))
 
@@ -124,7 +124,7 @@ def frame(kind, state, elapsed, *, facing_right=False):
     return frames[index], index
 
 
-@lru_cache(maxsize=512)
+@lru_cache(maxsize=256)
 def _scaled_frame(kind, state, index, right, bucket):
     frames = _flipped(kind, state) if right else clip(kind, state)
     image = frames[index]
@@ -145,7 +145,7 @@ def fx_frame(kind, state, elapsed, duration):
     return frames[min(len(frames) - 1, max(0, int(elapsed / duration * len(frames))))] if frames else None
 
 
-@lru_cache(maxsize=256)
+@lru_cache(maxsize=96)
 def _fx_surface(kind, state, index, size, angle):
     image = clip(kind, state)[index]
     image = pygame.transform.smoothscale(image, (size, size))

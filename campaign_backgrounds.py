@@ -12,8 +12,8 @@ import pygame
 
 from campaign_bg_pack import read_frame, read_index
 
-FRAME_CACHE_BYTES = 64 * 1024 * 1024
-MAX_CACHED_FRAMES = 16
+FRAME_CACHE_BYTES = 32 * 1024 * 1024
+MAX_CACHED_FRAMES = 8
 
 
 def _fit_surface(image, size):

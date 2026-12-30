@@ -55,3 +55,30 @@ class TechnicalChecks(unittest.TestCase):
         self.assertEqual(len(set(identifier for identifier, _ in rows)), len(rows))
         for status, n in Counter(value for _, value in rows).items():
             self.assertIn(f"| {status} | {n} |", text)
+
+    def test_audio_worker(self):
+        import pygame
+        import threading
+        import time
+        from unittest.mock import patch
+        import corridor_score
+        from corridor_fm import Radio
+        pygame.mixer.init()
+        radio = Radio()
+        original = corridor_score.render
+        ids = []
+        def check(*args):
+            ids.append(threading.get_ident())
+            return original(*args)
+        try:
+            with patch.object(corridor_score, "render", check):
+                deadline = time.monotonic()+2
+                while radio.blocks < 2 and time.monotonic() < deadline:
+                    radio.update()
+                    time.sleep(.002)
+                self.assertGreaterEqual(radio.blocks, 2)
+                self.assertNotIn(threading.get_ident(), ids)
+                self.assertLessEqual(len(radio._meter), 2)
+        finally:
+            radio.close()
+        self.assertIsNone(radio._worker)

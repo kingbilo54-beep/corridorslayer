@@ -1,5 +1,6 @@
 """One continuous music transport for the entire game session."""
 import logging
+from concurrent.futures import ThreadPoolExecutor
 import wave
 
 import numpy as np
@@ -41,6 +42,9 @@ class Radio:
         self.fighting = False
         self.mix = self.target = 0.
         self._meter = {}
+        self._worker = None
+        self._pending = None
+        self._voice_pending = None
         station = prefs.get("station")
         self.station = station if station in STATIONS else next(iter(STATIONS))
         self.current = STATIONS[self.station][0]
@@ -74,6 +78,10 @@ class Radio:
             self.channel.stop()
         if self.voice is not None and pygame.mixer.get_init():
             self.voice.stop()
+        if self._worker:
+            self._worker.shutdown(wait=False, cancel_futures=True)
+            self._worker = None
+        self._pending = self._voice_pending = None
         self.voice = None
         self.caption = ""
         self.pending_call = True
@@ -91,28 +99,35 @@ class Radio:
         self.rate, fmt, channels = self.format
         if fmt != -16 or channels not in (1, 2):
             raise ValueError("PCM16 erforderlich")
+        self._worker = ThreadPoolExecutor(max_workers=1, thread_name_prefix="corridor-fm")
         pygame.mixer.set_reserved(2)
         self.voice = pygame.mixer.Channel(1)
         self.channel = pygame.mixer.Channel(0)
         self.channel.set_volume(self.volume / 100)
+        self._started = False
 
     def scene(self, combat=False, boss=False):
         self.fighting = combat
         self.target = (1. if boss else .5 if combat else 0.) if self.dynamic else 0.
 
-    def next_block(self):
+    def _block_request(self):
         if self.current in self.imports:
             entry = self.imports[self.current]
-            samples = score.read_beat(entry, self.beat, self.rate)
-            bars = entry["bars"]
-        else:
-            track = score.SCORES[self.current]
-            samples = score.render(track, self.beat, self.rate, self.mix, self.target)
-            self.mix = self.target
-            bars = track.bars
+            return score.read_beat, (entry, self.beat, self.rate), entry["bars"]
+        track = score.SCORES[self.current]
+        return score.render, (track, self.beat, self.rate, self.mix, self.target), track.bars
+
+    def _commit_block(self, bars):
+        self.mix = self.target
         self.beat += 1
         if self.beat >= bars * 4:
             self.advance()
+
+    def next_block(self):
+        """Offline rendering for tools. Live playback schedules the same request."""
+        render, args, bars = self._block_request()
+        samples = render(*args)
+        self._commit_block(bars)
         return samples
 
     def bind_profile(self, modules):
@@ -136,6 +151,7 @@ class Radio:
             raise ValueError("Unbekannter Sender")
         if station != self.station:
             self.pending_call = True
+            self._discard_pending()
             self.station = station
             self.current = self.playlist[0]
             self.beat = 0
@@ -143,6 +159,7 @@ class Radio:
     def play_track(self, key):
         if key in self.playlist:
             self.pending_call = True
+            self._discard_pending()
             self.current = key
             self.beat = 0
             self.enabled = True
@@ -154,26 +171,58 @@ class Radio:
         self.current = playlist[(playlist.index(self.current)+1) % len(playlist)]
         self.beat = 0
 
-    def _sound(self):
-        samples = self.next_block()
+    def _discard_pending(self):
+        for future in (self._pending, self._voice_pending):
+            if future:
+                future.cancel()
+        self._pending = self._voice_pending = None
+
+    def _prefetch(self):
+        if self._pending is None:
+            render, args, self._bars = self._block_request()
+            self._pending = self._worker.submit(render, *args)
+            self._scheduled_mix = self.target
+
+    def _pump(self):
+        self._prefetch()
+        busy = self._started and self.channel.get_busy()
+        if busy and self.channel.get_queue() is not None:
+            return
+        if not self._pending.done():
+            return
+        samples = self._pending.result()
+        self._pending = None
+        self._commit_block(self._bars)
+        self.mix = self._scheduled_mix
         self.blocks += 1
         sound = self._pcm(samples)
         self._meter[sound] = tuple(float(np.max(abs(chunk))) for chunk in np.array_split(samples, 24))
-        return sound
+        if busy:
+            self.channel.queue(sound)
+        else:
+            self.channel.play(sound)
+            self._started = True
+        self._prefetch()
 
     def _moderate(self):
         if not self.host or self.fighting or not self.voice_volume:
             if self.voice.get_busy():
                 self.voice.stop()
             self.caption = ""
+            if self._voice_pending:
+                self._voice_pending.cancel()
+                self._voice_pending = None
             return
         self.voice.set_volume(self.voice_volume / 100)
         if self.pending_call:
             key = "rift" if self.current == "rift" else self.station
             title, _, story = radio_voice.CALLS[key]
             self.caption = f"{title} · {story}"
-            self.voice.play(self._pcm(radio_voice.call(key, self.rate)))
+            self._voice_pending = self._worker.submit(radio_voice.call, key, self.rate)
             self.pending_call = False
+        if self._voice_pending and self._voice_pending.done():
+            self.voice.play(self._pcm(self._voice_pending.result()))
+            self._voice_pending = None
 
     def _pcm(self, samples):
         pcm = (np.clip(samples, -1, 1) * 32767).astype(np.int16)
@@ -195,7 +244,10 @@ class Radio:
         try:
             opening = self.format != pygame.mixer.get_init() or self.channel is None
             if opening:
+                self.close()
                 self._open()
+                self.channel.stop()
+                self._prefetch()
             if self.paused:
                 self.voice.unpause()
                 self.channel.unpause()
@@ -203,11 +255,7 @@ class Radio:
             self._moderate()
             duck = .45 if self.voice.get_busy() else 1.
             self.channel.set_volume(self.volume * duck / 100)
-            starting = opening or not self.channel.get_busy()
-            if starting:
-                self.channel.play(self._sound())
-            if starting or self.channel.get_queue() is None:
-                self.channel.queue(self._sound())
+            self._pump()
             current = self.channel.get_sound()
             queued = self.channel.get_queue()
             self.levels = self._meter.get(current, ())

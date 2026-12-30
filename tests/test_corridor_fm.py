@@ -22,13 +22,23 @@ class RadioTests(unittest.TestCase):
             self.assertFalse(np.array_equal(first, score.render(track, 64, 44100)))
         self.assertEqual(score.imported(), {})
 
+    def wait_for_audio(self, radio):
+        import time
+        deadline = time.monotonic() + 2
+        while time.monotonic() < deadline:
+            radio.update()
+            if radio.blocks >= 2 and (not radio.host or radio.voice.get_busy()):
+                return
+            time.sleep(.002)
+        self.fail("Audio worker timeout")
+
     def test_transport(self):
         import pygame
         from corridor_fm import Radio
         pygame.mixer.init()
         radio = Radio()
         try:
-            radio.update()
+            self.wait_for_audio(radio)
             self.assertFalse(radio.error)
             self.assertEqual(radio.blocks, 2)
             self.assertTrue(radio.channel.get_busy())
@@ -88,7 +98,7 @@ class RadioTests(unittest.TestCase):
         pygame.mixer.init()
         radio = Radio()
         try:
-            radio.update()
+            self.wait_for_audio(radio)
             channel = radio.channel
             SoundSystem().play_victory_audio()
             radio.update()
@@ -147,7 +157,7 @@ class RadioTests(unittest.TestCase):
         pygame.mixer.init()
         radio = Radio({"radio_host": True, "voice_volume": 40})
         try:
-            radio.update()
+            self.wait_for_audio(radio)
             self.assertTrue(radio.caption)
             self.assertTrue(radio.voice.get_busy())
             self.assertAlmostEqual(radio.voice.get_volume(), .4, places=2)
