@@ -28,10 +28,10 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 | --- | ---: |
 | Offen | 24 |
 | Analysiert | 2 |
-| Teilweise umgesetzt | 21 |
+| Teilweise umgesetzt | 20 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 37 |
+| Umgesetzt | 38 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 2 |
@@ -238,7 +238,7 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 ### VIS – Optik, Audio und Präsentation
 
-- **VIS-01: Hauptmenü überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](ui_kit.py). Hauptmenü und gemeinsame Neon-Komponenten sind vorhanden. Eine abschließende Abnahme dieses Auftrags ist nicht belegt.
+- **VIS-01: Hauptmenü überarbeiten.** — Umgesetzt · [VIS](reports/VIS_01_09.md). Hauptmenü mit vollständig sichtbarer Navigation und direktem Kampagneneinstieg
 
 - **VIS-02: Galaxiekarte überarbeiten.** — Teilweise umgesetzt · [Nachweis oder Bezug](world_map.py). Die Galaxiekarte besitzt interaktive Ziele. Eine vollständige Überarbeitung ist nicht separat nachgewiesen.
 

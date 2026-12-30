@@ -5673,6 +5673,8 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 self.state = self.SKILLTREE
             elif bid in ("btn_stages", "menu_campaign"):
                 self._nav_active = "btn_stages"
+                if bid == "menu_campaign":
+                    self.campaign_track = "planet"
                 self.selected_sector = 0
                 self._map_deselect()
                 self.state = self.STAGES
@@ -5696,11 +5698,6 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 self._summon_from_interior = False
                 self._summon_tab = "summon"
                 self.state = self.SUMMON
-            elif bid == "menu_left":            # PAKET 8: Leisten-Scroll
-                self._menu_scroll = max(0.0, self._menu_scroll - u(150))
-            elif bid == "menu_right":
-                self._menu_scroll = min(float(self._menu_max_scroll),
-                                        self._menu_scroll + u(150))
             elif bid == "btn_quit":
                 self._quit()
             elif bid == "snd_menu":
@@ -6735,10 +6732,7 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             draw_compact_btn(SCREEN, button, pressed=self._pressed(bid))
 
     def _layout_menu(self):
-        """PAKET 8.1: kompakte Navigationsleiste - 9 feste Buttons (~65x34,
-        Gruppe ~55-65 % der Breite, zentriert, gleichmassige Abstaende).
-        Bei schmalen Screens Scroll-Overflow mit Pfeilen. Alle bisherigen
-        Button-IDs/Handler bleiben unveraendert; kurze Beschriftungen."""
+        """Keep all navigation destinations visible, including on narrow screens."""
         W, H = ui_kit.W, ui_kit.H
         ui = {}
         isz = icon_touch()
@@ -6765,34 +6759,28 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             ("btn_settings", "SYSTEM", "gear", VIOLET),
             ("btn_quit", "ENDE", "power", RED),
         ]
-        bar, btns = ui_kit.mini_bar_layout(items)
+        gap = max(4, u(7))
+        width = min(W - 2*gap, len(items)*u(86))
+        columns = min(len(items), max(1, (width + gap) // (max(58, u(73)) + gap)))
+        rows = (len(items) + columns - 1) // columns
+        columns = (len(items) + rows - 1) // rows
+        height = max(44, u(48))
+        cell = (width - gap*(columns - 1)) // columns
+        bar = pygame.Rect(0, H - rows*(height + gap) - gap, W, rows*(height + gap) + gap)
         self._menu_bar_rect = bar
-        # PAKET 8.1: EINE Font fuer alle Beschriftungen (einheitliche
-        # Schriftgroesse), laengstes Label ("GALAXIE") bestimmt die Groesse
-        self._nav_font = ui_kit.nav_label_font()
-        # PAKET 8.1: aktiver Menuepunkt (zuletzt gewaehlter Bereich)
-        nav_active = getattr(self, "_nav_active", None)
-        for b in btns:
-            b.active = (b.id == nav_active)
-        # PAKET 8: Overflow ermitteln (Mindestbreite der Buttons erreicht?)
-        content_right = btns[-1].rect.right + u(6)
-        self._menu_overflow = content_right > W
-        self._menu_max_scroll = max(0, content_right - W + u(6))
-        self._menu_scroll = max(0.0, min(self._menu_scroll, self._menu_max_scroll))
-        if self._menu_overflow:
-            off = int(self._menu_scroll)
-            for b in btns:
-                b.rect.x -= off
-            aw = u(24)
-            # Pfeile zuerst einsetzen (Hit-Test hat Vorrang am Rand)
-            ui["menu_left"] = Btn("menu_left", pygame.Rect(0, bar.y + u(5), aw, bar.h - u(10)),
-                                  icon="back", accent=CYAN,
-                                  enabled=self._menu_scroll > 0.5)
-            ui["menu_right"] = Btn("menu_right", pygame.Rect(W - aw, bar.y + u(5), aw, bar.h - u(10)),
-                                   icon="forward", accent=CYAN,
-                                   enabled=self._menu_scroll < self._menu_max_scroll - 0.5)
-        for b in btns:
-            ui[b.id] = b
+        self._menu_overflow = False
+        for index, (bid, label, icon, accent) in enumerate(items):
+            row, col = divmod(index, columns)
+            count = min(columns, len(items) - row*columns)
+            x = (W - count*(cell + gap) + gap)//2 + col*(cell + gap)
+            rect = pygame.Rect(x, bar.y + gap + row*(height + gap), cell, height)
+            ui[bid] = Btn(bid, rect, label, "", accent, icon=icon, active=bid == self._nav_active)
+        action = ui["menu_campaign"]
+        action.rect.height = max(44, u(42))
+        action.rect.bottom = bar.top - max(14, u(22))
+        action.rect.width = min(W - 2*gap, max(220, u(264)))
+        action.rect.centerx = W//2
+        action.sub = f"Sektor {self.modules.highest_campaign} · Mission {self.modules.highest_stage}"
         return ui
 
     def _research_hud_rect(self):
@@ -8662,7 +8650,6 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         self._ui = self._layout_menu()
         bar = self._menu_bar_rect
         action = self._ui["menu_campaign"]
-        action.rect = pygame.Rect(W // 2 - u(132), bar.y - u(100), u(264), u(42))
         ui_kit.heading_text(SCREEN, "CORRIDOR SLAYER", 20, ui_kit.HOT_PINK,
                             (margin(), margin()), "topleft", int(W * .34))
         # A compact mission entry is the sole central callout, with no status dashboard.
@@ -8670,12 +8657,8 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         ui_kit.draw_action_bar(SCREEN, bar, ui_kit.NEON_PINK, self.elapsed)
         prev_clip = SCREEN.get_clip()
         SCREEN.set_clip(bar)
-        order = ["btn_idle", "btn_research", "btn_skills", "btn_stages", "btn_modes",
-                 "btn_daily", "btn_weekly", "btn_summon", "btn_milestones",
-                 "btn_settings", "btn_quit"]
-        for bid in order:
-            button = self._ui.get(bid)
-            if button is None:
+        for bid, button in self._ui.items():
+            if not bid.startswith("btn_") or bid == "btn_saves":
                 continue
             ui_kit.draw_nav_btn(SCREEN, button, pressed=self._pressed(bid))
             rect = button.rect
@@ -8688,12 +8671,6 @@ class Game(EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 pygame.draw.circle(SCREEN, ui_kit.HOT_PINK,
                                    (rect.right - u(6), rect.top + u(6)), max(2, u(3)))
         SCREEN.set_clip(prev_clip)
-        if self._menu_overflow:
-            for bid in ("menu_left", "menu_right"):
-                button = self._ui.get(bid)
-                if button is not None:
-                    ui_kit.draw_compact_icon_btn(SCREEN, button,
-                                                 pressed=self._pressed(bid))
         draw_compact_icon_btn(SCREEN, self._ui["snd_menu"],
                               pressed=self._pressed("snd_menu"))
         draw_compact_btn(SCREEN, self._ui["btn_saves"], pressed=self._pressed("btn_saves"))
