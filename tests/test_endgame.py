@@ -32,3 +32,15 @@ class Progression(unittest.TestCase):
                     eg.record_win(self.m, eg.Mission(area, number, grade))
         self.assertEqual(eg.Mission(5, 6, 1).boss_stats(), (825000, 8200))
         self.assertEqual(eg.Mission(1, 5, 1).normal_stats(1000, 100), (1725, 150))
+
+    def test_ng(self):
+        m = self.m
+        m.ng_plus = 9
+        mission = eg.Mission(1, 1, 0, 10)
+        self.assertTrue(eg.lock_reason(m, mission))
+        m.ng_plus = 11
+        self.assertTrue(eg.record_win(m, mission, 15, 75))
+        self.assertFalse(eg.record_win(m, eg.Mission(1, 1), 12, 50))
+        self.assertEqual(len(m.endgame["records"]), 2)
+        self.assertEqual(eg.Mission(5, 6, 1, 10).boss_stats(), (907500, 8528))
+        self.assertEqual(m.ng_plus, 11)

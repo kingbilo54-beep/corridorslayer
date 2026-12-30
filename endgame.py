@@ -34,17 +34,24 @@ class Mission:
     def pause(self):
         return 1. if self.grade else 3.
 
+    def scaled(self, hp, damage):
+        return round(hp * (1 + .01 * self.ng)), round(damage * (1 + .004 * self.ng))
+
     def normal_stats(self, hp, damage):
         hp *= 1.15 if self.grade else .85
         damage *= 1.25 if self.grade else .9
         if self.number == 5:
             hp *= 1.5
             damage *= 1.2
-        return round(hp), round(damage)
+        return self.scaled(hp, damage)
 
     def boss_stats(self):
         hp, damage = (HIGH_STATS if self.grade else BOSS_STATS)[self.area - 1]
-        return hp // 2, damage
+        return self.scaled(hp / 2, damage)
+
+    @property
+    def record_key(self):
+        return f"{self.key}/{self.ng}"
 
 
 def empty():
@@ -57,6 +64,12 @@ def clean(raw):
         wins = raw.get("wins")
         if isinstance(wins, list):
             data["wins"] = sorted(set(k for k in wins if isinstance(k, str)))
+        records = raw.get("records")
+        if isinstance(records, dict):
+            for key, row in records.items():
+                if isinstance(row, dict) and all(type(row.get(k)) is int and row[k] >= 0
+                                                 for k in ("ms", "hull")):
+                    data["records"][key] = row
     return data
 
 
@@ -69,6 +82,8 @@ def lock_reason(modules, mission):
     a, n, g = mission.area, mission.number, mission.grade
     if a not in range(1, 6) or n not in range(1, 7) or g not in range(2):
         return "Ungültige Mission"
+    if mission.ng not in range(min(10, modules.ng_plus) + 1):
+        return "NG+-Grad noch nicht erreicht"
     if not available(modules):
         return "Zuerst 15/15 abschließen"
     wins = modules.endgame["wins"]
@@ -85,10 +100,14 @@ def lock_reason(modules, mission):
     return ""
 
 
-def record_win(modules, mission):
+def record_win(modules, mission, elapsed=0, hull=0):
     error = lock_reason(modules, mission)
     if error:
         raise ValueError(error)
+    records = modules.endgame["records"]
+    row = records.setdefault(mission.record_key, {"ms": round(elapsed * 1000), "hull": round(hull * 100)})
+    row["ms"] = min(row["ms"], round(elapsed * 1000))
+    row["hull"] = max(row["hull"], round(hull * 100))
     wins = modules.endgame["wins"]
     if mission.key in wins:
         return False
