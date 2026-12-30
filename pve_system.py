@@ -1029,14 +1029,14 @@ def campaign_spawn_mult(campaign_id):
     return float(CAMPAIGN_SPAWN_SPD.get(max(1, int(campaign_id)), 1.0))
 
 
-# Manual-test tuning for the first campaign finale only.
+# The first-clear values anchor the NG+ floors for this encounter.
 ASTRAL_CENTAUR_FINALE_NG0_PHASE_HP = 383_126.0
 ASTRAL_CENTAUR_FINALE_NG0_BASE_DAMAGE = 1_919.0
-ASTRAL_CENTAUR_FINALE_NG0_CHARGE_MULT = 1.85
+ASTRAL_CENTAUR_FINALE_CHARGE_MULT = 1.85
 
 
 def is_astral_centaur_finale(campaign_id, stage_id, ng_plus, boss_type):
-    return (campaign_id, stage_id, ng_plus, boss_type) == (15, 15, 0, "astral_centaur")
+    return (campaign_id, stage_id, boss_type) == (15, 15, "astral_centaur") and ng_plus >= 0
 
 
 def encounter_stats_for_stage(stage_id, campaign_id=1, ng_plus=0):
@@ -1058,8 +1058,9 @@ def encounter_stats_for_stage(stage_id, campaign_id=1, ng_plus=0):
     hp *= ((1 + old_form.phase2_hp_multiplier) if old_form else 1) / (
         (1 + new_form.phase2_hp_multiplier) if new_form else 1)
     if cfg and is_astral_centaur_finale(campaign_id, stage_id, ng_plus, cfg["type"]):
-        hp = ASTRAL_CENTAUR_FINALE_NG0_PHASE_HP
-        dmg = ASTRAL_CENTAUR_FINALE_NG0_BASE_DAMAGE
+        # The tuned first clear is the minimum for all subsequent cycles.
+        hp = max(hp, ASTRAL_CENTAUR_FINALE_NG0_PHASE_HP * boss_progression.hp_factor(ng_plus))
+        dmg = max(dmg, ASTRAL_CENTAUR_FINALE_NG0_BASE_DAMAGE * boss_progression.damage_factor(ng_plus))
     reward_cfg = cfg or BOSS_DATA[int(stage_id)]
     reward = int(round(float(reward_cfg["reward"]) * campaign_reward_mult(campaign_id)))
     if ng_plus > 0:
@@ -3594,7 +3595,7 @@ class PvECombat:
             action.kind, action.key, bool(action.hits or action.releases))
         if (action.key == "centaur_charge" and (getattr(self, "endgame_director", None)
                 or is_astral_centaur_finale(self.campaign_id, self.stage_id, self.ng_plus, e.enemy_type))):
-            strike_damage *= ASTRAL_CENTAUR_FINALE_NG0_CHARGE_MULT
+            strike_damage *= ASTRAL_CENTAUR_FINALE_CHARGE_MULT
         old = e.boss_sequence_elapsed
         new = min(action.duration, old + max(0., dt))
         old_frame = action.first + old * action.fps

@@ -1,4 +1,4 @@
-"""The NG+0 finale tuning must stay local to the Astral Centaur encounter."""
+"""The finale tuning must stay local to the Astral Centaur encounter."""
 import os
 import unittest
 from unittest.mock import patch
@@ -20,24 +20,40 @@ class AstralCentaurFinaleTests(unittest.TestCase):
 
     def test_only_finale_stats_are_overridden(self):
         self.assertEqual(pve.boss_stats_for_stage(15, 15, 0)[:2], (383126, 1919))
-        for campaign, stage, ng in ((13, 5, 0), (15, 10, 0), (15, 15, 1), (14, 15, 0)):
+        for campaign, stage, ng in ((13, 5, 0), (15, 10, 0), (13, 5, 1), (14, 15, 0)):
             with self.subTest(campaign=campaign, stage=stage, ng=ng):
                 self.assertEqual(pve.boss_stats_for_stage(stage, campaign, ng)[:2],
                                  boss_progression.stats(campaign, stage, ng))
         self.assertFalse(pve.is_astral_centaur_finale(15, 15, 0, "obsidian_mantis"))
 
+    def test_ng_floors_and_rewards(self):
+        for ng, hp, damage in ((0, 383126, 1919), (1, 386957.26, 1926.676),
+                               (10, 421438.6, 1995.76), (20, 459751.2, 2072.52),
+                               (50, 482738.76, 2101.305)):
+            with self.subTest(ng=ng):
+                actual_hp, actual_damage, reward = pve.boss_stats_for_stage(15, 15, ng)
+                self.assertAlmostEqual(actual_hp, hp)
+                self.assertAlmostEqual(actual_damage, damage)
+                self.assertEqual(reward, round(7931 * pve.ng_reward_mult(ng)))
+        with patch.object(boss_progression, "stats", return_value=(600000, 3000)):
+            self.assertEqual(pve.boss_stats_for_stage(15, 15, 1)[:2], (600000, 3000))
+
     def test_regular_spawn_and_transformation_use_both_pools(self):
-        combat, boss = self.spawn()
-        self.assertEqual(boss.enemy_type, "astral_centaur")
-        self.assertEqual((boss.boss_phase, boss.hp, boss.max_hp), (1, 383126, 383126))
-        combat._apply_enemy_damage(boss, 1e9)
-        self.assertEqual(boss.boss_phase_state, "transforming")
-        combat._advance_boss_phases(boss.boss_phase_duration + .01)
-        self.assertEqual((boss.boss_phase, boss.hp, boss.max_hp), (2, 383126, 383126))
+        for ng in (0, 1, 10):
+            with self.subTest(ng=ng):
+                combat, boss = self.spawn(ng=ng)
+                hp, damage, _ = pve.boss_stats_for_stage(15, 15, ng)
+                self.assertEqual(boss.enemy_type, "astral_centaur")
+                self.assertEqual((boss.boss_phase, boss.hp, boss.max_hp), (1, hp, hp))
+                self.assertEqual(boss.damage, round(damage))
+                combat._apply_enemy_damage(boss, 1e9)
+                self.assertEqual(boss.boss_phase_state, "transforming")
+                combat._advance_boss_phases(boss.boss_phase_duration + .01)
+                self.assertEqual((boss.boss_phase, boss.hp, boss.max_hp), (2, hp, hp))
 
     def test_charge_damage_in_both_forms_and_other_encounters(self):
         for campaign, stage, ng, factor in ((15, 15, 0, 1.85), (13, 5, 0, 1),
-                                            (15, 15, 1, 1)):
+                                            (15, 15, 1, 1.85), (15, 15, 10, 1.85)):
             for phase in (1, 2):
                 for cursor, key, attack_factor in ((1, "centaur_charge", factor),
                                                     (2, "centaur_sweep", 1)):

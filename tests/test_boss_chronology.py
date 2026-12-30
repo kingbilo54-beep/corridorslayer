@@ -59,9 +59,10 @@ class BossChronologyTests(unittest.TestCase):
                         new = boss_phases.BOSS_PHASES.get(kind)
                         old_total = boss_progression.stats(sector, stage, ng)[0] * (
                             1 + old.phase2_hp_multiplier if old else 1)
-                        if (sector, stage, ng) != (15, 15, 0):
-                            self.assertAlmostEqual(hp * (1 + new.phase2_hp_multiplier if new else 1),
-                                                   old_total)
+                        if (sector, stage, kind) == (15, 15, "astral_centaur"):
+                            old_total = max(old_total, 2 * 383126 * boss_progression.hp_factor(ng))
+                        self.assertAlmostEqual(hp * (1 + new.phase2_hp_multiplier if new else 1),
+                                               old_total)
 
     def test_legacy_progress_loads_and_replays_without_rewriting_save(self):
         with tempfile.TemporaryDirectory() as folder:

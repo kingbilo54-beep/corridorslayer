@@ -52,13 +52,12 @@ class BossHullProgressionTests(unittest.TestCase):
                         (config["damage"] if config else pve.BOSS_DATA[stage]["damage"])
                         / REFERENCE_DAMAGE_WEIGHT) * curve.damage_factor(ng))
                     self.assertAlmostEqual(damage, expected_damage, delta=.1)
-                    # The NG+0 Astral Centaur finale has a separately tuned
-                    # first-form pool and base damage. Both forms use 383,126 HP.
-                    finale = (sector, stage, ng, kind) == (15, 15, 0, "astral_centaur")
-                    runtime_hp = 383126.0 if finale else hp * old_factor / new_factor
+                    runtime_hp = hp * old_factor / new_factor
+                    if (sector, stage, kind) == (15, 15, "astral_centaur"):
+                        runtime_hp = max(runtime_hp, 383126.0 * curve.hp_factor(ng))
+                        damage = max(damage, 1919.0 * curve.damage_factor(ng))
                     self.assertAlmostEqual(pve.encounter_stats_for_stage(stage, sector, ng)[0], runtime_hp)
-                    self.assertAlmostEqual(pve.encounter_stats_for_stage(stage, sector, ng)[1],
-                                           1919.0 if finale else damage)
+                    self.assertAlmostEqual(pve.encounter_stats_for_stage(stage, sector, ng)[1], damage)
 
     def test_ng_beyond_projection_is_fixed_and_increases(self):
         for sector, stage in ((1, 5), (8, 15), (15, 15)):
