@@ -34,9 +34,9 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 
 | Status | Anzahl |
 | --- | ---: |
-| Offen | 11 |
+| Offen | 8 |
 | Analysiert | 1 |
-| Teilweise umgesetzt | 8 |
+| Teilweise umgesetzt | 11 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
 | Umgesetzt | 65 |
@@ -310,15 +310,15 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 ### ONL – Online-Systeme und Veröffentlichung
 
-- **ONL-01: Accounts und Gastprofile.** — Offen · [Nachweis oder Bezug](README.md). Lokale Profile sind vorhanden. Online-Konten und Gastprofile sind nicht implementiert.
+- **ONL-01: Accounts und Gastprofile.** — Teilweise umgesetzt · [Lokaler Prototyp](online/README.md) · [Architektur](reports/ONL_01_05_ARCHITEKTUR.md). Gastkonto, lokale Testidentität und drei getrennte Profile. Produktive Anmeldung und Geräteprüfung offen.
 
-- **ONL-02: Cloud-Spielstände.** — Offen · [Nachweis oder Bezug](save_slots.py). Lokale Slots sind implementiert. Cloud-Spielstände sind nicht nachgewiesen.
+- **ONL-02: Cloud-Spielstände.** — Teilweise umgesetzt · [Lokaler Prototyp](online/README.md) · [Architektur](reports/ONL_01_05_ARCHITEKTUR.md). Versionierte lokale Sicherungen und bytegenaue Wiederherstellung im Test. Produktiver Cloudbetrieb offen.
 
-- **ONL-03: Server- und Datenbankarchitektur.** — Offen · [Nachweis oder Bezug](save_slots.py). Lokale Speicherung besteht. Server- und Datenbankarchitektur fehlen.
+- **ONL-03: Server- und Datenbankarchitektur.** — Teilweise umgesetzt · [Lokaler Prototyp](online/README.md) · [Architektur](reports/ONL_01_05_ARCHITEKTUR.md). FastAPI und PostgreSQL mit Migration und isoliertem Testlauf. Produktionsbetrieb und Wiederanlaufprüfung offen.
 
-- **ONL-04: Serverseitige Ressourcenverwaltung.** — Offen · [Nachweis oder Bezug](save_slots.py). Ressourcen werden lokal verwaltet. Serverseitige Verwaltung fehlt.
+- **ONL-04: Serverseitige Ressourcenverwaltung.** — Offen · [Nachweis oder Bezug](save_slots.py). Ressourcen werden lokal verwaltet. Serverseitige Verwaltung fehlt. [Architekturvorschlag](reports/ONL_01_05_ARCHITEKTUR.md) zur Freigabe.
 
-- **ONL-05: Synchronisation und Wiederherstellung.** — Offen · [Nachweis oder Bezug](save_slots.py). Lokales Laden und Slotverwaltung bestehen. Online-Synchronisation fehlt.
+- **ONL-05: Synchronisation und Wiederherstellung.** — Offen · [Nachweis oder Bezug](save_slots.py). Lokales Laden und Slotverwaltung bestehen. Online-Synchronisation fehlt. [Architekturvorschlag](reports/ONL_01_05_ARCHITEKTUR.md) zur Freigabe.
 
 - **ONL-06: PvP.** — Offen · [Nachweis oder Bezug](combat_test_arena.py). Die Testarena ist lokal. PvP ist nicht implementiert.
 

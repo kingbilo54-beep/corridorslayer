@@ -3820,12 +3820,8 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
 
     @staticmethod
     def _initialize_slot(module_path, skill_path):
-        modules = FortressModules(save_path=module_path)
-        skills = SkillTree(save_path=skill_path)
-        modules.skilltree_state = live_profile.new_state(str(uuid.uuid4()))
-        modules.skilltree_state_present = True
-        if not modules.save() or not skills.save():
-            raise OSError(modules.save_error or skills.save_error or "Speichern fehlgeschlagen")
+        from save_slots import initialize_slot
+        initialize_slot(module_path, skill_path)
 
     def _activate_slot(self, slot):
         if self.active_slot is not None or self._slot_lock or not self.save_slots.exists(slot):

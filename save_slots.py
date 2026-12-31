@@ -17,6 +17,22 @@ SKILLS = "corridor_slayer_skills.json"
 SLOT_COUNT = 3
 
 
+def initialize_slot(module_path, skill_path, profile_id=None):
+    """Populate an empty staging directory using the regular new-game defaults."""
+    from module_system import FortressModules
+    from skill_tree import SkillTree
+    from skilltree_v2 import live_profile
+
+    if module_path.exists() or skill_path.exists():
+        raise FileExistsError("Startprofil benötigt einen leeren Speicherplatz")
+    modules = FortressModules(save_path=module_path)
+    skills = SkillTree(save_path=skill_path)
+    modules.skilltree_state = live_profile.new_state(profile_id or str(uuid.uuid4()))
+    modules.skilltree_state_present = True
+    if not modules.save() or not skills.save():
+        raise OSError(modules.save_error or skills.save_error or "Speichern fehlgeschlagen")
+
+
 class SlotBusyError(OSError):
     pass
 
