@@ -108,9 +108,17 @@ def run():
     threading.excepthook = lambda args: logger.error("Thread", exc_info=(
         args.exc_type, args.exc_value, args.exc_traceback))
     try:
-        prepare(directory)
+        import time
+        started = time.perf_counter()
+        if not os.environ.get("ANDROID_PRIVATE"):
+            prepare(directory)
         from main import Game
-        Game().run()
+        imported = time.perf_counter()
+        game = Game()
+        logger.info("startup import_ms=%.1f init_ms=%.1f beta_seed_marker=%s",
+                    (imported-started)*1000, (time.perf_counter()-imported)*1000,
+                    (directory / "saves/beta_initialized.json").is_file())
+        game.run()
     except Exception:
         logger.exception("Beta")
         raise

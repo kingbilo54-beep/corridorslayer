@@ -37,6 +37,44 @@ class BetaTests(unittest.TestCase):
                 self.assertEqual(reduced.getpixel((639, 100)), (255, 0, 0, 255))
                 self.assertEqual(reduced.getpixel((640, 100)), (0, 0, 255, 255))
 
+    def test_mobile_gif_pack_preserves_timing_and_uses_apk(self):
+        import time
+        import zipfile
+        from PIL import Image
+        import mobile_assets
+        from animated_gif import PackedGif
+        from tools.build_beta import mobile_animation
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            frames = [Image.new("RGB", (32, 18), color) for color in ("red", "green", "blue")]
+            gif = root / "cycle.gif"
+            frames[0].save(gif, save_all=True, append_images=frames[1:], duration=[40, 100, 60])
+            pack = root / "cycle.bgpack"
+            mobile_animation(gif, pack)
+            apk = root / "assets.apk"
+            with zipfile.ZipFile(apk, "w") as archive:
+                archive.write(pack, "assets/cs/cycle.bgpack")
+            pack.write_bytes(b"")
+            with patch.object(mobile_assets, "ROOT", root), patch.object(mobile_assets, "APK", apk):
+                player = PackedGif(pack)
+                try:
+                    player.surface_at(0, (32, 18))
+                    self.assertEqual(player.worker.info.ends_ms, (40, 140, 200))
+                    limit = time.monotonic() + 2
+                    while player.worker.decoded < 3 and time.monotonic() < limit:
+                        time.sleep(.005)
+                    self.assertEqual(player.worker.decoded, 3)
+                    for elapsed, index in ((0, 0), (.04, 1), (.14, 2), (.2, 0)):
+                        current, image = player.surface_at(elapsed, (32, 18))
+                        self.assertEqual(current, index)
+                        self.assertEqual(image.get_size(), (32, 18))
+                    self.assertEqual(player.worker.decoded, 3)
+                finally:
+                    player.close()
+                    mobile_assets._archive().close()
+                    mobile_assets._archive.cache_clear()
+
     def test_isolated_directories(self):
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {
                 "CS_DATA_DIR": str(Path(tmp) / "production"), "LOCALAPPDATA": tmp}, clear=True):

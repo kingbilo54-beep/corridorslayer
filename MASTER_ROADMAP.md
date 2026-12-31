@@ -26,7 +26,7 @@ Champion V2 ist technisch umgesetzt und mit sechs Identitäten, fünf Mannschaft
 
 **TEC-01 bis TEC-08** · [Technische Prüfung und Messwerte](reports/TEC_01_08.md). Desktopmessungen und Android-Emulation werden separat ausgewiesen.
 
-**TEC-09, TEC-10 und TEC-12** · [Beta-Installation und manuelle Prüfliste](reports/TEC_09_10_12_BETA.md). Die signierte ARM64-Debug-APK ist gebaut und geprüft. Als Nächstes folgt die manuelle Abnahme auf Windows und Android. Die produktive Gesamtbalance ist unter TEC-11 dokumentiert.
+**TEC-09, TEC-10 und TEC-12** · [Beta-Installation und manuelle Prüfliste](reports/TEC_09_10_12_BETA.md). Der erste S22-Test zeigte starke Verzögerungen. Die [Android-Korrektur 0.1.1](reports/TEC_ANDROID_011.md) ist signiert. Der erneute Gerätetest steht aus. Die produktive Gesamtbalance ist unter TEC-11 dokumentiert.
 
 ## Status und Zählung
 
@@ -296,17 +296,17 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **TEC-06: Startzeit optimieren.** — Umgesetzt · [Technik](reports/TEC_01_08.md). Videodekodierung und Menü-GIF bedarfsgerecht statt vollständiger Vorabladung
 
-- **TEC-07: Android-Kompatibilität.** — Umgesetzt · [Technik](reports/TEC_01_08.md). Android-Erkennung, privater Speicher und Hintergrundpause im Desktop-Test
+- **TEC-07: Android-Kompatibilität.** — Umgesetzt · [Android 0.1.1](reports/TEC_ANDROID_011.md) · [Beta-Prüfliste](reports/TEC_09_10_12_BETA.md). Android-Beta mit direktem APK-Zugriff, privatem Speicher und SDL-Skalierung. Desktop-Prüfung bestanden. Gerätestart offen.
 
-- **TEC-08: Touch-Steuerung.** — Umgesetzt · [Technik](reports/TEC_01_08.md). Einzelberührung, Randkoordinaten und beide Rotationsrichtungen geprüft. Physische Geräteprüfung ausstehend.
+- **TEC-08: Touch-Steuerung.** — Umgesetzt · [Android 0.1.1](reports/TEC_ANDROID_011.md) · [Beta-Prüfliste](reports/TEC_09_10_12_BETA.md). Touch- und Rotationstests unter Desktop-SDL bestanden. Die neue logische Auflösung muss auf dem S22 geprüft werden.
 
-- **TEC-09: Performance auf realen Mobilgeräten.** — Prüfung ausstehend · [Beta-Checkliste](reports/TEC_09_10_12_BETA.md). Diagnose für FPS, Framezeit, P95 und RAM vorhanden. Die Android-Paketdaten wurden mit Desktop-SDL unter Windows und Linux getestet. Messungen auf physischer Hardware stehen aus.
+- **TEC-09: Performance auf realen Mobilgeräten.** — Prüfung ausstehend · [Android 0.1.1](reports/TEC_ANDROID_011.md) · [Beta-Prüfliste](reports/TEC_09_10_12_BETA.md). S22 mit 0.1.0 meldete 30–60 s Startzeit und 10–20 s je Animationsbild. 0.1.1 protokolliert Start, Update, Rendering, Dekodierung und RAM. Zielwerte offen.
 
-- **TEC-10: Manuelle Langzeittests.** — Prüfung ausstehend · [Manuelle Abnahme](reports/TEC_09_10_12_BETA.md). Drei isolierte Testprofile und Prüfpunkte für Langzeittests vorbereitet. Manuelle Sitzungen ausstehend.
+- **TEC-10: Manuelle Langzeittests.** — Prüfung ausstehend · [Android 0.1.1](reports/TEC_ANDROID_011.md) · [Beta-Prüfliste](reports/TEC_09_10_12_BETA.md). Erster S22-Test mit 0.1.0 fehlgeschlagen. Wiederholung mit 0.1.1 und Langzeitabnahme stehen aus.
 
 - **TEC-11: Abschließendes Gesamtbalancing.** — Technisch abgeschlossen · [Balance und Abnahme](reports/TEC_11_GESAMTBALANCING.md) · [Einzelkämpfe](tools/tec11_compare.py) · [Serien](tools/tec11_series.py). A und C produktiv. Nullpunkt Hoch, optionale Bruchgalaxie-NG+, späte Drohnen und Prüfpunktkompatibilität umgesetzt. Feinabstimmung von Rissstößen, Präzisionsfenstern, Heilung und Flottenrollen in der manuellen Beta-Abnahme unter TEC-10/12. [Frühere Analyse](artifacts/BAL_02_04_05.md).
 
-- **TEC-12: Beta-Vorbereitung.** — Umgesetzt · [Lokale Beta](reports/TEC_09_10_12_BETA.md) · [Android-Build](android/build_debug.py). Windows-Paket und signierte Android-Debug-APK 0.1.0 geprüft. Der Linux-Build enthält 1.157 Laufzeitdateien. Installation und Geräteabnahme stehen unter TEC-09 und TEC-10 aus.
+- **TEC-12: Beta-Vorbereitung.** — Umgesetzt · [Android 0.1.1](reports/TEC_ANDROID_011.md) · [Beta-Prüfliste](reports/TEC_09_10_12_BETA.md). Signiertes ARM64-Update 0.1.1 mit unveränderter App-ID und gleichem Zertifikat. Paket, Prüfsummen und Desktop-Regression geprüft. Geräteabnahme unter TEC-09 und TEC-10 offen.
 
 ### ONL – Online-Systeme und Veröffentlichung
 

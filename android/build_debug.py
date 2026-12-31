@@ -20,9 +20,10 @@ BUILD_TOOLS = "35.0.0"
 
 def command(project, sdk, ndk):
     return [sys.executable, "-m", "pythonforandroid.toolchain", "apk",
-            "--private", str(project), "--bootstrap=sdl2", "--arch=arm64-v8a",
+            "--private", str(project), "--hook", str(ROOT / "android/asset_hook.py"),
+            "--add-asset", str(project.parent / "assets") + ":cs", "--bootstrap=sdl2", "--arch=arm64-v8a",
             "--dist-name=corridorslayer_beta", "--package=de.corridorslayer.localbeta",
-            "--name=Corridor Slayer Beta", "--version=0.1.0", "--allow-backup=false",
+            "--name=Corridor Slayer Beta", "--version=0.1.1", "--allow-backup=false",
             "--orientation=landscape", "--orientation=landscape-reverse",
             "--orientation=portrait", "--orientation=portrait-reverse",
             "--requirements=python3,pygame,numpy,Pillow,openpyxl==3.1.5,et-xmlfile==2.0.0",
@@ -42,6 +43,9 @@ def verify(apk, tools):
             print(line)
     if "package: name='de.corridorslayer.localbeta'" not in info or "arm64-v8a" not in info:
         raise ValueError("Unexpected Android package or ABI")
+    permissions = subprocess.check_output([str(tools / "aapt"), "dump", "permissions", str(apk)], text=True)
+    if "android.permission.INTERNET" in permissions:
+        raise ValueError("Unexpected network permission")
     with zipfile.ZipFile(apk) as archive:
         files = archive.namelist()
         if ("AndroidManifest.xml" not in files or "assets/private.tar" not in files
@@ -71,25 +75,57 @@ def verify(apk, tools):
                         manifest = json.load(tar.extractfile(entry))
         if not manifest or manifest.get("platform") != "android" or not manifest.get("files"):
             raise ValueError("Missing Android manifest")
+        external = {name.removeprefix("assets/cs/"): archive.getinfo(name)
+                    for name in files if name.startswith("assets/cs/")}
+        if external.keys() - manifest["files"].keys():
+            raise ValueError("Unlisted external asset")
         for path, size in manifest["files"].items():
             name = "game/" + path
             if name.endswith(".py") and name + "c" in paths:
+                continue
+            if path in external:
+                if paths.get(name) != 0 or external[path].file_size != size:
+                    raise ValueError(f"Incorrect external asset {path}")
+                if external[path].compress_type != zipfile.ZIP_STORED:
+                    raise ValueError(f"Unexpected compression {path}")
                 continue
             if paths.get(name) != size:
                 raise ValueError(f"Missing or incomplete runtime file {name}")
         for name in ("main", "game/main", "game/beta_launcher", "game/beta_diagnostics"):
             if not any(name + ext in paths for ext in (".py", ".pyc")):
                 raise ValueError(f"Missing application module {name}")
-        if sum(path.endswith(".bgpack") for path in paths) != 45:
+        if sum(path.endswith(".bgpack") for path in paths) != (53 if external else 45):
             raise ValueError("Background pack count mismatch")
-        if any(set(Path(path).parts) & {"saves", "asset_archive", "bosses_V2", "Vorschau"}
-               or Path(path).name in ("corridor_slayer_modules.json", "corridor_slayer_skills.json")
+        if any(set(Path(path).parts) & {"saves", "online", "asset_archive", "bosses_V2", "Vorschau"}
+               or Path(path).name in ("corridor_slayer_modules.json", "corridor_slayer_skills.json",
+                                      "beta_initialized.json", "last_active.json")
                for path in paths):
             raise ValueError("Unexpected files in APK")
+        print("Private archive bytes", archive.getinfo("assets/private.tar").file_size,
+              "external assets", len(external))
         print("Private files", len(paths), "verified runtime files", len(manifest["files"]),
               "native files", sum(p.startswith("lib/") for p in files))
     with apk.open("rb") as stream:
         print(apk, apk.stat().st_size, hashlib.file_digest(stream, "sha256").hexdigest())
+
+
+def split_assets(project, folder):
+    """Keep filename discovery intact without unpacking bulk art during startup."""
+    private, assets = folder / "private", folder / "assets"
+    shutil.copytree(project, private, copy_function=os.link,
+                    ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+    for path in (private / "game").rglob("*"):
+        name = path.relative_to(private / "game")
+        if not path.is_file() or not (path.suffix == ".bgpack" or (
+                path.suffix == ".png" and name.parts[0] in {
+                    "boss_battle_spritesheets", "new_normal_enemy_assets", "new_enemy_asstes",
+                    "ship_assets", "champions"})):
+            continue
+        dest = assets / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        path.rename(dest)
+        path.touch()
+    return private
 
 
 def build(prepared=False):
@@ -117,11 +153,14 @@ def build(prepared=False):
     # p4a creates bytecode alongside the source files. Keep the checked staging
     # directory reusable and avoid duplicating the large read-only assets.
     with tempfile.TemporaryDirectory(dir=out) as temp:
-        private = Path(temp) / "private"
-        shutil.copytree(project, private, copy_function=os.link,
-                        ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        # p4a creates a fresh venv over a cached one. Mixed pip versions can
+        # break imports on rebuild. Keep only the existing native recipe cache.
+        cached = ROOT / "dist/p4a/build/venv"
+        if (cached / "pyvenv.cfg").is_file():
+            cached.rename(Path(temp) / "old-pip-env")
+        private = split_assets(project, Path(temp))
         subprocess.run(command(private, sdk, ndk), cwd=out, check=True)
-    apk, = out.glob("*.apk")
+    apk = out / "corridorslayer_beta-debug-0.1.1.apk"
     verify(apk, tools)
 
 

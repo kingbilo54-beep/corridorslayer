@@ -9,6 +9,7 @@ import threading
 import time
 
 import pygame
+import mobile_assets
 
 from campaign_bg_pack import read_frame, read_index
 
@@ -40,7 +41,7 @@ def _surface_bytes(surface):
 
 
 class _Playback:
-    def __init__(self, path, size, elapsed_ms):
+    def __init__(self, path, size, elapsed_ms, *, background_first=False):
         self.path = Path(path)
         self.size = size
         self.condition = threading.Condition()
@@ -50,12 +51,13 @@ class _Playback:
         self.error = None
         self.decoded = 0
         self.peak_bytes = 0
-        with self.path.open("rb") as stream:
+        with mobile_assets.open_pack(self.path) as stream:
             self.info = read_index(stream)
             self.wanted = self.index_at(elapsed_ms)
-            self.cache[self.wanted] = _decode(stream, self.info, self.wanted, size)
-        self.decoded = 1
-        self.peak_bytes = _surface_bytes(self.cache[self.wanted])
+            if not background_first:
+                self.cache[self.wanted] = _decode(stream, self.info, self.wanted, size)
+                self.decoded = 1
+                self.peak_bytes = _surface_bytes(self.cache[self.wanted])
         self.worker = threading.Thread(target=self._prefetch, name="campaign-background", daemon=True)
         self.worker.start()
 
@@ -65,7 +67,7 @@ class _Playback:
 
     def _prefetch(self):
         try:
-            with self.path.open("rb") as stream:
+            with mobile_assets.open_pack(self.path) as stream:
                 while True:
                     with self.condition:
                         if self.stopped:
@@ -76,7 +78,11 @@ class _Playback:
                         if index is None:
                             self.condition.wait()
                             continue
+                    start = time.perf_counter()
                     pixels = _decode(stream, self.info, index, self.size)
+                    if mobile_assets.APK:
+                        from beta_diagnostics import record
+                        record("animation", start)
                     with self.condition:
                         if self.stopped:
                             return
@@ -157,7 +163,8 @@ class CampaignBackgroundRenderer:
             if path not in self.failed:
                 start = time.perf_counter()
                 try:
-                    self.playback = _Playback(path, size, (float(elapsed) - self.started) * 1000)
+                    self.playback = _Playback(path, size, (float(elapsed) - self.started) * 1000,
+                                              background_first=bool(mobile_assets.APK))
                     if source_path and Path(source_path).is_file():
                         if Path(source_path).stat().st_size != self.playback.info.source_size:
                             raise ValueError("Source GIF changed; rebuild background pack")
@@ -186,7 +193,7 @@ class CampaignBackgroundRenderer:
         if key != self.fallback_key:
             self.fallback_key, self.fallback_surface = key, None
             try:
-                image = pygame.image.load(str(fallback_path))
+                image = mobile_assets.load_image(fallback_path)
                 self.fallback_surface = _fit_surface(image, size)
             except (OSError, ValueError, TypeError, pygame.error):
                 pass

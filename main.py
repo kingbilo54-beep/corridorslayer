@@ -292,7 +292,13 @@ FORCE_FULLSCREEN = IS_ANDROID or os.environ.get("CS_FULLSCREEN") == "1"
 
 if FORCE_FULLSCREEN:
     try:
-        SCREEN = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
+        if IS_ANDROID and os.environ.get("CS_BETA") == "1":
+            width, height = pygame.display.get_desktop_sizes()[0]
+            ratio = min(1., 540 / max(1, min(width, height)), 1200 / max(1, max(width, height)))
+            logical = (round(width * ratio), round(height * ratio))
+            SCREEN = pygame.display.set_mode(logical, pygame.FULLSCREEN | pygame.SCALED)
+        else:
+            SCREEN = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
     except Exception:
         # Bewusst still: Vollbild ist auf manchen Geraeten nicht verfueg-
         # bar (Treiber/Rechte) - das normale Fenster ist der erwartete,
@@ -840,7 +846,8 @@ def _load_new_enemy_clip(enemy_type, state):
     frames = []
     try:
         from PIL import Image
-        with Image.open(path) as source:
+        import mobile_assets
+        with Image.open(mobile_assets.source(path)) as source:
             if source.mode not in ("RGBA", "LA", "P") and spec.background != "black_matte":
                 raise ValueError("animation sheet has no alpha channel")
             sheet = source.convert("RGBA")
@@ -3652,7 +3659,9 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         self.menu_bg = self._try_img("menu_bg.png", conv=True)
         self.menu_gif = None
         self._menu_backdrop_cache = OrderedDict()
-        _menu_gif_path = os.path.join(_BASE, "Bruecke_Hyperlapse_Loop.gif")
+        _menu_gif_path = os.path.join(_BASE, "Bruecke_Hyperlapse_Loop.bgpack")
+        if not os.path.isfile(_menu_gif_path):
+            _menu_gif_path = os.path.join(_BASE, "Bruecke_Hyperlapse_Loop.gif")
         self._menu_gif_path = _menu_gif_path if os.path.isfile(_menu_gif_path) else None
         self.world_bg = self._try_img("bg_world.jpg", conv=True)
         self.logo_img = None
@@ -4897,10 +4906,18 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             self.handle_events()
             if getattr(self, "_backgrounded", False):
                 if getattr(self, "diagnostics", None):
-                    self.diagnostics.last = 0.
+                    self.diagnostics.last = self.diagnostics.previous_frame = 0.
                 continue
-            self.update(dt)
-            self.draw()
+            diagnostics = self.diagnostics
+            if diagnostics and IS_ANDROID:
+                started = time.perf_counter()
+                self.update(dt)
+                updated = time.perf_counter()
+                self.draw()
+                diagnostics.frame(self.state, started, updated)
+            else:
+                self.update(dt)
+                self.draw()
         self.radio.close()
         self._release_video()
         if hasattr(self.menu_gif, "close"):
@@ -6673,6 +6690,8 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 pygame.draw.rect(SCREEN, CYAN_SOFT, card, max(1, u(1)))
                 meta = self._slot_entries.get(i)
                 heading = f"Speicherplatz {i}"
+                if os.environ.get("CS_BETA") == "1" and (self.save_slots.root / "beta_initialized.json").is_file():
+                    heading += " · Beta-Testslot"
                 if meta is None:
                     detail = "Leer"
                 elif meta.get("error"):
@@ -8555,9 +8574,10 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
     def _draw_menu_backdrop(self, overlay_alpha=96, use_menu_asset=True):
         W, H = ui_kit.W, ui_kit.H
         if use_menu_asset and self.menu_gif is None and getattr(self, "_menu_gif_path", None):
-            from animated_gif import MenuGif
+            from animated_gif import MenuGif, PackedGif
             try:
-                self.menu_gif = MenuGif(self._menu_gif_path)
+                player = PackedGif if self._menu_gif_path.endswith(".bgpack") else MenuGif
+                self.menu_gif = player(self._menu_gif_path)
             except (OSError, RuntimeError, ValueError, pygame.error) as exc:
                 logging.warning("Bridge GIF unavailable: %s", exc)
                 self._menu_gif_path = None
@@ -8565,11 +8585,19 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             # Composite the alpha GIF and darkening once per frame, then use
             # an opaque blit on subsequent draws. Keep only two frames.
             clock = 0. if getattr(self, "prefs", {}).get("reduce_motion") else self.elapsed
-            idx = self.menu_gif.frame_index(clock)
+            packed = self._menu_gif_path.endswith(".bgpack")
+            if packed:
+                idx, img = self.menu_gif.surface_at(clock, (W, H))
+                if img is None:
+                    SCREEN.fill(VOID)
+                    return
+            else:
+                idx = self.menu_gif.frame_index(clock)
             key = (self.menu_gif, idx, W, H, overlay_alpha, SCREEN.get_bitsize())
             backdrop = self._menu_backdrop_cache.get(key)
             if backdrop is None:
-                _frame_idx, img = self.menu_gif.surface_at(clock, (W, H))
+                if not packed:
+                    _frame_idx, img = self.menu_gif.surface_at(clock, (W, H))
                 backdrop = pygame.Surface((W, H)).convert(SCREEN)
                 backdrop.fill(VOID)
                 backdrop.blit(img, (0, 0))
@@ -11292,7 +11320,11 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         if getattr(self, "diagnostics", None) and self.diagnostics.enabled:
             self.diagnostics.draw(surf, st)
         ui_kit.end_frame()
+        present = time.perf_counter()
         pygame.display.flip()
+        if IS_ANDROID and getattr(self, "diagnostics", None):
+            from beta_diagnostics import record
+            record("present", present)
 
 
 _ship_scaled = {}

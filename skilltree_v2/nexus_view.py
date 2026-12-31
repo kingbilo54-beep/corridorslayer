@@ -107,7 +107,8 @@ class NexusSkillView(ArenaSkillView):
         else:
             name = ART_NAMES[self.branch]
             path, self._still_path = GIFS / (name + "_Spiel.gif"), STILLS / (name + "_Spiel.png")
-        self._asset_path = path
+        packed = path.with_suffix(".bgpack")
+        self._asset_path = packed if packed.is_file() else path
         self._started = time.monotonic()
         if not self.reduced:
             self._start_playback()
@@ -121,6 +122,12 @@ class NexusSkillView(ArenaSkillView):
             self._playbacks[key] = self._playback
             return
         try:
+            if key.suffix == ".bgpack":
+                from animated_gif import PackedGif
+                self.close()
+                self._playback = PackedGif(key)
+                self._playbacks[key] = self._playback
+                return
             self._playback = AnimatedGifBackground.load_buffered(
                 self._asset_path, max_size=(1920, 1080), target_size=target)
             self._playbacks[key] = self._playback

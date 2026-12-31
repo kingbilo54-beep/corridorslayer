@@ -72,6 +72,39 @@ class AnimatedGifBackground:
         return idx, self._scaled_surface
 
 
+class PackedGif:
+    """Play build-time converted loops using bounded background prefetch."""
+
+    def __init__(self, path):
+        self.path = Path(path)
+        self.worker = self.last = None
+        self.last_index = -1
+
+    @property
+    def error(self):
+        return self.worker and self.worker.error
+
+    def close(self):
+        if self.worker:
+            self.worker.stop()
+        self.worker = self.last = None
+        self.last_index = -1
+
+    def frame_index(self, elapsed):
+        return self.worker.index_at(elapsed * 1000) if self.worker else 0
+
+    def surface_at(self, elapsed, target_size):
+        from campaign_backgrounds import _Playback
+        if not self.worker or self.worker.size != target_size:
+            self.close()
+            self.worker = _Playback(self.path, target_size, elapsed * 1000, background_first=True)
+        index = self.frame_index(elapsed)
+        pixels = self.worker.request(index)
+        if pixels is not None:
+            self.last_index, self.last = index, pixels
+        return self.last_index, self.last
+
+
 class MenuGif(AnimatedGifBackground):
     """Keep the original GIF canvas and only the currently requested RGBA frame."""
     def __init__(self, path):

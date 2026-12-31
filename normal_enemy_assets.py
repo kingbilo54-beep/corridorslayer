@@ -5,6 +5,7 @@ from pathlib import Path
 from statistics import median
 
 import pygame
+import mobile_assets
 from PIL import Image
 
 from normal_enemy_combat import PROFILES, DEATH_SECONDS, IMPACT_SECONDS, HURT_SECONDS
@@ -26,7 +27,7 @@ GROUNDED = {"skitter", "stalker"}
 def _read(kind, state):
     cols, rows = GRIDS[state]
     path = ROOT / ("enemy_" + kind) / (FILES.get(state, state) + ".png")
-    with Image.open(path) as source:
+    with Image.open(mobile_assets.source(path)) as source:
         image = source.convert("RGBA")
     if image.width % cols or image.height % rows:
         raise ValueError(f"Invalid atlas grid: {path}")

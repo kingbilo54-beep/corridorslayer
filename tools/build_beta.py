@@ -106,6 +106,7 @@ def assets(platform):
                      if p.is_file() and p.suffix.lower() in (".png", ".jpg", ".ttf", ".json", ".txt"))
     for folder in ("skilltree_v2", "effects", ""):
         paths.update(p.relative_to(ROOT) for p in (ROOT / folder).glob("*.py"))
+    paths.add(Path("mobile_assets.py"))
     return paths
 
 
@@ -152,6 +153,33 @@ def mobile_pack(source, target):
         result = read_index(out)
         if result.ends_ms != info.ends_ms or result.size != (width, height):
             raise ValueError(f"Invalid mobile background {source}")
+
+
+def mobile_animation(source, target):
+    """Compile the opaque bridge and Nexus loops once, retaining every frame delay."""
+    from PIL import Image, ImageSequence
+
+    stamp = source.stat()
+    digest = hashlib.sha256(source.read_bytes()).digest()
+    with Image.open(source) as gif, target.open("wb") as out:
+        width = min(960, gif.width)
+        height = round(width * gif.height / gif.width)
+        out.write(HEADER.pack(MAGIC, width, height, gif.n_frames, stamp.st_size,
+                              stamp.st_mtime_ns, digest))
+        out.write(bytes(gif.n_frames * ENTRY.size))
+        entries = []
+        for frame in ImageSequence.Iterator(gif):
+            delay = frame.info.get("duration", 0)
+            if delay <= 0:
+                raise ValueError(f"Missing frame delay in {source}")
+            image = frame.convert("RGB")
+            if image.size != (width, height):
+                image = image.resize((width, height), Image.Resampling.LANCZOS)
+            offset = out.tell()
+            image.save(out, "JPEG", quality=87, subsampling=0)
+            entries.append(ENTRY.pack(offset, out.tell() - offset, delay))
+        out.seek(HEADER.size)
+        out.writelines(entries)
 
 
 def mobile_poses(game):
@@ -217,10 +245,13 @@ def build(platform, target):
     game = target / "game"
     game.mkdir()
     packs = []
+    animations = []
     for name in inputs:
         dest = game / name
         dest.parent.mkdir(parents=True, exist_ok=True)
-        if platform == "android" and name.suffix == ".bgpack":
+        if platform == "android" and name.suffix == ".gif":
+            animations.append((ROOT / name, dest.with_suffix(".bgpack")))
+        elif platform == "android" and name.suffix == ".bgpack":
             packs.append((ROOT / name, dest))
         else:
             shutil.copyfile(ROOT / name, dest)
@@ -228,6 +259,9 @@ def build(platform, target):
         with ThreadPoolExecutor(max_workers=4) as executor:
             list(executor.map(lambda pair: mobile_pack(*pair), packs))
         mobile_poses(game)
+        with ThreadPoolExecutor(max_workers=3) as executor:
+            list(executor.map(lambda pair: mobile_animation(*pair), animations))
+        inputs = [p.with_suffix(".bgpack") if p.suffix == ".gif" else p for p in inputs]
     if platform == "windows":
         windows_runtime(target)
     else:

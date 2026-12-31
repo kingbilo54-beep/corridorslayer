@@ -4,6 +4,7 @@ from functools import lru_cache
 import math
 import json
 import pygame
+import mobile_assets
 from champion_assets import load_sheets, ROOT
 
 PHASES = ("activation", "accumulation", "rarity", "materialization", "reveal", "settle")
@@ -27,7 +28,7 @@ class SheetCache:
         if key in self.items:
             self.items.move_to_end(key)
             return self.items[key][0]
-        image = pygame.image.load(str(path))
+        image = mobile_assets.load_image(path)
         if pygame.display.get_surface():
             image = image.convert_alpha()
         cols, rows = grid

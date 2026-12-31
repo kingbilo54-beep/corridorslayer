@@ -1,4 +1,5 @@
 """One continuous music transport for the entire game session."""
+import os
 import logging
 from concurrent.futures import ThreadPoolExecutor
 import wave
@@ -180,7 +181,11 @@ class Radio:
     def _prefetch(self):
         if self._pending is None:
             render, args, self._bars = self._block_request()
-            self._pending = self._worker.submit(render, *args)
+            if os.environ.get("CS_ANDROID_APK"):
+                from beta_diagnostics import timed_audio
+                self._pending = self._worker.submit(timed_audio, render, *args)
+            else:
+                self._pending = self._worker.submit(render, *args)
             self._scheduled_mix = self.target
 
     def _pump(self):

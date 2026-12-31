@@ -8,6 +8,7 @@ from pathlib import Path
 from save_store import is_android
 
 import pygame
+import mobile_assets
 from ship_hardpoints import rotate_hull_offset, rotate_weapon_offset
 
 ROOT = Path(__file__).resolve().parent
@@ -134,7 +135,7 @@ class ModularShipRenderer:
             raise AssetError(f"Unavailable image: {path}")
         def load():
             try:
-                image = pygame.image.load(str(path))
+                image = mobile_assets.load_image(path)
                 if pygame.display.get_surface() is not None:
                     image = image.convert_alpha()
                 return image

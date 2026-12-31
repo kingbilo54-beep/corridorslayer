@@ -49,12 +49,62 @@ def configure_log(directory):
     return logger
 
 
+_timings = {name: deque(maxlen=300) for name in
+            ("update", "render", "present", "animation", "audio", "image")}
+_started = time.perf_counter()
+
+
+def record(name, start):
+    _timings[name].append((time.perf_counter() - start) * 1000)
+
+
+def timed_audio(render, *args):
+    start = time.perf_counter()
+    try:
+        return render(*args)
+    finally:
+        record("audio", start)
+
+
 class Diagnostics:
     def __init__(self):
         self.enabled = os.getenv("CS_DIAGNOSTICS") == "1"
         self.samples = deque(maxlen=180)
         self.last = self.updated = self.logged = 0.
         self.image = self.font = None
+        self.reported = self.previous_frame = 0.
+        self.frame_times = deque(maxlen=300)
+
+    def frame(self, state, started, updated):
+        now = time.perf_counter()
+        if not self.reported:
+            import pygame
+            logging.getLogger("corridor_slayer.beta").info(
+                "first_frame python_ms=%.1f android_bootstrap_ms=%s logical=%s window=%s driver=%s",
+                (now - _started) * 1000, os.environ.get("CS_ANDROID_UNPACK_MS", "n/a"),
+                pygame.display.get_surface().get_size(), pygame.display.get_window_size(),
+                pygame.display.get_driver())
+            self.reported = now
+        if self.previous_frame:
+            self.frame_times.append((now - self.previous_frame) * 1000)
+        self.previous_frame = now
+        _timings["update"].append((updated - started) * 1000)
+        _timings["render"].append((now - updated) * 1000 - _timings["present"][-1])
+        if now - self.reported < 5 or not self.frame_times:
+            return
+        self.reported = now
+        samples = sorted(self.frame_times)
+        self.frame_times.clear()
+        fields = []
+        for name, window in _timings.items():
+            timings = sorted(window.copy())
+            window.clear()
+            if timings:
+                fields.append(f"{name}_ms={sum(timings)/len(timings):.2f}/{max(timings):.2f} n={len(timings)}")
+        logging.getLogger("corridor_slayer.beta").info(
+            "state=%s fps=%.1f frame_p95_ms=%.1f max_ms=%.1f rss_mib=%s mean/max %s",
+            state, 1000 * len(samples) / sum(samples), samples[int(.95 * (len(samples)-1))],
+            samples[-1], resident_mib(), " ".join(fields))
 
     def toggle(self):
         self.enabled = not self.enabled

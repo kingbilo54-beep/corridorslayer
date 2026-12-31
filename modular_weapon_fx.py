@@ -4,6 +4,7 @@ import math
 from pathlib import Path
 
 import pygame
+import mobile_assets
 
 from modular_ship_renderer import SurfaceCache, mobile_default, motif
 from ship_hardpoints import rotate_weapon_offset
@@ -57,7 +58,7 @@ def _sheet(key, kind):
     path = ROOT / key / _FILES[kind]
     def load():
         try:
-            image = pygame.image.load(str(path))
+            image = mobile_assets.load_image(path)
             return image.convert_alpha() if pygame.display.get_surface() else image
         except (OSError, pygame.error):
             _failed.add((key, kind))

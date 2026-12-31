@@ -6,6 +6,7 @@ import logging
 from pathlib import Path
 
 import pygame
+import mobile_assets
 import boss_v3_motion as motion
 
 ROOT = Path(__file__).parent / "boss_battle_spritesheets" / "bosses_V3"
@@ -208,7 +209,7 @@ def layout(boss, visible_width):
     clips = data["clips"]
     idle = clips["phase1/idle"]
     iw, ih = idle["frame_size"]
-    sheet = pygame.image.load(str(ROOT / boss / idle["sheet"]))
+    sheet = mobile_assets.load_image(ROOT / boss / idle["sheet"])
     bounds = None
     for i in range(idle["frame_count"]):
         box = sheet.subsurface((i * iw, 0, iw, ih)).get_bounding_rect(min_alpha=128)
@@ -280,7 +281,7 @@ def body_frames(boss, key, visible_width):
         return ()
     try:
         size, pivot, _, _, base, iw = layout(boss, visible_width)
-        sheet = pygame.image.load(str(folder / clip["sheet"]))
+        sheet = mobile_assets.load_image(folder / clip["sheet"])
         w, h = clip["frame_size"]
         ax, ay = clip["anchor_px"]
         scale = base * iw / clip.get("scale_width", w)
@@ -341,7 +342,7 @@ def effect_frames(boss, name):
     if not clip:
         return ()
     try:
-        sheet = pygame.image.load(str(ROOT / boss / clip["sheet"]))
+        sheet = mobile_assets.load_image(ROOT / boss / clip["sheet"])
         w, h = clip["frame_size"]
         return tuple(sheet.subsurface((i * w, 0, w, h)).copy()
                      for i in range(clip["frame_count"]))

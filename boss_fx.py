@@ -2,6 +2,7 @@
 from functools import lru_cache
 from pathlib import Path
 import pygame
+import mobile_assets
 
 ROOT = Path(__file__).parent / "new_enemy_asstes"
 SHEETS = {
@@ -55,7 +56,7 @@ SHEETS.update({
 def frames(key):
     from PIL import Image
     path, cols, rows = SHEETS[key]
-    with Image.open(ROOT / path) as source:
+    with Image.open(mobile_assets.source(ROOT / path)) as source:
         image = source.convert("RGBA")
         result = []
         for i in range(cols * rows):
