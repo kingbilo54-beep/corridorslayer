@@ -59,6 +59,12 @@ def _surface(image):
     return pygame.image.frombytes(image.tobytes(), image.size, "RGBA")
 
 
+def _resize(image, size):
+    if mobile_assets.APK:
+        return _surface(image.resize(size, Image.Resampling.BILINEAR))
+    return pygame.transform.smoothscale(_surface(image), size)
+
+
 def layout(kind, boxes, idle_size):
     """Source-to-world scale and the fixed anchor for an entire clip."""
     idle_w, idle_h = idle_size
@@ -85,16 +91,20 @@ def clip(kind, state):
     cells, boxes = _read(kind, state)
     if state.startswith("fx_"):
         size = (64, 64) if state == "fx_impact" else (48, 48)
-        return tuple(pygame.transform.smoothscale(_surface(c), size) for c in cells)
+        return tuple(_resize(c, size) for c in cells)
     # Each sheet may have a different source cell size. Use the first poses
     # to recover the body scale, leaving the full attack/death motion intact.
-    factor, (ax, ay), canvas_size = layout(kind, boxes, _idle_size(kind))
+    if kind not in LAYOUTS and state == "idle":
+        idle_size = (boxes[0][2] - boxes[0][0], boxes[0][3] - boxes[0][1])
+    else:
+        idle_size = _idle_size(kind)
+    factor, (ax, ay), canvas_size = layout(kind, boxes, idle_size)
     result = []
     for cell, box in zip(cells, boxes):
         crop = cell.crop(box)
         size = (max(1, round(crop.width * factor)),
                 max(1, round(crop.height * factor)))
-        sprite = pygame.transform.smoothscale(_surface(crop), size)
+        sprite = _resize(crop, size)
         canvas = pygame.Surface(canvas_size, pygame.SRCALPHA)
         x = round(canvas_size[0] / 2 + (box[0] - ax) * factor)
         y = round(canvas_size[1] / 2 + (box[1] - ay) * factor)

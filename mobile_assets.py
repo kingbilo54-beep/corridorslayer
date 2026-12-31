@@ -50,5 +50,19 @@ def load_image(path):
     import pygame
     file = source(path)
     if isinstance(file, BytesIO):
-        return pygame.image.load(file, Path(path).name)
+        from PIL import Image
+        with Image.open(file) as image:
+            rgba = image.convert("RGBA")
+            return pygame.image.frombytes(rgba.tobytes(), rgba.size, "RGBA")
     return pygame.image.load(str(path))
+
+
+def resize(surface, size):
+    """Use Pillow for large Android resamples where SDL smoothscale is slow."""
+    import pygame
+    if not APK or surface.get_width() * surface.get_height() < 16384:
+        return pygame.transform.smoothscale(surface, size)
+    from PIL import Image
+    image = Image.frombytes("RGBA", surface.get_size(), pygame.image.tobytes(surface, "RGBA"))
+    resized = image.resize(size, Image.Resampling.BILINEAR)
+    return pygame.image.frombytes(resized.tobytes(), resized.size, "RGBA")

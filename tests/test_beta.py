@@ -103,6 +103,20 @@ class BetaTests(unittest.TestCase):
                 self.assertFalse(slots.exists(2))
                 self.assertEqual(before, slots.paths(3)[0].read_bytes())
 
+    def test_android_slow_frame_keeps_elapsed_time_in_small_steps(self):
+        import main
+        game = main.Game.__new__(main.Game)
+        game.elapsed = game.message_timer = game._fade = 0.
+        steps = []
+        game.update = steps.append
+        with patch.object(main, "IS_ANDROID", True):
+            for _ in range(5):
+                game._advance_frame(.2)
+        self.assertAlmostEqual(game.elapsed, 1.)
+        self.assertAlmostEqual(sum(steps), 1.)
+        self.assertLessEqual(max(steps), 1 / 30)
+        self.assertEqual(len(steps), 30)
+
     def test_diagnostics_do_not_use_the_debug_mode(self):
         with patch.dict(os.environ, {"CS_DIAGNOSTICS": "0"}):
             diagnostics = Diagnostics()

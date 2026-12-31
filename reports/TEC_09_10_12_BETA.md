@@ -1,6 +1,6 @@
 # CORRIDOR SLAYER · Lokale Beta für Windows und Android
 
-**Aktuelles Android-Update** · [Version 0.1.1 und S22-Testanleitung](TEC_ANDROID_011.md). Die nachfolgenden Android-Messungen und Paketdaten beziehen sich auf Version 0.1.0.
+**Aktuelles Android-Update** · [Version 0.1.2 und S22-Messungen](TEC_ANDROID_S22.md). [Vorheriger Stand 0.1.1](TEC_ANDROID_011.md). Die nachfolgenden Android-Messungen und Paketdaten beziehen sich auf Version 0.1.0.
 
 **Stand** · Windows x64 als startbarer Ordner, Android als signierte ARM64-Debug-APK 0.1.0. Die Windows-Tests wurden im SDL-Dummy-Modus ausgeführt. Die Android-Prüfung verwendete den Desktop-Interpreter mit simuliertem Android-Speicher und SDL-Ereignissen. Die APK wurde unter Linux gebaut und statisch geprüft. Gerätewerte und manuelle Langzeitabnahme stehen aus.
 
@@ -64,7 +64,7 @@ python -m pip check
 python -B android/build_debug.py
 # Alternativ bei bereits vorbereitetem dist/android
 # python -B android/build_debug.py --prepared
-python -B android/build_debug.py --verify dist/apk/corridorslayer_beta-debug-0.1.1.apk
+python -B android/build_debug.py --verify dist/apk/corridorslayer_beta-debug-0.1.2.apk
 ```
 
 Das Skript erzeugt in einem frischen Checkout dist/android, prüft den Paketinhalt, ruft python-for-android 2026.5.9 mit SDL2 und arm64-v8a auf und prüft das Ergebnis unter dist/apk mit apksigner. Mindest-API 24, Ziel-API 35. Ein lokales Rezept verwendet die SDL2-Bauregeln mit der überprüften pygame-ce-Quelle 2.5.8. Die App hat eine eigene ID und deaktivierte Android-Backups. Reproduzierbar sind die Eingaben und Bauschritte. Der Build lief in einer lokalen Ubuntu-24.04-VM mit JDK 17.0.21, Gradle 8.14.3, Android Gradle Plugin 8.11.0, NDK r28c und Build Tools 35.0.0. Die Android-Version enthält CPython 3.14.2. NumPy 2.3.0 und Pillow 11.3.0 wurden für ARM64 aus den Quellen kompiliert. Das pygame-ce-Rezept installiert Cython im separaten Host-Python, deaktiviert den x86-spezifischen Compiler-Hook und verwendet beim Packen den gleichen SDL2-Build über setuptools wie beim Kompilieren. Damit entfällt der Meson-Test, der ein ARM64-Programm auf x86 auszuführen versuchte.
@@ -75,7 +75,7 @@ Für ADB die USB-Fehlersuche am Testgerät aktivieren und den Rechner autorisier
 
 ```bash
 adb devices
-adb install -r dist/apk/Corridor-Slayer-Beta-0.1.1-arm64-debug.apk
+adb install -r dist/apk/Corridor-Slayer-Beta-0.1.2-arm64-debug.apk
 adb shell am start -n de.corridorslayer.localbeta/org.kivy.android.PythonActivity
 adb logcat -d -s python AndroidRuntime
 ```

@@ -26,7 +26,7 @@ Champion V2 ist technisch umgesetzt und mit sechs Identitäten, fünf Mannschaft
 
 **TEC-01 bis TEC-08** · [Technische Prüfung und Messwerte](reports/TEC_01_08.md). Desktopmessungen und Android-Emulation werden separat ausgewiesen.
 
-**TEC-09, TEC-10 und TEC-12** · [Beta-Installation und manuelle Prüfliste](reports/TEC_09_10_12_BETA.md). Der erste S22-Test zeigte starke Verzögerungen. Die [Android-Korrektur 0.1.1](reports/TEC_ANDROID_011.md) ist signiert. Der erneute Gerätetest steht aus. Die produktive Gesamtbalance ist unter TEC-11 dokumentiert.
+**TEC-09, TEC-10 und TEC-12** · [Beta-Installation und manuelle Prüfliste](reports/TEC_09_10_12_BETA.md). Der erste S22-Test zeigte starke Verzögerungen. Die [Android-Korrektur 0.1.2](reports/TEC_ANDROID_S22.md) ist auf dem S22 installiert und in S1/1 gemessen. Die Langzeitabnahme bleibt offen. Die produktive Gesamtbalance ist unter TEC-11 dokumentiert.
 
 ## Status und Zählung
 
@@ -300,13 +300,13 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **TEC-08: Touch-Steuerung.** — Umgesetzt · [Android 0.1.1](reports/TEC_ANDROID_011.md) · [Beta-Prüfliste](reports/TEC_09_10_12_BETA.md). Touch- und Rotationstests unter Desktop-SDL bestanden. Die neue logische Auflösung muss auf dem S22 geprüft werden.
 
-- **TEC-09: Performance auf realen Mobilgeräten.** — Prüfung ausstehend · [Android 0.1.1](reports/TEC_ANDROID_011.md) · [Beta-Prüfliste](reports/TEC_09_10_12_BETA.md). S22 mit 0.1.0 meldete 30–60 s Startzeit und 10–20 s je Animationsbild. 0.1.1 protokolliert Start, Update, Rendering, Dekodierung und RAM. Zielwerte offen.
+- **TEC-09: Performance auf realen Mobilgeräten.** — Prüfung ausstehend · [S22-Test](reports/TEC_ANDROID_S22.md) · [Beta-Prüfliste](reports/TEC_09_10_12_BETA.md). S22 mit 0.1.1 im Kampf median 4,8 FPS. Mit 0.1.2 in S1/1 im Mittel 41,2 FPS, P95 bis 39,3 ms. Stabile 30 FPS über längere Sitzungen und späte Kämpfe offen.
 
-- **TEC-10: Manuelle Langzeittests.** — Prüfung ausstehend · [Android 0.1.1](reports/TEC_ANDROID_011.md) · [Beta-Prüfliste](reports/TEC_09_10_12_BETA.md). Erster S22-Test mit 0.1.0 fehlgeschlagen. Wiederholung mit 0.1.1 und Langzeitabnahme stehen aus.
+- **TEC-10: Manuelle Langzeittests.** — Prüfung ausstehend · [S22-Test](reports/TEC_ANDROID_S22.md) · [Beta-Prüfliste](reports/TEC_09_10_12_BETA.md). S22 mit 0.1.2 auf echter Hardware bis zum Abschluss von S1/1 geprüft. Manuelle Langzeitsitzungen und späte Bosskämpfe stehen aus.
 
 - **TEC-11: Abschließendes Gesamtbalancing.** — Technisch abgeschlossen · [Balance und Abnahme](reports/TEC_11_GESAMTBALANCING.md) · [Einzelkämpfe](tools/tec11_compare.py) · [Serien](tools/tec11_series.py). A und C produktiv. Nullpunkt Hoch, optionale Bruchgalaxie-NG+, späte Drohnen und Prüfpunktkompatibilität umgesetzt. Feinabstimmung von Rissstößen, Präzisionsfenstern, Heilung und Flottenrollen in der manuellen Beta-Abnahme unter TEC-10/12. [Frühere Analyse](artifacts/BAL_02_04_05.md).
 
-- **TEC-12: Beta-Vorbereitung.** — Umgesetzt · [Android 0.1.1](reports/TEC_ANDROID_011.md) · [Beta-Prüfliste](reports/TEC_09_10_12_BETA.md). Signiertes ARM64-Update 0.1.1 mit unveränderter App-ID und gleichem Zertifikat. Paket, Prüfsummen und Desktop-Regression geprüft. Geräteabnahme unter TEC-09 und TEC-10 offen.
+- **TEC-12: Beta-Vorbereitung.** — Umgesetzt · [S22-Test](reports/TEC_ANDROID_S22.md) · [Beta-Prüfliste](reports/TEC_09_10_12_BETA.md). Signiertes ARM64-Update 0.1.2 auf dem Galaxy S22 installiert. App-ID, Zertifikat, Paketinhalt und Spielstandintegrität bestätigt. Weitere Geräteabnahme unter TEC-09 und TEC-10.
 
 ### ONL – Online-Systeme und Veröffentlichung
 

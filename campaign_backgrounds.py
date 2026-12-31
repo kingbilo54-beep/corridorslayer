@@ -32,6 +32,11 @@ def _fit_surface(image, size):
 
 def _decode(stream, info, index, size):
     data = read_frame(stream, info, index)
+    if mobile_assets.APK:
+        from PIL import Image, ImageOps
+        with Image.open(BytesIO(data)) as frame:
+            image = ImageOps.fit(frame, size, method=Image.Resampling.BILINEAR)
+            return pygame.image.frombytes(image.tobytes(), image.size, "RGB")
     image = pygame.image.load(BytesIO(data), "frame.jpg")
     return _fit_surface(image, size)
 
@@ -187,7 +192,9 @@ class CampaignBackgroundRenderer:
                 logging.warning("Campaign background decode failed %s: %s", path, self.playback.error)
                 self.failed.add(path)
                 self._stop()
-            elif self.last_surface is not None:
+            elif self.last_surface is not None or mobile_assets.APK:
+                # The worker is already preparing the first frame. Avoid loading
+                # and resizing a full-resolution fallback on the render thread.
                 return self.last_surface
         key = (str(fallback_path), size)
         if key != self.fallback_key:

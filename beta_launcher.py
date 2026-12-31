@@ -102,6 +102,9 @@ def run():
     from beta_diagnostics import configure_log
     directory = beta_directory()
     os.environ.update(CS_DATA_DIR=str(directory), CS_BETA="1")
+    if os.environ.get("ANDROID_PRIVATE"):
+        # SDL2's native alpha compositor is much faster on Android.
+        os.environ["PYGAME_BLEND_ALPHA_SDL2"] = "1"
     sys.dont_write_bytecode = True
     os.chdir(Path(__file__).resolve().parent)
     logger = configure_log(directory)

@@ -4482,8 +4482,10 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         self.modules.module_price_transform = (
             self.pve.logistics_runtime.stats.price if v2 and self.pve.logistics_runtime else None)
         if new_round and prepare_visuals:
-            if modular_ships.prepare(ship_l, kan_l, self.modules.get("antrieb").level,
-                                     self.fortress.target_width):
+            width = self.fortress.target_width
+            if IS_ANDROID:
+                width *= combat_render_view(*self._view()[:3])[0]
+            if modular_ships.prepare(ship_l, kan_l, self.modules.get("antrieb").level, width):
                 modular_weapon_fx.prepare(kan_l)
 
     def _collect_idle_loot(self):
@@ -4895,14 +4897,23 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         self.running = False
 
     # ---------------- Hauptschleife ----------------
-    def run(self):
-        while self.running:
-            dt = min(CLOCK.tick(FPS) / 1000.0, 0.05)
+    def _advance_frame(self, seconds):
+        # Split slow frames into short simulation steps instead of losing elapsed time.
+        # Bound catch-up after OS suspension or a long loading screen.
+        remaining = min(seconds, .25 if IS_ANDROID else .05)
+        while remaining > 1e-8:
+            dt = min(remaining, 1 / 30) if IS_ANDROID else remaining
+            remaining -= dt
             if self.message_timer > 0:
                 self.message_timer -= dt
             self.elapsed += dt
             if self._fade > 0:
                 self._fade = max(0.0, self._fade - dt / .16)
+            self.update(dt)
+
+    def run(self):
+        while self.running:
+            seconds = CLOCK.tick(FPS) / 1000.0
             self.handle_events()
             if getattr(self, "_backgrounded", False):
                 if getattr(self, "diagnostics", None):
@@ -4911,12 +4922,12 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             diagnostics = self.diagnostics
             if diagnostics and IS_ANDROID:
                 started = time.perf_counter()
-                self.update(dt)
+                self._advance_frame(seconds)
                 updated = time.perf_counter()
                 self.draw()
                 diagnostics.frame(self.state, started, updated)
             else:
-                self.update(dt)
+                self._advance_frame(seconds)
                 self.draw()
         self.radio.close()
         self._release_video()

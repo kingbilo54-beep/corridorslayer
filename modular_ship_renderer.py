@@ -386,7 +386,7 @@ class ModularShipRenderer:
                     if not image.get_rect().contains(crop):
                         raise AssetError(f"Invalid hull crop: {h}/{name}")
                     image = image.subsurface(crop)
-                layers.append(pygame.transform.smoothscale(image, size))
+                layers.append(mobile_assets.resize(image, size))
             front = layers[2].copy()
             for folder, name in (
                 (self.weapons / f"mounts/hull_{h:02d}", "weapon_front_lip.png"),
@@ -398,7 +398,7 @@ class ModularShipRenderer:
                 ox, oy = info["origin_px"]
                 target_size = (max(1, round(lip.get_width() * scale)),
                                max(1, round(lip.get_height() * scale)))
-                front.blit(pygame.transform.smoothscale(lip, target_size),
+                front.blit(mobile_assets.resize(lip, target_size),
                            (round((ox - bx) * scale), round((oy - by) * scale)))
             layers[2] = front
             if angle:
@@ -467,7 +467,7 @@ class ModularShipRenderer:
             sheet = self._image(path)
             if not sheet.get_rect().contains(frame_rect):
                 raise AssetError(f"Invalid sheet cell: {path}")
-            image = pygame.transform.smoothscale(sheet.subsurface(frame_rect), size)
+            image = mobile_assets.resize(sheet.subsurface(frame_rect), size)
             if accent:
                 image = self._accent(image, accent)
             if opacity < 1:

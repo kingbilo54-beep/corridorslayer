@@ -290,7 +290,7 @@ def body_frames(boss, key, visible_width):
         frames = []
         for i in range(clip["frame_count"]):
             frame = sheet.subsurface((i * w, 0, w, h))
-            frame = pygame.transform.smoothscale(frame, dest_size)
+            frame = mobile_assets.resize(frame, dest_size)
             canvas = pygame.Surface(size, pygame.SRCALPHA, 32)
             canvas.blit(frame, pos)
             frames.append(canvas)

@@ -97,7 +97,7 @@ def _transformed(key, kind, frame, width, angle):
     if not sheet.get_rect().contains(rect):
         return None
     height = max(2, round(width * fh / fw))
-    image = pygame.transform.smoothscale(sheet.subsurface(rect), (width, height))
+    image = mobile_assets.resize(sheet.subsurface(rect), (width, height))
     ax, ay = asset["anchor_px"]
     offset = rotate_weapon_offset(((ax / fw - .5) * width, (ay / fh - .5) * height), angle)
     rotated = pygame.transform.rotate(image, -angle) if angle else image
