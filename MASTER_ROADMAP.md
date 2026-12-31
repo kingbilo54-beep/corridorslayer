@@ -26,7 +26,7 @@ Champion V2 ist technisch umgesetzt und mit sechs Identitäten, fünf Mannschaft
 
 **TEC-01 bis TEC-08** · [Technische Prüfung und Messwerte](reports/TEC_01_08.md). Desktopmessungen und Android-Emulation werden separat ausgewiesen.
 
-**TEC-09, TEC-10 und TEC-12** · [Beta-Installation und manuelle Prüfliste](reports/TEC_09_10_12_BETA.md). Nächster Schritt ist der Android-Build auf Linux und die manuelle Abnahme auf Windows und Android. Die produktive Gesamtbalance ist unter TEC-11 dokumentiert.
+**TEC-09, TEC-10 und TEC-12** · [Beta-Installation und manuelle Prüfliste](reports/TEC_09_10_12_BETA.md). Die signierte ARM64-Debug-APK ist gebaut und geprüft. Als Nächstes folgt die manuelle Abnahme auf Windows und Android. Die produktive Gesamtbalance ist unter TEC-11 dokumentiert.
 
 ## Status und Zählung
 
@@ -36,10 +36,10 @@ Die Liste enthält 120 Aufgaben. Die Zählung basiert auf den Statusangaben der 
 | --- | ---: |
 | Offen | 11 |
 | Analysiert | 1 |
-| Teilweise umgesetzt | 9 |
+| Teilweise umgesetzt | 8 |
 | Prüfung ausstehend | 4 |
 | Abgeschlossen | 17 |
-| Umgesetzt | 64 |
+| Umgesetzt | 65 |
 | Funktional akzeptiert | 2 |
 | Im freigegebenen Umfang umgesetzt | 2 |
 | Technisch abgeschlossen | 4 |
@@ -300,13 +300,13 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **TEC-08: Touch-Steuerung.** — Umgesetzt · [Technik](reports/TEC_01_08.md). Einzelberührung, Randkoordinaten und beide Rotationsrichtungen geprüft. Physische Geräteprüfung ausstehend.
 
-- **TEC-09: Performance auf realen Mobilgeräten.** — Prüfung ausstehend · [Beta-Checkliste](reports/TEC_09_10_12_BETA.md). Diagnose für FPS, Framezeit, P95 und RAM vorhanden. Die Android-Paketdaten wurden mit Windows-SDL getestet. Messungen auf physischer Hardware stehen aus.
+- **TEC-09: Performance auf realen Mobilgeräten.** — Prüfung ausstehend · [Beta-Checkliste](reports/TEC_09_10_12_BETA.md). Diagnose für FPS, Framezeit, P95 und RAM vorhanden. Die Android-Paketdaten wurden mit Desktop-SDL unter Windows und Linux getestet. Messungen auf physischer Hardware stehen aus.
 
 - **TEC-10: Manuelle Langzeittests.** — Prüfung ausstehend · [Manuelle Abnahme](reports/TEC_09_10_12_BETA.md). Drei isolierte Testprofile und Prüfpunkte für Langzeittests vorbereitet. Manuelle Sitzungen ausstehend.
 
 - **TEC-11: Abschließendes Gesamtbalancing.** — Technisch abgeschlossen · [Balance und Abnahme](reports/TEC_11_GESAMTBALANCING.md) · [Einzelkämpfe](tools/tec11_compare.py) · [Serien](tools/tec11_series.py). A und C produktiv. Nullpunkt Hoch, optionale Bruchgalaxie-NG+, späte Drohnen und Prüfpunktkompatibilität umgesetzt. Feinabstimmung von Rissstößen, Präzisionsfenstern, Heilung und Flottenrollen in der manuellen Beta-Abnahme unter TEC-10/12. [Frühere Analyse](artifacts/BAL_02_04_05.md).
 
-- **TEC-12: Beta-Vorbereitung.** — Teilweise umgesetzt · [Lokale Beta](reports/TEC_09_10_12_BETA.md) · [Android-Build](android/build_debug.py). Windows-Paket und Android-Projektordner geprüft. Linux-Build, signierte Debug-APK und Geräteabnahme bleiben offen.
+- **TEC-12: Beta-Vorbereitung.** — Umgesetzt · [Lokale Beta](reports/TEC_09_10_12_BETA.md) · [Android-Build](android/build_debug.py). Windows-Paket und signierte Android-Debug-APK 0.1.0 geprüft. Der Linux-Build enthält 1.157 Laufzeitdateien. Installation und Geräteabnahme stehen unter TEC-09 und TEC-10 aus.
 
 ### ONL – Online-Systeme und Veröffentlichung
 

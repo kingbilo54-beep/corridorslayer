@@ -1,6 +1,6 @@
 # CORRIDOR SLAYER · Lokale Beta für Windows und Android
 
-**Stand** · Windows x64 als startbarer Ordner, Android als vorbereitetes SDL2-Projekt. Die Windows-Tests wurden im SDL-Dummy-Modus ausgeführt. Die Android-Prüfung verwendete den Desktop-Interpreter mit simuliertem Android-Speicher und SDL-Ereignissen. Kein Android-Binary, keine Gerätewerte und keine manuelle Langzeitabnahme liegen vor.
+**Stand** · Windows x64 als startbarer Ordner, Android als signierte ARM64-Debug-APK 0.1.0. Die Windows-Tests wurden im SDL-Dummy-Modus ausgeführt. Die Android-Prüfung verwendete den Desktop-Interpreter mit simuliertem Android-Speicher und SDL-Ereignissen. Die APK wurde unter Linux gebaut und statisch geprüft. Gerätewerte und manuelle Langzeitabnahme stehen aus.
 
 ## Windows starten
 
@@ -47,22 +47,34 @@ Windows verwendet CPython 3.14.6 x64 mit geprüfter SHA-256-Summe und festgelegt
 Voraussetzungen sind ein Linux-Checkout mit echten LFS-Dateien, Python 3.12 mit venv, JDK 17, Android Command-line Tools sowie die nativen Buildwerkzeuge für python-for-android. Verwende ein Linux-Dateisystem. Die Anleitung setzt voraus, dass ANDROIDSDK auf das SDK und JAVA_HOME auf das JDK zeigen. [Python-for-Android](https://python-for-android.readthedocs.io/en/latest/quickstart.html) · [Android SDK und NDK](https://developer.android.com/studio/projects/install-ndk)
 
 ```bash
+# Ubuntu 24.04
+sudo apt install git git-lfs zip unzip openjdk-17-jdk-headless python3-venv python3-dev \
+  build-essential autoconf automake libtool pkg-config libffi-dev libssl-dev zlib1g-dev \
+  libncurses-dev cmake ninja-build ccache libltdl-dev libsqlite3-dev libbz2-dev liblzma-dev \
+  gettext patch file libxml2-dev libxslt1-dev libtinfo6
 git lfs pull
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r android/requirements-build.txt
 "$ANDROIDSDK/cmdline-tools/latest/bin/sdkmanager" --licenses
 "$ANDROIDSDK/cmdline-tools/latest/bin/sdkmanager" 'platform-tools' 'platforms;android-35' 'build-tools;35.0.0' 'ndk;28.2.13676358'
+python -m pip check
 python -B android/build_debug.py
+# Alternativ bei bereits vorbereitetem dist/android
+# python -B android/build_debug.py --prepared
+python -B android/build_debug.py --verify dist/apk/corridorslayer_beta-debug-0.1.0.apk
 ```
 
-Das Skript erzeugt in einem frischen Checkout dist/android, prüft den Paketinhalt, ruft python-for-android 2026.5.9 mit SDL2 und arm64-v8a auf und prüft das Ergebnis unter dist/apk mit apksigner. Mindest-API 24, Ziel-API 35. Ein lokales Rezept verwendet die SDL2-Bauregeln mit der überprüften pygame-ce-Quelle 2.5.8. Die App hat eine eigene ID und deaktivierte Android-Backups. Reproduzierbar sind die Eingaben und Bauschritte. Die lokale Debug-Signatur und das erzeugte APK wurden auf diesem Rechner nicht geprüft.
+Das Skript erzeugt in einem frischen Checkout dist/android, prüft den Paketinhalt, ruft python-for-android 2026.5.9 mit SDL2 und arm64-v8a auf und prüft das Ergebnis unter dist/apk mit apksigner. Mindest-API 24, Ziel-API 35. Ein lokales Rezept verwendet die SDL2-Bauregeln mit der überprüften pygame-ce-Quelle 2.5.8. Die App hat eine eigene ID und deaktivierte Android-Backups. Reproduzierbar sind die Eingaben und Bauschritte. Der Build lief in einer lokalen Ubuntu-24.04-VM mit JDK 17.0.21, Gradle 8.14.3, Android Gradle Plugin 8.11.0, NDK r28c und Build Tools 35.0.0. Die Android-Version enthält CPython 3.14.2. NumPy 2.3.0 und Pillow 11.3.0 wurden für ARM64 aus den Quellen kompiliert. Das pygame-ce-Rezept installiert Cython im separaten Host-Python, deaktiviert den x86-spezifischen Compiler-Hook und verwendet beim Packen den gleichen SDL2-Build über setuptools wie beim Kompilieren. Damit entfällt der Meson-Test, der ein ARM64-Programm auf x86 auszuführen versuchte.
 
-Erst nach erfolgreichem Build auf dem autorisierten Testgerät mit aktivierter USB-Fehlersuche ausführen. Für Updates denselben Debug-Schlüssel behalten. Die App anschließend über das Symbol Corridor Slayer Beta starten.
+Das Buildskript legt die APK unter `dist/apk/corridorslayer_beta-debug-0.1.0.apk` ab. Die hier ausgelieferte APK liegt lokal unter `dist/apk/Corridor-Slayer-Beta-arm64-debug.apk`. Für die Erstinstallation auf einem ARM64-Gerät mit Android 7.0 oder neuer die Datei übertragen, im Dateimanager öffnen und die Installation aus dieser Quelle erlauben. Für Installation und ersten Start rund 4 GB freien Speicher einplanen. Der erste Start entpackt die Spieldaten in den privaten App-Speicher. Alternativ per ADB installieren.
+
+Für ADB die USB-Fehlersuche am Testgerät aktivieren und den Rechner autorisieren. Für Updates denselben Debug-Schlüssel im Linux-Buildprofil behalten. APK, VM und Schlüssel bleiben lokale Dateien. Die App anschließend über das Symbol Corridor Slayer Beta starten.
 
 ```bash
 adb devices
-adb install -r dist/apk/*.apk
+adb install -r dist/apk/Corridor-Slayer-Beta-arm64-debug.apk
+adb shell am start -n de.corridorslayer.localbeta/org.kivy.android.PythonActivity
 adb logcat -d -s python AndroidRuntime
 ```
 
@@ -73,9 +85,31 @@ python -B tools/build_beta.py android dist/android-neu
 python -B tools/check_beta.py android dist/android-neu
 ```
 
+### Geprüfte Debug-APK
+
+- Datei 1.257.697.530 Byte (1,17 GiB). SHA-256 `481b6cf4197c91f549429f979d01a52123063b99155c4c17acae884d5de90b7d`.
+- `de.corridorslayer.localbeta`, Version 0.1.0, Code 1024100, ARM64, Startaktivität `org.kivy.android.PythonActivity`. Debugmodus aktiv, Android-Backup deaktiviert.
+- Gradle `assembleDebug` erfolgreich. `apksigner verify` bestätigt eine Android-Debug-Signatur nach Schema v2. `zipalign -c -P 16 4` erfolgreich.
+- Das signierte Paket enthält 15 Einträge unter `lib/arm64-v8a` und 1.160 Dateien in `assets/private.tar`. Alle 1.157 Manifest-Einträge einschließlich 45 Hintergrundpaketen wurden geprüft. Python-Quellen liegen als Bytecode vor. Der Abgleich prüft die Dateinamen und für Datenassets die Größe.
+- In der Build-Ausgabe wurden 139 ELF-Bibliotheken einschließlich der Python-Erweiterungen auf AArch64 und 16-KiB-Segmentausrichtung geprüft. Die Android-App enthält die fünf benötigten Python-Pakete und die SDL-Bibliotheken.
+- 28 gezielte Regressionstests für Beta, Technik und Bossanimationen bestanden. Linux-SDL mit simulierten Eingaben hat die drei isolierten Testprofile gestartet. Installation, Erststart, Touch und Performance auf einem Android-Gerät stehen zur manuellen Abnahme aus.
+
+## Android-Paketoptimierung
+
+Für Android werden 83 von 84 großen Boss-Bewegungssheets im Staging verkleinert. Einzelbilder mit einer längsten Seite über 680 Pixeln werden separat mit Lanczos auf 640 Pixel an der längsten Seite gebracht. Anker und logische Breite erhalten denselben Faktor. Die Einzelverarbeitung verhindert Farbüberträge zwischen benachbarten Frames. Die Originaldateien bleiben erhalten.
+
+| Daten | Vorher | Nachher |
+|---|---:|---:|
+| Bewegungs-Sheets | 326.217.432 Byte | 172.554.576 Byte |
+| Gesamtprojekt | 1.402.925.298 Byte | 1.249.265.121 Byte |
+
+Die Ersparnis beträgt 153.662.856 Byte (10,95 %). Die zurückgerechneten Anker blieben auf Rundungsgenauigkeit konstant. Bei zehn Stichproben auf 480 Pixel Breite betrug die mittlere absolute RGBA-Abweichung 0,524 von 255, maximal 0,860 im Mittel eines Einzelbilds. Das ist eine Bildprüfung am Desktop.
+
+Die verbleibenden PNGs belegen 655,9 MB, die 45 Hintergrundpakete 297,2 MB, GIFs 158,2 MB und JPEGs 133,1 MB. Identische Dateien bieten zusammen nur 116.842 Byte Einsparung. Die meisten davon sind zeitlich aufeinanderfolgende Niederlagenbilder. Sieben Nexus-GIFs belegen zusammen rund 152 MB. Hier wäre eine mobile Konvertierung mit eigener Sichtprüfung der Beschriftungen und Übergänge der nächste sinnvolle Ansatz. Die Animationen bleiben in dieser Beta erhalten.
+
 ## Automatisierte Prüfung
 
-| Prüfung | Windows x64 | Android-Projekt unter Desktop-SDL |
+| Prüfung | Windows x64 | Android-Projekt vor Optimierung unter Desktop-SDL |
 |---|---:|---:|
 | Laufzeitdateien im Spielordner | 1.220 | 1.157 |
 | Gesamtgröße der lokalen Ausgabe | 3.003.495.458 Byte | 1.402.925.298 Byte |
@@ -84,7 +118,7 @@ python -B tools/check_beta.py android dist/android-neu
 | Laden der drei Testslots, Diagnose-Touch und erste Gegner | bestanden | bestanden |
 | Simulierter Hintergrundwechsel mit Kampfpausierung | – | bestanden |
 
-Die Einzelmessungen umfassen den jeweiligen Desktop-Prozess. Android-Größe und RAM sind weder APK-Messungen noch Hardwarewerte. Die Windows-Beta wurde zusätzlich über ihren Launcher mit temporären Daten gestartet und beendet. 45 gezielte Tests bestanden. Das Paketwerkzeug prüfte die Verfügbarkeit aller 2.700 Rumpf/Kanonen/Antrieb-Kombinationen je Plattform, die Normalgegner, Boss-Idle-Sheets, Champion-Idle-Sheets, Waffeneffekte und die Anfangs- und Endframes der 45 Hintergrundpakete.
+Die Tabelle zeigt den ursprünglichen Stand vor der Optimierung der Boss-Sheets. Die Einzelmessungen umfassen den jeweiligen Desktop-Prozess. Die Windows-Beta wurde zusätzlich über ihren Launcher mit temporären Daten gestartet und beendet. 45 gezielte Tests bestanden. Das Paketwerkzeug prüfte die Verfügbarkeit aller 2.700 Rumpf/Kanonen/Antrieb-Kombinationen je Plattform, die Normalgegner, Boss-Idle-Sheets, Champion-Idle-Sheets, Waffeneffekte und die Anfangs- und Endframes der 45 Hintergrundpakete.
 
 Die mobile Variante erzeugt aus den vorhandenen 1.280 × 720-Paketen 640 × 360 mit erhaltenen Zeitindizes. Für Android entfallen die drei Desktop-Videos und ihre Decoder. Das Spiel verwendet den Titelbildschirm, die Niederlagen-Bildfolge und die integrierte Siegesdarstellung. Die Windows-Version nutzt den mitgelieferten Video-Decoder. In beiden Paketen bleiben alte Bossserien, nicht ausgewählte Produktionsgrafiken, Quell-GIFs der Kampagne, Vorschauen, Archive, Berichte, Testwerkzeuge, persönliche Konfigurationen und Spielstände außerhalb der Laufzeit.
 

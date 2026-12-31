@@ -1,0 +1,5 @@
+--- a/setup.py
++++ b/setup.py
+@@ -125,2 +124,0 @@
+-distutils.ccompiler.CCompiler.__spawn = distutils.ccompiler.CCompiler.spawn
+-distutils.ccompiler.CCompiler.spawn = spawn

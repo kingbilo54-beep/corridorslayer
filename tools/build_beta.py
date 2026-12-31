@@ -154,6 +154,37 @@ def mobile_pack(source, target):
             raise ValueError(f"Invalid mobile background {source}")
 
 
+def mobile_poses(game):
+    """Resize oversized motion cells individually and keep their logical pivots."""
+    from PIL import Image
+    root = game / "boss_battle_spritesheets/bosses_V3_motion_poses"
+    for manifest in sorted(root.glob("*/*_manifest.json")):
+        entries = json.loads(manifest.read_text(encoding="utf-8"))
+        for clip in entries.values():
+            path = manifest.parent / clip["sheet"]
+            if not path.is_file():
+                continue
+            width, height = clip["frame_size"]
+            count = clip["frame_count"]
+            ratio = min(1., 640 / max(width, height))
+            if ratio == 1 or max(width, height) <= 680:
+                continue
+            w, h = round(width*ratio), round(height*ratio)
+            with Image.open(path) as source:
+                if source.size != (width*count, height):
+                    raise ValueError(f"Unexpected motion sheet {path}")
+                sheet = Image.new("RGBA", (w*count, h))
+                for i in range(count):
+                    cell = source.crop((i*width, 0, (i+1)*width, height)).convert("RGBA")
+                    sheet.paste(cell.resize((w, h), Image.Resampling.LANCZOS), (i*w, 0))
+            sheet.save(path, compress_level=6)
+            clip["frame_size"] = [w, h]
+            ax, ay = clip["anchor_px"]
+            clip["anchor_px"] = [ax*ratio, ay*ratio]
+            clip["scale_width"] = clip.get("scale_width", width)*ratio
+        manifest.write_text(json.dumps(entries, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
 def windows_runtime(folder):
     runtime = folder / "runtime"
     runtime.mkdir()
@@ -196,6 +227,7 @@ def build(platform, target):
     if packs:
         with ThreadPoolExecutor(max_workers=4) as executor:
             list(executor.map(lambda pair: mobile_pack(*pair), packs))
+        mobile_poses(game)
     if platform == "windows":
         windows_runtime(target)
     else:

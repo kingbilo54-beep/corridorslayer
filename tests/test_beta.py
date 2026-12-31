@@ -1,4 +1,5 @@
 """Beta data isolation and first-run checks without production profiles."""
+import json
 import os
 from pathlib import Path
 import tempfile
@@ -11,6 +12,31 @@ from save_slots import SaveSlots
 
 
 class BetaTests(unittest.TestCase):
+    def test_mobile_motion_cells_keep_anchor_and_frame_order(self):
+        from PIL import Image
+        from tools.build_beta import mobile_poses
+
+        with tempfile.TemporaryDirectory() as tmp:
+            game = Path(tmp)
+            folder = game / "boss_battle_spritesheets/bosses_V3_motion_poses/sample"
+            folder.mkdir(parents=True)
+            manifest = folder / "test_manifest.json"
+            clip = {"frame_count": 2, "frame_size": [800, 400], "anchor_px": [200, 320],
+                    "scale_width": 600, "sheet": "poses.png"}
+            manifest.write_text(json.dumps({"walk": clip}), encoding="utf-8")
+            sheet = Image.new("RGBA", (1600, 400), "red")
+            sheet.paste("blue", (800, 0, 1600, 400))
+            sheet.save(folder / "poses.png")
+            mobile_poses(game)
+            result = json.loads(manifest.read_text(encoding="utf-8"))["walk"]
+            self.assertEqual(result["frame_size"], [640, 320])
+            self.assertEqual(result["anchor_px"], [160, 256])
+            self.assertEqual(result["scale_width"], 480)
+            with Image.open(folder / "poses.png") as reduced:
+                self.assertEqual(reduced.size, (1280, 320))
+                self.assertEqual(reduced.getpixel((639, 100)), (255, 0, 0, 255))
+                self.assertEqual(reduced.getpixel((640, 100)), (0, 0, 255, 255))
+
     def test_isolated_directories(self):
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {
                 "CS_DATA_DIR": str(Path(tmp) / "production"), "LOCALAPPDATA": tmp}, clear=True):

@@ -1,11 +1,15 @@
 """Build the local arm64 debug APK. Run on Linux from an LFS checkout."""
 import argparse
+import hashlib
 import importlib.metadata
+import json
 import os
 from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tarfile
+import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,7 +31,68 @@ def command(project, sdk, ndk):
             "--storage-dir", str(ROOT / "dist/p4a")]
 
 
-def build():
+def verify(apk, tools):
+    subprocess.run([str(tools / "apksigner"), "verify", "--verbose", "--print-certs",
+                    str(apk)], check=True)
+    subprocess.run([str(tools / "zipalign"), "-c", "-P", "16", "4", str(apk)], check=True)
+    info = subprocess.check_output([str(tools / "aapt"), "dump", "badging", str(apk)], text=True)
+    for line in info.splitlines():
+        if line.startswith(("package:", "sdkVersion:", "targetSdkVersion:", "native-code:",
+                            "launchable-activity:", "application-debuggable")):
+            print(line)
+    if "package: name='de.corridorslayer.localbeta'" not in info or "arm64-v8a" not in info:
+        raise ValueError("Unexpected Android package or ABI")
+    with zipfile.ZipFile(apk) as archive:
+        files = archive.namelist()
+        if ("AndroidManifest.xml" not in files or "assets/private.tar" not in files
+                or not any(name.startswith("lib/arm64-v8a/") for name in files)):
+            raise ValueError("Incomplete Android package")
+        native = "lib/arm64-v8a/"
+        for library in ("libSDL2.so", "libSDL2_image.so", "libSDL2_mixer.so", "libSDL2_ttf.so",
+                        "libmain.so", "libpybundle.so"):
+            if native + library not in files:
+                raise ValueError(f"Missing library {library}")
+        if not any(path.startswith(native + "libpython3.") for path in files):
+            raise ValueError("Missing Python runtime")
+        with archive.open(native + "libpybundle.so") as stream, tarfile.open(fileobj=stream, mode="r|*") as tar:
+            packages = {entry.name.split("site-packages/")[-1].split("/")[0] for entry in tar}
+        required = {"pygame", "numpy", "PIL", "openpyxl", "et_xmlfile"}
+        if required - packages:
+            raise ValueError(f"Missing Python packages {required - packages}")
+        print("Python packages", sorted(required))
+        manifest = None
+        paths = {}
+        with archive.open("assets/private.tar") as stream, tarfile.open(fileobj=stream, mode="r|*") as tar:
+            for entry in tar:
+                if entry.isfile():
+                    name = entry.name.removeprefix("./")
+                    paths[name] = entry.size
+                    if name == "beta_manifest.json":
+                        manifest = json.load(tar.extractfile(entry))
+        if not manifest or manifest.get("platform") != "android" or not manifest.get("files"):
+            raise ValueError("Missing Android manifest")
+        for path, size in manifest["files"].items():
+            name = "game/" + path
+            if name.endswith(".py") and name + "c" in paths:
+                continue
+            if paths.get(name) != size:
+                raise ValueError(f"Missing or incomplete runtime file {name}")
+        for name in ("main", "game/main", "game/beta_launcher", "game/beta_diagnostics"):
+            if not any(name + ext in paths for ext in (".py", ".pyc")):
+                raise ValueError(f"Missing application module {name}")
+        if sum(path.endswith(".bgpack") for path in paths) != 45:
+            raise ValueError("Background pack count mismatch")
+        if any(set(Path(path).parts) & {"saves", "asset_archive", "bosses_V2", "Vorschau"}
+               or Path(path).name in ("corridor_slayer_modules.json", "corridor_slayer_skills.json")
+               for path in paths):
+            raise ValueError("Unexpected files in APK")
+        print("Private files", len(paths), "verified runtime files", len(manifest["files"]),
+              "native files", sum(p.startswith("lib/") for p in files))
+    with apk.open("rb") as stream:
+        print(apk, apk.stat().st_size, hashlib.file_digest(stream, "sha256").hexdigest())
+
+
+def build(prepared=False):
     if not sys.platform.startswith("linux"):
         raise SystemExit("Android-Build benötigt Linux x86-64 mit JDK 17, Android SDK und NDK.")
     if importlib.metadata.version("python-for-android") != "2026.5.9":
@@ -42,29 +107,34 @@ def build():
     if not shutil.which("javac"):
         raise SystemExit("JDK 17 fehlt.")
     project = ROOT / "dist/android"
-    subprocess.run([sys.executable, "-B", str(ROOT / "tools/build_beta.py"),
-                    "android", str(project)], check=True)
+    if not prepared:
+        subprocess.run([sys.executable, "-B", str(ROOT / "tools/build_beta.py"),
+                        "android", str(project)], check=True)
     subprocess.run([sys.executable, "-B", str(ROOT / "tools/check_beta.py"),
                     "android", str(project)], check=True)
     out = ROOT / "dist/apk"
-    out.mkdir(exist_ok=False)
-    subprocess.run(command(project, sdk, ndk), cwd=out, check=True)
+    out.mkdir(exist_ok=True)
+    # p4a creates bytecode alongside the source files. Keep the checked staging
+    # directory reusable and avoid duplicating the large read-only assets.
+    with tempfile.TemporaryDirectory(dir=out) as temp:
+        private = Path(temp) / "private"
+        shutil.copytree(project, private, copy_function=os.link,
+                        ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
+        subprocess.run(command(private, sdk, ndk), cwd=out, check=True)
     apk, = out.glob("*.apk")
-    subprocess.run([str(tools / "apksigner"), "verify", "--verbose", str(apk)], check=True)
-    with zipfile.ZipFile(apk) as archive:
-        files = archive.namelist()
-        if ("AndroidManifest.xml" not in files or "assets/private.tar" not in files
-                or not any(name.startswith("lib/arm64-v8a/") for name in files)):
-            raise ValueError("Incomplete Android package")
-    print(apk, apk.stat().st_size)
+    verify(apk, tools)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--print-command", action="store_true")
+    parser.add_argument("--prepared", action="store_true", help="Validate and build existing dist/android")
+    parser.add_argument("--verify", type=Path, help="Inspect an existing signed APK")
     args = parser.parse_args()
-    if args.print_command:
+    if args.verify:
+        verify(args.verify.resolve(), Path(os.environ["ANDROIDSDK"]) / "build-tools" / BUILD_TOOLS)
+    elif args.print_command:
         sdk = Path(os.environ.get("ANDROIDSDK", "/opt/android-sdk"))
         print(subprocess.list2cmdline(command(ROOT / "dist/android", sdk, sdk / "ndk" / NDK_VERSION)))
     else:
-        build()
+        build(args.prepared)

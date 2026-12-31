@@ -3,6 +3,9 @@ from pythonforandroid.recipes.pygame import Pygame2Recipe
 
 
 class CommunityPygame(Pygame2Recipe):
+    # p4a runs setup.py with its own host interpreter, separate from the build venv.
+    hostpython_prerequisites = ["setuptools==80.9.0", "Cython==3.1.3"]
+    patches = ["arm64-compiler.patch", "sdl2-backend.patch"]
     version = "2.5.8"
     url = ("https://files.pythonhosted.org/packages/26/2d/"
            "0f942ec31d558a6a1f2fd0df9965ff0055f165ed5b8d36f6509b1f3768a2/"
