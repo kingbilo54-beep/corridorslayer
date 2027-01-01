@@ -29,9 +29,14 @@ def _read(kind, state):
     path = ROOT / ("enemy_" + kind) / (FILES.get(state, state) + ".png")
     with Image.open(mobile_assets.source(path)) as source:
         image = source.convert("RGBA")
+        baked = source.info.get("cs_canvas") == "1"
     if image.width % cols or image.height % rows:
         raise ValueError(f"Invalid atlas grid: {path}")
     w, h = image.width // cols, image.height // rows
+    if baked:
+        sheet = _surface(image)
+        return tuple(sheet.subsurface((i % cols * w, i // cols * h, w, h))
+                     for i in range(cols * rows)), None
     cells, boxes = [], []
     for i in range(cols * rows):
         x, y = (i % cols) * w, (i // cols) * h
@@ -89,6 +94,8 @@ def clip(kind, state):
     if state.startswith("fx_") and not PROFILES[kind].projectile:
         return ()
     cells, boxes = _read(kind, state)
+    if boxes is None:
+        return cells
     if state.startswith("fx_"):
         size = (64, 64) if state == "fx_impact" else (48, 48)
         return tuple(_resize(c, size) for c in cells)

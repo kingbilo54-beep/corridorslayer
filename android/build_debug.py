@@ -23,7 +23,7 @@ def command(project, sdk, ndk):
             "--private", str(project), "--hook", str(ROOT / "android/asset_hook.py"),
             "--add-asset", str(project.parent / "assets") + ":cs", "--bootstrap=sdl2", "--arch=arm64-v8a",
             "--dist-name=corridorslayer_beta", "--package=de.corridorslayer.localbeta",
-            "--name=Corridor Slayer Beta", "--version=0.1.2", "--allow-backup=false",
+            "--name=Corridor Slayer Beta", "--version=0.1.3", "--allow-backup=false",
             "--orientation=landscape", "--orientation=landscape-reverse",
             "--orientation=portrait", "--orientation=portrait-reverse",
             "--requirements=python3,pygame,numpy,Pillow,openpyxl==3.1.5,et-xmlfile==2.0.0",
@@ -160,7 +160,7 @@ def build(prepared=False):
             cached.rename(Path(temp) / "old-pip-env")
         private = split_assets(project, Path(temp))
         subprocess.run(command(private, sdk, ndk), cwd=out, check=True)
-    apk = out / "corridorslayer_beta-debug-0.1.2.apk"
+    apk = out / "corridorslayer_beta-debug-0.1.3.apk"
     verify(apk, tools)
 
 

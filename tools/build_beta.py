@@ -239,6 +239,31 @@ def write_manifest(target, platform, inputs):
         sort_keys=True, indent=2), encoding="utf-8")
 
 
+def mobile_enemies(game):
+    """Bake the existing combat canvases once in the isolated Android staging tree."""
+    import pygame
+    from PIL import Image, PngImagePlugin
+    import normal_enemy_assets as normal
+    # Keep the original bounds even when this staging tree is the source.
+    for kind in normal.PROFILES:
+        normal._idle_size(kind)
+    for kind in normal.PROFILES:
+        for state, (cols, rows) in normal.GRIDS.items():
+            frames = normal.clip(kind, state)
+            if not frames:
+                continue
+            w, h = frames[0].get_size()
+            image = Image.new("RGBA", (cols * w, rows * h))
+            for i, frame in enumerate(frames):
+                pixels = Image.frombytes("RGBA", (w, h), pygame.image.tobytes(frame, "RGBA"))
+                image.paste(pixels, (i % cols * w, i // cols * h))
+            path = game / "new_normal_enemy_assets" / ("enemy_" + kind) / (
+                normal.FILES.get(state, state) + ".png")
+            metadata = PngImagePlugin.PngInfo()
+            metadata.add_text("cs_canvas", "1")
+            image.save(path, pnginfo=metadata)
+
+
 def build(platform, target):
     inputs = inventory(platform)
     target.mkdir(parents=True, exist_ok=False)
@@ -259,6 +284,7 @@ def build(platform, target):
         with ThreadPoolExecutor(max_workers=4) as executor:
             list(executor.map(lambda pair: mobile_pack(*pair), packs))
         mobile_poses(game)
+        mobile_enemies(game)
         with ThreadPoolExecutor(max_workers=3) as executor:
             list(executor.map(lambda pair: mobile_animation(*pair), animations))
         inputs = [p.with_suffix(".bgpack") if p.suffix == ".gif" else p for p in inputs]

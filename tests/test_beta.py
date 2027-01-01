@@ -12,6 +12,26 @@ from save_slots import SaveSlots
 
 
 class BetaTests(unittest.TestCase):
+    def test_mobile_enemy_canvas_matches_runtime(self):
+        import pygame
+        import normal_enemy_assets as art
+        from tools.build_beta import mobile_enemies
+
+        kind = "lancer"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / art.ROOT.name
+            (root / ("enemy_" + kind)).mkdir(parents=True)
+            with patch.dict(art.PROFILES, {kind: art.PROFILES[kind]}, clear=True):
+                mobile_enemies(Path(tmp))
+                for state in ("idle", "move", "attack", "hurt", "death"):
+                    expected = art.clip(kind, state)
+                    with patch.object(art, "ROOT", root):
+                        actual = art.clip.__wrapped__(kind, state)
+                    self.assertEqual(len(expected), len(actual))
+                    for a, b in zip(expected, actual):
+                        self.assertEqual(a.get_size(), b.get_size())
+                        self.assertEqual(pygame.image.tobytes(a, "RGBA"), pygame.image.tobytes(b, "RGBA"))
+
     def test_mobile_motion_cells_keep_anchor_and_frame_order(self):
         from PIL import Image
         from tools.build_beta import mobile_poses

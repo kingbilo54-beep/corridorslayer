@@ -74,6 +74,7 @@ class Diagnostics:
         self.image = self.font = None
         self.reported = self.previous_frame = 0.
         self.frame_times = deque(maxlen=300)
+        self.cpu_start = time.process_time()
 
     def frame(self, state, started, updated):
         now = time.perf_counter()
@@ -85,6 +86,7 @@ class Diagnostics:
                 pygame.display.get_surface().get_size(), pygame.display.get_window_size(),
                 pygame.display.get_driver())
             self.reported = now
+            self.cpu_start = time.process_time()
         if self.previous_frame:
             self.frame_times.append((now - self.previous_frame) * 1000)
         self.previous_frame = now
@@ -92,6 +94,9 @@ class Diagnostics:
         _timings["render"].append((now - updated) * 1000 - _timings["present"][-1])
         if now - self.reported < 5 or not self.frame_times:
             return
+        cpu = time.process_time()
+        usage = 100 * (cpu - self.cpu_start) / (now - self.reported)
+        self.cpu_start = cpu
         self.reported = now
         samples = sorted(self.frame_times)
         self.frame_times.clear()
@@ -102,9 +107,9 @@ class Diagnostics:
             if timings:
                 fields.append(f"{name}_ms={sum(timings)/len(timings):.2f}/{max(timings):.2f} n={len(timings)}")
         logging.getLogger("corridor_slayer.beta").info(
-            "state=%s fps=%.1f frame_p95_ms=%.1f max_ms=%.1f rss_mib=%s mean/max %s",
+            "state=%s fps=%.1f frame_p95_ms=%.1f frame_p99_ms=%.1f max_ms=%.1f cpu_core_pct=%.1f rss_mib=%s mean/max %s",
             state, 1000 * len(samples) / sum(samples), samples[int(.95 * (len(samples)-1))],
-            samples[-1], resident_mib(), " ".join(fields))
+            samples[int(.99 * (len(samples)-1))], samples[-1], usage, resident_mib(), " ".join(fields))
 
     def toggle(self):
         self.enabled = not self.enabled

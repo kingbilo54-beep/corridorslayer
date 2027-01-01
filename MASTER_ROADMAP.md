@@ -300,9 +300,9 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 - **TEC-08: Touch-Steuerung.** — Umgesetzt · [Android 0.1.1](reports/TEC_ANDROID_011.md) · [Beta-Prüfliste](reports/TEC_09_10_12_BETA.md). Touch- und Rotationstests unter Desktop-SDL bestanden. Die neue logische Auflösung muss auf dem S22 geprüft werden.
 
-- **TEC-09: Performance auf realen Mobilgeräten.** — Prüfung ausstehend · [S22-Test](reports/TEC_ANDROID_S22.md) · [Beta-Prüfliste](reports/TEC_09_10_12_BETA.md). S22 mit 0.1.1 im Kampf median 4,8 FPS. Mit 0.1.2 in S1/1 im Mittel 41,2 FPS, P95 bis 39,3 ms. Stabile 30 FPS über längere Sitzungen und späte Kämpfe offen.
+- **TEC-09: Performance auf realen Mobilgeräten.** — Prüfung ausstehend · [S22-Test](reports/TEC_ANDROID_S22.md) · [Beta-Prüfliste](reports/TEC_09_10_12_BETA.md). S22 mit 0.1.1 im Kampf median 4,8 FPS. Mit 0.1.2 in S1/1 im Mittel 41,2 FPS, P95 bis 39,3 ms. Stabile 30 FPS über längere Sitzungen und späte Kämpfe offen. · [Messung A](reports/ROADMAP_1_PERFORMANCE_FINAL.md)
 
-- **TEC-10: Manuelle Langzeittests.** — Prüfung ausstehend · [S22-Test](reports/TEC_ANDROID_S22.md) · [Beta-Prüfliste](reports/TEC_09_10_12_BETA.md). S22 mit 0.1.2 auf echter Hardware bis zum Abschluss von S1/1 geprüft. Manuelle Langzeitsitzungen und späte Bosskämpfe stehen aus.
+- **TEC-10: Manuelle Langzeittests.** — Prüfung ausstehend · [S22-Test](reports/TEC_ANDROID_S22.md) · [Beta-Prüfliste](reports/TEC_09_10_12_BETA.md). S22 mit 0.1.2 auf echter Hardware bis zum Abschluss von S1/1 geprüft. Manuelle Langzeitsitzungen und späte Bosskämpfe stehen aus. · [Messung A](reports/ROADMAP_1_PERFORMANCE_FINAL.md)
 
 - **TEC-11: Abschließendes Gesamtbalancing.** — Technisch abgeschlossen · [Balance und Abnahme](reports/TEC_11_GESAMTBALANCING.md) · [Einzelkämpfe](tools/tec11_compare.py) · [Serien](tools/tec11_series.py). A und C produktiv. Nullpunkt Hoch, optionale Bruchgalaxie-NG+, späte Drohnen und Prüfpunktkompatibilität umgesetzt. Feinabstimmung von Rissstößen, Präzisionsfenstern, Heilung und Flottenrollen in der manuellen Beta-Abnahme unter TEC-10/12. [Frühere Analyse](artifacts/BAL_02_04_05.md).
 
