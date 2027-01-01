@@ -16,6 +16,22 @@ Neun aktive 30-Hz-Läufe mit je 60 Minuten pro Spieltag, Seeds 1901–1903. Das 
 
 Alle neun Läufe gewinnen das erste Finale mit R9. Die R8- und R10-Zielzeiten werden unterschritten. Die hohen Wiederholungszahlen hängen auch von der automatisierten Einkaufsstrategie ab. Keine Preis- oder Balanceänderung.
 
+### Ausrüstung beim ersten Sieg über S15/15
+
+Die Spalten folgen der Reihenfolge Kanone, Schild, Panzerung, Reaktor, Antrieb, Hangar, Radar, Reparatur. Die Kaufwege umfassen alle regulären Einnahmen und Ausgaben des jeweiligen Modelllaufs. Das Offline-Einkommen ist bereits in den Gesamteinnahmen enthalten.
+
+| Strategie | Seed | Stufen | Offline-Anteil | Siegquote |
+|---|---:|---|---:|---:|
+| balanced | 1901 | 10/10/11/10/11/11/11/11 | 17.3 % | 86.3 % |
+| balanced | 1902 | 10/10/11/10/11/11/11/11 | 16.9 % | 85.8 % |
+| balanced | 1903 | 10/10/11/10/11/11/11/11 | 17.3 % | 86.2 % |
+| defense | 1901 | 10/10/10/9/9/9/9/10 | 19.3 % | 87.9 % |
+| defense | 1902 | 10/10/10/9/9/9/10/10 | 18.8 % | 87.5 % |
+| defense | 1903 | 10/10/10/9/9/9/9/10 | 17.9 % | 87.8 % |
+| offense | 1901 | 10/9/9/9/10/9/10/9 | 15.6 % | 88.0 % |
+| offense | 1902 | 10/9/9/9/10/9/10/9 | 15.7 % | 88.6 % |
+| offense | 1903 | 10/9/9/9/10/9/10/9 | 17.4 % | 88.5 % |
+
 ## Kontrollierte Zweiphasenproben
 
 [Messskript](../tools/roadmap1_balance.py) mit den drei Seeds, je 24 SP bei R9. MAX ist eine ergänzende Obergrenze. T = Zeitlimit bei 120 s. Angriffe zählen beobachtete Übergänge in die Feuerphase der regulären Sequenz, keine einzelnen Projektiltreffer oder Sonderaktionen. Resthülle und Zeiten sind Mediane über alle drei Läufe.
