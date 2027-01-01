@@ -1,4 +1,4 @@
-# ONL-01 bis ONL-03 · Lokaler Prototyp
+# ONL-01 bis ONL-10 · Lokaler Prototyp
 
 [Architektur](../reports/ONL_01_05_ARCHITEKTUR.md) · [Roadmap](../MASTER_ROADMAP.md)
 
@@ -41,4 +41,13 @@ Unter Windows mit Python 3.14 und PostgreSQL 16.16 bestanden sieben Prototyptest
 
 ## Abnahmegrenzen
 
-Die Testidentität ersetzt keinen produktiven OIDC-Anbieter. Offen sind insbesondere TLS, sichere Gerätespeicherung, produktive Sitzungsverwaltung, dauerhafte Backups, Datenschutz, Zugriffslimits, Ausfallsicherheit, Wiederanlauf nach Prozessabbruch und Gerätetests. Die lokale Datenbank ist flüchtig. ONL-04 und ONL-05 bleiben eigenständige Folgeaufgaben.
+Die Testidentität ersetzt keinen produktiven OIDC-Anbieter. Offen sind insbesondere TLS, sichere Gerätespeicherung, produktive Sitzungsverwaltung, dauerhafte Backups, Datenschutz, Zugriffslimits, Ausfallsicherheit, Wiederanlauf nach Prozessabbruch und Gerätetests. Die lokale Datenbank ist flüchtig. Die nachfolgenden Erweiterungen laufen ausschließlich lokal.
+
+## Erweiterungen
+
+Die Migrationen 002 und 003 erweitern das lokale Schema. Start und Tests wie oben. Für die Entwicklungsumgebung kann das lokale PostgreSQL-Verzeichnis mit `python -B -m online.dev --pg-bin dist/onl-db/bin` angegeben werden.
+
+- `GET /backups/{slot}` listet getrennte Sicherungen. `GET /profiles/{slot}/history` zeigt Online-Revisionen. `POST /profiles/{slot}/lease` nutzt 90 s Schreibrecht, `takeover: true` wechselt die Generation. `POST /profiles/{slot}/commands` erwartet UUID, Revision, Generation und Aktion. Buchungen nutzen echte Kaufbedingungen oder ein serverseitig angelegtes Ereignis. Die Wiederherstellung erfolgt administrativ aus der gleichen Revision.
+- Die lokale Beta-Freigabe erfolgt ausschließlich durch einen Eintrag in `beta_access`. `/duels` und `/guilds` erfordern diese Freigabe. Drei verdeckte Züge mit Angriff, Block und Finte bilden den PvP-Test. Zwei Mitglieder mit bestätigten Ereignissen schließen die gemeinsame Herausforderung ab. `/cosmetics` zeigt Testberechtigungen.
+- `GET /me/export` gibt eigene Profil-, Buchungs- und Backupdaten zurück. `DELETE /me?confirm=true` entfernt das lokale Testkonto inklusive seiner Zugänge. Bei Löschung des Gildeninhabers wird seine Gilde aufgelöst.
+- [Grenzen und Freigaben](../reports/ROADMAP_1_ONLINE_REQUIREMENTS.md).

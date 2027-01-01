@@ -40,10 +40,112 @@ class Prototype(unittest.IsolatedAsyncioTestCase):
         with psycopg.connect(self.dsn) as db:
             return {"ticket": identity.issue_ticket(db, subject)}
 
+    async def test_cloud_leases_and_receipts(self):
+        from online.cloud import issue_reward
+
+        auth = await self.guest()
+        base = "/profiles/1"
+        profile = (await self.api.get(base, headers=auth)).json()
+        event = uuid4()
+        with psycopg.connect(self.dsn) as db:
+            issue_reward(db, profile["id"], event, 1000, 3)
+        lease = (await self.api.post(base + "/lease", json={}, headers=auth)).json()
+        command = dict(operation=str(uuid4()), revision=0, generation=lease["generation"],
+                       kind="claim", event=str(event))
+        url = base + "/commands"
+        responses = await asyncio.gather(*(self.api.post(url, json=command, headers=auth)
+                                           for _ in range(3)))
+        self.assertEqual([r.status_code for r in responses], [200] * 3)
+        self.assertEqual(responses[0].json(), responses[2].json())
+        self.assertEqual(responses[0].json()["credits"], 1000)
+        for change in (dict(credits=50), dict(event=str(uuid4())),
+                       dict(operation=str(uuid4()), revision=1)):
+            self.assertIn((await self.api.post(url, headers=auth,
+                                               json={**command, **change})).status_code, (409, 422))
+        self.assertEqual((await self.api.get("/profiles/2", headers=auth)).json()["revision"], 0)
+        subject = str(uuid4())
+        await self.api.post("/link", json=self.proof(subject), headers=auth)
+        login = await self.api.post("/login", json=self.proof(subject))
+        second = {"Authorization": "Bearer " + login.json()["access_token"]}
+        self.assertEqual((await self.api.post(base + "/lease", json={}, headers=second)).status_code, 409)
+        lease = (await self.api.post(base + "/lease", json={"takeover": True}, headers=second)).json()
+        self.assertEqual(lease["generation"], 2)
+        new = dict(operation=str(uuid4()), revision=1, generation=2, kind="module", module="kanonen")
+        self.assertEqual((await self.api.post(url, headers=auth, json=new)).status_code, 409)
+        self.assertEqual((await self.api.post(url, headers=second, json=new)).status_code, 409)
+        self.assertEqual(len((await self.api.get(base + "/history", headers=auth)).json()), 2)
+        from online.cloud import recover_latest
+        with psycopg.connect(self.dsn) as db:
+            db.execute("UPDATE profiles SET state='{}' WHERE id=%s", (profile["id"],))
+            self.assertEqual(recover_latest(db, profile["id"]), 1)
+        recovered = (await self.api.get(base, headers=auth)).json()
+        self.assertEqual(recovered["state"][MODULES]["credits"], 1000)
+        self.assertEqual((await self.api.post(url, headers=second, json=new)).status_code, 409)
+        self.assertEqual((await self.api.get(base, headers=auth)).json()["revision"], 1)
+
+    async def test_beta_pvp_and_privacy(self):
+        from online.social import grant_cosmetic
+        a, b, outsider = [await self.guest() for _ in range(3)]
+        async def account(auth):
+            return (await self.api.get("/me/export", headers=auth)).json()["account"][0]["id"]
+        first, second = await account(a), await account(b)
+        self.assertEqual((await self.api.post("/duels", json={"account": second},
+                                              headers=a)).status_code, 403)
+        with psycopg.connect(self.dsn) as db:
+            for uid in (first, second, await account(outsider)):
+                db.execute("INSERT INTO beta_access(account) VALUES (%s)", (uid,))
+            grant_cosmetic(db, first, uuid4(), "profile_frame")
+        self.assertEqual((await self.api.get("/cosmetics", headers=a)).json(), ["profile_frame"])
+        self.assertEqual((await self.api.get("/cosmetics", headers=b)).json(), [])
+        match = (await self.api.post("/duels", json={"account": second}, headers=a)).json()["id"]
+        url = "/duels/" + match
+        self.assertEqual((await self.api.get(url, headers=outsider)).status_code, 404)
+        self.assertEqual((await self.api.post(url + "/accept", headers=a)).status_code, 409)
+        self.assertEqual((await self.api.post(url + "/accept", headers=b)).status_code, 200)
+        for turn in (1, 2, 3):
+            data = dict(turn=turn, action="guard")
+            self.assertEqual((await self.api.post(url + "/move", json=data, headers=a)).status_code, 200)
+            self.assertEqual((await self.api.post(url + "/move", json=data, headers=a)).status_code, 409)
+            result = await self.api.post(url + "/move", json=dict(turn=turn, action="strike"), headers=b)
+        self.assertEqual(result.json()["score"], [3, 0])
+        self.assertTrue(result.json()["finished"])
+        self.assertEqual((await self.api.delete("/me", headers=a)).status_code, 409)
+        self.assertEqual((await self.api.delete("/me?confirm=true", headers=a)).status_code, 204)
+        self.assertEqual((await self.api.get("/me/export", headers=a)).status_code, 401)
+        self.assertEqual(await account(b), second)
+
+    async def test_guild_challenge_requires_distinct_verified_members(self):
+        from online.cloud import issue_reward
+        a, b = await self.guest(), await self.guest()
+        ids = [(await self.api.get("/me/export", headers=auth)).json()["account"][0]["id"]
+               for auth in (a, b)]
+        with psycopg.connect(self.dsn) as db:
+            for uid in ids:
+                db.execute("INSERT INTO beta_access(account) VALUES (%s)", (uid,))
+        guild = (await self.api.post("/guilds", json={"name": uuid4().hex[:12]}, headers=a)).json()["id"]
+        url = "/guilds/" + guild
+        self.assertEqual((await self.api.post(url + "/join", headers=b)).status_code, 409)
+        await self.api.post(url + "/invite", json={"account": ids[1]}, headers=a)
+        self.assertEqual((await self.api.post(url + "/join", headers=b)).status_code, 200)
+        for i, auth in enumerate((a, b)):
+            event = uuid4()
+            profile = (await self.api.get("/profiles/1", headers=auth)).json()["id"]
+            with psycopg.connect(self.dsn) as db:
+                issue_reward(db, profile, event, 100, 0)
+            data = dict(slot=1, event=str(event))
+            self.assertEqual((await self.api.post(url + "/challenge", headers=auth, json=data)).status_code, 409)
+            await self.api.post("/profiles/1/lease", json={}, headers=auth)
+            claim = dict(operation=str(uuid4()), revision=0, generation=1, kind="claim", event=str(event))
+            self.assertEqual((await self.api.post("/profiles/1/commands", json=claim, headers=auth)).status_code, 200)
+            result = await self.api.post(url + "/challenge", json=data, headers=auth)
+            self.assertEqual(result.json()["complete"], i == 1)
+            self.assertEqual((await self.api.post(url + "/challenge", headers=auth, json=data)).status_code, 409)
+
     async def test_migrations(self):
         migrate(self.dsn)
         with psycopg.connect(self.dsn) as db:
-            self.assertEqual(db.execute("SELECT count(*) FROM schema_migrations").fetchone()[0], 1)
+            self.assertEqual(db.execute("SELECT count(*) FROM schema_migrations").fetchone()[0],
+                             len(list(Path("online/migrations").glob("*.sql"))))
 
     async def test_guest_and_profiles(self):
         self.assertEqual((await self.api.post("/guests", json={"credits": 123})).status_code, 400)

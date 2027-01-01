@@ -310,27 +310,27 @@ Technischer Abschluss geprüft mit 65 bestandenen Champion-Tests und der zuvor v
 
 ### ONL – Online-Systeme und Veröffentlichung
 
-- **ONL-01: Accounts und Gastprofile.** — Teilweise umgesetzt · [Lokaler Prototyp](online/README.md) · [Architektur](reports/ONL_01_05_ARCHITEKTUR.md). Gastkonto, lokale Testidentität und drei getrennte Profile. Produktive Anmeldung und Geräteprüfung offen.
+- **ONL-01: Accounts und Gastprofile.** — Teilweise umgesetzt · [Lokaler Prototyp](online/README.md) · [Architektur](reports/ONL_01_05_ARCHITEKTUR.md). Gastkonto, lokale Testidentität und drei getrennte Profile. Produktive Anmeldung und Geräteprüfung offen. · [Lokale Dienste E](reports/ROADMAP_1_ONLINE_REQUIREMENTS.md)
 
-- **ONL-02: Cloud-Spielstände.** — Teilweise umgesetzt · [Lokaler Prototyp](online/README.md) · [Architektur](reports/ONL_01_05_ARCHITEKTUR.md). Versionierte lokale Sicherungen und bytegenaue Wiederherstellung im Test. Produktiver Cloudbetrieb offen.
+- **ONL-02: Cloud-Spielstände.** — Teilweise umgesetzt · [Lokaler Prototyp](online/README.md) · [Architektur](reports/ONL_01_05_ARCHITEKTUR.md). Versionierte lokale Sicherungen und bytegenaue Wiederherstellung im Test. Produktiver Cloudbetrieb offen. · [Lokale Dienste E](reports/ROADMAP_1_ONLINE_REQUIREMENTS.md)
 
-- **ONL-03: Server- und Datenbankarchitektur.** — Teilweise umgesetzt · [Lokaler Prototyp](online/README.md) · [Architektur](reports/ONL_01_05_ARCHITEKTUR.md). FastAPI und PostgreSQL mit Migration und isoliertem Testlauf. Produktionsbetrieb und Wiederanlaufprüfung offen.
+- **ONL-03: Server- und Datenbankarchitektur.** — Teilweise umgesetzt · [Lokaler Prototyp](online/README.md) · [Architektur](reports/ONL_01_05_ARCHITEKTUR.md). FastAPI und PostgreSQL mit Migration und isoliertem Testlauf. Produktionsbetrieb und Wiederanlaufprüfung offen. · [Lokale Dienste E](reports/ROADMAP_1_ONLINE_REQUIREMENTS.md)
 
-- **ONL-04: Serverseitige Ressourcenverwaltung.** — Offen · [Nachweis oder Bezug](save_slots.py). Ressourcen werden lokal verwaltet. Serverseitige Verwaltung fehlt. [Architekturvorschlag](reports/ONL_01_05_ARCHITEKTUR.md) zur Freigabe.
+- **ONL-04: Serverseitige Ressourcenverwaltung.** — Offen · [Nachweis oder Bezug](save_slots.py). Ressourcen werden lokal verwaltet. Serverseitige Verwaltung fehlt. [Architekturvorschlag](reports/ONL_01_05_ARCHITEKTUR.md) zur Freigabe. · [Lokale Dienste E](reports/ROADMAP_1_ONLINE_REQUIREMENTS.md)
 
-- **ONL-05: Synchronisation und Wiederherstellung.** — Offen · [Nachweis oder Bezug](save_slots.py). Lokales Laden und Slotverwaltung bestehen. Online-Synchronisation fehlt. [Architekturvorschlag](reports/ONL_01_05_ARCHITEKTUR.md) zur Freigabe.
+- **ONL-05: Synchronisation und Wiederherstellung.** — Offen · [Nachweis oder Bezug](save_slots.py). Lokales Laden und Slotverwaltung bestehen. Online-Synchronisation fehlt. [Architekturvorschlag](reports/ONL_01_05_ARCHITEKTUR.md) zur Freigabe. · [Lokale Dienste E](reports/ROADMAP_1_ONLINE_REQUIREMENTS.md)
 
-- **ONL-06: PvP.** — Offen · [Nachweis oder Bezug](combat_test_arena.py). Die Testarena ist lokal. PvP ist nicht implementiert.
+- **ONL-06: PvP.** — Offen · [Nachweis oder Bezug](combat_test_arena.py). Die Testarena ist lokal. PvP ist nicht implementiert. · [Lokale Dienste E](reports/ROADMAP_1_ONLINE_REQUIREMENTS.md)
 
-- **ONL-07: Gilden und gemeinsame Herausforderungen.** — Offen · [Nachweis oder Bezug](README.md). Keine Gilden oder gemeinsamen Online-Herausforderungen nachgewiesen.
+- **ONL-07: Gilden und gemeinsame Herausforderungen.** — Offen · [Nachweis oder Bezug](README.md). Keine Gilden oder gemeinsamen Online-Herausforderungen nachgewiesen. · [Lokale Dienste E](reports/ROADMAP_1_ONLINE_REQUIREMENTS.md)
 
-- **ONL-08: Monetarisierung ohne Pay-to-Win.** — Offen · [Endless-Konzept](reports/MOD_01_ENDLESS_KONZEPT.md). Das vereinbarte Pay-to-Progress-Modell bleibt bestehen. Premiumwährung ist durch Spielen und reguläre Meilensteine erhältlich; Preise, Mengen und Angebote bleiben offen. Sichere, einmalige Gutschriften sind bei einer späteren Online-Integration zu berücksichtigen. Keine Monetarisierung ist implementiert.
+- **ONL-08: Monetarisierung ohne Pay-to-Win.** — Offen · [Endless-Konzept](reports/MOD_01_ENDLESS_KONZEPT.md). Das vereinbarte Pay-to-Progress-Modell bleibt bestehen. Premiumwährung ist durch Spielen und reguläre Meilensteine erhältlich; Preise, Mengen und Angebote bleiben offen. Sichere, einmalige Gutschriften sind bei einer späteren Online-Integration zu berücksichtigen. Keine Monetarisierung ist implementiert. · [Lokale Dienste E](reports/ROADMAP_1_ONLINE_REQUIREMENTS.md)
 
-- **ONL-09: Datenschutz und rechtliche Anforderungen.** — Offen · [Nachweis oder Bezug](README.md). Kein Datenschutz- und Rechtsnachweis für einen Onlinedienst vorhanden.
+- **ONL-09: Datenschutz und rechtliche Anforderungen.** — Offen · [Nachweis oder Bezug](README.md). Kein Datenschutz- und Rechtsnachweis für einen Onlinedienst vorhanden. · [Lokale Dienste E](reports/ROADMAP_1_ONLINE_REQUIREMENTS.md)
 
-- **ONL-10: Geschlossene Beta.** — Offen · [Nachweis oder Bezug](README.md). Keine geschlossene Online-Beta belegt.
+- **ONL-10: Geschlossene Beta.** — Offen · [Nachweis oder Bezug](README.md). Keine geschlossene Online-Beta belegt. · [Lokale Dienste E](reports/ROADMAP_1_ONLINE_REQUIREMENTS.md)
 
-- **ONL-11: Veröffentlichung im Play Store.** — Offen · [Nachweis oder Bezug](README.md). Keine Play-Store-Veröffentlichung belegt.
+- **ONL-11: Veröffentlichung im Play Store.** — Offen · [Nachweis oder Bezug](README.md). Keine Play-Store-Veröffentlichung belegt. · [Lokale Dienste E](reports/ROADMAP_1_ONLINE_REQUIREMENTS.md)
 
 ## Entwicklungsregeln
 

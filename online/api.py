@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from starlette.concurrency import run_in_threadpool
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import backups, identity
+from . import backups, identity, cloud, privacy, social
 
 
 class Ticket(BaseModel):
@@ -75,11 +75,18 @@ def create_app(dsn):
     @app.get("/profiles/{slot}")
     def profile(slot: Annotated[int, Path(ge=1, le=3)], account=Depends(authenticate)):
         with psycopg.connect(dsn) as db:
-            row = db.execute("SELECT id,state FROM profiles WHERE account_id=%s AND slot=%s",
+            row = db.execute("SELECT id,state,revision FROM profiles WHERE account_id=%s AND slot=%s",
                              (account, slot)).fetchone()
             if row is None:
                 raise HTTPException(404)
-            return {"id": row[0], "slot": slot, "state": row[1]}
+            return {"id": row[0], "slot": slot, "state": row[1], "revision": row[2]}
+
+    @app.get("/backups/{slot}")
+    def versions(slot: Annotated[int, Path(ge=1, le=3)], account=Depends(authenticate)):
+        with psycopg.connect(dsn) as db:
+            rows = db.execute("""SELECT revision,created_at,octet_length(payload) FROM local_backups
+                WHERE account_id=%s AND slot=%s ORDER BY revision DESC LIMIT 100""", (account, slot))
+            return [{"revision": v, "created_at": t, "bytes": n} for v, t, n in rows]
 
     @app.post("/backups/{slot}", status_code=201)
     async def upload(slot: Annotated[int, Path(ge=1, le=3)], request: Request, account=Depends(authenticate)):
@@ -118,4 +125,7 @@ def create_app(dsn):
                 raise HTTPException(500, "Damaged backup")
             return Response(payload, media_type="application/octet-stream")
 
+    cloud.register(app, dsn, authenticate)
+    social.register(app, dsn, authenticate)
+    privacy.register(app, dsn, authenticate)
     return app
