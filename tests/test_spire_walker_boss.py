@@ -64,6 +64,18 @@ class SpireWalkerTests(unittest.TestCase):
         self.assertEqual(self.boss.hp, body_hp)
         self.assertEqual(pve.spire_generator_count(self.boss), 1)
 
+    def test_both_generators_independent_in_one_encounter(self):
+        first, second = self.boss.boss_modules
+        self.assertNotEqual(first.component_id, second.component_id)
+        hp = self.boss.hp
+        for target, other in ((first, second), (second, first)):
+            other_hp = other.hp
+            self.assertTrue(self.combat.set_manual_module(self.boss, target))
+            self.combat._apply_enemy_damage(self.boss, target.hp * 2, "cannon", target)
+            self.assertTrue(target.destroyed)
+            self.assertEqual(other.hp, other_hp)
+            self.assertEqual(self.boss.hp, hp)
+
     def test_module_targeting_and_invalid_target_falls_back_to_body(self):
         module = self.boss.boss_modules[1]
         self.assertTrue(self.combat.set_manual_module(self.boss, module))

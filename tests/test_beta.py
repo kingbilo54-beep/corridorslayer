@@ -12,6 +12,12 @@ from save_slots import SaveSlots
 
 
 class BetaTests(unittest.TestCase):
+    def test_lich_dragon_arena_art_is_packaged(self):
+        from tools.build_beta import assets
+        path = Path("enemys/eney_lich_dragon/boss_lich_dragon_idle_8frames_1024x420.png")
+        for platform in ("windows", "android"):
+            self.assertIn(path, assets(platform))
+
     def test_mobile_enemy_canvas_matches_runtime(self):
         import pygame
         import normal_enemy_assets as art

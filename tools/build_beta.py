@@ -106,6 +106,8 @@ def assets(platform):
                      if p.is_file() and p.suffix.lower() in (".png", ".jpg", ".ttf", ".json", ".txt"))
     for folder in ("skilltree_v2", "effects", ""):
         paths.update(p.relative_to(ROOT) for p in (ROOT / folder).glob("*.py"))
+    # The standalone Lich Dragon in the test arena uses the legacy sprite loader.
+    paths.add(Path("enemys/eney_lich_dragon/boss_lich_dragon_idle_8frames_1024x420.png"))
     paths.add(Path("mobile_assets.py"))
     return paths
 

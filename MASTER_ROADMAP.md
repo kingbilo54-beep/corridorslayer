@@ -72,13 +72,13 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 ### BOS – Bosse und Animationen
 
-- **BOS-01: Neue Boss-Sprites vollständig bereitstellen.** — Zurückgestellt · [Nachweis oder Bezug](boss_v3_art.py). Zwölf V3-Manifeste mit Körperclips vorhanden. Kurze Angriffs- und Trefferfolgen bleiben laut Sichtbericht teilweise knapp. Weitere Bossgrafik-Arbeit ist vorläufig zurückgestellt.
+- **BOS-01: Neue Boss-Sprites vollständig bereitstellen.** — Zurückgestellt · [Nachweis oder Bezug](boss_v3_art.py). Zwölf V3-Manifeste mit Körperclips vorhanden. Kurze Angriffs- und Trefferfolgen bleiben laut Sichtbericht teilweise knapp. Weitere Bossgrafik-Arbeit ist vorläufig zurückgestellt. · [Laufzeitprüfung B](reports/ROADMAP_1_REMAINING_ASSETS.md)
 
-- **BOS-02: Beide Bossformen vollständig ausarbeiten.** — Zurückgestellt · [Nachweis oder Bezug](tests/test_boss_v3_transform_poses.py). Beide Formen und Transformation sind registriert und getestet. Weitere Zwischenposen und manuelle Sichtprüfung bleiben offen. Weitere Ausarbeitung ist vorläufig zurückgestellt.
+- **BOS-02: Beide Bossformen vollständig ausarbeiten.** — Zurückgestellt · [Nachweis oder Bezug](tests/test_boss_v3_transform_poses.py). Beide Formen und Transformation sind registriert und getestet. Weitere Zwischenposen und manuelle Sichtprüfung bleiben offen. Weitere Ausarbeitung ist vorläufig zurückgestellt. · [Laufzeitprüfung B](reports/ROADMAP_1_REMAINING_ASSETS.md)
 
-- **BOS-03: Ausrichtung und Anatomie vereinheitlichen.** — Zurückgestellt · [Nachweis oder Bezug](tests/test_boss_animation_priorities.py). Formgerechte Auswahl und Fallbacks sind getestet. Anatomische Qualität bleibt eine Sichtprüfung. Weitere anatomische Überarbeitung ist vorläufig zurückgestellt.
+- **BOS-03: Ausrichtung und Anatomie vereinheitlichen.** — Zurückgestellt · [Nachweis oder Bezug](tests/test_boss_animation_priorities.py). Formgerechte Auswahl und Fallbacks sind getestet. Anatomische Qualität bleibt eine Sichtprüfung. Weitere anatomische Überarbeitung ist vorläufig zurückgestellt. · [Laufzeitprüfung B](reports/ROADMAP_1_REMAINING_ASSETS.md)
 
-- **BOS-04: Konstante Sprite-Größe über alle Animationszustände.** — Prüfung ausstehend · [Nachweis oder Bezug](tests/test_boss_v3_art.py). Gemeinsame Zeichenfläche und Formauswahl sind für alle registrierten Bosse geprüft. Der Spieler meldet sichtbare Größenänderungen bei Angriffen. Der Mangel muss im Kampf reproduziert und vermessen werden. Die Korrektur bleibt vorläufig zurückgestellt.
+- **BOS-04: Konstante Sprite-Größe über alle Animationszustände.** — Prüfung ausstehend · [Nachweis oder Bezug](tests/test_boss_v3_art.py). Gemeinsame Zeichenfläche und Formauswahl sind für alle registrierten Bosse geprüft. Der Spieler meldet sichtbare Größenänderungen bei Angriffen. Der Mangel muss im Kampf reproduziert und vermessen werden. Die Korrektur bleibt vorläufig zurückgestellt. · [Laufzeitprüfung B](reports/ROADMAP_1_REMAINING_ASSETS.md)
 
 - **BOS-05: Ankerpunkte und Frame-Abmessungen korrigieren.** — Abgeschlossen · [Nachweis oder Bezug](artifacts/boss_v3_quality/BOSS_ANIMATIONS_BOS04_BOS10.md). Gemeinsame Körperanker und Frame-Abmessungen wurden im Renderer geprüft.
 
@@ -88,11 +88,11 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **BOS-08: Flug- und Schwebeanimationen verbessern.** — Abgeschlossen · [Nachweis oder Bezug](boss_v3_motion.py). Flügel- und Schwebeprofile mit eigenem Zeitverlauf sind implementiert und getestet.
 
-- **BOS-09: Angriffsanimationen visuell korrekt darstellen.** — Zurückgestellt · [Nachweis oder Bezug](artifacts/boss_v3_quality/BOSS_ANIMATIONS_BOS04_BOS10.md). Angriffsauswahl und Kontaktfenster sind geprüft. Einige Angriffsfolgen besitzen weiterhin wenige Posen. Weitere Angriffsposen und visuelle Korrekturen bleiben vorläufig zurückgestellt.
+- **BOS-09: Angriffsanimationen visuell korrekt darstellen.** — Zurückgestellt · [Nachweis oder Bezug](artifacts/boss_v3_quality/BOSS_ANIMATIONS_BOS04_BOS10.md). Angriffsauswahl und Kontaktfenster sind geprüft. Einige Angriffsfolgen besitzen weiterhin wenige Posen. Weitere Angriffsposen und visuelle Korrekturen bleiben vorläufig zurückgestellt. · [Laufzeitprüfung B](reports/ROADMAP_1_REMAINING_ASSETS.md)
 
-- **BOS-10: Alle Bosse im tatsächlichen Spiel validieren.** — Zurückgestellt · [Nachweis oder Bezug](artifacts/boss_v3_quality/BOSS_ANIMATIONS_BOS04_BOS10.md). Pygame-Vorschauen liegen vor. Der Bericht hält die manuelle Kampfprüfung offen. Die weitere visuelle Kampfprüfung bleibt vorläufig zurückgestellt.
+- **BOS-10: Alle Bosse im tatsächlichen Spiel validieren.** — Zurückgestellt · [Nachweis oder Bezug](artifacts/boss_v3_quality/BOSS_ANIMATIONS_BOS04_BOS10.md). Pygame-Vorschauen liegen vor. Der Bericht hält die manuelle Kampfprüfung offen. Die weitere visuelle Kampfprüfung bleibt vorläufig zurückgestellt. · [Laufzeitprüfung B](reports/ROADMAP_1_REMAINING_ASSETS.md)
 
-- **BOS-11: Spire Walker G1/G2 überprüfen und korrigieren.** — Zurückgestellt · [Nachweis oder Bezug](tests/test_spire_walker_boss.py). Generatoren und Spire-Kampfzustände sind getestet. Eine gesonderte G1/G2-Abnahme ist nicht dokumentiert. Die gesonderte G1/G2-Prüfung bleibt vorläufig zurückgestellt.
+- **BOS-11: Spire Walker G1/G2 überprüfen und korrigieren.** — Zurückgestellt · [Nachweis oder Bezug](tests/test_spire_walker_boss.py). Generatoren und Spire-Kampfzustände sind getestet. Eine gesonderte G1/G2-Abnahme ist nicht dokumentiert. Die gesonderte G1/G2-Prüfung bleibt vorläufig zurückgestellt. · [Laufzeitprüfung B](reports/ROADMAP_1_REMAINING_ASSETS.md)
 
 ### BAL – Balancing und Wirtschaft
 
