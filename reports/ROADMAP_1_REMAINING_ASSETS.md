@@ -33,3 +33,23 @@ Die eigenständige Arenaform hat ein Idle-Blatt mit acht Zellen. Es fehlte in de
 - `death.png` · 10 Frames, 10240 × 420 px. Auswahl und Timing vor Registrierung mit dem Arenapfad abgleichen.
 
 Eine zweite Lich-Form ist im aktuellen Phasenkatalog nicht vorgesehen. Die Liste beschreibt eine spätere Erweiterung.
+
+## INT-03, 06, 07, 16 · Außenansicht und Kosten
+
+Die [Schiffskomposition](../modular_ship_renderer.py) zeigt pro Ausbauzustand farbige Leuchten an den vorhandenen Raumankern. Die Anzeige folgt der Rumpfrotation in Kampf, Werft und Übersicht. Die [Testfälle](../tests/test_modular_ship_renderer.py) prüfen auch deaktivierte Räume. Die Leuchten sind eine Statusanzeige. Individuelle Fassaden, bewegliche Hangartore, Sensoren, Antennen, Leitungen und Fenster bleiben Grafikproduktion. Raumperspektive und Bedienung bleiben fest.
+
+| Raum | Ränge | Credits | Cores |
+|---|---:|---:|---:|
+| Hangar | 5 | 480000 | 92 |
+| Kommando | 5 | 400000 | 80 |
+| Navigation | 4 | 365000 | 74 |
+| Quartiere | 2 | 250000 | 52 |
+| Reaktor | 2 | 310000 | 62 |
+| Verteidigung | 3 | 283000 | 59 |
+| Forschung | 3 | 9850 | 34 |
+| Fertigung | 3 | 6100 | 22 |
+| Summe | 27 | 2103950 | 475 |
+
+Die Summen umfassen die Raumkäufe laut [Rangtabellen](../fortress_room_system.py) und [Hangar](../interior_hangar.py), ohne Geräte, Forschungsvorhaben oder Verbrauchsartikel. Die ersten Ränge von Kommando und Hangar sind kostenlos. Forschung und Fertigung eröffnen mit geringem Raumeinsatz zusätzliche Investitionen. Die gesamte Einrichtung kostet mehr als die Einnahmen bis zum ersten Finale in den neun [Kampagnenläufen](ROADMAP_1_BALANCE.md). Das spricht für eine langfristige Auswahl nach Einsatzgebiet. Korridor, Knoten und Beschwörung haben keine zusätzliche Rangfolge.
+
+Die [Hangar-](../tests/test_interior_hangar.py), [Kommando-](../tests/test_interior_command.py), [Energie-](../tests/test_interior_energy.py), [Forschungs-](../tests/test_interior_research.py) und [Navigations-/Crewtests](../tests/test_interior_ops.py) prüfen die tatsächlichen Effekte. Die Anzeige liest ausschließlich vorhandene Ränge. Sie schreibt weder Spielstände noch Kampfwerte. Die 175 gezielten Tests umfassen Raumzugänge, Schiffskomposition und Werft. Die langfristige Wirtschaft und die Außenansicht auf einem kleinen Bildschirm bleiben manuelle Prüfpunkte.

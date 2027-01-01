@@ -146,15 +146,15 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **INT-02: Rumpfabhängige Raumfreischaltungen.** — Abgeschlossen · [Interior V2](reports/INTERIOR_V2_ARCHITEKTUR.md). R8–R11 öffnen die gestaffelten Zugänge. R12 erlaubt den vollständigen Ausbau. Gekaufte Altstufen bleiben über Schnittansicht oder Zugangsliste erreichbar. Die Freischaltungen verwenden unverändert die zentrale Raumlogik.
 
-- **INT-03: Funktionale Verbindung zwischen Außen- und Innenausbau.** — Teilweise umgesetzt · [Interior V2](reports/INTERIOR_V2_ARCHITEKTUR.md). Raumanker sind im modularen Renderer verfügbar. Sichtbare Außenüberlagerungen und ihre Ausbauzustände fehlen.
+- **INT-03: Funktionale Verbindung zwischen Außen- und Innenausbau.** — Teilweise umgesetzt · [Interior V2](reports/INTERIOR_V2_ARCHITEKTUR.md). Raumanker sind im modularen Renderer verfügbar. Sichtbare Außenüberlagerungen und ihre Ausbauzustände fehlen. · [Raumprüfung D](reports/ROADMAP_1_REMAINING_ASSETS.md)
 
 - **INT-04: Doppelte Upgrade-Systeme vermeiden.** — Abgeschlossen · [Abschlussprüfung](reports/MOD03_INTERIOR_ABSCHLUSS.md) · [Raumlogik](fortress_room_system.py). Raumvorschau und Kauf verwenden dieselbe Prüfung. Beschwörung und Expeditionen teilen ihre vorhandenen Funktionen über die Zugänge.
 
 - **INT-05: Individuelle Raumfunktionen ausarbeiten.** — Abgeschlossen · [Abschlussprüfung](reports/MOD03_INTERIOR_ABSCHLUSS.md). Hangar, Kommando, Forschung, Fertigung, Reaktor, Verteidigung, Navigation und Mannschaft besitzen funktionale Laufzeitpfade.
 
-- **INT-06: Interior-Kosten und langfristige Progression.** — Teilweise umgesetzt · [Interior V2](reports/INTERIOR_V2_ARCHITEKTUR.md). Bestehende Preise bleiben erhalten. Raumzugang und letzte Ausbaustufe sind rumpfabhängig. Das langfristige Gesamtmodell bleibt offen.
+- **INT-06: Interior-Kosten und langfristige Progression.** — Teilweise umgesetzt · [Interior V2](reports/INTERIOR_V2_ARCHITEKTUR.md). Bestehende Preise bleiben erhalten. Raumzugang und letzte Ausbaustufe sind rumpfabhängig. Das langfristige Gesamtmodell bleibt offen. · [Raumprüfung D](reports/ROADMAP_1_REMAINING_ASSETS.md)
 
-- **INT-07: Innenausbau äußerlich sichtbar machen.** — Teilweise umgesetzt · [Interior V2](reports/INTERIOR_V2_ARCHITEKTUR.md). Reservierte Außenanker sind über den modularen Renderer abrufbar. Sichtbare Überlagerungen bleiben ausstehend.
+- **INT-07: Innenausbau äußerlich sichtbar machen.** — Teilweise umgesetzt · [Interior V2](reports/INTERIOR_V2_ARCHITEKTUR.md). Reservierte Außenanker sind über den modularen Renderer abrufbar. Sichtbare Überlagerungen bleiben ausstehend. · [Raumprüfung D](reports/ROADMAP_1_REMAINING_ASSETS.md)
 
 - **INT-08: Eigenständige technologische Forschung.** — Im freigegebenen Umfang umgesetzt · [Konzept](reports/INT_08_FORSCHUNGSZENTRUM_KONZEPT.md) · [Implementierung und Messung](reports/INT_08_09_IMPLEMENTIERUNG.md). Vier Stufen, Forschungszeit, Missionsbeschleunigung und Offline-Fortschritt sind integriert. F08/F11 sind mit den Raumvoraussetzungen aus INT-12/13 verfügbar. Scan-Ränge bleiben erhalten.
   - **Offen · Thermallanze F02:** Im [PvE-Vergleich](reports/INT_08_09_IMPLEMENTIERUNG.md) war sie im Finale bei 6 SP mit 61,09 s gegenüber 46,58 s Standard und bei 36 SP mit 50,97 s gegenüber 33,40 s schwächer. Zielkontakt und der Verlust von Arsenal-Effekten gezielt getrennt prüfen; über Anpassungen anschließend entscheiden.
@@ -177,7 +177,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **INT-15: Mannschaftsquartiere.** — Abgeschlossen · [Konzept und Prüfung](reports/INT_15_MANNSCHAFTSQUARTIERE_KONZEPT.md) · [Dienstposten](interior_crew.py). Zwei Ränge, reguläres Personal und drei individuell eingesetzte Champion-Offiziere wirken im PvE. Die manuelle Spielabnahme bleibt offen.
 
-- **INT-16: Sichtbare und messbare Auswirkungen des Innenausbaus im Kampf.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_room_system.py). Scan und Reparaturzellen wirken im Spiel. Sichtbare Außenänderungen durch den Innenausbau fehlen.
+- **INT-16: Sichtbare und messbare Auswirkungen des Innenausbaus im Kampf.** — Teilweise umgesetzt · [Nachweis oder Bezug](fortress_room_system.py). Scan und Reparaturzellen wirken im Spiel. Sichtbare Außenänderungen durch den Innenausbau fehlen. · [Raumprüfung D](reports/ROADMAP_1_REMAINING_ASSETS.md)
 
 ### MOD – Neue Spielmodi
 

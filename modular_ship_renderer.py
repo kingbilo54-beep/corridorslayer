@@ -492,8 +492,25 @@ class ModularShipRenderer:
         image, pivot = sprite
         surface.blit(image, (round(anchor[0] - pivot[0]), round(anchor[1] - pivot[1])))
 
+    def draw_room_lights(self, surface, levels, hull, center, width, angle):
+        """Show installed room ranks at their reserved exterior anchors."""
+        from fortress_map import BY_ID
+        from math import cos, radians, sin
+        theta = radians(angle)
+        step = max(2, round(width / 75))
+        for key, rank in levels.items():
+            if rank <= 0 or key not in BY_ID:
+                continue
+            x, y = self.interior_anchor(hull, key, center, width, angle)
+            color = BY_ID[key].accent
+            for index in range(min(5, rank)):
+                offset = (index - (rank - 1) / 2) * step
+                point = (round(x + offset * cos(theta)), round(y - offset * sin(theta)))
+                pygame.draw.circle(surface, (18, 24, 37), point, max(1, step // 2))
+                surface.set_at(point, color)
+
     def draw(self, surface, *, hull, gun, engine, center, width, angle=0, time_s=0,
-             profile="normal", gun_pose=None, mobile=None, profile_time_s=None):
+             profile="normal", gun_pose=None, mobile=None, profile_time_s=None, room_levels=None):
         """Draw every layer in the same hull coordinate system. Return False for fallback."""
         if mobile is None:
             mobile = self.mobile or float(width) <= 800
@@ -555,6 +572,8 @@ class ModularShipRenderer:
             surface.blit(near, rect)
             self._blit(surface, gun_sprite, gun_anchor)
             surface.blit(front, rect)
+            if room_levels:
+                self.draw_room_lights(surface, room_levels, hull, center, width, angle)
             return True
         except (AssetError, KeyError, IndexError, ValueError, pygame.error) as exc:
             LOG.warning("Modular ship fallback R%s K%s A%s: %s", hull, gun, engine, exc)

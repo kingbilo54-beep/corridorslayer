@@ -27,6 +27,28 @@ class ModularShipTests(unittest.TestCase):
     def tearDownClass(cls):
         cls.renderer.clear()
 
+    def test_interior_lights_follow_ranks_and_rotated_hull(self):
+        from modular_ship_renderer import renderer
+        from fortress_map import BY_ID
+        import fortress_room_system as rooms
+
+        surface = pygame.Surface((640, 480), pygame.SRCALPHA)
+        center = (320, 240)
+        for hull in range(8, 13):
+            for key in (*rooms.ROOMS, "hangar_deck"):
+                for angle in (0, 17):
+                    surface.fill((0, 0, 0, 0))
+                    renderer.draw_room_lights(surface, {key: 0}, hull, center, 420, angle)
+                    self.assertFalse(surface.get_bounding_rect().width)
+                    for rank in range(1, 6):
+                        surface.fill((0, 0, 0, 0))
+                        renderer.draw_room_lights(surface, {key: rank}, hull, center, 420, angle)
+                        x, y = renderer.interior_anchor(hull, key, center, 420, angle)
+                        pixels = [surface.get_at((px, py))[:3]
+                                  for px in range(round(x)-20, round(x)+21)
+                                  for py in range(round(y)-10, round(y)+11)]
+                        self.assertEqual(pixels.count(BY_ID[key].accent), rank)
+
     def test_all_hulls_and_all_equipment_levels_have_assets(self):
         for hull in range(1, 13):
             meta = self.renderer.hull_meta(hull)

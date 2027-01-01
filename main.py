@@ -4362,6 +4362,11 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             hull_module=self.modules.get("huelle").level, repair=self.modules.get("reparatur").level,
             champion_hp=sum(float(s.get("hp", 0)) for s in stats), radar=self.modules.get("radar").level)
 
+    def _exterior_rooms(self):
+        levels = dict(self.modules.fortress_rooms)
+        levels["hangar_deck"] = self.modules.hangar_interior_rank
+        return levels
+
     def _sync_modules_to_combat(self, new_round=False, *, prepare_visuals=True):
         """PAKET 7B: Modul-Levels wirken direkt aufs Gefecht.
         gear_mods = Boni der Werft-Module (additiv zu den Skill-Mods, siehe
@@ -8686,7 +8691,7 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             glow = radial_glow_k(CYAN, max(u(70), int(card.h * .48)), 0.18)
             SCREEN.blit(glow, glow.get_rect(center=(hcx, hcy)), special_flags=pygame.BLEND_ADD)
             modular_hero = modular_ships.draw(SCREEN, hull=hull, gun=gun, engine=engine,
-                center=hero_center, width=hero_w, time_s=self.elapsed)
+                center=hero_center, width=hero_w, time_s=self.elapsed, room_levels=self._exterior_rooms())
         hull_img = None if modular_hero else load_werft_hull_image(hull, self.fortress.image_folder)
         if hull_img is not None:
             max_w, max_h = int(card.w * 0.47), int(card.h * 0.67)
@@ -8875,7 +8880,7 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         SCREEN.blit(deck, (ship_draw.centerx - deck_w // 2, deck_y))
         hull, gun, engine = self._ship_art_levels()
         if modular_ships.draw(SCREEN, hull=hull, gun=gun, engine=engine,
-                              center=ship_draw.center, width=ship_draw.w, time_s=self.elapsed):
+                              center=ship_draw.center, width=ship_draw.w, time_s=self.elapsed, room_levels=self._exterior_rooms()):
             return
         base = load_werft_hull_image(hull, self.fortress.image_folder)
         if base is None:
@@ -8972,7 +8977,7 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         for config, box in zip(configurations, image_areas):
             center, width = modular_ships.fit_composition(*config, box, max_width=common_width)
             modular_ships.draw(SCREEN, hull=config[0], gun=config[1], engine=config[2],
-                               center=center, width=width, time_s=self.elapsed)
+                               center=center, width=width, time_s=self.elapsed, room_levels=self._exterior_rooms())
 
     def _draw_shipyard_details(self, panel):
         glass_panel(SCREEN, panel, accent=CYAN, radius=u(12), alpha=216, width=2)
@@ -9520,7 +9525,7 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         modular_drawn = modular_ships.draw(SCREEN, hull=hull_level, gun=gun_level,
             engine=engine_lvl, center=(sx, sy), width=self.fortress.target_width * s,
             angle=angle, time_s=self.elapsed, profile=profile, gun_pose=gun_pose,
-            profile_time_s=getattr(combat, "dodge_elapsed", 0.) if profile == "dodge" else None)
+            profile_time_s=getattr(combat, "dodge_elapsed", 0.) if profile == "dodge" else None, room_levels=self._exterior_rooms())
         if not modular_drawn:
             # Neue levelgenaue Triebwerksgrafik in Idle UND Kampagne.
             # Sie sitzt hinter dem Rumpf; der Rumpf wird direkt danach darueber
