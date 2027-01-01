@@ -7,6 +7,30 @@ Zurückgestellte Verbesserungen für eine spätere Etappe. Die bestehenden Funkt
 - Ein einheitliches Bedienungsprinzip für sämtliche Räume.
 - Optischer Feinschliff der Raumgrafiken und Interfaces.
 
+## Spieltest vom 01.01.2027
+
+Alle Punkte sind offen. Die Verweise beziehen sich auf die [Master-Roadmap](MASTER_ROADMAP.md). Die Reihenfolge ist ein Vorschlag für die Bearbeitung.
+
+### Zuerst auf dem Galaxy S22 prüfen
+
+- [ ] **R2-01 · Ruckler im Spiel beseitigen** (TEC-09, TEC-10). Im Spieltest stockt die Darstellung weiterhin. Bildzeiten bei normalen Wellen, vielen Effekten, Bosswechseln und längeren Läufen messen. Dieselben Szenen vor und nach der Korrektur vergleichen. P95 und einzelne lange Frames zusammen mit den sichtbaren Rucklern auswerten. Erst nach flüssigem Praxistest abhaken.
+- [ ] **R2-02 · Schrift im gesamten Spiel lesbar machen.** Schrift auf dem Smartphone vergrößern, Leuchten reduzieren und den Kontrast zum Hintergrund sichern. Menüs, Buttons, Werte, Beschreibungen, Kampf und Ergebnisanzeigen auf hellen und dunklen Flächen prüfen. Texte müssen bei normaler Ansicht ohne Zoom lesbar sein, auch bei aktiven Effekten. Auf abgeschnittene Zeilen und Überlappungen achten.
+
+### Bosse
+
+- [ ] **R2-03 · Trefferreaktion nachvollziehbar machen** (BOS-06, BOS-09). Im Spiel bleibt unklar, wann `dmg_taken` ausgelöst wird. Schaden, Lebenspunkte und sichtbare Reaktion bei Einzel- und Dauertreffern, geblockten Treffern, Angriffen und Phasenwechseln vergleichen. Regeln für Auslösung und Vorrang festlegen. Tatsächlicher Schaden muss erkennbar bleiben, auch wenn eine laufende Animation Vorrang hat. Dauerfeuer darf den Boss nicht in einer Trefferschleife festhalten.
+- [ ] **R2-04 · Bossanimationen einzeln überarbeiten** (BOS-01 bis BOS-04, BOS-09 bis BOS-11). Pro Boss und Form im echten Kampf Ausrichtung, Größe, Bewegungen, Angriffe, Treffer, Verwandlung und Tod prüfen. Auffälligkeiten je Boss festhalten, korrigieren und Übergänge sowie zeitliche Übereinstimmung von Angriff und Schaden im Spiel abnehmen.
+
+### Spielmodi vereinfachen
+
+- [ ] **R2-05 · Überflüssige Menüs entfernen** (MOD-01 bis MOD-05). Die gemeinsame Moduswahl soll für den Einstieg genügen. Nur erforderliche Entscheidungen vor dem Start zeigen. Details, Rekorde und Einstellungen optional erreichbar halten. Jeden freigeschalteten Modus vom Einstieg bis zur ersten Spielaktion testen.
+- [ ] **R2-06 · Endless direkt und automatisch starten** (MOD-01). Einmal Endless auswählen. Der Lauf startet sofort und geht ohne weitere Eingaben von Welle zu Welle weiter. Keine Pflichtmenüs oder Bestätigungen zwischen Wellen. Pause und freiwilliger Abbruch bleiben möglich.
+- [ ] **R2-07 · Boss Rush durchgehend auf einem Hintergrund spielen** (MOD-02). Den Hintergrund einmal pro Lauf wählen und über die gesamte Bossfolge beibehalten. Der nächste Boss erscheint ohne Menü, sichtbare Ladepause oder Bildsprung. Eine vollständige Serie auf dem Gerät prüfen.
+
+### Konto und Spielstand
+
+- [ ] **R2-08 · Anmeldung per E-Mail oder Google und Spielstandbindung** (ONL-01 bis ONL-03, ONL-05). Beide Anmeldewege im Spiel anbieten und den vorhandenen lokalen Spielstand mit dem Konto verknüpfen. Nach Abmeldung und erneuter Anmeldung auf einem zweiten Gerät müssen Fortschritt, Ausrüstung und Ressourcen wiederherstellbar sein. Beide Wege testen. Bei abweichenden lokalen und gespeicherten Spielständen keinen Fortschritt ungefragt überschreiben.
+
 ## Meilensteinmenü
 
 - Eigenständige Oberfläche ohne gewöhnlichen Hauptmenühintergrund.
@@ -53,7 +77,7 @@ Das [V2-Konzept](reports/CHM08_CHAMPION_ENTSCHEIDUNG.md) ersetzt die früheren W
 
 - Boss Rush mit eigenen Abzeichen je Route und Grad sowie klareren Markierungen der Generatoren im Kampf.
 - Kernintegrität und Feldwechsel mit eigenen Symbolen und einer kontrastreichen Zeitleiste darstellen.
-- Rekorde und Phasenzeiten im Serienmenü für kleine Touchdisplays aufbereiten.
+- Rekorde und Phasenzeiten in einer optionalen Ansicht für kleine Touchdisplays aufbereiten (R2-05).
 
 ## Bruchgalaxie · Gegnergrafiken
 
