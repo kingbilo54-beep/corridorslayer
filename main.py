@@ -3669,6 +3669,7 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         if logo is not None:
             self.logo_img = logo
         self._fit_cache = {}
+        self._shield_cache = OrderedDict()
         self.campaign_backgrounds = CampaignBackgroundRenderer()
         self._vcache = {}
         self._active_video = None
@@ -4160,24 +4161,24 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
         return True
 
     def _shgfx_scaled(self, schild_lvl, d):
-        """PAKET 8.7: eigene Schild-Grafik auf den Ring-Durchmesser `d`
-        skaliert (gecacht pro Stufe+Groesse), sonst None."""
+        """Keep all pulse diameters independent of the menu image cache."""
+        import mobile_assets
+        key = (schild_lvl, d)
+        out = self._shield_cache.get(key)
+        if out is not None:
+            self._shield_cache.move_to_end(key)
+            return out
         img = shield_gfx.image_for(schild_lvl)
         if img is None:
             return None
-        key = ("shgfx", schild_lvl, d)
-        out = self._fit_cache.get(key)
-        if out is None:
-            try:
-                out = pygame.transform.smoothscale(img, (d, d))
-            except Exception:
-                # Bewusst still: Skalierung kann bei Mini-Groessen (d<2)
-                # scheitern -> None, es zeichnet der Standard-Schildring.
-                return None
-            out.set_alpha(200)          # dezente Transparenz, einmalig
-            if len(self._fit_cache) > 12:
-                self._fit_cache.clear()
-            self._fit_cache[key] = out
+        try:
+            out = mobile_assets.resize(img, (d, d))
+        except (ValueError, pygame.error):
+            return None
+        out.set_alpha(200)
+        self._shield_cache[key] = out
+        if len(self._shield_cache) > 16:
+            self._shield_cache.popitem(last=False)
         return out
 
     def _video_frame(self, frames, idx):

@@ -57,6 +57,18 @@ class SynthwaveUITests(unittest.TestCase):
                 self.assertTrue(rect.contains(sub))
                 self.assertLessEqual(label.bottom, sub.top)
 
+    def test_text_cache_survives_frames_and_invalidates_on_resize(self):
+        ui_kit.set_screen(960, 540)
+        font = pygame.font.Font(None, 20)
+        target = pygame.Surface((160, 90))
+        ui_kit.text(target, "Pilot", font, (255, 255, 255), (0, 0))
+        ui_kit.set_screen(960, 540)
+        ui_kit.text(target, "Pilot", font, (255, 255, 255), (0, 0))
+        self.assertGreater(ui_kit._label_image.cache_info().hits, 0)
+        ui_kit.set_screen(540, 960)
+        self.assertEqual(ui_kit._label_image.cache_info().currsize, 0)
+        ui_kit.set_screen(960, 540)
+
     def test_menu_cache_matches_alpha_composite_and_is_bounded(self):
         ui_kit.set_screen(160, 90)
         target = pygame.Surface((160, 90)).convert()

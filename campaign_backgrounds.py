@@ -42,7 +42,8 @@ def _decode(stream, info, index, size, darken=0):
                 # Match SDL's black SRCALPHA overlay, outside the render thread.
                 table = bytes((value * (256 - darken)) >> 8 for value in range(256))
                 pixels = pixels.translate(table)
-            return pygame.image.frombuffer(pixels, image.size, "RGB")
+            # Match the 32-bit display once, instead of converting every blit.
+            return pygame.image.frombuffer(pixels, image.size, "RGB").convert(32)
     image = pygame.image.load(BytesIO(data), "frame.jpg")
     return _fit_surface(image, size)
 

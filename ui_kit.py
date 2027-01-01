@@ -67,7 +67,7 @@ def set_screen(w, h):
     if (w, h) != (W, H):
         _MAX_FONT_CACHE.clear()   # Pixelgroessen ändern sich -> Fontcache leeren
         fit_display_font.cache_clear()
-    _label_image.cache_clear()
+        _label_image.cache_clear()
     W, H = w, h
     U = max(0.62, min(w, h) / 540.0)
 

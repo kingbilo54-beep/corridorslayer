@@ -146,7 +146,7 @@ def frame(kind, state, elapsed, *, facing_right=False):
 def _scaled_frame(kind, state, index, right, bucket):
     frames = _flipped(kind, state) if right else clip(kind, state)
     image = frames[index]
-    return pygame.transform.smoothscale(image, (
+    return mobile_assets.resize(image, (
         max(2, image.get_width() * bucket // 8),
         max(2, image.get_height() * bucket // 8)))
 

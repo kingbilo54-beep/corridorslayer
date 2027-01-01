@@ -63,6 +63,46 @@ class BetaTests(unittest.TestCase):
                 self.assertEqual(reduced.getpixel((639, 100)), (255, 0, 0, 255))
                 self.assertEqual(reduced.getpixel((640, 100)), (0, 0, 255, 255))
 
+    def test_large_enemy_resample_uses_mobile_path_once(self):
+        import pygame
+        import mobile_assets
+        import normal_enemy_assets as art
+
+        art._scaled_frame.cache_clear()
+        self.addCleanup(art._scaled_frame.cache_clear)
+        sprite = pygame.Surface((314, 368), pygame.SRCALPHA)
+        with patch.object(art, "clip", return_value=(sprite,)), \
+                patch.object(mobile_assets, "APK", "test"), \
+                patch.object(mobile_assets, "resize", wraps=mobile_assets.resize) as resize:
+            first = art.scaled_frame("lancer", "move", 0, False, .875)
+            second = art.scaled_frame("lancer", "move", 0, False, .875)
+            self.assertIs(first, second)
+            self.assertEqual(first.get_size(), (274, 322))
+            resize.assert_called_once()
+
+    def test_shield_pulse_cache_survives_menu_cache_eviction(self):
+        import pygame
+        import main
+        import mobile_assets
+        from collections import OrderedDict
+
+        game = main.Game.__new__(main.Game)
+        game._fit_cache = {}
+        game._shield_cache = OrderedDict()
+        image = pygame.Surface((96, 96), pygame.SRCALPHA)
+        with patch.object(main.shield_gfx, "image_for", return_value=image), \
+                patch.object(mobile_assets, "resize", wraps=mobile_assets.resize) as resize:
+            for _ in range(2):
+                for size in range(240, 254):
+                    game._fit_cache.clear()
+                    result = game._shgfx_scaled(15, size)
+                    self.assertEqual(result.get_size(), (size, size))
+                    self.assertEqual(result.get_alpha(), 200)
+            self.assertEqual(resize.call_count, 14)
+            for size in range(254, 260):
+                game._shgfx_scaled(15, size)
+            self.assertEqual(len(game._shield_cache), 16)
+
     def test_mobile_background_overlay_matches_sdl(self):
         import pygame
         from io import BytesIO
@@ -76,6 +116,7 @@ class BetaTests(unittest.TestCase):
                 patch("campaign_backgrounds.read_frame", return_value=data.getvalue()):
             for size in ((37, 19), (19, 37)):
                 raw = _decode(None, None, 0, size)
+                self.assertEqual(raw.get_bitsize(), 32)
                 for alpha in (28, 42, 96, 112):
                     expected = pygame.Surface(size)
                     expected.blit(raw, (0, 0))
