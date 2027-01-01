@@ -67,6 +67,7 @@ def set_screen(w, h):
     if (w, h) != (W, H):
         _MAX_FONT_CACHE.clear()   # Pixelgroessen ändern sich -> Fontcache leeren
         fit_display_font.cache_clear()
+    _label_image.cache_clear()
     W, H = w, h
     U = max(0.62, min(w, h) / 540.0)
 
@@ -348,8 +349,17 @@ def _draw_stacked_button_labels(surface, rect, label, sub, max_w,
 
 
 # ---------------- Grund-Draw ----------------
+@lru_cache(maxsize=128)
+def _label_image(font, value, color, alpha):
+    """Reusable immutable glyphs. Each opacity has its own surface."""
+    image = font.render(value, True, color)
+    if alpha is not None:
+        image.set_alpha(alpha)
+    return image
+
+
 def text(surface, value, font, color, pos, anchor="topleft"):
-    img = font.render(str(value), True, color)
+    img = _label_image(font, str(value), tuple(color), None)
     rect = img.get_rect()
     setattr(rect, anchor, pos)
     surface.blit(img, rect)
@@ -365,14 +375,14 @@ def _ring_pts(k):
 
 def neon_text(surface, value, font, color, pos, anchor="topleft", glow_strength=2):
     """Neon-Text (8er-Ring-Glow, performant genug fuer Headlines)."""
-    glow_img = font.render(str(value), True, color)
-    base = glow_img.get_rect()
+    value = str(value)
+    img = _label_image(font, value, tuple(WHITE), None)
+    base = img.get_rect()
     setattr(base, anchor, pos)
     for alpha in (90, 45):
-        glow_img.set_alpha(alpha)
+        glow_img = _label_image(font, value, tuple(color), alpha)
         for dx, dy in _ring_pts(max(1, min(3, glow_strength))):
             surface.blit(glow_img, (base.x + dx, base.y + dy))
-    img = font.render(str(value), True, WHITE)
     surface.blit(img, base)
     return base
 

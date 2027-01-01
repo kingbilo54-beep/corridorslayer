@@ -93,11 +93,12 @@ class PackedGif:
     def frame_index(self, elapsed):
         return self.worker.index_at(elapsed * 1000) if self.worker else 0
 
-    def surface_at(self, elapsed, target_size):
+    def surface_at(self, elapsed, target_size, *, darken=0):
         from campaign_backgrounds import _Playback
-        if not self.worker or self.worker.size != target_size:
+        if not self.worker or self.worker.size != target_size or self.worker.darken != darken:
             self.close()
-            self.worker = _Playback(self.path, target_size, elapsed * 1000, background_first=True)
+            self.worker = _Playback(self.path, target_size, elapsed * 1000,
+                                    background_first=True, darken=darken)
         index = self.frame_index(elapsed)
         pixels = self.worker.request(index)
         if pixels is not None:

@@ -4930,7 +4930,8 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
                 self._advance_frame(seconds)
                 updated = time.perf_counter()
                 self.draw()
-                diagnostics.frame(self.state, started, updated)
+                combat = (self.idle_combat if self.idle_mode else self.pve) if self.state == self.PLAYING else None
+                diagnostics.frame(self.state, started, updated, combat)
             else:
                 self._advance_frame(seconds)
                 self.draw()
@@ -8602,6 +8603,15 @@ class Game(RadioUI, EndgameUI, EnergyUI, InteriorOpsUI, EndlessUI, SeriesUI):
             # an opaque blit on subsequent draws. Keep only two frames.
             clock = 0. if getattr(self, "prefs", {}).get("reduce_motion") else self.elapsed
             packed = self._menu_gif_path.endswith(".bgpack")
+            if packed:
+                import mobile_assets
+            if packed and mobile_assets.APK:
+                _, img = self.menu_gif.surface_at(clock, (W, H), darken=overlay_alpha)
+                if img is None:
+                    SCREEN.fill(VOID)
+                else:
+                    SCREEN.blit(img, (0, 0))
+                return
             if packed:
                 idx, img = self.menu_gif.surface_at(clock, (W, H))
                 if img is None:

@@ -13,7 +13,7 @@ Alle Punkte sind offen. Die Verweise beziehen sich auf die [Master-Roadmap](MAST
 
 ### Zuerst auf dem Galaxy S22 prüfen
 
-- [ ] **R2-01 · Ruckler im Spiel beseitigen** (TEC-09, TEC-10). Im Spieltest stockt die Darstellung weiterhin. Bildzeiten bei normalen Wellen, vielen Effekten, Bosswechseln und längeren Läufen messen. Dieselben Szenen vor und nach der Korrektur vergleichen. P95 und einzelne lange Frames zusammen mit den sichtbaren Rucklern auswerten. Erst nach flüssigem Praxistest abhaken.
+- [ ] **R2-01 · Ruckler im Spiel beseitigen** (TEC-09, TEC-10). Im Spieltest stockt die Darstellung weiterhin. Bildzeiten bei normalen Wellen, vielen Effekten, Bosswechseln und längeren Läufen messen. Dieselben Szenen vor und nach der Korrektur vergleichen. P95 und einzelne lange Frames zusammen mit den sichtbaren Rucklern auswerten. Erst nach flüssigem Praxistest abhaken. [Etappe 1](reports/ROADMAP_2_ETAPPE_01_PERFORMANCE.md) · Lokale Prüfungen dokumentiert. Die S22-Abnahme steht aus.
 - [ ] **R2-02 · Schrift im gesamten Spiel lesbar machen.** Schrift auf dem Smartphone vergrößern, Leuchten reduzieren und den Kontrast zum Hintergrund sichern. Menüs, Buttons, Werte, Beschreibungen, Kampf und Ergebnisanzeigen auf hellen und dunklen Flächen prüfen. Texte müssen bei normaler Ansicht ohne Zoom lesbar sein, auch bei aktiven Effekten. Auf abgeschnittene Zeilen und Überlappungen achten.
 
 ### Bosse

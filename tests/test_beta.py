@@ -63,6 +63,29 @@ class BetaTests(unittest.TestCase):
                 self.assertEqual(reduced.getpixel((639, 100)), (255, 0, 0, 255))
                 self.assertEqual(reduced.getpixel((640, 100)), (0, 0, 255, 255))
 
+    def test_mobile_background_overlay_matches_sdl(self):
+        import pygame
+        from io import BytesIO
+        from PIL import Image
+        import mobile_assets
+        from campaign_backgrounds import _decode
+
+        data = BytesIO()
+        Image.new("RGB", (37, 19), (37, 128, 233)).save(data, "JPEG")
+        with patch.object(mobile_assets, "APK", "test"), \
+                patch("campaign_backgrounds.read_frame", return_value=data.getvalue()):
+            for size in ((37, 19), (19, 37)):
+                raw = _decode(None, None, 0, size)
+                for alpha in (28, 42, 96, 112):
+                    expected = pygame.Surface(size)
+                    expected.blit(raw, (0, 0))
+                    overlay = pygame.Surface(size, pygame.SRCALPHA)
+                    overlay.fill((0, 0, 0, alpha))
+                    expected.blit(overlay, (0, 0))
+                    actual = _decode(None, None, 0, size, alpha)
+                    self.assertEqual(pygame.image.tobytes(expected, "RGB"),
+                                     pygame.image.tobytes(actual, "RGB"))
+
     def test_mobile_gif_pack_preserves_timing_and_uses_apk(self):
         import time
         import zipfile

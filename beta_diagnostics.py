@@ -73,10 +73,12 @@ class Diagnostics:
         self.last = self.updated = self.logged = 0.
         self.image = self.font = None
         self.reported = self.previous_frame = 0.
-        self.frame_times = deque(maxlen=300)
+        self.frame_times = deque(maxlen=512)
+        self.peak_counts = [0, 0, 0]
+        self.gc_count = None
         self.cpu_start = time.process_time()
 
-    def frame(self, state, started, updated):
+    def frame(self, state, started, updated, combat=None):
         now = time.perf_counter()
         if not self.reported:
             import pygame
@@ -90,6 +92,9 @@ class Diagnostics:
         if self.previous_frame:
             self.frame_times.append((now - self.previous_frame) * 1000)
         self.previous_frame = now
+        if combat is not None:
+            for index, name in enumerate(("enemies", "projectiles", "particles")):
+                self.peak_counts[index] = max(self.peak_counts[index], len(getattr(combat, name, ())))
         _timings["update"].append((updated - started) * 1000)
         _timings["render"].append((now - updated) * 1000 - _timings["present"][-1])
         if now - self.reported < 5 or not self.frame_times:
@@ -100,16 +105,27 @@ class Diagnostics:
         self.reported = now
         samples = sorted(self.frame_times)
         self.frame_times.clear()
-        fields = []
+        import gc
+        import math
+        collections = sum(row["collections"] for row in gc.get_stats())
+        gc_delta = collections - self.gc_count if self.gc_count is not None else 0
+        self.gc_count = collections
+        count = len(samples)
+        tail = samples[-math.ceil(count / 100):]
+        fields = [f"gc={gc_delta}", "peak_enemies_projectiles_particles=" +
+                  "/".join(str(value) for value in self.peak_counts)]
+        self.peak_counts[:] = [0, 0, 0]
         for name, window in _timings.items():
             timings = sorted(window.copy())
             window.clear()
             if timings:
                 fields.append(f"{name}_ms={sum(timings)/len(timings):.2f}/{max(timings):.2f} n={len(timings)}")
         logging.getLogger("corridor_slayer.beta").info(
-            "state=%s fps=%.1f frame_p95_ms=%.1f frame_p99_ms=%.1f max_ms=%.1f cpu_core_pct=%.1f rss_mib=%s mean/max %s",
-            state, 1000 * len(samples) / sum(samples), samples[int(.95 * (len(samples)-1))],
-            samples[int(.99 * (len(samples)-1))], samples[-1], usage, resident_mib(), " ".join(fields))
+            "state=%s fps=%.1f low1=%.1f frame_p95_ms=%.1f frame_p99_ms=%.1f "
+            "max_ms=%.1f cpu_core_pct=%.1f rss_mib=%s mean/max %s",
+            state, 1000 * count / sum(samples), 1000 * len(tail) / sum(tail),
+            samples[math.ceil(.95 * count)-1], samples[math.ceil(.99 * count)-1],
+            samples[-1], usage, resident_mib(), " ".join(fields))
 
     def toggle(self):
         self.enabled = not self.enabled

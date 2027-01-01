@@ -30,13 +30,19 @@ def _fit_surface(image, size):
     return image.subsurface((x, y, *size)).copy()
 
 
-def _decode(stream, info, index, size):
+def _decode(stream, info, index, size, darken=0):
     data = read_frame(stream, info, index)
     if mobile_assets.APK:
         from PIL import Image, ImageOps
         with Image.open(BytesIO(data)) as frame:
-            image = ImageOps.fit(frame, size, method=Image.Resampling.BILINEAR)
-            return pygame.image.frombytes(image.tobytes(), image.size, "RGB")
+            image = frame if frame.size == size else ImageOps.fit(
+                frame, size, method=Image.Resampling.BILINEAR)
+            pixels = image.tobytes()
+            if darken:
+                # Match SDL's black SRCALPHA overlay, outside the render thread.
+                table = bytes((value * (256 - darken)) >> 8 for value in range(256))
+                pixels = pixels.translate(table)
+            return pygame.image.frombuffer(pixels, image.size, "RGB")
     image = pygame.image.load(BytesIO(data), "frame.jpg")
     return _fit_surface(image, size)
 
@@ -46,8 +52,9 @@ def _surface_bytes(surface):
 
 
 class _Playback:
-    def __init__(self, path, size, elapsed_ms, *, background_first=False):
+    def __init__(self, path, size, elapsed_ms, *, background_first=False, darken=0):
         self.path = Path(path)
+        self.darken = darken
         self.size = size
         self.condition = threading.Condition()
         self.cache = OrderedDict()
@@ -84,7 +91,10 @@ class _Playback:
                             self.condition.wait()
                             continue
                     start = time.perf_counter()
-                    pixels = _decode(stream, self.info, index, self.size)
+                    if self.darken:
+                        pixels = _decode(stream, self.info, index, self.size, self.darken)
+                    else:
+                        pixels = _decode(stream, self.info, index, self.size)
                     if mobile_assets.APK:
                         from beta_diagnostics import record
                         record("animation", start)
