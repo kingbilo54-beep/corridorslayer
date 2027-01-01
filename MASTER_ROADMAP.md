@@ -96,7 +96,7 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 ### BAL – Balancing und Wirtschaft
 
-- **BAL-01: Ursachen der One-Shot-Bosskämpfe untersuchen.** — Analysiert · [Frühere Analyse](artifacts/BAL_02_04_05.md) · [TEC-11](reports/TEC_11_GESAMTBALANCING.md). Der beinahe maximale Spielstand dominierte frühere Sektoren. Kein nachgewiesener Fehler. Die neue Kanonenkurve flacht ab K12 ab.
+- **BAL-01: Ursachen der One-Shot-Bosskämpfe untersuchen.** — Analysiert · [Frühere Analyse](artifacts/BAL_02_04_05.md) · [TEC-11](reports/TEC_11_GESAMTBALANCING.md). Der beinahe maximale Spielstand dominierte frühere Sektoren. Kein nachgewiesener Fehler. Die neue Kanonenkurve flacht ab K12 ab. · [PvE-Prüfung C](reports/ROADMAP_1_BALANCE.md)
 
 - **BAL-02: Zu geringen Gegnerschaden untersuchen.** — Umgesetzt · [Abnahme](reports/TEC_11_GESAMTBALANCING.md). Feste NG+-Untergrenze für den Astralkentaur, Sturmangriff und Phasenstoß am Nullpunkt auf Hoch ×3 sowie zusätzlicher Rissstoß in optionalen Bruchgalaxie-NG+-Kämpfen. Brute und erstes Finale mit reaktiver Abwehr geprüft. Heilung und Abwehrfenster bleiben Betathemen.
 
@@ -112,17 +112,17 @@ Die [Testprotokolle der Wirtschaftsetappe](artifacts/BAL0608_implementation_test
 
 - **BAL-08: Fortschrittsdauer und frühe Rumpfprogression.** — Umgesetzt · [Neun 30-Hz-Läufe](reports/ECON_V3_FINAL.md). R8 an Tag 5–6, R10 an Tag 11–13. Die Abweichungen zum Richtwert bleiben dokumentiert.
 
-- **BAL-09: Kampagnenabschluss mit Rumpfstufe 8–10.** — Teilweise umgesetzt · [V3-Kaufpfade](reports/ECON_V3_FINAL.md) · [TEC-11](reports/TEC_11_GESAMTBALANCING.md). Neun erste Kampagnenabschlüsse mit R9. Drei aufgezeichnete R9-Profile gewannen unter C erneut mit reaktivem Schild. Frühere R8-Proben und offene manuelle Prüfung unter [BAL-06 bis 08](reports/BAL_06_08_UMSETZUNG.md).
+- **BAL-09: Kampagnenabschluss mit Rumpfstufe 8–10.** — Teilweise umgesetzt · [V3-Kaufpfade](reports/ECON_V3_FINAL.md) · [TEC-11](reports/TEC_11_GESAMTBALANCING.md). Neun erste Kampagnenabschlüsse mit R9. Drei aufgezeichnete R9-Profile gewannen unter C erneut mit reaktivem Schild. Frühere R8-Proben und offene manuelle Prüfung unter [BAL-06 bis 08](reports/BAL_06_08_UMSETZUNG.md). · [PvE-Prüfung C](reports/ROADMAP_1_BALANCE.md)
 
 - **BAL-10: NG+-Finale-Skalierung korrigieren.** — Technisch abgeschlossen · [Regression](tests/test_astral_centaur_finale.py) · [Messung](reports/TEC_11_GESAMTBALANCING.md). Feste Untergrenze je Form und Basisschaden im Finale ab NG+1. NG+0, 1, 10, 20 und 50 geprüft. Sturmangriff ×1,85 in beiden Formen.
 
-- **BAL-11: Vollständige Zweiphasensimulation.** — Teilweise umgesetzt · [TEC-11](reports/TEC_11_GESAMTBALANCING.md) · [Chronologie](tests/test_boss_chronology.py). 45 Begegnungen auf Zuordnung und Startwerte geprüft. Zweiphasenläufe für repräsentative Bosse und alle fünf Gebietsfinale auf Hoch. Manuelle Abnahme sämtlicher Phasen noch offen.
+- **BAL-11: Vollständige Zweiphasensimulation.** — Teilweise umgesetzt · [TEC-11](reports/TEC_11_GESAMTBALANCING.md) · [Chronologie](tests/test_boss_chronology.py). 45 Begegnungen auf Zuordnung und Startwerte geprüft. Zweiphasenläufe für repräsentative Bosse und alle fünf Gebietsfinale auf Hoch. Manuelle Abnahme sämtlicher Phasen noch offen. · [PvE-Prüfung C](reports/ROADMAP_1_BALANCE.md)
 
-- **BAL-12: Aktive Kampfmechaniken erweitern.** — Teilweise umgesetzt · [Kampfmechaniken](tests/test_tactical_combat.py) · [Bruchgalaxie](tests/test_endgame.py). Schildimpuls, Bosszustände und angekündigte Rissstöße sind integriert. Abwehrfenster und Bedienbarkeit im Langzeittest prüfen.
+- **BAL-12: Aktive Kampfmechaniken erweitern.** — Teilweise umgesetzt · [Kampfmechaniken](tests/test_tactical_combat.py) · [Bruchgalaxie](tests/test_endgame.py). Schildimpuls, Bosszustände und angekündigte Rissstöße sind integriert. Abwehrfenster und Bedienbarkeit im Langzeittest prüfen. · [PvE-Prüfung C](reports/ROADMAP_1_BALANCE.md)
 
-- **BAL-13: Balancing anhand regulärer Spielstände.** — Teilweise umgesetzt · [V3-Profile](reports/ECON_V3_BOSS_SNAPSHOTS.json) · [Wiederholungsproben](reports/TEC_11_GESAMTBALANCING.md). Drei tatsächlich erspielte automatisierte R9-Siegprofile unter C erneut geprüft. Persönliche Spielstände wurden nicht verwendet. Weitere manuelle Stichproben offen.
+- **BAL-13: Balancing anhand regulärer Spielstände.** — Teilweise umgesetzt · [V3-Profile](reports/ECON_V3_BOSS_SNAPSHOTS.json) · [Wiederholungsproben](reports/TEC_11_GESAMTBALANCING.md). Drei tatsächlich erspielte automatisierte R9-Siegprofile unter C erneut geprüft. Persönliche Spielstände wurden nicht verwendet. Weitere manuelle Stichproben offen. · [PvE-Prüfung C](reports/ROADMAP_1_BALANCE.md)
 
-- **BAL-14: Nexus-Synergien unter Erhalt des bestehenden Konzepts.** — Prüfung ausstehend · [Nexus-Vergleiche](reports/TEC_11_GESAMTBALANCING.md). Sechs Richtungen mit 24 SP und ein gemischter 90-SP-Build verglichen. Heileffekte und Präzisionsfenster auf NG+10 in der manuellen Beta prüfen.
+- **BAL-14: Nexus-Synergien unter Erhalt des bestehenden Konzepts.** — Prüfung ausstehend · [Nexus-Vergleiche](reports/TEC_11_GESAMTBALANCING.md). Sechs Richtungen mit 24 SP und ein gemischter 90-SP-Build verglichen. Heileffekte und Präzisionsfenster auf NG+10 in der manuellen Beta prüfen. · [PvE-Prüfung C](reports/ROADMAP_1_BALANCE.md)
 
 ### SHP – Modulare Schiffskonstruktion
 
