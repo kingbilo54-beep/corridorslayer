@@ -66,6 +66,7 @@ class SynthwaveUITests(unittest.TestCase):
             frame.fill(color)
             frames.append(frame)
         game = main.Game.__new__(main.Game)
+        game._menu_gif_path = "test.gif"
         game.menu_gif = AnimatedGifBackground(frames, [1, 1, 1])
         game._menu_backdrop_cache = main.OrderedDict()
         game._motes = []

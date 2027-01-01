@@ -97,7 +97,11 @@ class BetaTests(unittest.TestCase):
                         self.assertEqual(image.get_size(), (32, 18))
                     self.assertEqual(player.worker.decoded, 3)
                 finally:
+                    playback = player.worker
                     player.close()
+                    if playback is not None:
+                        playback.worker.join(timeout=5)
+                        self.assertFalse(playback.worker.is_alive())
                     mobile_assets._archive().close()
                     mobile_assets._archive.cache_clear()
 
