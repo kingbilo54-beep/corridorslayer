@@ -31,6 +31,13 @@ Alle Punkte sind offen. Die Verweise beziehen sich auf die [Master-Roadmap](MAST
 
 - [ ] **R2-08 · Anmeldung per E-Mail oder Google und Spielstandbindung** (ONL-01 bis ONL-03, ONL-05). Beide Anmeldewege im Spiel anbieten und den vorhandenen lokalen Spielstand mit dem Konto verknüpfen. Nach Abmeldung und erneuter Anmeldung auf einem zweiten Gerät müssen Fortschritt, Ausrüstung und Ressourcen wiederherstellbar sein. Beide Wege testen. Bei abweichenden lokalen und gespeicherten Spielständen keinen Fortschritt ungefragt überschreiben.
 
+### Kampftempo, Endless und Beute
+
+- [ ] **R2-09 · Gegner früher und häufiger erscheinen lassen.** Im normalen Spiel und in Endless die Wartezeit bis zum ersten Gegner, zwischen Gruppen und vor der nächsten Welle verkürzen. Bei identischen Läufen die Zeit ohne angreifbare Gegner vor und nach der Anpassung vergleichen. Nach dem letzten Abschuss soll der Kampf zügig weitergehen. Warnzeiten für Angriffe erhalten.
+- [ ] **R2-10 · In Endless mit der Wellenstufe mehr Gegner schicken** (MOD-01). Die Gegnerzahl pro regulärer Welle über den Lauf steigern. Den zusätzlichen Druck durch dichtere Gruppen erzeugen, ohne die Wellen durch weitere Wartezeiten zu strecken. Frühe, mittlere und späte Wellen bei gleichen Startbedingungen vergleichen. Bei hoher Gegnerdichte die Bildzeiten auf dem S22 mitprüfen (R2-01).
+- [ ] **R2-11 · Gegnerwerte in Endless mit der Wellenstufe steigern** (MOD-01). Vorhandene Skalierung prüfen und Lebenspunkte sowie Schaden spürbar mit der Welle erhöhen. Für denselben Gegnertyp bei gleichem Startsektor, NG+ und Druck die tatsächlichen Werte in frühen, mittleren und späten Wellen vergleichen. Zusammen mit R2-10 testen, damit die Schwierigkeit nachvollziehbar ansteigt.
+- [ ] **R2-12 · Beute am Laufende vergeben und anzeigen** (MOD-01, MOD-06). Am Ende eines Laufs, insbesondere bei Niederlage in Endless, verdiente Beute nach erreichtem Fortschritt ausweisen und gutschreiben. Bestehende Wellenprämien berücksichtigen. Auf dem Ergebnisbildschirm je Beuteart Menge und bereits verbuchte Beträge zeigen. Bei Niederlage und regulärem Ausstieg den tatsächlichen Bestand nach erneutem Laden prüfen. Keine doppelte Auszahlung durch Wiederaufnahme. Beutearten und Mengen noch abstimmen.
+
 ## Meilensteinmenü
 
 - Eigenständige Oberfläche ohne gewöhnlichen Hauptmenühintergrund.
