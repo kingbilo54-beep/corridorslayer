@@ -335,13 +335,13 @@ def _draw_stacked_button_labels(surface, rect, label, sub, max_w,
     sub_font = fit_font_box(sub, sub_pt, max_w, sub_slot)
     group_h = label_font.get_height() + gap + sub_font.get_height()
     top = rect.centery - group_h // 2
-    label_img = label_font.render(str(label), True, label_color)
+    label_img = _label_image(label_font, str(label), tuple(label_color), None)
     center_x = rect.centerx if center_x is None else int(center_x)
     label_rect = label_img.get_rect(midtop=(center_x, top))
-    shadow = label_font.render(str(label), True, DEEP_BLACK)
+    shadow = _label_image(label_font, str(label), DEEP_BLACK, None)
     surface.blit(shadow, label_rect.move(1, 1))
     surface.blit(label_img, label_rect)
-    sub_img = sub_font.render(str(sub), True, sub_color)
+    sub_img = _label_image(sub_font, str(sub), tuple(sub_color), None)
     sub_rect = sub_img.get_rect(midtop=(center_x,
                                         label_rect.bottom + gap))
     surface.blit(sub_img, sub_rect)

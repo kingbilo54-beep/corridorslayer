@@ -1,6 +1,6 @@
 # Roadmap 2 · Etappe 1 · R2-01, TEC-09 und TEC-10
 
-**Status** · Geräteabnahme ausstehend. Der S22-Vergleich ergänzt die Windows-Tests. Die APK 0.1.4 ist eine lokale Testversion. Keine Änderungen an Spielregeln, Ressourcen, Ausrüstung, Animationstiming oder Gegnerwerten.
+**Status** · Geräteabnahme ausstehend. Der S22-Vergleich ergänzt die Windows-Tests; späte Kampfszenen erreichen noch keine stabile Bildrate. Keine Änderungen an Spielregeln, Ressourcen, Ausrüstung, Animationstiming oder Gegnerwerten.
 
 ## Ausgangslage
 
@@ -161,4 +161,33 @@ Der Schild besitzt nun einen eigenen begrenzten Cache. Puls, Durchmesser, Deckkr
 
 **Build und Tests** · 1.061 von 1.061 Regressionstests bestanden. 35 gezielte Tests für die Änderungen an Bildpfaden, UI und APK. Der signierte Build enthält 1.159 geprüfte Laufzeitdateien. APK `dist/apk/Corridor-Slayer-Beta-0.1.6-arm64-debug.apk` · 1.364.786.950 Byte · SHA-256 `64ae788131682a6adfad19ee5c6d3cb1ae29be81ea7b72727d3304bab7ccaff1`. Paket und Signatur entsprechen dem bisherigen Beta-Kanal.
 
-**Installationsstand** · Das S22 hat 0.1.6 über WLAN als Update erhalten. Die SHA-256-Prüfsumme der tatsächlich installierten APK stimmt mit dem lokalen Build überein. Das Entpacken ist abgeschlossen. Die zwölf Spielstandsdateien sind bytegleich. Das Gerät wechselte beim Start in den Ruhezustand. Für weitere Messungen muss es entsperrt und aktiv bleiben. Die Live-Messungen von 0.1.6 und die Abnahme sind offen.
+**Installationsstand** · Das S22 hat 0.1.6 über WLAN als Update erhalten. Die SHA-256-Prüfsumme der tatsächlich installierten APK stimmt mit dem lokalen Build überein. Das Entpacken ist abgeschlossen. Die zwölf Spielstandsdateien sind bytegleich. Das Gerät wechselte beim Start in den Ruhezustand. Für weitere Messungen muss es entsperrt und aktiv bleiben. Die Live-Messungen von 0.1.6 sind unten dokumentiert; die Abnahme bleibt offen.
+
+### S22 · 0.1.6 und isolierte Renderproben
+
+Die installierte 0.1.6 wurde per Paketversion und APK-Prüfsumme identifiziert. Alle Proben liefen auf dem SM-S901B mit SDL-Logikauflösung 540 × 1170 im Hochformat, Bildschirm 1080 × 2340. Der thermische Status lag zu Beginn bei 0 und stieg zeitweise auf 1. Die zwölf persönlichen Spielstandsdateien stimmten nach jedem Lauf bytegenau mit den zuvor gesicherten Prüfsummen überein. Sämtliche unten genannten Kämpfe verwendeten **isolierte temporäre Beta-Profile**; die Messschleife lief ohne FPS-Begrenzung und ist kein manueller 60-FPS-Spieltest.
+
+| Szene | 0.1.5 FPS / P95 ms | 0.1.6 FPS / P95 ms | 0.1.6 P99 / Maximum ms |
+|---|---:|---:|---:|
+| Menü | 42,9 / 29,7 | 87,6 / 17,3 | 22,6 / 247,9 |
+| Idle | 60,5 / 27,6 | 102,6 / 16,3 | 18,7 / 280,6 |
+| S1/1 | 42,2 / 46,9 | 75,7 / 28,1 | 68,5 / 115,9 |
+| Champion-Kampf | 9,6 / 175,9 | 22,9 / 74,4 | 401,4 / 507,8 |
+| Endless | 8,8 / 181,6 | 36,9 / 41,1 | 56,2 / 137,2 |
+| Boss Rush | 10,0 / 157,4 | 31,3 / 46,4 | 398,3 / 463,4 |
+
+Champion-Aktionen wurden ausgelöst; der kurze Lauf erreichte nur die erste Bossform. Die späten Szenen zeigen noch lange Einzelbilder und liegen deutlich unter dem angestrebten stabilen 60-FPS-Niveau. Die 1%-Lows in Champion/Endless/Boss Rush betrugen 2,2/11,3/2,3 FPS. Eine höhere Dichte von 1,0/1,5/2,0 ergab 28,0/33,6/31,9 FPS; die nicht monotone Folge zeigt Warm-up- und Szeneneffekte, keine Leistungssteigerung durch mehr Gegner.
+
+Das Funktionsprofil der späten Szenen erfasste allein für **Surface.blit** bis 16,2 ms je Frame im Championfenster, für wiederholtes **Font.render** rund 1,7–2,1 ms und für die Bildschirmrotation rund 1,2–1,6 ms. Der Kampfhintergrund wurde im Worker dekodiert. Ein direkter Vergleich von 16 echten Frames auf dem S22 ergab für Pillow mit passender Skalierung im Mittel 24,5 ms und für SDL_image plus Smoothscale 218,6 ms pro Frame. Ein Wechsel zu SDL wäre damit ein massiver Rückschritt. Die Decoderkosten fallen im Worker an und dürfen nicht als zusätzliche Main-Thread-Framezeit zur Renderzeit addiert werden.
+
+Ein temporärer Querformat-Gegenversuch zeigte eine direkte Zeichenfläche von 1170 × 540 ohne Frame-Rotation, aber keinen verlässlichen Gesamtgewinn: S1/1 62,5 FPS und P95 35,0 ms. Die originalen Systemwerte für automatische Rotation (1) und Benutzerausrichtung (0) wurden direkt danach wiederhergestellt.
+
+Eine **isolierte Laufzeitprobe, noch keine neue APK**, nutzte den gemeinsamen Textcache für statische zweizeilige HUD-Buttons. Bei identischem Probeaufbau sanken die mittleren Renderzeiten von 42,4 auf 38,3 ms (Champion), 25,8 auf 21,2 ms (Endless) und 30,7 auf 27,3 ms (Boss Rush). Die Ergebnisse sind durch thermischen Zustand und Kampfverlauf beeinflusst; die direkte Kostenursache wurde durch 3.000 Cache-Treffer bei 1.000 wiederholten Beschriftungen belegt. Der Spielcode verwendet den Cache nun auch in diesem Buttonpfad. Ein Pixelvergleich der alten und neuen Ausgabe war bei 960 × 540, 1280 × 720 und 540 × 960 bitgleich.
+
+**Noch offen:** länger zusammenhängender S22-Lauf mit Temperatur- und Speicherentwicklung, Bossphasenwechsel und manuelle Kontrolle von Animation und Frame-Pacing. R2-01, TEC-09 und TEC-10 bleiben bis zur erfolgreichen Geräteabnahme offen.
+
+### Testbuild 0.1.7
+
+Die gemessene Wiederverwendung der zweizeiligen HUD-Glyphen ist im signierten ARM64-Testbuild 0.1.7 enthalten. Die APK enthält 1.159 geprüfte Laufzeitdateien; Paket-ID und Debug-Zertifikat sind unverändert. `dist/apk/Corridor-Slayer-Beta-0.1.7-arm64-debug.apk` hat 1.364.786.578 Byte und SHA-256 `f1b3fb40482ca946cac2a143ca41ede662f7dbfbf7d5df33a382c2c040b841f3`. Auf dem S22 wurde genau diese APK mit `pm install -r` erfolgreich als Update installiert; Version 0.1.7 und die Prüfsumme der installierten `base.apk` stimmen überein. Alle zwölf persönlichen Spielstandsdateien sind danach unverändert.
+
+Der erste vollständige Windows-Testlauf fand drei **vorbestehende** Lizenz-Prüfsummenabweichungen: zwei durch CRLF im Checkout und eine abweichende Bangers-Lizenzdatei. Die Dateien wurden bytegenau auf die bereits in `ui_fonts/sources.json` dokumentierten Originalquellen gebracht; Git-Attribute erhalten diese Bytes künftig plattformübergreifend. Der gezielte UI-Test bestand mit 5/5, der danach wiederholte vollständige Regressionstest mit **1.061/1.061**. Die Android-Prüfung der 0.1.7-Laufzeit und eine längere Sitzung stehen noch aus; die 0.1.6-Messwerte gelten bis dahin als nachgewiesene Gerätebasis.
