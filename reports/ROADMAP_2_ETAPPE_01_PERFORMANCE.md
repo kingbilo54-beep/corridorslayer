@@ -184,10 +184,43 @@ Ein temporärer Querformat-Gegenversuch zeigte eine direkte Zeichenfläche von 1
 
 Eine **isolierte Laufzeitprobe, noch keine neue APK**, nutzte den gemeinsamen Textcache für statische zweizeilige HUD-Buttons. Bei identischem Probeaufbau sanken die mittleren Renderzeiten von 42,4 auf 38,3 ms (Champion), 25,8 auf 21,2 ms (Endless) und 30,7 auf 27,3 ms (Boss Rush). Die Ergebnisse sind durch thermischen Zustand und Kampfverlauf beeinflusst; die direkte Kostenursache wurde durch 3.000 Cache-Treffer bei 1.000 wiederholten Beschriftungen belegt. Der Spielcode verwendet den Cache nun auch in diesem Buttonpfad. Ein Pixelvergleich der alten und neuen Ausgabe war bei 960 × 540, 1280 × 720 und 540 × 960 bitgleich.
 
-**Noch offen:** länger zusammenhängender S22-Lauf mit Temperatur- und Speicherentwicklung, Bossphasenwechsel und manuelle Kontrolle von Animation und Frame-Pacing. R2-01, TEC-09 und TEC-10 bleiben bis zur erfolgreichen Geräteabnahme offen.
+**Noch offen:** länger zusammenhängender S22-Lauf mit schweren Kampfszenen, durchgehender Temperaturmessung, Bossphasenwechsel und manueller Kontrolle von Animation und Frame-Pacing. R2-01, TEC-09 und TEC-10 bleiben bis zur erfolgreichen Geräteabnahme offen.
 
 ### Testbuild 0.1.7
 
 Die gemessene Wiederverwendung der zweizeiligen HUD-Glyphen ist im signierten ARM64-Testbuild 0.1.7 enthalten. Die APK enthält 1.159 geprüfte Laufzeitdateien; Paket-ID und Debug-Zertifikat sind unverändert. `dist/apk/Corridor-Slayer-Beta-0.1.7-arm64-debug.apk` hat 1.364.786.578 Byte und SHA-256 `f1b3fb40482ca946cac2a143ca41ede662f7dbfbf7d5df33a382c2c040b841f3`. Auf dem S22 wurde genau diese APK mit `pm install -r` erfolgreich als Update installiert; Version 0.1.7 und die Prüfsumme der installierten `base.apk` stimmen überein. Alle zwölf persönlichen Spielstandsdateien sind danach unverändert.
 
-Der erste vollständige Windows-Testlauf fand drei **vorbestehende** Lizenz-Prüfsummenabweichungen: zwei durch CRLF im Checkout und eine abweichende Bangers-Lizenzdatei. Die Dateien wurden bytegenau auf die bereits in `ui_fonts/sources.json` dokumentierten Originalquellen gebracht; Git-Attribute erhalten diese Bytes künftig plattformübergreifend. Der gezielte UI-Test bestand mit 5/5, der danach wiederholte vollständige Regressionstest mit **1.061/1.061**. Die Android-Prüfung der 0.1.7-Laufzeit und eine längere Sitzung stehen noch aus; die 0.1.6-Messwerte gelten bis dahin als nachgewiesene Gerätebasis.
+Der erste vollständige Windows-Testlauf fand drei **vorbestehende** Lizenz-Prüfsummenabweichungen: zwei durch CRLF im Checkout und eine abweichende Bangers-Lizenzdatei. Die Dateien wurden bytegenau auf die bereits in `ui_fonts/sources.json` dokumentierten Originalquellen gebracht; Git-Attribute erhalten diese Bytes künftig plattformübergreifend. Der gezielte UI-Test bestand mit 5/5, der danach wiederholte vollständige Regressionstest mit **1.061/1.061**.
+
+### S22 · 0.1.7-Kurzproben
+
+Alle Werte stammen aus automatisierten, ungebremsten Proben mit isolierten Profilen. Paketversion und APK-Prüfsumme wurden auf dem S22 bestätigt; der reguläre App-Einstieg und die zwölf persönlichen Slot-Dateien blieben unverändert.
+
+| Szene | 0.1.6 FPS / P95 ms | 0.1.7 FPS / P95 ms | 0.1.7 P99 / Maximum ms |
+|---|---:|---:|---:|
+| Menü | 87,6 / 17,3 | 92,7 / 16,5 | 20,3 / 239,8 |
+| Idle | 102,6 / 16,3 | 104,3 / 16,0 | 20,2 / 269,3 |
+| S1/1 | 75,7 / 28,1 | 78,0 / 25,1 | 69,5 / 112,7 |
+| Champion-Kampf | 22,9 / 74,4 | 27,3 / 57,2 | 336,5 / 427,8 |
+| Endless | 36,9 / 41,1 | 47,9 / 33,3 | 42,7 / 110,5 |
+| Boss Rush | 31,3 / 46,4 | 35,7 / 45,2 | 304,1 / 416,6 |
+
+Das HUD-Caching verbessert insbesondere Endless; die langen Frames in Bosskämpfen bleiben ein offener Mangel.
+
+### S22 · 30 Minuten Idle-Kampf mit 0.1.7
+
+Der automatisierte Lauf verwendete ein **isoliertes Testprofil**, einen auf 60 FPS begrenzten Renderpfad und den tatsächlichen Idle-Kampf. Das vollständige Geräteprotokoll enthält 60 aufeinanderfolgende 30-Sekunden-Fenster und endet nach 1.800,6 Sekunden regulär mit `done: true`. Die zwölf persönlichen Spielstandsdateien wurden nach dem Lauf erneut gehasht und sind bytegleich. Die vom Spieler gemeldeten rund 30 Minuten ohne Absturz sind eine **separate manuelle Beobachtung**; dafür liegt kein entsprechender durchgehender FPS-Trace vor.
+
+| Kennzahl | Ergebnis auf dem S22 |
+|---|---:|
+| Durchschnitt über 30 Minuten | 60,1 FPS |
+| Erste / letzte fünf Minuten | 61,3 / 53,8 FPS |
+| Schwächstes 30-Sekunden-Fenster | 51,0 FPS |
+| Fenster mit weniger als 60 FPS | 15 von 60 |
+| Höchste P95- / P99-Framezeit je Fenster | 21 / 23 ms |
+| Längstes Einzelbild | 295 ms, im ersten Fenster |
+| RAM zu Beginn / Spitze / Ende | 388 / 402 / 122 MiB |
+| CPU im ersten / letzten Fenster | 81,8 / 106,7 % eines Kerns |
+| Spitzenlast im Idle | 13 Gegner, 1 Projektil, 12 Partikel |
+
+Der Rückgang der Bildrate gegen Ende ist messbar; seine Ursache ist durch diesen Trace noch nicht belegt. Ein fortlaufender RAM-Anstieg liegt nicht vor. Temperaturwerte wurden nur bis Minute 3 gesichert (zuletzt 33,4 °C Batterietemperatur, Thermostatus 0) und erlauben keine Aussage über thermische Drosselung am Ende. Der Lauf bestätigt Stabilität für diesen Idle-Ablauf, nicht für volle Bosskämpfe, große Wellen oder sämtliche manuellen Spielsituationen. Insbesondere die kurzen Champion- und Boss-Rush-Proben mit P99-Werten über 300 ms verhindern weiterhin die Abnahme von R2-01, TEC-09 und TEC-10.
